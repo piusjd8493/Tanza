@@ -156,6 +156,12 @@
     var o = {}; o[side === "b" ? "tyB" : "tyS"] = 0; fs.doc("market/" + pub + "/chats/" + buyer).set(o, { merge: true }).catch(function () {});
   }
   /* "recording a voice note…": same idea, a time stamp sent every 3 seconds while the microphone is on */
+  /* a location message: a pin with a map link */
+  function locHTML(l) { if (!l || !isFinite(+l.la) || !isFinite(+l.lo)) return ""; var q = (+l.la).toFixed(6) + "," + (+l.lo).toFixed(6); return '<a class="tz-locm" href="https://www.google.com/maps?q=' + q + '" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:8px 10px;margin:2px 0 4px;border-radius:12px;background:rgba(127,127,127,.12);color:inherit;text-decoration:none"><span style="font-size:24px">📍</span><span><b style="display:block">' + esc(tr("Location")) + '</b><small style="display:block">' + esc(tr("Tap to open the map")) + '</small></span></a>'; }
+  function shareLoc(pub, buyer, from, who, extra) {
+    toast(tr("Finding your location…"));
+    return myLoc().then(function (p) { var ex = Object.assign({}, extra || {}, { loc: { la: p.lat, lo: p.lng, acc: p.acc || 0 } }); return sendMsg(pub, buyer, from, who, "", ex); }, function () { toast(tr("Could not get your location. Turn on location (GPS) and allow it for Tanza.")); });
+  }
   function sendRec(pub, buyer, side, name, on) {
     var o = {}; o[side === "b" ? "rcB" : "rcS"] = on ? Date.now() : 0; if (side !== "b" && on) o.tySn = name || "";
     fs.doc("market/" + pub + "/chats/" + buyer).set(o, { merge: true }).catch(function () {});
@@ -220,7 +226,7 @@
   function sendMsg(pub, buyer, from, who, text, extra) {
     var m = { from: from, who: who || "", text: String(text || "").slice(0, 2000), at: new Date().toISOString() };
     if (extra) Object.keys(extra).forEach(function (k) { m[k] = extra[k]; });
-    var chat = { at: m.at, last: m.text.slice(0, 140) || (m.vn ? "🎤 " + tr("Voice note") : ""), lastFrom: from };
+    var chat = { at: m.at, last: m.text.slice(0, 140) || (m.vn ? "🎤 " + tr("Voice note") : m.loc ? "📍 " + tr("Location") : ""), lastFrom: from };
     if (from === "b") { chat.unreadShop = FV.increment(1); } else { chat.unreadBuyer = FV.increment(1); }
     if (extra && extra.bname) { chat.bname = extra.bname; chat.bphone = extra.bphone || ""; }
     var mid = rid();
@@ -235,7 +241,7 @@
     newPub: newPub, prettyPub: prettyPub, publish: publish, unpublish: unpublish, listenShop: listenShop, stopShop: stopShop,
     orders: function () { return SHOP.orders; }, chats: function () { return SHOP.chats; },
     sendTyping: sendTyping, stopTyping: stopTyping, typing: function (buyer) { return (SHOP.ty[buyer] || 0) > Date.now(); },
-    sendRec: sendRec, recording: function (buyer) { return (SHOP.rc[buyer] || 0) > Date.now(); },
+    locHTML: locHTML, shareLoc: shareLoc, sendRec: sendRec, recording: function (buyer) { return (SHOP.rc[buyer] || 0) > Date.now(); },
     updateOrder: updateOrder, sendMsg: sendMsg, listenMsgs: listenMsgs, readChat: readChat, img: img, fillImgs: fillImgs, money: money, waLink: waLink,
     mapEmbed: mapEmbed, dirLink: dirLink, myLoc: myLoc,
     statusText: statusText, link: function (pub) { return "https://piusjd8493.github.io/Tanza/?buy=" + cleanPub(pub); }
@@ -667,8 +673,8 @@
     var pub = B.chatPub, d = (B.shop && B.shop.id === pub) ? B.shop : (shopCache[pub] || {});
     var h = shell(d.name || tr("Chat"), d.phone ? d.phone : "", true, d.phone ? '<a class="tzm-ib" href="tel:' + esc(cleanPhone(d.phone)) + '" style="text-decoration:none">📞</a>' : "") + '<div class="tzm-body" style="padding-bottom:90px">';
     if (!B.prof || !B.prof.name || !B.prof.phone) h += '<div class="tzm-card"><b>' + tr("Your details") + '</b><p class="tzm-muted" style="margin:2px 0 0">' + tr("The business sees your name and phone so they can reach you.") + '</p><label class="tzm-lbl">' + tr("Your name") + '</label><input data-f="name" value="' + esc((B.prof || {}).name || "") + '"><label class="tzm-lbl">' + tr("Phone number") + '</label><input data-f="phone" inputmode="tel" value="' + esc((B.prof || {}).phone || "") + '"></div>';
-    h += '<div class="tzm-chat">' + (B.msgs == null ? '<p class="tzm-muted">' + tr("Loading…") + '</p>' : B.msgs.length ? B.msgs.map(function (m) { var me = m.from === "b"; return (me ? "" : '<div class="tzm-mr">' + shopAv(pub, d)) + '<div class="tzm-m' + (me ? " me" : "") + '"' + TzReply.attrs(m.id, me ? ((B.prof || {}).name || m.who || tr("You")) : (m.who || d.name || ""), m.text || (m.vn ? "🎤 " + tr("Voice note") : "")) + '>' + TzReply.btn(tr("Reply")) + TzReply.quote(m.rp) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, tr, m.id) : "") + esc(m.text) + '<small>' + (me ? "" : esc(m.who || d.name || "") + " · ") + when(m.at) + '</small></div>' + (me ? "" : '</div>'); }).join("") : '<p class="tzm-muted" style="text-align:center">' + tr("Ask about a product, the price or delivery. The owner and the workers answer here.") + '</p>') + '<div class="tzm-typing" hidden></div></div></div>';
-    h += '<form class="tzm-send" data-b="sendf">' + (window.TzVoice && TzVoice.busy() && B.vrec === pub ? TzVoice.barHTML(tr) : "") + (B.rp && B.rp.pub === pub ? TzReply.bar(B.rp, tr("Cancel")) : "") + '<button class="tzm-btn tzv-mic" type="button" data-b="vrec" aria-label="' + esc(tr("Voice note")) + '">🎤</button><input data-msg placeholder="' + esc(tr("Type a message")) + '" autocomplete="off"><button class="tzm-btn pri" type="submit">' + tr("Send") + '</button></form>';
+    h += '<div class="tzm-chat">' + (B.msgs == null ? '<p class="tzm-muted">' + tr("Loading…") + '</p>' : B.msgs.length ? B.msgs.map(function (m) { var me = m.from === "b"; return (me ? "" : '<div class="tzm-mr">' + shopAv(pub, d)) + '<div class="tzm-m' + (me ? " me" : "") + '"' + TzReply.attrs(m.id, me ? ((B.prof || {}).name || m.who || tr("You")) : (m.who || d.name || ""), m.text || (m.vn ? "🎤 " + tr("Voice note") : "")) + '>' + TzReply.btn(tr("Reply")) + TzReply.quote(m.rp) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, tr, m.id) : "") + locHTML(m.loc) + esc(m.text) + '<small>' + (me ? "" : esc(m.who || d.name || "") + " · ") + when(m.at) + '</small></div>' + (me ? "" : '</div>'); }).join("") : '<p class="tzm-muted" style="text-align:center">' + tr("Ask about a product, the price or delivery. The owner and the workers answer here.") + '</p>') + '<div class="tzm-typing" hidden></div></div></div>';
+    h += '<form class="tzm-send" data-b="sendf">' + (window.TzVoice && TzVoice.busy() && B.vrec === pub ? TzVoice.barHTML(tr) : "") + (B.rp && B.rp.pub === pub ? TzReply.bar(B.rp, tr("Cancel")) : "") + '<button class="tzm-btn tzv-mic" type="button" data-b="vloc" aria-label="' + esc(tr("Share my location")) + '">📍</button><button class="tzm-btn tzv-mic" type="button" data-b="vrec" aria-label="' + esc(tr("Voice note")) + '">🎤</button><input data-msg placeholder="' + esc(tr("Type a message")) + '" autocomplete="off"><button class="tzm-btn pri" type="submit">' + tr("Send") + '</button></form>';
     return h;
   }
   function sendBuyerMsg() {
@@ -723,6 +729,7 @@
     var a = t.getAttribute("data-b"), v = t.getAttribute("data-v");
     if (a === "sendf") return;
     if (a === "vrec") return buyerVoice();
+    if (a === "vloc") { var pubL = B.chatPub; if (!pubL || !uid()) return; if (!B.prof || !B.prof.name || !B.prof.phone) { toast(tr("Type your name and phone first.")); return; } var dL = (B.shop && B.shop.id === pubL) ? B.shop : (shopCache[pubL] || {}); shareLoc(pubL, uid(), "b", B.prof.name, { bname: B.prof.name, bphone: B.prof.phone, shopName: dL.name || "" }); return; }
     if (a === "back") return back();
     if (a === "go") { if (v === "cart" && B.view !== "cart") { Object.keys(B.cart).forEach(function (p) { if (!shopCache[p] && !(B.shop && B.shop.id === p)) fs.doc("market/" + p).get().then(function (s) { if (s.exists) { shopCache[p] = s.data(); render(); } }).catch(function () {}); }); } if (["home", "orders", "chats", "me"].indexOf(v) >= 0) B.hist = []; return go(v); }
     if (a === "menu") { B.hist = []; return go("me"); }
