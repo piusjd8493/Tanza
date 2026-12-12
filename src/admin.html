@@ -256,10 +256,12 @@
       <h3 style="margin:12px 0 6px;font-size:15px">Background</h3>
       <div class="chips" data-adg="bg"><button type="button" class="sm sec" data-adk="bg" data-adv2="">Plain</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="sunrise">🌅 Sunrise</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="ocean">🌊 Ocean</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="forest">🌿 Forest</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="lavender">💜 Lavender</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="dots">• Dots</button></div>
       <h3 style="margin:12px 0 6px;font-size:15px">Text and see-through</h3>
+      <!--reset below-->
       <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Text size <input type="range" data-ad="tz" min="80" max="140" step="5" style="flex:1"> <b data-adv="tz"></b></label>
       <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Boldness <input type="range" data-ad="fw" min="300" max="900" step="100" style="flex:1"> <b data-adv="fw"></b></label>
       <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Font style <select data-ad="ff" style="flex:1"><option value="">Default</option><option value="plain">Plain</option><option value="book">Book</option><option value="round">Round</option><option value="type">Typewriter</option></select></label>
-      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">See-through boxes <input type="range" data-ad="gl" min="0" max="90" step="5" style="flex:1"> <b data-adv="gl"></b></label>
+      <label style="display:flex;gap:10px;align-items:center;margin:8px 0" id="ad-gl-row">See-through boxes <input type="range" data-ad="gl" min="0" max="90" step="5" style="flex:1"> <b data-adv="gl"></b></label>
+      <button type="button" class="sec" data-ad-reset="1" style="margin-top:8px">↺ Back to default look</button>
     </section>
     <section class="card">
       <h2>Your profile</h2>
@@ -1140,6 +1142,7 @@
     }
     function set(e){ var i = e.target; if (!i.getAttribute || !i.hasAttribute("data-ad")) return; var k = i.getAttribute("data-ad"); D[k] = k === "ff" ? i.value : +i.value; try { localStorage.setItem("adm-disp", JSON.stringify(D)); } catch(x){} ap(); }
     document.addEventListener("input", set); document.addEventListener("change", set);
+    document.addEventListener("click", function(e){ if (!(e.target.closest && e.target.closest("[data-ad-reset]"))) return; if (!confirm("Put theme, colour, background, text, eye protection and see-through back to default?")) return; D = {}; try { localStorage.removeItem("adm-disp"); localStorage.setItem("adm-eye", "0"); } catch(x){} ap(); var ec = document.getElementById("eye-on"); if (ec && ec.checked){ ec.checked = false; ec.dispatchEvent(new Event("change", {bubbles:true})); } });
     document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-adk]"); if (!b) return; D[b.getAttribute("data-adk")] = b.getAttribute("data-adv2"); try { localStorage.setItem("adm-disp", JSON.stringify(D)); } catch(x){} ap(); });
     ap();
   })();
