@@ -660,8 +660,11 @@
         try { await LN.createChannel({ id: "tanza-sound", name: "Tanza alerts with sound", description: "Sales, chat, calls and subscription", importance: 5, visibility: 1, vibration: true, lights: true }); } catch (e) {}
         var FS = plug("ForegroundService");
         if (FS) {
-          try { await FS.createNotificationChannel({ id: "tanza-run", name: "Tanza running", description: "Keeps Tanza ready to alert you", importance: 2 }); } catch (e) {}
-          try { await FS.startForegroundService({ id: 4242, title: "Tanza", body: tr("Tanza is on. You get alerts for sales, chat and calls."), smallIcon: "ic_stat_tanza", silent: true, notificationChannelId: "tanza-run" }); } catch (e) {}
+          /* quiet notice: lowest level, no sound, no icon at the top of the screen, and on newer phones it can be swiped away */
+          try { await FS.createNotificationChannel({ id: "tanza-quiet", name: "Tanza running (quiet)", description: "Keeps Tanza ready to alert you", importance: 1 }); } catch (e) {}
+          try { await FS.deleteNotificationChannel({ id: "tanza-run" }); } catch (e) {}
+          try { await FS.startForegroundService({ id: 4242, title: "Tanza", body: tr("Tanza is on. You get alerts for sales, chat and calls."), smallIcon: "ic_stat_tanza", silent: true, notificationChannelId: "tanza-quiet" }); } catch (e) {}
+          fsHideWhenPush(FS);
         }
         pushSetup();
         return true;
@@ -670,6 +673,18 @@
     return alertReady;
   }
   window.__spAlertsSetup = alertsSetup;
+  /* once instant push alerts work (they ring even when Tanza is closed), the "Tanza is on" notice is not needed:
+     it stays a few seconds the first time so it is seen, then hides itself. Alerts keep coming by push. */
+  var fsHid = false;
+  function fsHideWhenPush(FS) {
+    var seen = lsGet("tz-fs-seen") === "1", tries = 0;
+    function look() {
+      if (fsHid) return;
+      if (window.__spPushLive && window.__spPushLive()) { fsHid = true; setTimeout(function () { FS.stopForegroundService().catch(function () {}); lsSet("tz-fs-seen", "1"); }, seen ? 1500 : 8000); return; }
+      if (++tries < 20) setTimeout(look, 3000);
+    }
+    look();
+  }
   /* ---------- instant push alerts (Firebase Cloud Messaging): they ring even when the app is closed ---------- */
   var PUSH = { tok: lsGet("sp-push-tok") || "", live: false, on: null, who: "", cbs: [] };
   function pushId(t) { return String(t).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_"); }

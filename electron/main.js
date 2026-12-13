@@ -49,7 +49,10 @@ function createWindow() {
   win.on("close", (e) => {
     if (quitting || !tray) return;
     e.preventDefault(); win.hide();
-    if (!toldTray && tray.displayBalloon) { toldTray = true; try { tray.displayBalloon({ title: TITLE, content: TITLE + " is still running here so you get alerts. Right-click this icon to quit.", iconType: "info" }); } catch (err) {} }
+    /* the "still running" bubble shows only the very first time, then never again */
+    if (!toldTray) { toldTray = true; try { const f = path.join(app.getPath("userData"), "told-tray"); if (require("fs").existsSync(f)) return; require("fs").writeFileSync(f, "1"); } catch (err) {} }
+    else return;
+    if (tray.displayBalloon) { try { tray.displayBalloon({ title: TITLE, content: TITLE + " is still running here so you get alerts. Right-click this icon to quit.", iconType: "info" }); } catch (err) {} }
   });
   win.webContents.on("will-navigate", (e, url) => {
     if (/^https?:/i.test(url)) { e.preventDefault(); shell.openExternal(url); }
