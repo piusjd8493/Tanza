@@ -578,6 +578,7 @@
     var total = items.reduce(function (a, x) { return a + x.qty * x.price; }, 0);
     var id = rid(), now = Date.now();
     var o = { buyer: uid(), bname: name, bphone: phone, baddr: addr, note: note, deliver: how === "del", items: items, total: total, cur: d.cur || "", dec: +d.dec || 0, status: "new", paid: false, at: new Date().toISOString(), upd: now, shopName: d.name || "" };
+    var oiW = openInfo(d); if (oiW && !oiW.open) o.wait = 1;
     if (d.pays && d.pays.length) { o.pays = d.pays; if (d.payName) o.payName = d.payName; }
     var bl = B.loc || (B.prof && B.prof.loc); if (how === "del" && bl) { o.bloc = { lat: bl.lat, lng: bl.lng, acc: bl.acc || 0 }; if (bl.pin) o.bloc.pin = 1; if (d.geo) o.km = Math.round(km(bl, d.geo) * 10) / 10; }
     if (how === "del" && picOk(B.locPic)) o.bpic = B.locPic;
