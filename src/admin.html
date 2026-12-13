@@ -125,6 +125,7 @@
       </div>
     </section>
     <section class="card"><h2>Where your shops are</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
+    <section class="card" id="gone-card" hidden><h2>🗑️ Recently deleted shops</h2><div id="gone-list" class="muted"></div></section>
     <section class="card" id="alerts-card"><h2>Alerts</h2><p class="muted" id="alerts-txt">Get an alert with sound when a customer writes or pays.</p><button class="sec" id="alerts-on">Turn on alerts</button></section>
   </div>
 
@@ -536,7 +537,7 @@
     listed = true;
     try {
       var ts = await db.collection("tenants").get();
-      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || "", la:+x.la || 0}); });
+      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || "", la:+x.la || 0, gone:x.gone || {}}); });
     } catch(e){ listed = false; Object.keys(lics).forEach(function(id){ rows.push({id:id, created:0, lic:lics[id]}); }); }
     await Promise.all(rows.map(loadDetails));
     rows.forEach(function(r){ r.st = statusOf(r); });
@@ -546,14 +547,14 @@
   }
   async function loadDetails(r){
     try { var s = await db.collection("tenants/" + r.id + "/shops").get(); r.list = []; r.owner = ""; r.phone = ""; r.places = [];
-      s.docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted) return; var st = x.settings || {};
+      s.docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted || (r.gone && r.gone[d.id])) return; var st = x.settings || {};
         r.list.push({sid:d.id, name:st.shopName || "Business", place:[st.location, st.city].filter(Boolean).join(", "), geo:st.geo || null, phone:st.phone || "", owner:st.owner || "", biz:st.bizType || st.biz || "", email:st.email || "", logo:""});
         if (!r.owner && st.owner) r.owner = st.owner; if (!r.phone && st.phone) r.phone = st.phone; });
       /* last day with a sale, from each business */
       r.ls = 0; await Promise.all(r.list.map(async function(x){ try { var from = new Date(Date.now() - 7 * DAY), fk = from.getFullYear() + "-" + String(from.getMonth() + 1).padStart(2, "0") + "-" + String(from.getDate()).padStart(2, "0");
         var q = await db.collection("tenants/" + r.id + "/shops/" + x.sid + "/sales").where(firebase.firestore.FieldPath.documentId(), ">=", fk).limit(1).get();
         q.docs.forEach(function(d){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.id); if (m){ var v = new Date(+m[1], +m[2] - 1, +m[3], 12, 0).getTime(); if (v > r.ls) r.ls = Math.min(v, Date.now()); } }); } catch(e){} }));
-      r.name = r.list.map(function(x){ return x.name; }).join(" · ") || r.nm || ""; r.n = r.list.length; if (!r.phone) r.phone = r.ph || ""; if (!r.owner) r.owner = r.own || "";
+      r.name = r.list.map(function(x){ return x.name; }).join(" · ") || (r.gone && Object.keys(r.gone).length ? "" : r.nm) || ""; r.n = r.list.length; if (!r.phone) r.phone = r.ph || ""; if (!r.owner) r.owner = r.own || "";
     } catch(e){ r.list = r.list || []; }
   }
   var DORM = 7; /* days with no use before a shop counts as dormant */
@@ -575,6 +576,8 @@
     var pl = {}; SHOPS.forEach(function(r){ (r.list || []).forEach(function(s){ var k = (s.place || "").split(",").pop().trim() || "Place not set"; pl[k] = (pl[k] || 0) + 1; }); });
     var keys = Object.keys(pl).sort(function(a, b){ return pl[b] - pl[a]; });
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
+    var gl = []; SHOPS.forEach(function(r){ Object.keys(r.gone || {}).forEach(function(sid){ var g = r.gone[sid] || {}; if (+g.at > Date.now() - 30 * DAY) gl.push({n:g.n || "Shop", at:+g.at, o:r.owner || pretty(r.id)}); }); });
+    gl.sort(function(a, b){ return b.at - a.at; }); $("gone-card").hidden = !gl.length; $("gone-list").innerHTML = gl.slice(0, 20).map(function(g){ return '<div>🏪 <b>' + esc(g.n) + '</b> · ' + esc(g.o) + ' · ' + day(g.at) + '</div>'; }).join("");
     drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges();
   }
   function paintChips(){ document.querySelectorAll("#chips button").forEach(function(b){ b.classList.toggle("on", b.dataset.f === FILTER); }); }
@@ -675,7 +678,13 @@
         if (!r){ r = {id:d.id, created:ms(x.created), lic:null, list:[], n:x.n || 0}; SHOPS.push(r); loadDetails(r).then(function(){ r.st = statusOf(r); drawAll(); }); }
         if (x.pic) r.pic = x.pic; if ((x.supTy || 0) !== (r.supTy || 0)){ r.supTy = x.supTy || 0; TYU[d.id] = r.supTy ? Date.now() + 6000 : 0; admTyPaint(); }
         if ((x.supRec || 0) !== (r.supRec || 0)){ r.supRec = x.supRec || 0; RCU[d.id] = r.supRec ? Date.now() + 6000 : 0; admTyPaint(); }
-        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name){ r.nm = x.nm; r.name = x.nm; } r.n = Math.max(r.n || 0, x.n || 0); if (+x.la > (r.la || 0)) r.la = +x.la; r.st = statusOf(r);
+        if (x.gone){ var gs = +(localStorage.getItem("adm-gone-seen") || 0), mx = gs, fresh2 = [];
+          Object.keys(x.gone).forEach(function(sid){ var g = x.gone[sid] || {}; if (!firstLive && +g.at > gs) fresh2.push(g.n || "a shop"); if (+g.at > mx) mx = +g.at; });
+          var had = JSON.stringify(r.gone || {}) !== JSON.stringify(x.gone); r.gone = x.gone;
+          if (had){ r.list = (r.list || []).filter(function(sh){ return !x.gone[sh.sid]; }); r.n = r.list.length; r.name = r.list.map(function(q){ return q.name; }).join(" · "); if (!r.list.length) r.nm = ""; }
+          if (mx > gs) localStorage.setItem("adm-gone-seen", String(mx));
+          fresh2.forEach(function(n){ alertMe("🗑️ Shop deleted: " + n, (r.owner ? r.owner + " · " : "") + "The owner deleted this shop for good. It was removed from your lists."); }); }
+        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name && !x.gone){ r.nm = x.nm; r.name = x.nm; } r.n = x.gone ? (r.list || []).length || x.n || 0 : Math.max(r.n || 0, x.n || 0); if (+x.la > (r.la || 0)) r.la = +x.la; r.st = statusOf(r);
         if (!firstLive && r.sup && r.sup.unread && ms(r.sup.at) > (old || 0)) fresh.push(r);
         if (x.ring && x.ring.from === "shop" && Date.now() - (x.ring.t || 0) < 45000) SCA.incoming(d.id, x.ring.id, (r.name || x.nm || pretty(d.id)) + (r.owner ? " · " + r.owner : ""), "");
       });

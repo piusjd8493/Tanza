@@ -963,6 +963,9 @@
     await Promise.race([Promise.all([w1, w2]), new Promise(function (r) { setTimeout(r, 4000); })]);
     return ref.id;
   }
+  /* the owner deleted one shop for good: tell the developer's admin app */
+  window.__tzShopGone = function (sid, name) { if (!T) return; var g = {}; g[sid] = { n: String(name || ""), at: Date.now() };
+    fs.doc("tenants/" + T).set({ gone: g }, { merge: true }).catch(function () {}); setTimeout(function () { countShops(); }, 5000); };
   async function countShops() {
     try {
       var s = await fs.collection("tenants/" + T + "/shops").get(), n = 0, names = [], own = "", ph = "", place = "";
