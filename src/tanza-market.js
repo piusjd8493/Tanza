@@ -280,6 +280,7 @@
     ".tzm-row{display:flex;align-items:center;gap:10px}.tzm-grow{flex:1;min-width:0}.tzm-top h1{font-size:18px;margin:0}.tzm-top small{opacity:.8}" +
     ".tzm-ib{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:40px;height:40px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;position:relative}" +
     ".tzm-ib i{position:absolute;top:-4px;right:-4px;background:#F26A0F;color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;line-height:18px;padding:0 4px}" +
+    ".tzm-isearch{position:sticky;top:0;z-index:5;margin:6px 0 4px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 4px 14px rgba(20,32,58,.12);border:2px solid #F26A0F}.tzm-isearch input{flex:1;border:0!important;box-shadow:none!important;height:40px;font-size:16px;background:transparent;outline:0;min-width:0}.tzm-isearch button{border:0;background:#F2F5FB;border-radius:50%;width:32px;height:32px;cursor:pointer}.tzm-where summary{cursor:pointer;list-style:none;padding:6px 0}.tzm-where[open] summary{margin-bottom:6px}" +
     ".tzm-search{margin-top:10px;position:relative}.tzm-search input{border:0;padding-left:38px;height:44px}.tzm-search span{position:absolute;left:12px;top:11px;opacity:.55}" +
     ".tzm-body{flex:1;overflow:auto;padding:14px;padding-bottom:110px;-webkit-overflow-scrolling:touch}.tzm-body h2{font-size:16px;margin:18px 0 8px}" +
     ".tzm-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(20,32,58,.08);margin-bottom:10px}" +
@@ -461,8 +462,8 @@
         '<button data-b="chat" data-v="' + pub + '"><span>💬</span>' + tr("Chat") + '</button>' + (d.map || d.geo ? '<a href="' + esc(d.map || ("https://www.google.com/maps?q=" + d.geo.lat + "," + d.geo.lng)) + '" target="_blank" rel="noopener"><span>📍</span>' + tr("Map") + '</a>' : "") + '</div>' +
       (d.phone || d.owner ? '<p class="tzm-muted" style="margin:10px 0 0">' + esc([d.owner, d.phone].filter(Boolean).join(" · ")) + '</p>' : "") +
       hoursTable(d) + payBox(d.pays, d.payName) +
-      (d.geo ? '<div style="margin-top:10px"><b style="font-size:14px">📍 ' + tr("Where we are") + '</b>' + mapEmbed(d.geo.lat, d.geo.lng, 190) + '<a class="tzm-btn full" style="margin-top:6px;text-align:center;text-decoration:none;display:block" href="' + esc(dirLink(d.geo.lat, d.geo.lng)) + '" target="_blank" rel="noopener">🧭 ' + tr("Directions") + '</a></div>' : "") + '</div>';
-    h += '<input data-iq placeholder="🔍 ' + esc(tr("Search products")) + '" value="' + esc(B.iq) + '" style="margin-top:4px">';
+      (d.geo ? '<details class="tzm-where" style="margin-top:10px"><summary><b style="font-size:14px">📍 ' + tr("Where we are") + '</b></summary>' + mapEmbed(d.geo.lat, d.geo.lng, 190) + '<a class="tzm-btn full" style="margin-top:6px;text-align:center;text-decoration:none;display:block" href="' + esc(dirLink(d.geo.lat, d.geo.lng)) + '" target="_blank" rel="noopener">🧭 ' + tr("Directions") + '</a></details>' : "") + '</div>';
+    h += '<div class="tzm-isearch"><span>🔍</span><input data-iq type="search" placeholder="' + esc(tr("Search products")) + '" value="' + esc(B.iq) + '" autocomplete="off">' + (B.iq ? '<button data-b="iqx" aria-label="✕">✕</button>' : "") + '</div>';
     if (cats.length > 1) h += '<div class="tzm-chips"><button class="' + (B.cat ? "" : "on") + '" data-b="cat" data-v="">' + tr("All") + '</button>' + cats.map(function (k) { return '<button class="' + (B.cat === k ? "on" : "") + '" data-b="cat" data-v="' + esc(k) + '">' + esc(tr(k)) + '</button>'; }).join("") + '</div>';
     h += list.length ? '<div class="tzm-grid" style="margin-top:10px">' + list.map(function (it) {
       var out = it.st === "out" || (it.kind === "rent" && it.av === 0), rent = it.kind === "rent";
@@ -761,6 +762,7 @@
     if (a === "first") { if (!confirm(tr("Go back to the first screen to choose: buyer, worker or business owner?"))) return; lsSet("tz-buyer", null); location.href = location.pathname; return; }
     if (a === "open") { B.hist.push(B.view); B.view = "shop"; return openShop(v, t.getAttribute("data-q") || ""); }
     if (a === "code") { var c = cleanPub((B.el.querySelector("[data-bcode]") || {}).value); if (c.length < 6) { B.el.querySelector("#tzm-cerr").textContent = tr("Type the full customer code."); return; } B.hist.push(B.view); B.view = "shop"; return openShop(c); }
+    if (a === "iqx") { B.iq = ""; return render(); }
     if (a === "cat") { B.cat = v; return render(); }
     if (a === "inc" || a === "dec") {
       var pub = t.getAttribute("data-p") || B.pub, c2 = cartOf(pub), base = String(v).split("|")[0], isPk = /\|pk$/.test(v), it = B.items.filter(function (x) { return x.id === base; })[0];
