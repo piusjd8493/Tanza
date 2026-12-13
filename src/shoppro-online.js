@@ -607,6 +607,35 @@
   function plug(n) { var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins ? C.Plugins[n] : null; }
   function tr(s) { try { return typeof window.T === "function" ? window.T(s) : s; } catch (e) { return s; } }
   var IS_PC = /Electron/i.test(navigator.userAgent), alertNo = 1, alertReady = null;
+  /* the red number on the app icon: set it to what is still unread, and clear old notifications once everything is read */
+  window.__tzIconBadge = function (n) {
+    n = Math.max(0, +n || 0);
+    try {
+      if (!n) {
+        var PN0 = plug("PushNotifications"); if (PN0 && PN0.removeAllDeliveredNotifications) PN0.removeAllDeliveredNotifications().catch(function () {});
+        var LN0 = plug("LocalNotifications"); if (LN0 && LN0.getDeliveredNotifications) LN0.getDeliveredNotifications().then(function (r) { var l = (r && r.notifications) || []; if (l.length && LN0.removeDeliveredNotifications) return LN0.removeDeliveredNotifications({ notifications: l }); }).catch(function () {});
+        if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+      } else if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
+    } catch (e) {}
+  };
+  /* buyers: opening the app means they have seen their order news */
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && lsGet("tz-buyer") === "1") setTimeout(function () { window.__tzIconBadge(0); }, 1500); });
+  /* new app version published by the developer (Admin › Settings › App update) */
+  var TZ_VER = "__TZ_VER__", UPD_DEF = { apk: "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza.apk", exe: "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza-Setup.exe" };
+  function verNum(v) { var m = /(\d+)\.(\d+)\.(\d+)/.exec(String(v || "")); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; }
+  window.__tzAppVer = function () { return TZ_VER; };
+  var updOn = false;
+  function updListen() {
+    if (updOn) return; updOn = true;
+    var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (!IS_PC && !native) return; /* the website updates by itself */
+    fs.doc("config/update").onSnapshot(function (d) {
+      var u = d.exists ? d.data() || {} : {}, mine = verNum(TZ_VER), had = !!window.__tzUpdate;
+      window.__tzUpdate = mine && verNum(u.ver) > mine ? { ver: String(u.ver), notes: String(u.notes || ""), url: IS_PC ? (u.exe || UPD_DEF.exe) : (u.apk || UPD_DEF.apk), mine: TZ_VER } : null;
+      if ((had || window.__tzUpdate) && window.__spRender) window.__spRender();
+    }, function () {});
+  }
+
   function alertsSetup(ask) {
     var LN = plug("LocalNotifications");
     if (!LN) return Promise.resolve(false);
@@ -1150,7 +1179,7 @@
   function upTo(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); }
   var started = null;
   function start() {
-    if (!started) started = chooseShop().then(function () { return Promise.all([upTo(authReady, 5000), upTo(persistReady, 3000)]); }).then(function () { listenImages(); callListen(); supListen(); if (window.__spRender) window.__spRender(); try { var c0 = JSON.parse(lsGet("sp-lic") || "null"); if (c0 && c0.end && Date.now() >= c0.end && navigator.onLine === false) { lic = c0; subDialog(true); } } catch (e) {} licCheck(); setInterval(licCheck, 30 * 60000); supListen(); setTimeout(countShops, 8000); setInterval(countShops, 3 * 3600000); if (lsGet("sp-alerts-off") !== "1") alertsSetup(true); });
+    if (!started) started = chooseShop().then(function () { return Promise.all([upTo(authReady, 5000), upTo(persistReady, 3000)]); }).then(function () { listenImages(); callListen(); supListen(); if (window.__spRender) window.__spRender(); try { var c0 = JSON.parse(lsGet("sp-lic") || "null"); if (c0 && c0.end && Date.now() >= c0.end && navigator.onLine === false) { lic = c0; subDialog(true); } } catch (e) {} licCheck(); setInterval(licCheck, 30 * 60000); supListen(); setTimeout(countShops, 8000); setInterval(countShops, 3 * 3600000); updListen(); if (lsGet("sp-alerts-off") !== "1") alertsSetup(true); });
     return started;
   }
 

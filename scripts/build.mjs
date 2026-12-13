@@ -116,10 +116,12 @@ writeFileSync(join(out, ".nojekyll"), "");
 
 // Brand: the app is called Tanza. Done on the built files so every screen and translation changes together.
 const BRAND = "Tanza";
+// the version this build becomes (1.0.<CI run number>), so the app can tell when a newer one is out
+const VER = process.env.GITHUB_RUN_NUMBER ? "1.0." + process.env.GITHUB_RUN_NUMBER : (process.env.TZ_VER || "dev");
 for (const f of readdirSync(out)) {
   if (!/\.(html|js|json|webmanifest)$/.test(f) || f === "firebase-config.js") continue;
   const fp = join(out, f), t = readFileSync(fp, "utf8");
-  const n = t.replace(/Shop<em>Pro<\/em>/g, "Tan<em>za</em>").replace(/ShopPro/g, BRAND);
+  const n = t.replace(/Shop<em>Pro<\/em>/g, "Tan<em>za</em>").replace(/ShopPro/g, BRAND).split("__TZ_VER__").join(VER);
   if (n !== t) writeFileSync(fp, n);
 }
 console.log("Built www/ ✔");

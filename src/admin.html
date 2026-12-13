@@ -243,6 +243,18 @@
 
   <!-- SETTINGS -->
   <div class="tab" id="t-set">
+    <section class="card" id="upd-card">
+      <h2>🚀 App update for shop owners</h2>
+      <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
+      <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
+      <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
+      <details style="margin:8px 0"><summary class="muted" style="cursor:pointer">Download links (already filled in)</summary>
+        <label for="u-apk">Phone file (APK)</label><input id="u-apk">
+        <label for="u-exe">Computer file (Windows)</label><input id="u-exe"></details>
+      <div class="row" style="gap:8px"><button id="u-pub">Publish update</button><button class="sec" id="u-stop">Stop showing</button></div>
+      <div class="msg" id="u-msg"></div>
+      <p class="muted" id="u-now"></p>
+    </section>
     <section class="card">
       <h2>👁️ Eye protection</h2>
       <p class="muted">A warm screen that is easier on your eyes, especially at night.</p>
@@ -394,10 +406,32 @@
   $("out").addEventListener("click", function(){ auth.signOut(); });
   $("me-chip").addEventListener("click", function(){ go("set"); setTimeout(function(){ var e = $("c-name"); if (e){ e.scrollIntoView({block:"center", behavior:"smooth"}); } }, 120); });
 
+  /* ---------- app update for shop owners ---------- */
+  var UPD_APK = "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza.apk", UPD_EXE = "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza-Setup.exe";
+  async function updLoad(){
+    try { var d = await db.doc("config/update").get(), u = d.exists ? d.data() : {};
+      $("u-apk").value = u.apk || UPD_APK; $("u-exe").value = u.exe || UPD_EXE; $("u-notes").value = u.notes || "";
+      $("u-now").textContent = u.ver ? "Now showing to owners: version " + u.ver + (u.at ? " · published " + day(ms(u.at)) : "") : "No update is showing to owners now.";
+      if (!$("u-ver").value) updLatest(true);
+    } catch(e){}
+  }
+  async function updLatest(quiet){
+    try { var r = await fetch("https://api.github.com/repos/piusjd8493/Tanza/releases/latest"); var j = await r.json(); var v = String(j.tag_name || "").replace(/^v/, ""); if (v) $("u-ver").value = v; else if (!quiet) msg("u-msg", "Could not find the latest version. Type it in."); }
+    catch(e){ if (!quiet) msg("u-msg", "Could not reach GitHub. Type the version in."); }
+  }
+  $("u-latest").addEventListener("click", function(){ updLatest(false); });
+  $("u-pub").addEventListener("click", async function(){
+    var v = $("u-ver").value.trim().replace(/^v/, ""); if (!/^\d+\.\d+\.\d+$/.test(v)) return msg("u-msg", "Type the version like 1.0.80.");
+    try { await db.doc("config/update").set({ver:v, notes:$("u-notes").value.trim().slice(0, 600), apk:$("u-apk").value.trim() || UPD_APK, exe:$("u-exe").value.trim() || UPD_EXE, at:FV.serverTimestamp()});
+      msg("u-msg", "Published. Owners using an older version now see New version ready in their profile.", true); updLoad(); }
+    catch(e){ msg("u-msg", "Not published. Check the internet and try again."); }
+  });
+  $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Owners no longer see the update notice.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
+
   /* ---------- tabs ---------- */
   var TAB = "home";
   function go(t, f){ TAB = t; document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t); }); document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x.id === "t-" + t); });
-    if (f){ FILTER = f; paintChips(); drawShops(); } if (t === "msgs") drawConvs(); if (t === "map") drawMap(); window.scrollTo(0, 0); }
+    if (f){ FILTER = f; paintChips(); drawShops(); } if (t === "msgs") drawConvs(); if (t === "map") drawMap(); if (t === "set") updLoad(); window.scrollTo(0, 0); }
   $("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   $("t-home").addEventListener("click", function(ev){ var d = ev.target.closest("[data-go]"); if (d) go(d.dataset.go, d.dataset.f || (d.dataset.go === "shops" ? "all" : null)); });
 
@@ -693,8 +727,13 @@
     }, function(){});
     db.collection("licenses").onSnapshot(function(s){ s.docChanges().forEach(function(ch){ var r = rowOf(ch.doc.id); if (r){ r.lic = ch.type === "removed" ? null : ch.doc.data(); r.st = statusOf(r); } }); drawAll(); }, function(){});
   }
+  /* the number on the app icon: clear old notifications once nothing is waiting */
+  function iconBadge(n){ try { if (!n){ var PN0 = plug("PushNotifications"); if (PN0 && PN0.removeAllDeliveredNotifications) PN0.removeAllDeliveredNotifications().catch(function(){});
+      var LN0 = plug("LocalNotifications"); if (LN0 && LN0.getDeliveredNotifications) LN0.getDeliveredNotifications().then(function(r){ var l = (r && r.notifications) || []; if (l.length && LN0.removeDeliveredNotifications) return LN0.removeDeliveredNotifications({notifications:l}); }).catch(function(){});
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function(){}); } else if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function(){}); } catch(e){} }
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) try { badges(); } catch(e){} });
   function badges(){
-    var pays = SHOPS.filter(pendingPay).length, un = SHOPS.filter(function(r){ return r.sup && r.sup.unread; }).length;
+    var pays = SHOPS.filter(pendingPay).length, un = SHOPS.filter(function(r){ return r.sup && r.sup.unread; }).length; iconBadge(pays + un);
     $("s-pays").textContent = pays; $("s-msgs").textContent = un;
     $("d-pays").hidden = !pays; $("d-pays").textContent = pays; $("d-msgs").hidden = !un; $("d-msgs").textContent = un;
   }
