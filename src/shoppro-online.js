@@ -625,16 +625,28 @@
   function verNum(v) { var m = /(\d+)\.(\d+)\.(\d+)/.exec(String(v || "")); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; }
   window.__tzAppVer = function () { return TZ_VER; };
   var updOn = false;
+  function updNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+  function updApply(u) {
+    var mine = verNum(TZ_VER), had = !!window.__tzUpdate;
+    window.__tzUpdate = mine && verNum(u.ver) > mine ? { ver: String(u.ver), notes: String(u.notes || ""), url: IS_PC ? (u.exe || UPD_DEF.exe) : (u.apk || UPD_DEF.apk), mine: TZ_VER } : null;
+    if (had || window.__tzUpdate) { if (window.__spRender) window.__spRender(); if (window.__tzmRender) window.__tzmRender(); }
+    /* show the dot at once, even while the page waits to redraw (someone is typing) */
+    var mb = document.querySelector(".me-btn"), dot = mb && mb.querySelector(".upd-dot");
+    if (mb && window.__tzUpdate && !dot) { var i = document.createElement("i"); i.className = "upd-dot me-dot"; mb.insertBefore(i, mb.children[1] || null); }
+  }
   function updListen() {
     if (updOn) return; updOn = true;
-    var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-    if (!IS_PC && !native) return; /* the website updates by itself */
-    fs.doc("config/update").onSnapshot(function (d) {
-      var u = d.exists ? d.data() || {} : {}, mine = verNum(TZ_VER), had = !!window.__tzUpdate;
-      window.__tzUpdate = mine && verNum(u.ver) > mine ? { ver: String(u.ver), notes: String(u.notes || ""), url: IS_PC ? (u.exe || UPD_DEF.exe) : (u.apk || UPD_DEF.apk), mine: TZ_VER } : null;
-      if ((had || window.__tzUpdate) && window.__spRender) window.__spRender();
-    }, function () {});
+    if (!IS_PC && !updNative()) return; /* the website updates by itself */
+    fs.doc("config/update").onSnapshot(function (d) { updApply(d.exists ? d.data() || {} : {}); }, function () { updOn = false; });
   }
+  window.__tzUpdListen = updListen;
+  /* "Check for updates" in every profile: owner, worker and buyer */
+  window.__tzCheckUpdate = function () {
+    if (!IS_PC && !updNative()) return Promise.resolve({ web: true });
+    return fs.doc("config/update").get({ source: "server" }).catch(function () { return fs.doc("config/update").get(); }).then(function (d) {
+      updApply(d.exists ? d.data() || {} : {}); updListen(); return { upd: window.__tzUpdate };
+    }).catch(function () { return { err: true }; });
+  };
 
   function alertsSetup(ask) {
     var LN = plug("LocalNotifications");
