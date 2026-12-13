@@ -114,7 +114,9 @@
       <div class="stat">
         <div data-go="shops"><span class="muted">Customers</span><b id="s-acc">–</b></div>
         <div data-go="shops"><span class="muted">Shops in all</span><b id="s-shops">–</b></div>
-        <div data-go="shops"><span class="muted">Active now</span><b id="s-active">–</b></div>
+        <div data-go="shops"><span class="muted">With time left</span><b id="s-active">–</b></div>
+        <div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used">–</b></div>
+        <div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div>
         <div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div>
         <div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div>
         <div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div>
@@ -134,7 +136,7 @@
       <div class="row"><div style="flex:3 1 220px"><label for="q">Find</label><input id="q" placeholder="Business name, owner, phone, place or business code"></div>
         <div style="flex:0 0 auto"><button class="sec" id="reload">Refresh</button></div></div>
       <div class="chips" id="chips">
-        <button data-f="all" class="on">All</button><button data-f="pay">Waiting payment</button><button data-f="soon">Ending in 7 days</button><button data-f="ended">Ended</button><button data-f="trial">Free trial</button><button data-f="free">Free time</button><button data-f="paid">Paid</button><button data-f="multi">More than 1 business</button>
+        <button data-f="all" class="on">All</button><button data-f="used">🟢 Active</button><button data-f="dorm">💤 Dormant</button><button data-f="pay">Waiting payment</button><button data-f="soon">Ending in 7 days</button><button data-f="ended">Ended</button><button data-f="trial">Free trial</button><button data-f="free">Free time</button><button data-f="paid">Paid</button><button data-f="multi">More than 1 business</button>
       </div>
       <div class="msg" id="sh-msg"></div>
       <label class="pick-all"><input type="checkbox" id="sel-all"> Select all shown</label>
@@ -170,7 +172,7 @@
       <h2>📣 Send a message to business owners</h2>
       <p class="muted">Send to everyone at once, to a group, or to one business. It arrives in their Tanza app under Help and payments, with a sound.</p>
       <div class="bc-grid">
-        <label>Send to<select id="bc-to"><option value="all">All businesses</option><option value="active">Businesses with time left</option><option value="soon">Time ends in 7 days or less</option><option value="ended">Time has ended</option><option value="trial">On free trial</option><option value="pick">Choose businesses…</option></select></label>
+        <label>Send to<select id="bc-to"><option value="all">All businesses</option><option value="active">Businesses with time left</option><option value="soon">Time ends in 7 days or less</option><option value="ended">Time has ended</option><option value="trial">On free trial</option><option value="used">🟢 Active shops (used in the last 7 days)</option><option value="dorm">💤 Dormant shops (not used for 7+ days)</option><option value="pick">Choose businesses…</option></select></label>
         <label>When<select id="bc-when"><option value="now">Send now</option><option value="later">Send later at…</option></select></label>
         <label id="bc-at-l" hidden>Date and time<input type="datetime-local" id="bc-at"></label>
       </div>
@@ -534,7 +536,7 @@
     listed = true;
     try {
       var ts = await db.collection("tenants").get();
-      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || ""}); });
+      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || "", la:+x.la || 0}); });
     } catch(e){ listed = false; Object.keys(lics).forEach(function(id){ rows.push({id:id, created:0, lic:lics[id]}); }); }
     await Promise.all(rows.map(loadDetails));
     rows.forEach(function(r){ r.st = statusOf(r); });
@@ -547,9 +549,20 @@
       s.docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted) return; var st = x.settings || {};
         r.list.push({sid:d.id, name:st.shopName || "Business", place:[st.location, st.city].filter(Boolean).join(", "), geo:st.geo || null, phone:st.phone || "", owner:st.owner || "", biz:st.bizType || st.biz || "", email:st.email || "", logo:""});
         if (!r.owner && st.owner) r.owner = st.owner; if (!r.phone && st.phone) r.phone = st.phone; });
+      /* last day with a sale, from each business */
+      r.ls = 0; await Promise.all(r.list.map(async function(x){ try { var from = new Date(Date.now() - 7 * DAY), fk = from.getFullYear() + "-" + String(from.getMonth() + 1).padStart(2, "0") + "-" + String(from.getDate()).padStart(2, "0");
+        var q = await db.collection("tenants/" + r.id + "/shops/" + x.sid + "/sales").where(firebase.firestore.FieldPath.documentId(), ">=", fk).limit(1).get();
+        q.docs.forEach(function(d){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.id); if (m){ var v = new Date(+m[1], +m[2] - 1, +m[3], 12, 0).getTime(); if (v > r.ls) r.ls = Math.min(v, Date.now()); } }); } catch(e){} }));
       r.name = r.list.map(function(x){ return x.name; }).join(" · ") || r.nm || ""; r.n = r.list.length; if (!r.phone) r.phone = r.ph || ""; if (!r.owner) r.owner = r.own || "";
     } catch(e){ r.list = r.list || []; }
   }
+  var DORM = 7; /* days with no use before a shop counts as dormant */
+  function lastUse(r){ return Math.max(r.la || 0, r.ls || 0, r.created || 0); }
+  function idleDays(r){ var u = lastUse(r); return u ? Math.floor((Date.now() - u) / DAY) : 9999; }
+  function isDorm(r){ return idleDays(r) >= DORM; }
+  function useHTML(r){ var d = idleDays(r), u = lastUse(r);
+    var when = !u ? "never used" : d <= 0 ? "used today" : d === 1 ? "used yesterday" : "last used " + d + " days ago";
+    return '<span class="pill ' + (isDorm(r) ? "bad" : "good") + '">' + (isDorm(r) ? "💤 Dormant" : "🟢 Active") + '</span> <span class="muted">' + when + '</span>'; }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
@@ -557,6 +570,8 @@
     $("s-active").textContent = SHOPS.filter(function(r){ return r.st.on; }).length;
     $("s-soon").textContent = SHOPS.filter(function(r){ return r.st.on && r.st.left <= 7; }).length;
     $("s-ended").textContent = SHOPS.filter(function(r){ return !r.st.on; }).length;
+    $("s-used").textContent = SHOPS.filter(function(r){ return !isDorm(r); }).length;
+    $("s-dorm").textContent = SHOPS.filter(isDorm).length;
     var pl = {}; SHOPS.forEach(function(r){ (r.list || []).forEach(function(s){ var k = (s.place || "").split(",").pop().trim() || "Place not set"; pl[k] = (pl[k] || 0) + 1; }); });
     var keys = Object.keys(pl).sort(function(a, b){ return pl[b] - pl[a]; });
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
@@ -571,8 +586,8 @@
     var list = SHOPS.filter(function(r){
       var hay = [r.name, r.owner, r.phone].concat((r.list || []).map(function(s){ return s.place; })).join(" ").toLowerCase();
       if (q && !(hay.includes(q) || (qc.length >= 3 && r.id.includes(qc)))) return false;
-      var s = r.st; return f === "all" || (f === "soon" && s.on && s.left <= 7) || (f === "ended" && !s.on) || (f === "trial" && s.kind === "trial") || (f === "paid" && s.kind === "paid") || (f === "free" && (s.kind === "free" || s.kind === "legacy")) || (f === "pay" && pendingPay(r)) || (f === "multi" && (r.n || 0) > 1);
-    }).sort(function(a, b){ return (pendingPay(b) ? 1 : 0) - (pendingPay(a) ? 1 : 0) || a.st.end - b.st.end; });
+      var s = r.st; return f === "all" || (f === "soon" && s.on && s.left <= 7) || (f === "ended" && !s.on) || (f === "trial" && s.kind === "trial") || (f === "paid" && s.kind === "paid") || (f === "free" && (s.kind === "free" || s.kind === "legacy")) || (f === "pay" && pendingPay(r)) || (f === "multi" && (r.n || 0) > 1) || (f === "used" && !isDorm(r)) || (f === "dorm" && isDorm(r));
+    }).sort(function(a, b){ if (f === "dorm") return idleDays(b) - idleDays(a); if (f === "used") return lastUse(b) - lastUse(a); return (pendingPay(b) ? 1 : 0) - (pendingPay(a) ? 1 : 0) || a.st.end - b.st.end; });
     SHOWN = list.map(function(r){ return r.id; });
     $("shops").innerHTML = list.length ? list.map(shopHTML).join("") : '<p class="muted">No businesses match.</p>';
     paintBulk();
@@ -585,7 +600,7 @@
     var ph = r.phone;
     return '<div class="shop' + (SEL[r.id] ? " sel" : "") + '" id="sh-' + r.id + '"><div class="shop-h"><div><label class="pick"><input type="checkbox" data-sel="' + r.id + '"' + (SEL[r.id] ? " checked" : "") + ' aria-label="Select"></label><b>' + esc(r.name || "Shop not set up yet") + '</b> ' + (n > 1 ? '<span class="pill">' + n + ' businesses</span>' : "") + (pendingPay(r) ? ' <span class="pill warn">Payment waiting</span>' : "") +
       '<div class="owner-l">👤 <b>' + esc(r.owner || "Owner name not added yet") + '</b>' + (ph ? ' · 📞 <a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : ' · <span class="muted">no phone yet</span>') + '</div>' +
-      '<div class="muted"><span class="code">' + pretty(r.id) + '</span></div>' + shopsL + '</div>' +
+      '<div class="muted"><span class="code">' + pretty(r.id) + '</span></div><div class="use-l">' + useHTML(r) + '</div>' + shopsL + '</div>' +
       '<div style="text-align:right">' + pill + '<div class="muted">' + kind + (s.on ? " · until " + day(s.end) : "") + '</div></div></div>' +
       '<div class="shop-a"><input type="number" min="1" value="1" data-n="' + r.id + '" aria-label="How many"><select data-u="' + r.id + '"><option value="1">Days</option><option value="30" selected>Months</option><option value="365">Years</option></select>' +
       '<label style="display:flex;gap:4px;align-items:center;margin:0;font-weight:600"><input type="checkbox" data-free="' + r.id + '" style="width:auto"> Free</label>' +
@@ -660,7 +675,7 @@
         if (!r){ r = {id:d.id, created:ms(x.created), lic:null, list:[], n:x.n || 0}; SHOPS.push(r); loadDetails(r).then(function(){ r.st = statusOf(r); drawAll(); }); }
         if (x.pic) r.pic = x.pic; if ((x.supTy || 0) !== (r.supTy || 0)){ r.supTy = x.supTy || 0; TYU[d.id] = r.supTy ? Date.now() + 6000 : 0; admTyPaint(); }
         if ((x.supRec || 0) !== (r.supRec || 0)){ r.supRec = x.supRec || 0; RCU[d.id] = r.supRec ? Date.now() + 6000 : 0; admTyPaint(); }
-        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name){ r.nm = x.nm; r.name = x.nm; } r.n = Math.max(r.n || 0, x.n || 0); r.st = statusOf(r);
+        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name){ r.nm = x.nm; r.name = x.nm; } r.n = Math.max(r.n || 0, x.n || 0); if (+x.la > (r.la || 0)) r.la = +x.la; r.st = statusOf(r);
         if (!firstLive && r.sup && r.sup.unread && ms(r.sup.at) > (old || 0)) fresh.push(r);
         if (x.ring && x.ring.from === "shop" && Date.now() - (x.ring.t || 0) < 45000) SCA.incoming(d.id, x.ring.id, (r.name || x.nm || pretty(d.id)) + (r.owner ? " · " + r.owner : ""), "");
       });
@@ -1048,7 +1063,7 @@
     ended:{t:"When their time has ended", on:false, text:"Hello {name}, the time for {shop} has ended. Pay in Help and payments and your shop opens again by itself."}};
   function bcGroup(kind){
     return SHOPS.filter(function(r){ if (/^LOGIN-/.test(r.id)) return false; var st = r.st || statusOf(r);
-      if (kind === "active") return st.on; if (kind === "ended") return !st.on; if (kind === "soon") return st.on && st.left <= 7; if (kind === "trial") return st.kind === "trial" && st.on; if (kind === "pick") return !!BC.pick[r.id]; return true; });
+      if (kind === "active") return st.on; if (kind === "ended") return !st.on; if (kind === "soon") return st.on && st.left <= 7; if (kind === "trial") return st.kind === "trial" && st.on; if (kind === "pick") return !!BC.pick[r.id]; if (kind === "used") return !isDorm(r); if (kind === "dorm") return isDorm(r); return true; });
   }
   function bcFill(t, r){ return String(t).replace(/\{name\}/g, (r.owner || "").split(" ")[0] || "").replace(/\{shop\}/g, r.name || "your business").replace(/\s+([,!.])/g, "$1"); }
   async function bcSendOne(id, text, pic, tag){
@@ -1070,7 +1085,7 @@
   }
   async function bcLoad(){ try { var d = await db.doc("config/private").get(), x = d.exists ? d.data() : {}; BC.sched = x.sched || []; BC.auto = x.auto || {}; BC.sent = x.autoSent || {}; } catch(e){} bcPaintSched(); bcPaintAuto(); }
   function bcSave(extra){ var o = Object.assign({sched:BC.sched}, extra || {}); return db.doc("config/private").set(o, {merge:true}); }
-  function bcLabel(k){ return ({all:"All businesses", active:"Businesses with time left", soon:"Time ends in 7 days or less", ended:"Time has ended", trial:"On free trial", pick:"Chosen businesses"})[k] || k; }
+  function bcLabel(k){ return ({all:"All businesses", active:"Businesses with time left", soon:"Time ends in 7 days or less", ended:"Time has ended", trial:"On free trial", used:"Active shops", dorm:"Dormant shops", pick:"Chosen businesses"})[k] || k; }
   function bcPaintSched(){
     var l = BC.sched.slice().sort(function(a, b){ return a.at - b.at; });
     $("bc-sched").innerHTML = l.length ? '<h3 style="margin:12px 0 4px">⏰ Waiting to send (' + l.length + ')</h3>' + l.map(function(x){ return '<div class="bc-s"><span><b>' + when(x.at) + '</b> · ' + esc(x.to === "pick" ? (x.ids || []).length + " chosen businesses" : bcLabel(x.to)) + '<br><small class="muted">' + esc(x.text.slice(0, 140)) + (x.pic ? " · 📷" : "") + '</small></span><button class="sm danger" data-bcdel="' + x.id + '">Cancel</button></div>'; }).join("") + '<p class="muted" style="margin:4px 0 0">Planned messages go out when this app is open at that time (or the next time you open it).</p>' : "";

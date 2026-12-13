@@ -969,6 +969,8 @@
       s.docs.forEach(function (d) { var x = d.data() || {}; if (x.deleted) return; n++; var st = x.settings || {}; if (st.shopName) names.push(st.shopName); if (!own && st.owner) own = st.owner; if (!ph && st.phone) ph = st.phone; if (!place && (st.city || st.location)) place = [st.location, st.city].filter(Boolean).join(", "); });
       if (n) { SUP.nShops = n; lsSet("sp-nshops", String(n)); SUP.shopName = names.join(" · "); lsSet("sp-shopname", SUP.shopName); }
       var t = await fs.doc("tenants/" + T).get(); var td = t.exists ? t.data() : {};
+      /* tell the developer this business is still in use (at most every 6 hours) */
+      if (!(+td.la > Date.now() - 6 * 3600000)) fs.doc("tenants/" + T).set({ la: Date.now(), lr: lsGet(K_ROLE) === "worker" ? "worker" : "owner" }, { merge: true }).catch(function () {});
       if (n && (td.n !== n || td.nm !== SUP.shopName || (own && td.own !== own) || (ph && td.oph !== ph) || (place && td.pl !== place))) fs.doc("tenants/" + T).set({ n: n, nm: SUP.shopName, own: own || td.own || null, oph: ph || td.oph || null, pl: place || td.pl || null }, { merge: true }).catch(function () {});
     } catch (e) {}
   }
@@ -1144,7 +1146,7 @@
   function upTo(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); }
   var started = null;
   function start() {
-    if (!started) started = chooseShop().then(function () { return Promise.all([upTo(authReady, 5000), upTo(persistReady, 3000)]); }).then(function () { listenImages(); callListen(); supListen(); if (window.__spRender) window.__spRender(); try { var c0 = JSON.parse(lsGet("sp-lic") || "null"); if (c0 && c0.end && Date.now() >= c0.end && navigator.onLine === false) { lic = c0; subDialog(true); } } catch (e) {} licCheck(); setInterval(licCheck, 30 * 60000); supListen(); setTimeout(countShops, 8000); if (lsGet("sp-alerts-off") !== "1") alertsSetup(true); });
+    if (!started) started = chooseShop().then(function () { return Promise.all([upTo(authReady, 5000), upTo(persistReady, 3000)]); }).then(function () { listenImages(); callListen(); supListen(); if (window.__spRender) window.__spRender(); try { var c0 = JSON.parse(lsGet("sp-lic") || "null"); if (c0 && c0.end && Date.now() >= c0.end && navigator.onLine === false) { lic = c0; subDialog(true); } } catch (e) {} licCheck(); setInterval(licCheck, 30 * 60000); supListen(); setTimeout(countShops, 8000); setInterval(countShops, 3 * 3600000); if (lsGet("sp-alerts-off") !== "1") alertsSetup(true); });
     return started;
   }
 
