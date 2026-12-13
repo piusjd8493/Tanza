@@ -851,9 +851,9 @@
         rd.onload = function () {
           var im = new Image();
           im.onload = function () {
-            var mx = 1280, w = im.width, h = im.height, k = Math.min(1, mx / Math.max(w, h)), cv = document.createElement("canvas");
+            var mx = 1600, w = im.width, h = im.height, k = Math.min(1, mx / Math.max(w, h)), cv = document.createElement("canvas");
             cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-            var q = 0.78, url = cv.toDataURL("image/jpeg", q);
+            var q = 0.88, url = cv.toDataURL("image/jpeg", q);
             while (url.length > 650000 && q > 0.3) { q -= 0.12; url = cv.toDataURL("image/jpeg", q); }
             if (url.length > 900000) return rej(new Error(tr("This picture is too big.")));
             res({ img: url });

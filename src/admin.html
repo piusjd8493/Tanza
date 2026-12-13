@@ -683,8 +683,8 @@
       var esriLabels = function(){ return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {maxZoom:19}), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {maxZoom:19})]); };
       var BASE = {
         "🗺️ Street": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:OA}),
-        "🛰️ Satellite": L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:EA}),
-        "🛰️ Satellite with names": L.layerGroup([L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:EA}), esriLabels()]),
+        "🛰️ Satellite": L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, maxNativeZoom:19, detectRetina:true, attribution:EA}),
+        "🛰️ Satellite with names": L.layerGroup([L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, maxNativeZoom:19, detectRetina:true, attribution:EA}), esriLabels()]),
         "⛰️ Terrain": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {maxZoom:17, subdomains:"abc", attribution:OA + ", SRTM &copy; OpenTopoMap"}),
         "🌍 Physical": L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:EA}),
         "🛣️ Roads (Esri)": L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:EA}),
@@ -974,9 +974,9 @@
         rd.onload = function () {
           var im = new Image();
           im.onload = function () {
-            var mx = 1280, w = im.width, h = im.height, k = Math.min(1, mx / Math.max(w, h)), cv = document.createElement("canvas");
+            var mx = 1600, w = im.width, h = im.height, k = Math.min(1, mx / Math.max(w, h)), cv = document.createElement("canvas");
             cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-            var q = 0.78, url = cv.toDataURL("image/jpeg", q);
+            var q = 0.88, url = cv.toDataURL("image/jpeg", q);
             while (url.length > 650000 && q > 0.3) { q -= 0.12; url = cv.toDataURL("image/jpeg", q); }
             if (url.length > 900000) return rej(new Error(tr("This picture is too big.")));
             res({ img: url });
@@ -1260,7 +1260,7 @@
   $("p-pick").addEventListener("click", function(){ $("p-file").click(); });
   $("p-rm").addEventListener("click", function(){ PIC = ""; paintPic(); });
   $("p-file").addEventListener("change", function(){ var f = this.files[0]; if (!f) return; var img = new Image(), url = URL.createObjectURL(f);
-    img.onload = function(){ var s = 240, c = document.createElement("canvas"), k = Math.max(img.width, img.height) / s; c.width = Math.round(img.width / Math.max(1, k)); c.height = Math.round(img.height / Math.max(1, k)); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); PIC = c.toDataURL("image/jpeg", .85); paintPic(); URL.revokeObjectURL(url); };
+    img.onload = function(){ var s = 480, c = document.createElement("canvas"), k = Math.max(img.width, img.height) / s; c.width = Math.round(img.width / Math.max(1, k)); c.height = Math.round(img.height / Math.max(1, k)); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); PIC = c.toDataURL("image/jpeg", .85); paintPic(); URL.revokeObjectURL(url); };
     img.src = url; });
   function numOrNull(v){ return v === "" ? null : Math.max(0, Math.round(+v || 0)); }
   $("c-go").addEventListener("click", async function(){

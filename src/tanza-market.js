@@ -407,7 +407,7 @@
       var fr = new FileReader(); fr.onerror = rej; fr.onload = function () {
         var im = new Image(); im.onerror = rej; im.onload = function () {
           var sc = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q || 0.7));
+          var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q || 0.85));
         }; im.src = fr.result;
       }; fr.readAsDataURL(file);
     });
@@ -498,8 +498,8 @@
     function lab() { return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })]); }
     var o = {};
     o["🗺️ " + tr("Street")] = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OA });
-    o["🛰️ " + tr("Satellite")] = L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: EA });
-    o["🛰️ " + tr("Satellite with names")] = L.layerGroup([L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: EA }), lab()]);
+    o["🛰️ " + tr("Satellite")] = L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 19, detectRetina: true, attribution: EA });
+    o["🛰️ " + tr("Satellite with names")] = L.layerGroup([L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 19, detectRetina: true, attribution: EA }), lab()]);
     o["⛰️ " + tr("Terrain")] = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, subdomains: "abc", attribution: OA + ", SRTM &copy; OpenTopoMap" });
     o["🌍 " + tr("Physical")] = L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: EA });
     o["🛣️ " + tr("Roads")] = L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: EA });
@@ -790,8 +790,8 @@
   }
   function onChange(e) {
     var t = e.target;
-    if (t.hasAttribute("data-locpic") && t.files && t.files[0]) { shrink(t.files[0], 900, 0.6).then(function (u) { B.locPic = u; var x = B.el.querySelector("#tzm-loc"); if (x) x.innerHTML = locBox(curShop()); }, function () { toast(tr("Could not use this picture. Try another one.")); }); return; }
-    if (t.hasAttribute("data-mepic") && t.files && t.files[0]) { shrink(t.files[0], 240, 0.75).then(function (u) { saveProf({ pic: u }); render(); toast(tr("Profile picture saved")); }, function () { toast(tr("Could not use this picture. Try another one.")); }); return; }
+    if (t.hasAttribute("data-locpic") && t.files && t.files[0]) { shrink(t.files[0], 1280, 0.8).then(function (u) { B.locPic = u; var x = B.el.querySelector("#tzm-loc"); if (x) x.innerHTML = locBox(curShop()); }, function () { toast(tr("Could not use this picture. Try another one.")); }); return; }
+    if (t.hasAttribute("data-mepic") && t.files && t.files[0]) { shrink(t.files[0], 480, 0.85).then(function (u) { saveProf({ pic: u }); render(); toast(tr("Profile picture saved")); }, function () { toast(tr("Could not use this picture. Try another one.")); }); return; }
     if (t.hasAttribute("data-blang")) { try { var p = JSON.parse(lsGet("duka-prefs") || "{}") || {}; p.lang = t.value; lsSet("duka-prefs", JSON.stringify(p)); } catch (er) {} location.reload(); }
     if (t.name === "tzm-how") B.how = t.value === "del" ? "del" : "pick";
   }
