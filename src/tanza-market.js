@@ -1,18 +1,42 @@
 
-/* tap a profile picture to see it big, like WhatsApp */
+/* tap a picture to see it big and zoom in, like WhatsApp: pinch, mouse wheel or double-tap to zoom, drag to move, ✕ or Back to close */
 (function () {
   if (window.__tzZoomOn) return; window.__tzZoomOn = 1;
-  document.addEventListener("click", function (ev) {
-    var t = ev.target; if (!t.closest) return;
-    var w = t.closest(".avatar.pic, .tzm-av, .sp-sup-who, .tz-av, [data-zoom]"); if (!w) return;
-    var b = w.closest("button, a"); if (b && !w.hasAttribute("data-zoom") && b !== w) return;
-    var im = w.tagName === "IMG" ? w : w.querySelector("img"); if (!im || !im.src || im.classList.contains("none")) return;
-    ev.preventDefault(); ev.stopPropagation();
+  var SEL = ".avatar.pic, .tzm-av, .sp-sup-who, .tz-av, [data-zoom], .tzm-gal img, .tzm-hero img, .tzm-pbig img, .thumb img, .pcell img, .ord-pic, .tzm-lpic, .d2-th img, .ph-img, .tzm-meav";
+  function open(src) {
     var ov = document.createElement("div"); ov.className = "tz-lb";
-    ov.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out";
-    ov.innerHTML = '<img src="' + im.src.replace(/"/g, "&quot;") + '" style="width:min(92vw,520px);height:min(92vw,520px);object-fit:cover;border-radius:12px" alt=""><button type="button" style="position:absolute;top:14px;right:14px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;width:42px;height:42px;border-radius:50%;cursor:pointer" aria-label="Close">✕</button>';
-    ov.addEventListener("click", function () { ov.remove(); });
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.94);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none";
+    ov.innerHTML = '<img src="' + src.replace(/"/g, "&quot;") + '" alt="" draggable="false" style="position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;transition:transform .15s;border-radius:6px;will-change:transform">' +
+      '<button type="button" data-zx aria-label="Close" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer">✕</button>' +
+      '<div style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px"><button type="button" data-zz="-" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">−</button><button type="button" data-zz="0" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:0 16px;height:44px;border-radius:22px;cursor:pointer">1:1</button><button type="button" data-zz="+" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">+</button></div>';
+    var im = ov.querySelector("img"), s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, lastTap = 0;
+    function apply(anim) { im.style.transition = anim ? "transform .15s" : "none"; im.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px)) scale(" + s + ")"; }
+    function zoomTo(ns, cx, cy) { ns = Math.max(1, Math.min(6, ns)); if (cx != null) { var r = ov.getBoundingClientRect(), ox = cx - r.width / 2 - x, oy = cy - r.height / 2 - y; x -= ox * (ns / s - 1); y -= oy * (ns / s - 1); } s = ns; if (s === 1) { x = 0; y = 0; } apply(true); }
+    function close() { if (!ov.isConnected) return; ov.remove(); window.removeEventListener("popstate", onPop); if (pushed) { pushed = false; try { history.back(); } catch (e) {} } }
+    function onPop() { pushed = false; close(); }
+    var pushed = false; try { history.pushState({ tzlb: 1 }, ""); pushed = true; window.addEventListener("popstate", onPop); } catch (e) {}
+    ov.addEventListener("wheel", function (e) { e.preventDefault(); var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY; if (!e.ctrlKey && s > 1 && Math.abs(e.deltaX) + Math.abs(dy) < 40 && !Number.isInteger(dy)) { x -= e.deltaX; y -= dy; apply(false); return; } zoomTo(s * Math.exp(-dy * (e.ctrlKey ? 0.012 : 0.0025)), e.clientX, e.clientY); }, { passive: false });
+    ov.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; ov.setPointerCapture && ov.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY }; var k = Object.keys(pts); moved = false;
+      if (k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; start = { d: Math.hypot(a.x - b.x, a.y - b.y), s: s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; } else start = { px: e.clientX, py: e.clientY, x: x, y: y }; });
+    ov.addEventListener("pointermove", function (e) { if (!pts[e.pointerId] || !start) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY }; var k = Object.keys(pts);
+      if (k.length === 2 && start.d) { var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y); var ns = Math.max(1, Math.min(6, start.s * d / start.d)); s = ns; if (s === 1) { x = 0; y = 0; } apply(false); moved = true; }
+      else if (k.length === 1 && start.px != null) { var dx = e.clientX - start.px, dy = e.clientY - start.py; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; if (s > 1) { x = start.x + dx; y = start.y + dy; apply(false); } } });
+    function up(e) { delete pts[e.pointerId]; var k = Object.keys(pts); if (k.length === 1) { var p = pts[k[0]]; start = { px: p.x, py: p.y, x: x, y: y }; } else if (!k.length) start = null; }
+    ov.addEventListener("pointerup", function (e) { var wasMove = moved; up(e); if (wasMove || e.target.closest("button")) return; var now = Date.now();
+      if (now - lastTap < 300) { lastTap = 0; clearTimeout(ov._t); zoomTo(s > 1 ? 1 : 2.5, e.clientX, e.clientY); return; }
+      lastTap = now; var onImg = e.target === im; clearTimeout(ov._t); ov._t = setTimeout(function () { if (!onImg && s === 1) close(); }, 300); });
+    ov.addEventListener("pointercancel", up);
+    ov.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (b.hasAttribute("data-zx")) return close(); var z = b.getAttribute("data-zz"); if (z === "+") zoomTo(s * 1.5); else if (z === "-") zoomTo(s / 1.5); else zoomTo(1); });
+    document.addEventListener("keydown", function kd(e) { if (!ov.isConnected) { document.removeEventListener("keydown", kd); return; } if (e.key === "Escape") close(); if (e.key === "+" || e.key === "=") zoomTo(s * 1.5); if (e.key === "-") zoomTo(s / 1.5); });
     document.body.appendChild(ov);
+  }
+  window.tzZoom = open;
+  document.addEventListener("click", function (ev) {
+    var t = ev.target; if (!t.closest || t.closest(".tz-lb")) return;
+    var w = t.closest(SEL); if (!w) return;
+    var b = w.closest("button, a"); if (b && !w.hasAttribute("data-zoom") && b !== w && !b.hasAttribute("data-zoom")) return;
+    var im = w.tagName === "IMG" ? w : w.querySelector("img"); if (!im || !im.src || /^data:,?$/.test(im.src) || im.classList.contains("none") || im.classList.contains("broken")) return;
+    ev.preventDefault(); ev.stopPropagation(); open(im.currentSrc || im.src);
   }, true);
 })();
 /* Reply to one message, like WhatsApp: swipe a message to the right (or long-press / right-click, or the ↩ button on a computer). */
@@ -279,7 +303,7 @@
     ".tzm-lbl{display:block;font-size:13px;font-weight:600;color:#4a5670;margin:10px 0 4px}.tzm-err{color:#B42318;font-size:14px;min-height:18px;margin-top:6px}" +
     ".tzm-seg{display:flex;gap:8px}.tzm-seg label{flex:1}.tzm-seg input{position:absolute;opacity:0;width:auto}.tzm-seg span{display:block;text-align:center;border:1.5px solid #D5DCEA;border-radius:12px;padding:10px;font-weight:600;background:#fff}.tzm-seg input:checked+span{border-color:#14307F;background:#E7ECF7;color:#14307F}" +
     ".tzm-tl{display:flex;justify-content:space-between;margin:12px 0 4px;position:relative}.tzm-tl:before{content:'';position:absolute;left:12px;right:12px;top:11px;height:3px;background:#E1E6F0}.tzm-tl div{position:relative;text-align:center;font-size:11px;color:#8a94a8;flex:1}.tzm-tl div i{display:block;width:24px;height:24px;border-radius:50%;background:#E1E6F0;margin:0 auto 4px;font-style:normal;line-height:24px;color:#fff;font-size:13px}.tzm-tl div.on{color:#0E7C5A;font-weight:600}.tzm-tl div.on i{background:#0E7C5A}" +
-    ".tzm-chat{display:flex;flex-direction:column;gap:6px}.tzm-m{max-width:80%;padding:8px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}.tzm-m.me{align-self:flex-end;background:#DCF3E8}.tzm-mr{display:flex;gap:6px;align-items:flex-end;align-self:flex-start;max-width:86%}.tzm-mr .tzm-m{max-width:100%}.tzm-av{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#EEF2FB;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:zoom-in}.tzm-av img{width:100%;height:100%;object-fit:cover}.tzm-typing{font-size:13px;color:#0E7C5A;font-style:italic;padding:2px 4px}.tzm-m small{display:block;font-size:11px;color:#7a8499;margin-top:2px}" +
+    ".tzm-chat{display:flex;flex-direction:column;gap:6px}.tzm-m{max-width:80%;padding:8px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}.tzm-m.me{align-self:flex-end;background:#DCF3E8}.tzm-mr{display:flex;gap:6px;align-items:flex-end;align-self:flex-start;max-width:86%}.tzm-mr .tzm-m{max-width:100%}.tzm-av{box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(242,106,15,.45);flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#EEF2FB;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:zoom-in}.tzm-av img{width:100%;height:100%;object-fit:cover}.tzm-typing{font-size:13px;color:#0E7C5A;font-style:italic;padding:2px 4px}.tzm-m small{display:block;font-size:11px;color:#7a8499;margin-top:2px}" +
     ".tzm-send{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:99991}" +
     ".tzm-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;box-shadow:0 -2px 12px rgba(20,32,58,.08);padding-bottom:env(safe-area-inset-bottom);z-index:99990}.tzm-nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:11.5px;color:#5d6980;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}.tzm-nav button span{font-size:20px}.tzm-nav button.on{color:#14307F;font-weight:700}.tzm-nav i{position:absolute;top:4px;left:55%;background:#F26A0F;color:#fff;font-style:normal;font-size:10px;font-weight:700;border-radius:9px;min-width:16px;height:16px;line-height:16px;padding:0 3px}" +
     ".tzm-empty{text-align:center;color:#6b7690;padding:26px 10px}.tzm-empty span{font-size:40px;display:block;margin-bottom:6px}.tzm-muted{color:#6b7690;font-size:13.5px}.tzm-toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#14203a;color:#fff;padding:10px 16px;border-radius:12px;z-index:99999;font-size:14px;max-width:90%}" +
@@ -287,7 +311,7 @@
     ".tzm-hrs{margin-top:10px;border-top:1px solid #eef1f6;padding-top:8px}.tzm-hrs summary{cursor:pointer;font-weight:600;font-size:14px}.tzm-hrs .tzm-line.on b,.tzm-hrs .tzm-line.on span{color:#F26A0F;font-weight:700}" +
     ".tzm-warn{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:8px 10px;margin:10px 0 0;font-size:13.5px}.tzm-lpic{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:zoom-in}" +
     ".tzm-pick{position:fixed;inset:0;z-index:99996;background:#fff;display:flex;flex-direction:column}.tzm-pick-h{padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid #eef1f6}.tzm-pmap{flex:1;position:relative}.tzm-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:40px;z-index:99997;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.tzm-pick-f{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid #eef1f6}" +
-    ".tzm-meav{width:64px;height:64px;border-radius:50%;background:#F26A0F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;overflow:hidden;flex:none}.tzm-meav img{width:100%;height:100%;object-fit:cover}.tzm-mehead{align-items:center;gap:12px}" +
+    ".tzm-meav{box-shadow:0 0 0 3px #fff,0 0 0 5px #F26A0F,0 8px 18px rgba(0,0,0,.18);width:84px;height:84px;border-radius:50%;background:#F26A0F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;overflow:hidden;flex:none}.tzm-meav img{width:100%;height:100%;object-fit:cover}.tzm-mehead{align-items:center;gap:12px}" +
     ".tzm-sec summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}.tzm-sec summary::-webkit-details-marker{display:none}.tzm-sec summary small{margin-left:auto;color:#6b7690}.tzm-sec summary::after{content:'›';font-size:20px;color:#6b7690;transition:transform .2s}.tzm-sec[open] summary::after{transform:rotate(90deg)}" +
     ".tzm-hit{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:inherit}.tzm-hit b{font-size:14px}.tzm-hit small{display:block;color:#5d6980}";
   var B = { ty: {}, tyN: {}, rc: {}, el: null, view: "home", pub: "", shop: null, items: [], cat: "", q: "", cart: {}, listed: [], prof: null, orders: {}, ounsub: {}, chats: {}, cunsub: {}, msgs: null, munsub: null, chatPub: "", hist: [] };
