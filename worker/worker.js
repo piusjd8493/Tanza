@@ -85,7 +85,7 @@ export default {
         if (d.from === "b") { const T = await tenantOf(seg[1]); if (T) n = await send(await shop(T), `💬 ${d.who || d.bname || "Customer"}`, txt, { k: "mchat", buyer: seg[3], tag: "mc-" + seg[3] }); }
         else { const c = await get(`market/${seg[1]}/chats/${seg[3]}`); const sn = (c && obj(c).shopName) || d.who || "Tanza"; n = await send(await buyer(seg[3]), `💬 ${sn}`, txt, { k: "chat", pub: seg[1], tag: "bc-" + seg[1] }); }
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "chat" && e === "team" && fresh(3 * 60000)) {
-        const who = d.c && d.c !== "all" ? String(d.c).split("~") : null;
+        const who = Array.isArray(d.to) && d.to.length ? d.to.map(String) : d.c && d.c !== "all" && !/^g:/.test(String(d.c)) ? String(d.c).split("~") : null;
         n = await send(await shop(seg[1], who, d.f), `💬 ${d.fn || "Team"}`, d.text || (d.img ? "📷 Photo" : d.stk ? "🙂" : d.file ? "📎" : "🎤"), { k: "team", c: d.c || "all", tag: "tc-" + (d.c || "all") });
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "calls" && e === "call" && d.status === "ringing" && fresh(60000)) {
         n = await send(await shop(seg[1], [d.to], d.from), `📞 ${d.fn || "Someone"} · Tanza`, d.video ? "is video calling you…" : "is calling you…", { k: "call", id: seg[5], tag: "call" }, true);

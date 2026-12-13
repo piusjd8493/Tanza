@@ -321,8 +321,8 @@
   if (CFG.emulatorHost){ auth.useEmulator("http://" + CFG.emulatorHost + ":9099"); db.useEmulator(CFG.emulatorHost, 8081); }
   var $ = function(id){ return document.getElementById(id); };
   var TS = firebase.firestore.Timestamp, FV = firebase.firestore.FieldValue;
-  var SHOP_COLS = ["products","staff","tasks","sales","shifts","expenses","restocks","photos","log","chat","calls","files","chatSeen","typing","meets"];
-  var HIST = {log:["log"], money:["sales","shifts","expenses","restocks"], chat:["chat","calls","files","chatSeen","typing","meets"]};
+  var SHOP_COLS = ["products","staff","tasks","sales","shifts","expenses","restocks","photos","log","chat","calls","files","chatSeen","typing","meets","groups"];
+  var HIST = {log:["log"], money:["sales","shifts","expenses","restocks"], chat:["chat","calls","files","chatSeen","typing","meets","groups"]};
   function clean(s){ return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function pretty(c){ return String(c).replace(/(.{4})(?=.)/g, "$1-"); }
   function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
