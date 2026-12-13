@@ -643,7 +643,7 @@
         await PN.addListener("registrationError", function () {});
         await PN.addListener("pushNotificationActionPerformed", function (a) {
           var d = (a && a.notification && a.notification.data) || {};
-          try { if (lsGet("tz-buyer") === "1") return; if (d.k === "order" || d.k === "mchat") location.hash = "orders"; else if (d.k === "team" || d.k === "call" || d.k === "meet") { if (d.k === "team" && d.c && window.ui) window.ui.chatC = d.c; if (location.hash === "#chat" && typeof window.render === "function") window.render(); else location.hash = "chat"; } else if (d.k === "support") { if (typeof supDialog === "function") supDialog("chat"); } } catch (e) {}
+          try { if (lsGet("tz-buyer") === "1") return; if (d.k === "order" || d.k === "mchat") location.hash = "orders"; else if (d.k === "team" || d.k === "call" || d.k === "meet") { if (window.__tzOpenChat) window.__tzOpenChat(d.k === "team" ? d.c : ""); else location.hash = "chat"; } else if (d.k === "support") { if (typeof supDialog === "function") supDialog("chat"); } } catch (e) {}
         });
         await PN.register();
         pushUrl();
