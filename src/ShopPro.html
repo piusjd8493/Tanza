@@ -940,6 +940,7 @@ html[data-ds=flat] .bead-card{box-shadow:none;border-radius:6px;border-top:3px s
 .as-fab:active{transform:scale(.95)}
 @media (max-width:820px){.as-fab{bottom:84px;right:12px;padding:10px 12px}.as-fab b{display:none}}
 @media print{.as-fab,.as-note{display:none!important}}
+.as-fab,.as-note{touch-action:none;-webkit-user-select:none;user-select:none}.as-fab.as-drag,.as-note.as-drag{cursor:grabbing;opacity:.92;transform:scale(1.06);transition:none;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .as-ov{position:fixed;inset:0;background:rgba(10,16,40,.45);z-index:110;display:flex;align-items:flex-end;justify-content:flex-end;padding:16px;animation:tzFade .18s ease-out}
 .as{background:var(--surface);color:var(--ink);width:min(440px,100%);height:min(680px,calc(100vh - 32px));border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:tzPop .35s cubic-bezier(.2,.8,.25,1)}
 @media (max-width:600px){.as-ov{padding:0}.as{width:100%;height:92vh;border-radius:20px 20px 0 0}}
@@ -2040,7 +2041,7 @@ async function openUpdates(){
   });
   lastSeen = Date.now();
   try { localStorage.setItem("duka-last-seen", String(lastSeen)); } catch(e){}
-  if (db && myId){ try { db.doc("data/users/" + myId + "/prefs").set({lastSeen:lastSeen}); } catch(e){} }
+  if (db && myId){ try { db.doc("data/users/" + myId + "/prefs").set({lastSeen:lastSeen}, {merge:true}); } catch(e){} }
   paintBell();
 }
 
@@ -2061,7 +2062,7 @@ async function openUpdates(){
   if (!db){ setStatus("idle"); render(); return; }
   subscribeAuth();
   if (wantLang() !== "en" && wantLang() !== "sw") loadLang(wantLang());
-  if (myId){ db.doc("data/users/" + myId + "/prefs").get().then(function(s){ var v = s.exists && s.data().lastSeen; if (v && v > lastSeen){ lastSeen = v; paintBell(); } }).catch(function(){}); }
+  if (myId){ db.doc("data/users/" + myId + "/prefs").get().then(function(s){ var v = s.exists && s.data().lastSeen; if (v && v > lastSeen){ lastSeen = v; paintBell(); } var x = s.exists && s.data(); if (x && x.asSeen){ Object.assign(AS_SEEN, x.asSeen); asSaveSeen(true); try { asFab(); } catch(e){} } if (x && x.asDay) try { localStorage.setItem("tanza-as-day-" + (state.id || ""), x.asDay); } catch(e){} }).catch(function(){}); }
   var gotFirst = false, timer = setTimeout(function(){ if (!gotFirst){ toast("Can't reach the shared shop data yet. Check the internet connection."); } }, 10000);
   db.collection("shops").onSnapshot(function(snap){
     var docs = snapDocs(snap), ids = {};
@@ -2903,8 +2904,8 @@ function chatHidden(){ var h = prefs.chatHide = prefs.chatHide || {}; return h[s
 function chatList(c){ var hid = chatHidden(); return Object.keys(chats).map(function(k){ return chats[k]; }).filter(function(m){ return m.sid === state.id && !hid[m.id] && chatCanSee(m) && (!c || m.c === c); }).sort(function(a, b){ return a.at < b.at ? -1 : 1; }); }
 function chatReadKey(){ return "tz-chat-read|" + state.id + "|" + chatMe(); }
 function chatRead(){ try { return JSON.parse(localStorage.getItem(chatReadKey()) || "{}"); } catch(e){ return {}; } }
-function chatMarkRead(c){ var r = chatRead(); r[c] = Date.now(); try { localStorage.setItem(chatReadKey(), JSON.stringify(r)); } catch(e){} if (!document.hidden) chatReadWrite(c); }
-function chatUnread(c){ var r = chatRead(), me = chatMe(); return chatList(c).filter(function(m){ return m.f !== me && !m.del && new Date(m.at).getTime() > (r[m.c] || 0); }).length; }
+function chatMarkRead(c){ var r = chatRead(), top = Date.now(); chatList(c).forEach(function(m){ var t = new Date(m.at).getTime(); if (t > top) top = t; }); if (r[c] && r[c] >= top) { if (!document.hidden) chatReadWrite(c); return; } r[c] = top; try { localStorage.setItem(chatReadKey(), JSON.stringify(r)); } catch(e){} if (!document.hidden) chatReadWrite(c); }
+function chatUnread(c){ var r = chatRead(), me = chatMe(), sr = (chatSeen[me] && chatSeen[me].r) || {}; return chatList(c).filter(function(m){ var t = new Date(m.at).getTime(), s2 = sr[m.c] ? new Date(sr[m.c]).getTime() : 0; return m.f !== me && !m.del && t > (r[m.c] || 0) && t > s2; }).length; }
 function chatNameOf(id){ if (id === "owner") return state.settings.owner || T("Owner"); var w = state.staff.find(function(s){ return s.id === id; }); return w ? w.name : ""; }
 function chatPhotoOf(id){ if (id === "owner") return state.settings.ownerPhoto; var w = state.staff.find(function(s){ return s.id === id; }); return w && w.photo; }
 function applyChat(sid, snap){
@@ -3029,7 +3030,7 @@ function seenWrite(kind, c, at){
   if (!db || !live || !at) return; var me = chatMe(), k = kind + "|" + c, cur = (chatSeen[me] && chatSeen[me][kind] && chatSeen[me][kind][c]) || "";
   if (at <= cur || at <= (seenSent[k] || "")) return; seenSent[k] = at;
   var o = {}; o[kind] = {}; o[kind][c] = at;
-  db.doc("shops/" + state.id + "/chatSeen/" + me).update(o);
+  db.doc("shops/" + state.id + "/chatSeen/" + me).set(o, {merge:true});
 }
 function chatDelivered(){ var me = chatMe(), last = {}; chatList().forEach(function(m){ if (m.f !== me && !m.pend && (!last[m.c] || m.at > last[m.c])) last[m.c] = m.at; }); Object.keys(last).forEach(function(c){ seenWrite("d", c, last[c]); }); }
 function chatReadWrite(c){ var me = chatMe(), l = chatList(c).filter(function(m){ return m.f !== me; }), at = l.length ? l[l.length - 1].at : ""; if (at){ seenWrite("d", c, at); seenWrite("r", c, at); } }
@@ -3663,7 +3664,7 @@ function vActivity(){
 function markSeen(){
   lastSeen = Date.now();
   try { localStorage.setItem("duka-last-seen", String(lastSeen)); } catch(e){}
-  if (db && myId){ clearTimeout(markSeen.t); markSeen.t = setTimeout(function(){ try { db.doc("data/users/" + myId + "/prefs").set({lastSeen:lastSeen}); } catch(e){} }, 1500); }
+  if (db && myId){ clearTimeout(markSeen.t); markSeen.t = setTimeout(function(){ try { db.doc("data/users/" + myId + "/prefs").set({lastSeen:lastSeen}, {merge:true}); } catch(e){} }, 1500); }
   setTimeout(paintBell, 0);
 }
 
@@ -4733,6 +4734,12 @@ function asReorder(){
   });
   return out.sort(function(a, b){ return a.left - b.left; });
 }
+var AS_SEEN = {}; try { AS_SEEN = JSON.parse(localStorage.getItem("tanza-as-seen") || "{}") || {}; } catch(e){}
+function asKey(x){ return (x[2] || x[0]) + "|" + String(x[1]).replace(/<[^>]*>/g, ""); }
+function asSaveSeen(localOnly){ var ks = Object.keys(AS_SEEN); if (ks.length > 80){ ks.sort(function(a, b){ return AS_SEEN[a] - AS_SEEN[b]; }).slice(0, ks.length - 80).forEach(function(k){ delete AS_SEEN[k]; }); }
+  try { localStorage.setItem("tanza-as-seen", JSON.stringify(AS_SEEN)); } catch(e){}
+  if (!localOnly && db && myId){ try { db.doc("data/users/" + myId + "/prefs").set({asSeen:AS_SEEN}, {merge:true}); } catch(e){} } }
+function asMarkSeen(list){ var ch = false; (list || asInsights()).forEach(function(x){ var k = asKey(x); if (!AS_SEEN[k]){ AS_SEEN[k] = Date.now(); ch = true; } }); if (ch){ asSaveSeen(); try { asFab(); } catch(e){} } }
 function asInsights(){
   var out = [], r = asReorder(), below = state.products.filter(function(p){ return p.cost > 0 && p.price < p.cost; }), neg = state.products.filter(function(p){ return p.qty < 0; }), d = debtors();
   var td = summary(range("today")), yd = summary(range("yesterday"));
@@ -5022,6 +5029,7 @@ function asPaint(scroll){
   if (scroll) box.scrollTop = box.scrollHeight;
 }
 function openAssistant(first){
+  setTimeout(function(){ try { asMarkSeen(); } catch(e){} }, 0);
   if ((!isBoss() && !isWorker()) || $(".as-ov")) return;
   if (AS.who !== meWho() + "|" + (state.id || "")){ AS.who = meWho() + "|" + (state.id || ""); AS.msgs = []; AS.ctx = {}; }
   var wk = isWorker();
@@ -5048,12 +5056,14 @@ function asDaily(){
   var k = "tanza-as-day-" + (state.id || ""), today = dayKey(new Date()); try { if (localStorage.getItem(k) === today) return; } catch(e){}
   if (!state.sales.length && !state.products.length) return;
   try { localStorage.setItem(k, today); } catch(e){}
-  var ins = asInsights(); if (!ins.length) return;
+  if (db && myId){ try { db.doc("data/users/" + myId + "/prefs").set({asDay:today}, {merge:true}); } catch(e){} }
+  var ins = asInsights().filter(function(x){ return !AS_SEEN[asKey(x)]; }); if (!ins.length) return;
   var n = document.createElement("div"); n.className = "as-note"; n.setAttribute("role", "status");
   n.innerHTML = '<span class="as-av">✨</span><div><b>' + T("Your assistant") + '</b><span>' + ins[0][1] + '</span>' + (ins.length > 1 ? '<small>' + tf("+{0} more", ins.length - 1) + '</small>' : "") + '</div><button type="button" data-x aria-label="' + esc(T("Close")) + '">×</button>';
   document.body.appendChild(n);
-  n.addEventListener("click", function(e){ n.remove(); if (!e.target.closest("[data-x]")) openAssistant("today"); });
-  setTimeout(function(){ if (n.isConnected){ n.classList.add("out"); setTimeout(function(){ n.remove(); }, 400); } }, 15000);
+  asDrag(n, "note");
+  n.addEventListener("click", function(e){ if (n._dragged){ n._dragged = false; return; } n.remove(); asMarkSeen(ins); if (!e.target.closest("[data-x]")) openAssistant("today"); });
+  setTimeout(function(){ if (n.isConnected){ asMarkSeen(ins); n.classList.add("out"); setTimeout(function(){ n.remove(); }, 400); } }, 15000);
 }
 function asAfterSale(items, before){
   if (!isBoss() && !isWorker()) return;
@@ -5063,11 +5073,30 @@ function asAfterSale(items, before){
   var lowFirst = state.products.filter(function(p){ var b = before[p.id]; return !noStock(p) && b != null && b !== p.qty && b > reorderOf(p) && p.qty <= reorderOf(p); })[0];
   if (notes.length) setTimeout(function(){ toast("✨ " + notes[0]); var t = $(".toast"); if (t && lowFirst && isBoss()){ t.style.cursor = "pointer"; t.onclick = function(){ t.remove(); restockForm(lowFirst); }; } }, 1800);
 }
+/* drag the assistant button or note anywhere; the spot is remembered */
+function asPos(el, key){ var p; try { p = JSON.parse(localStorage.getItem("tanza-as-pos-" + key) || "null"); } catch(e){}
+  if (!p) return; var w = el.offsetWidth || 60, h = el.offsetHeight || 44, x = Math.max(6, Math.min(innerWidth - w - 6, p.x * innerWidth)), y = Math.max(6, Math.min(innerHeight - h - 6, p.y * innerHeight));
+  el.style.left = x + "px"; el.style.top = y + "px"; el.style.right = "auto"; el.style.bottom = "auto"; }
+function asDrag(el, key){
+  requestAnimationFrame(function(){ asPos(el, key); });
+  if (!asDrag.rs){ asDrag.rs = 1; addEventListener("resize", function(){ var f = $(".as-fab"), n = $(".as-note"); if (f) asPos(f, "fab"); if (n) asPos(n, "note"); }); }
+  var st = null;
+  el.addEventListener("pointerdown", function(e){ if (e.button > 0 || e.target.closest("[data-x]")) return; var r = el.getBoundingClientRect(); st = {id:e.pointerId, sx:e.clientX, sy:e.clientY, ox:r.left, oy:r.top, mv:false}; });
+  addEventListener("pointermove", function(e){ if (!st || e.pointerId !== st.id) return; var dx = e.clientX - st.sx, dy = e.clientY - st.sy;
+    if (!st.mv){ if (Math.abs(dx) + Math.abs(dy) < 8) return; st.mv = true; el.classList.add("as-drag"); }
+    e.preventDefault(); var w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(6, Math.min(innerWidth - w - 6, st.ox + dx)) + "px"; el.style.top = Math.max(6, Math.min(innerHeight - h - 6, st.oy + dy)) + "px"; el.style.right = "auto"; el.style.bottom = "auto"; });
+  function end(e){ if (!st || e.pointerId !== st.id) return; if (!el.isConnected){ st = null; return; } var moved = st.mv; st = null; el.classList.remove("as-drag"); if (!moved) return;
+    el._dragged = true; setTimeout(function(){ el._dragged = false; }, 400);
+    var r = el.getBoundingClientRect(); try { localStorage.setItem("tanza-as-pos-" + key, JSON.stringify({x:r.left / innerWidth, y:r.top / innerHeight})); } catch(x){} }
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  el.addEventListener("click", function(e){ if (el._dragged){ e.preventDefault(); e.stopImmediatePropagation(); el._dragged = false; } }, true);
+}
 function asFab(){
   var f = $(".as-fab"), show = !!$(".shell") && isBoss() && !isWorker() && state.settings.setupDone && route() !== "sell" && route() !== "chat";
   if (!show){ if (f) f.remove(); return; }
-  if (!f){ f = document.createElement("button"); f.type = "button"; f.className = "as-fab"; f.setAttribute("data-act", "assistant"); document.body.appendChild(f); }
-  var n = asInsights().filter(function(x){ return x[2]; }).length;
+  if (!f){ f = document.createElement("button"); f.type = "button"; f.className = "as-fab"; f.setAttribute("data-act", "assistant"); document.body.appendChild(f); asDrag(f, "fab"); }
+  var n = asInsights().filter(function(x){ return x[2] && !AS_SEEN[asKey(x)]; }).length;
   f.innerHTML = '<span>✨</span><b>' + T("Assistant") + '</b>' + (n ? '<i>' + n + '</i>' : ""); f.title = T("Tanza Assistant");
 }
 var toastT;

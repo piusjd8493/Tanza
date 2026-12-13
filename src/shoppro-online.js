@@ -643,7 +643,7 @@
         await PN.addListener("registrationError", function () {});
         await PN.addListener("pushNotificationActionPerformed", function (a) {
           var d = (a && a.notification && a.notification.data) || {};
-          try { if (lsGet("tz-buyer") === "1") return; if (d.k === "order" || d.k === "mchat") location.hash = "orders"; else if (d.k === "team" || d.k === "call" || d.k === "meet") location.hash = "chat"; else if (d.k === "support") { if (typeof supDialog === "function") supDialog("chat"); } } catch (e) {}
+          try { if (lsGet("tz-buyer") === "1") return; if (d.k === "order" || d.k === "mchat") location.hash = "orders"; else if (d.k === "team" || d.k === "call" || d.k === "meet") { if (d.k === "team" && d.c && window.ui) window.ui.chatC = d.c; if (location.hash === "#chat" && typeof window.render === "function") window.render(); else location.hash = "chat"; } else if (d.k === "support") { if (typeof supDialog === "function") supDialog("chat"); } } catch (e) {}
         });
         await PN.register();
         pushUrl();
@@ -952,7 +952,7 @@
   function supUnread() { return SUP.list.filter(function (m) { return m.from === "dev" && supAt(m) > SUP.seen; }).length; }
   window.__spSupUnread = supUnread;
   function paintSupBadge() { try { if (window.__spRender && supUnread() !== SUP.lastBadge) { SUP.lastBadge = supUnread(); window.__spRender(); } } catch (e) {} }
-  function supMarkSeen() { var last = 0; SUP.list.forEach(function (m) { if (m.from === "dev") last = Math.max(last, supAt(m)); }); if (last > SUP.seen) { SUP.seen = last; lsSet("sp-sup-seen", String(last)); paintSupBadge(); } }
+  function supMarkSeen() { var last = 0; SUP.list.forEach(function (m) { if (m.from === "dev") last = Math.max(last, supAt(m)); }); if (last > SUP.seen) { SUP.seen = last; lsSet("sp-sup-seen", String(last)); paintSupBadge(); if (T) fs.doc("tenants/" + T).set({ supSeen: last }, { merge: true }).catch(function () {}); } }
   async function supSend(body) {
     var who = lsGet(K_ROLE) === "worker" ? "worker" : "owner";
     var nm = SUP.shopName || lsGet("sp-myname") || "";
@@ -969,6 +969,7 @@
       s.docs.forEach(function (d) { var x = d.data() || {}; if (x.deleted) return; n++; var st = x.settings || {}; if (st.shopName) names.push(st.shopName); if (!own && st.owner) own = st.owner; if (!ph && st.phone) ph = st.phone; if (!place && (st.city || st.location)) place = [st.location, st.city].filter(Boolean).join(", "); });
       if (n) { SUP.nShops = n; lsSet("sp-nshops", String(n)); SUP.shopName = names.join(" · "); lsSet("sp-shopname", SUP.shopName); }
       var t = await fs.doc("tenants/" + T).get(); var td = t.exists ? t.data() : {};
+      if (+td.supSeen > SUP.seen) { SUP.seen = +td.supSeen; lsSet("sp-sup-seen", String(SUP.seen)); paintSupBadge(); }
       /* tell the developer this business is still in use (at most every 6 hours) */
       if (!(+td.la > Date.now() - 6 * 3600000)) fs.doc("tenants/" + T).set({ la: Date.now(), lr: lsGet(K_ROLE) === "worker" ? "worker" : "owner" }, { merge: true }).catch(function () {});
       if (n && (td.n !== n || td.nm !== SUP.shopName || (own && td.own !== own) || (ph && td.oph !== ph) || (place && td.pl !== place))) fs.doc("tenants/" + T).set({ n: n, nm: SUP.shopName, own: own || td.own || null, oph: ph || td.oph || null, pl: place || td.pl || null }, { merge: true }).catch(function () {});
