@@ -56,9 +56,15 @@ export default {
       const sa = await saToken(env), H = { Authorization: "Bearer " + sa, "Content-Type": "application/json" };
       const get = async (p) => { const r = await fetch(BASE + p, { headers: H }); return r.ok ? r.json() : null; };
       const list = async (p) => { const r = await fetch(BASE + p + "?pageSize=300", { headers: H }); const j = r.ok ? await r.json() : {}; return j.documents || []; };
-      const send = async (rows, title, body, data, call) => {
+      const send = async (rows, title, body, data, call, rp) => {
         let n = 0;
         for (const x of rows) {
+          /* new apps get chat alerts as data, so the phone can show a Reply box in the notification */
+          if (rp && x.rv) {
+            const dd = Object.fromEntries(Object.entries(Object.assign({}, data || {}, { tzt: String(title).slice(0, 80), tzb: String(body || "").slice(0, 180), tzr: JSON.stringify(rp) })).map(([k, v]) => [k, String(v)]));
+            const r0 = await fetch(`https://fcm.googleapis.com/v1/projects/${P}/messages:send`, { method: "POST", headers: H, body: JSON.stringify({ message: { token: x.t, data: dd, android: { priority: "HIGH", ttl: "86400s" } } }) });
+            if (r0.ok) { n++; continue; }
+          }
           const m = { message: { token: x.t, notification: { title: String(title).slice(0, 80), body: String(body || "").slice(0, 180) }, data: Object.fromEntries(Object.entries(data || {}).map(([k, v]) => [k, String(v)])),
             android: { priority: "HIGH", ttl: call ? "45s" : "86400s", notification: { channel_id: CH, sound: "default", tag: data && data.tag ? String(data.tag) : undefined, default_vibrate_timings: true, visibility: "PUBLIC" } } } };
           const r = await fetch(`https://fcm.googleapis.com/v1/projects/${P}/messages:send`, { method: "POST", headers: H, body: JSON.stringify(m) });
@@ -66,9 +72,13 @@ export default {
         }
         return n;
       };
-      const shop = async (T, who, skip) => (await list(`tenants/${T}/push`)).map((doc) => { const o = obj(doc); return { t: o.t, w: o.w, del: () => fetch("https://firestore.googleapis.com/v1/" + doc.name, { method: "DELETE", headers: H }) }; }).filter((x) => x.t && (!skip || x.w !== skip) && (!who || who.indexOf(x.w) >= 0));
-      const buyer = async (uid) => { const b = await get(`buyers/${uid}`); return ((b && obj(b).push) || []).map((t) => ({ t })); };
-      const admins = async () => { const c = await get("config/private"); const m = (c && obj(c).pushTok) || {}; return Object.values(m).map((t) => ({ t })); };
+      const shop = async (T, who, skip) => (await list(`tenants/${T}/push`)).map((doc) => { const o = obj(doc); return { t: o.t, w: o.w, rv: !!o.rv, del: () => fetch("https://firestore.googleapis.com/v1/" + doc.name, { method: "DELETE", headers: H }) }; }).filter((x) => x.t && (!skip || x.w !== skip) && (!who || who.indexOf(x.w) >= 0));
+      const buyer = async (uid) => { const b = await get(`buyers/${uid}`); const o = b ? obj(b) : {}, R = o.pushR || []; return (o.push || []).map((t) => ({ t, rv: R.indexOf(t) >= 0 })); };
+      const admins = async () => { const c = await get("config/private"); const o = c ? obj(c) : {}, m = o.pushTok || {}, R = Object.values(o.pushR || {}); return Object.values(m).map((t) => ({ t, rv: R.indexOf(t) >= 0 })); };
+      /* what the phone writes when the person replies in the notification ({text}, {id}, {me.fn}… are filled in on the phone) */
+      const mcRp = (pub, b, from) => ({ mk: from === "s" ? "t" : "b", pe: "mchat", pp: `market/${pub}/chats/${b}/msgs/{id}`, w: [
+        { p: `market/${pub}/chats/${b}/msgs/{id}`, f: Object.assign({ from, who: "{me.fn}", text: "{text}", at: "{iso}" }, from === "b" ? { bname: "{me.fn}", bphone: "{me.ph}" } : {}) },
+        { p: `market/${pub}/chats/${b}`, f: Object.assign({ at: "{iso}", last: "{text140}", lastFrom: from }, from === "b" ? { bname: "{me.fn}", bphone: "{me.ph}" } : {}), m: from === "b" ? ["at", "last", "lastFrom", "bname", "bphone"] : ["at", "last", "lastFrom"], inc: from === "b" ? { unreadShop: 1 } : { unreadBuyer: 1 } }] });
       const tenantOf = async (pub) => { const s = await list(`market/${pub}/staff`); return s.length ? obj(s[0]).t || "" : ""; };
       const seg = path.split("/");
       let n = 0;
@@ -82,11 +92,12 @@ export default {
         if (ST[d.status] || d.paid) n = await send(await buyer(d.buyer), d.shopName || "Tanza", d.paid && q.paid ? "Payment received. Thank you!" : ST[d.status], { k: "order", pub: seg[1], id: seg[3], tag: "b-" + seg[3] });
       } else if (e === "mchat" && seg[0] === "market" && seg[2] === "chats" && seg[4] === "msgs" && fresh(3 * 60000)) {
         const txt = d.text || (d.img ? "📷" : "");
-        if (d.from === "b") { const T = await tenantOf(seg[1]); if (T) n = await send(await shop(T), `💬 ${d.who || d.bname || "Customer"}`, txt, { k: "mchat", buyer: seg[3], tag: "mc-" + seg[3] }); }
-        else { const c = await get(`market/${seg[1]}/chats/${seg[3]}`); const sn = (c && obj(c).shopName) || d.who || "Tanza"; n = await send(await buyer(seg[3]), `💬 ${sn}`, txt, { k: "chat", pub: seg[1], tag: "bc-" + seg[1] }); }
+        if (d.from === "b") { const T = await tenantOf(seg[1]); if (T) n = await send(await shop(T), `💬 ${d.who || d.bname || "Customer"}`, txt, { k: "mchat", buyer: seg[3], tag: "mc-" + seg[3] }, false, mcRp(seg[1], seg[3], "s")); }
+        else { const c = await get(`market/${seg[1]}/chats/${seg[3]}`); const sn = (c && obj(c).shopName) || d.who || "Tanza"; n = await send(await buyer(seg[3]), `💬 ${sn}`, txt, { k: "chat", pub: seg[1], tag: "bc-" + seg[1] }, false, mcRp(seg[1], seg[3], "b")); }
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "chat" && e === "team" && fresh(3 * 60000)) {
         const who = Array.isArray(d.to) && d.to.length ? d.to.map(String) : d.c && d.c !== "all" && !/^g:/.test(String(d.c)) ? String(d.c).split("~") : null;
-        n = await send(await shop(seg[1], who, d.f), `💬 ${d.fn || "Team"}`, d.text || (d.img ? "📷 Photo" : d.stk ? "🙂" : d.file ? "📎" : "🎤"), { k: "team", c: d.c || "all", tag: "tc-" + (d.c || "all") });
+        n = await send(await shop(seg[1], who, d.f), `💬 ${d.fn || "Team"}`, d.text || (d.img ? "📷 Photo" : d.stk ? "🙂" : d.file ? "📎" : "🎤"), { k: "team", c: d.c || "all", tag: "tc-" + (d.c || "all") }, false,
+          { mk: "s:" + seg[3], pe: "team", pp: `tenants/${seg[1]}/shops/${seg[3]}/chat/{id}`, w: [{ p: `tenants/${seg[1]}/shops/${seg[3]}/chat/{id}`, f: Object.assign({ id: "{id}", at: "{iso}", f: "{me.f}", fn: "{me.fn}", c: d.c || "all", text: "{text}", by: "{me.by}" }, Array.isArray(d.to) ? { to: d.to.map(String) } : {}) }] });
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "calls" && e === "call" && d.status === "ringing" && fresh(60000)) {
         n = await send(await shop(seg[1], [d.to], d.from), `📞 ${d.fn || "Someone"} · Tanza`, d.video ? "is video calling you…" : "is calling you…", { k: "call", id: seg[5], tag: "call" }, true);
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "meets" && e === "meet" && fresh(60000)) {
@@ -95,8 +106,12 @@ export default {
       } else if (seg[0] === "tenants" && seg[2] === "shops" && seg[4] === "log" && e === "log" && d.who && fresh(5 * 60000)) {
         n = await send(await shop(seg[1], ["owner"]), `🔔 ${d.wn || "Worker"}`, d.text || "", { k: "log", tag: "log-" + seg[3] });
       } else if (seg[0] === "tenants" && seg[2] === "support" && e === "sup" && fresh(3 * 60000)) {
-        if (d.from === "dev") n = await send(await shop(seg[1], ["owner"]), "Tanza", d.text || "New message from Tanza", { k: "support", tag: "sup" });
-        else { const t = await get(`tenants/${seg[1]}`); const o = t ? obj(t) : {}; n = await send(await admins(), `💬 ${o.shopName || o.name || "A business"}`, d.text || (d.kind === "pay" ? "💳 Sent a payment" : "New message"), { k: "support", T: seg[1], tag: "s-" + seg[1] }); }
+        if (d.from === "dev") n = await send(await shop(seg[1], ["owner"]), "Tanza", d.text || "New message from Tanza", { k: "support", tag: "sup" }, false,
+          { mk: "t", pe: "sup", pp: `tenants/${seg[1]}/support/{id}`, w: [{ p: `tenants/${seg[1]}/support/{id}`, f: { t: "{now}", from: "shop", who: "owner", name: "{me.sn}", text: "{text}" }, ts: ["at"] },
+            { p: `tenants/${seg[1]}`, f: { sup: { last: "{text140}", unread: true } }, m: ["sup.last", "sup.unread"], ts: ["sup.at"] }] });
+        else { const t = await get(`tenants/${seg[1]}`); const o = t ? obj(t) : {}; n = await send(await admins(), `💬 ${o.shopName || o.name || "A business"}`, d.text || (d.kind === "pay" ? "💳 Sent a payment" : "New message"), { k: "support", T: seg[1], tag: "s-" + seg[1] }, false,
+          { mk: "a", pe: "sup", pp: `tenants/${seg[1]}/support/{id}`, w: [{ p: `tenants/${seg[1]}/support/{id}`, f: { t: "{now}", from: "dev", text: "{text}" }, ts: ["at"] },
+            { p: `tenants/${seg[1]}`, f: { sup: { last: "You: {text120}", unread: false } }, m: ["sup.last", "sup.unread"], ts: ["sup.at"] }] }); }
       } else if (seg[0] === "tenants" && seg[2] === "scall" && e === "scall" && d.status === "ringing" && fresh(60000)) {
         if (d.from === "dev") n = await send(await shop(seg[1], ["owner"]), "📞 Tanza", "is calling you…", { k: "scall", tag: "scall" }, true);
         else { const t = await get(`tenants/${seg[1]}`); const o = t ? obj(t) : {}; n = await send(await admins(), `📞 ${o.shopName || o.name || "A business"}`, "is calling Tanza…", { k: "scall", T: seg[1], tag: "scall" }, true); }

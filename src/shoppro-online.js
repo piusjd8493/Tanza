@@ -710,9 +710,9 @@
   }
   function pushSave() {
     if (!PUSH.tok || !T || lsGet("tz-buyer") === "1") return;
-    var w = PUSH.who || "owner", key = T + "|" + w + "|" + PUSH.tok;
+    var w = PUSH.who || "owner", key = T + "|" + w + "|" + PUSH.tok + "|r1";
     if (lsGet("sp-push-saved") === key) return;
-    fs.doc("tenants/" + T + "/push/" + pushId(PUSH.tok)).set({ t: PUSH.tok, w: w, at: Date.now(), dev: String(navigator.userAgent || "").slice(0, 90) }).then(function () { lsSet("sp-push-saved", key); }).catch(function () {});
+    fs.doc("tenants/" + T + "/push/" + pushId(PUSH.tok)).set({ t: PUSH.tok, w: w, rv: 1, at: Date.now(), dev: String(navigator.userAgent || "").slice(0, 90) }).then(function () { lsSet("sp-push-saved", key); }).catch(function () {});
   }
   /* the page says who uses this phone (owner or a worker), so alerts reach the right person */
   window.__spPushWho = function (w) { w = w || "owner"; if (w === PUSH.who) return; PUSH.who = w; pushSave(); };
@@ -747,6 +747,23 @@
     BR.dispatchEvent({ label: "com.tanza.check", event: "sync", details: { c: JSON.stringify(c), t: Date.now() } }).catch(function () {});
   }
   window.__spBgSync = bgSync;
+  /* Reply from the notification: the phone keeps what it needs to send a reply by itself
+     (the sign-in, the push server and the name to show), in the same private store as the background check. */
+  var RME = {}; try { RME = JSON.parse(lsGet("tz-r-me") || "{}") || {}; } catch (e) { RME = {}; }
+  var rSent = "", rT = 0;
+  function replySync() {
+    var BR = plug("BackgroundRunner"); if (!BR) return;
+    var u = auth.currentUser; if (!u || !u.refreshToken || !CFG.apiKey) return;
+    var L = {}; ["You", "Reply", "Type a reply…", "Sent", "Not sent"].forEach(function (k) { L[k] = k === "Sent" ? tr("Sent") + " ✓" : k === "Not sent" ? tr("Not sent. Check the internet and try again.") : tr(k); });
+    var r = JSON.stringify({ k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, push: PUSH.url || "", me: RME, L: L });
+    if (r === rSent) return; rSent = r;
+    BR.dispatchEvent({ label: "com.tanza.check", event: "reply", details: { r: r } }).catch(function () { rSent = ""; });
+  }
+  window.__tzReplyMe = function (k, o) {
+    var j = JSON.stringify(o || {}); if (JSON.stringify(RME[k] || {}) === j) return;
+    RME[k] = o; lsSet("tz-r-me", JSON.stringify(RME)); clearTimeout(rT); rT = setTimeout(replySync, 1500);
+  };
+  if (plug("BackgroundRunner")) { setTimeout(replySync, 6000); setInterval(replySync, 60000); }
   if (plug("BackgroundRunner")) { setTimeout(bgSync, 8000); setInterval(bgSync, 120000); document.addEventListener("visibilitychange", function () { bgSync(); }); }
   /* the owner's picture, small, so Tanza sees who they talk to */
   window.__spSetPic = function (url, id) { if (!T || !url || url.length > 60000 || lsGet("sp-pic-id") === T + id) return; fs.doc("tenants/" + T).set({ pic: url }, { merge: true }).then(function () { lsSet("sp-pic-id", T + id); }).catch(function () {}); };

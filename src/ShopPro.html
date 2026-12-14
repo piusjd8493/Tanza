@@ -4074,7 +4074,7 @@ function swatchesHTML(cur, act){
   }).join("") + '</div>';
 }
 
-function render(){ renderMain(); if (route() === "overview") setTimeout(d2Fit, 0); if ($(".dash-ov")) openDashSheet(); autoLogin(); autoGeo(); try { asFab(); } catch(e){} }
+function render(){ try { if (window.__tzReplyMe && live && state && state.id){ window.__tzReplyMe("s:" + state.id, {f:chatMe(), fn:meName(), by:myId || ""}); window.__tzReplyMe("t", {f:chatMe(), fn:meName(), by:myId || "", sn:(state.settings && state.settings.shopName) || ""}); } } catch(e){} renderMain(); if (route() === "overview") setTimeout(d2Fit, 0); if ($(".dash-ov")) openDashSheet(); autoLogin(); autoGeo(); try { asFab(); } catch(e){} }
 /* Put the shop on Tanza's map once: the owner's phone gives the spot (the owner can change it in Settings › Location). */
 var geoTried = {};
 function autoGeo(){

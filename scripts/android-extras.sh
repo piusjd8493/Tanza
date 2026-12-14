@@ -31,7 +31,14 @@ if [ -s resources/google-services.json ]; then
   cp resources/google-services.json android/app/google-services.json
   printf '%s' '{"on":true}' > "$WEB/push.json"
   sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_tanza" />\n        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@android:color/holo_orange_dark" />\n        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="tanza-sound" />\n    </application>#' "$M"
-  echo "Push alerts set up"
+  # Chat alerts with a Reply box: the phone builds chat notifications itself (TzMsgService) and sends the
+  # typed reply in the background (TzReplyReceiver), without opening Tanza.
+  JD=android/app/src/main/java/com/tanza/reply
+  mkdir -p "$JD" && cp android-src/com/tanza/reply/*.java "$JD/"
+  grep -q 'xmlns:tools' "$M" || sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android"#<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"#' "$M"
+  sed -i 's#</application>#    <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />\n        <service android:name="com.tanza.reply.TzMsgService" android:exported="false">\n            <intent-filter>\n                <action android:name="com.google.firebase.MESSAGING_EVENT" />\n            </intent-filter>\n        </service>\n        <receiver android:name="com.tanza.reply.TzReplyReceiver" android:exported="false" />\n    </application>#' "$M"
+  grep -q "firebase-messaging" android/app/build.gradle || sed -i "0,/^dependencies {/s##dependencies {\n    implementation 'com.google.firebase:firebase-messaging:25.0.1'#" android/app/build.gradle
+  echo "Push alerts set up (with Reply in chat alerts)"
 else
   rm -f "$WEB/push.json"
   echo "No resources/google-services.json yet: push alerts are off in this build"

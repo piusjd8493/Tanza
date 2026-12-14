@@ -481,13 +481,20 @@
   function supAdd(T, doc){ return db.collection("tenants/" + T + "/support").add(doc).then(function(r){ window.__tzPushEv("sup", "tenants/" + T + "/support/" + r.id); return r; }); }
   /* instant push alerts: the server rings this phone when a business writes, pays or calls, even when the app is closed */
   var PUSHA = {tok:"", live:false, on:false};
+  /* Reply from the notification: the phone keeps the sign-in and the push server address, so a reply typed in
+     a chat notification is sent without opening Tanza Admin */
+  var rSentA = "";
+  function replySyncA(){ var BR = plug("BackgroundRunner"), u = auth.currentUser; if (!BR || !u || u.isAnonymous || !u.refreshToken) return;
+    pushUrlA().then(function(url){ var r = JSON.stringify({k:CFG.apiKey, p:CFG.projectId, rt:u.refreshToken, push:url || "", me:{a:{fn:"Tanza"}}, L:{}}); if (r === rSentA) return; rSentA = r;
+      BR.dispatchEvent({label:"com.tanza.check", event:"reply", details:{r:r}}).catch(function(){ rSentA = ""; }); }); }
+  setInterval(replySyncA, 60000);
   async function pushOn(){
     var PN = plug("PushNotifications"); if (!PN || PUSHA.on) return; PUSHA.on = true;
     try { var r = await fetch("push.json", {cache:"no-store"}); var cfg = r.ok ? await r.json() : null; if (!cfg || !cfg.on){ PUSHA.on = false; return; } } catch(e){ PUSHA.on = false; return; }
     try {
       try { await PN.createChannel({id:"tanza-sound", name:"Tanza Admin alerts", importance:5, visibility:1, vibration:true}); } catch(e){}
       var p = await PN.checkPermissions(); if (p.receive !== "granted") p = await PN.requestPermissions(); if (p.receive !== "granted") return;
-      await PN.addListener("registration", function(t){ if (!t || !t.value) return; PUSHA.tok = t.value; var id = String(t.value).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_"), o = {}; o[id] = t.value; db.doc("config/private").set({pushTok:o}, {merge:true}).catch(function(){}); });
+      await PN.addListener("registration", function(t){ if (!t || !t.value) return; PUSHA.tok = t.value; var id = String(t.value).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_"), o = {}; o[id] = t.value; var oR = {}; oR[id] = t.value; db.doc("config/private").set({pushTok:o, pushR:oR}, {merge:true}).catch(function(){}); });
       await PN.addListener("pushNotificationActionPerformed", function(a){ var d = (a && a.notification && a.notification.data) || {}; try { if (d.T && typeof openConv === "function") openConv(d.T); } catch(e){} });
       await PN.register();
       pushUrlA();
@@ -511,7 +518,7 @@
     if (!u || u.isAnonymous){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); return; }
     var ok = false; try { ok = (await db.doc("admins/" + u.uid).get()).exists; } catch(e){}
     if (!ok){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); msg("lmsg", "This account is not the developer yet. In Firebase › Firestore, add a collection named admins with a document whose ID is: " + u.uid); return; }
-    $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false; document.body.classList.add("signed"); loadAll(); alertsOn(false);
+    setTimeout(replySyncA, 5000); $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false; document.body.classList.add("signed"); loadAll(); alertsOn(false);
   });
   $("lf").addEventListener("submit", async function(ev){ ev.preventDefault(); msg("lmsg", "Signing in…", true);
     try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }

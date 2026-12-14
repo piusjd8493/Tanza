@@ -12,6 +12,8 @@ addEventListener("sync", function (resolve, reject, args) {
   } catch (e) { reject(e); }
 });
 addEventListener("off", function (resolve) { kvSet("c", ""); resolve(); });
+/* what the phone needs to send a reply typed in a chat notification (read by the app's own Android code) */
+addEventListener("reply", function (resolve, reject, args) { try { if (args && args.r != null) kvSet("r", args.r); resolve(); } catch (e) { reject(e); } });
 
 function val(f) {
   if (!f) return null;

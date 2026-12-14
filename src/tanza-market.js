@@ -743,6 +743,7 @@
     return '<div class="tzm-card"><button class="tzm-btn full" data-b="updchk">🔄 ' + tr("Check for updates") + (/\d/.test(v) ? ' · ' + esc(v) : "") + '</button></div>';
   }
   function vMe() {
+    try { if (window.__tzReplyMe && B.prof && B.prof.name) window.__tzReplyMe("b", { fn: B.prof.name, ph: B.prof.phone || "" }); } catch (e) {}
     var p = B.prof || {}, pic = picOk(p.pic);
     var h = shell(tr("Me"), "", false) + '<div class="tzm-body"><div class="tzm-card"><div class="tzm-row tzm-mehead"><span class="tzm-meav"' + (pic ? ' data-zoom' : "") + '>' + (pic ? '<img src="' + pic + '" alt="">' : esc(((p.name || "?").trim()[0] || "?").toUpperCase())) + '</span><div class="tzm-grow"><b style="font-size:17px">' + esc(p.name || tr("Your details")) + '</b><div class="tzm-muted">' + esc(p.phone || "") + '</div><div class="tzm-row" style="margin-top:6px;flex-wrap:wrap"><label class="tzm-btn sm">📷 ' + tr(pic ? "Change picture" : "Add a profile picture") + '<input type="file" accept="image/*" data-mepic hidden></label>' + (pic ? '<button class="tzm-btn sm" data-b="mepicx">' + tr("Remove") + '</button>' : "") + '</div></div></div>' +
       '<p class="tzm-muted" style="margin:8px 0 0">' + tr("Saved on this phone and shared only with businesses you order from or chat with.") + '</p>' +
@@ -856,13 +857,14 @@
     FB.authReady.then(function () {
       return fs.doc(profKey()).get().then(function (s) { if (s.exists) { B.prof = Object.assign({}, B.prof || {}, s.data()); lsSet("tzm-prof", JSON.stringify(B.prof)); } }).catch(function () {});
     }).then(function () {
+      try { if (window.__tzReplyMe && B.prof && B.prof.name) window.__tzReplyMe("b", { fn: B.prof.name, ph: B.prof.phone || "" }); } catch (e) {}
       ((B.prof && B.prof.orders) || []).slice(0, 25).forEach(function (o) { watchOrder(o.pub, o.oid); });
       ((B.prof && B.prof.shops) || []).slice(0, 15).forEach(function (m) { listenChat(m.pub); });
       loadListed();
       try { if (window.__tzUpdListen) window.__tzUpdListen(); } catch (e) {}
       if (pubLink) { B.hist = ["home"]; B.view = "shop"; openShop(pubLink); } else render();
       try { if (window.__spAlertsSetup) window.__spAlertsSetup(false); } catch (e) {}
-      try { if (window.__tzPushTok) window.__tzPushTok(function (t) { if (lsGet("tzm-push") === uid() + t) return; fs.doc(profKey()).set({ push: FV.arrayUnion(t) }, { merge: true }).then(function () { lsSet("tzm-push", uid() + t); }).catch(function () {}); }); } catch (e) {}
+      try { if (window.__tzPushTok) window.__tzPushTok(function (t) { if (lsGet("tzm-push") === uid() + t + "r") return; fs.doc(profKey()).set({ push: FV.arrayUnion(t), pushR: FV.arrayUnion(t) }, { merge: true }).then(function () { lsSet("tzm-push", uid() + t + "r"); }).catch(function () {}); }); } catch (e) {}
     });
   };
 })();
