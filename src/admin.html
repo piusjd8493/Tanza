@@ -81,11 +81,103 @@
   .bc-card textarea{width:100%;box-sizing:border-box;margin:6px 0}.bc-pick input{width:100%;box-sizing:border-box;margin-bottom:6px}.bc-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px}.bc-list label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.bc-list label:last-child{border:0}.bc-list small{color:var(--muted)}
   .bc-s{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-top:6px;font-size:14px}.bc-s span{flex:1}.bc-auto{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.bc-auto summary{cursor:pointer}.bc-a{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.bc-a label{display:flex;gap:8px;align-items:center;font-weight:600}.bc-a textarea{width:100%;box-sizing:border-box;margin-top:6px}
 </style>
+<style id="adm2">
+  /* ===== new look: side menu, welcome banner, stat cards ===== */
+  [hidden]{display:none!important}
+  header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:10px 16px;min-height:62px}
+  header span{opacity:1;color:var(--muted)}
+  header .me-chip{background:#F2F5FB;border-color:var(--line);color:var(--ink)}header .me-in{background:var(--blue);color:#fff}
+  header img.lg{background:#EEF2FB}
+  .hb{display:none;background:none;color:var(--ink);font-size:24px;padding:4px 8px;line-height:1}
+  .hsearch{flex:1;max-width:520px;display:none;align-items:center;gap:8px;background:#F2F5FB;border:1px solid var(--line);border-radius:999px;padding:0 14px}
+  .hsearch input{border:0;background:none;padding:10px 0;outline:none}
+  .hbell{position:relative;background:#F2F5FB;color:var(--ink);border-radius:50%;width:40px;height:40px;padding:0;font-size:18px;flex:none}
+  .hbell .dot{position:absolute;top:-4px;right:-4px;margin:0}
+  .hon{display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--good);background:#E6F4EA;border-radius:999px;padding:6px 12px;flex:none}.hon i{width:8px;height:8px;border-radius:50%;background:currentColor}.hon.off{color:var(--bad);background:#FDECEC}
+  nav.tabs{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:40;flex-direction:column;gap:2px;overflow-y:auto;background:linear-gradient(180deg,var(--navy),#0A1640)!important;border:0;padding:16px 12px;scrollbar-width:thin}
+  nav.tabs button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:#C9D4F2;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14.5px}
+  nav.tabs button i{font-style:normal;width:22px;text-align:center;font-size:17px}
+  nav.tabs button:hover{background:rgba(255,255,255,.07);color:#fff}
+  nav.tabs button.on{background:var(--blue)!important;color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  nav.tabs button .dot{margin-left:auto}
+  .sd-brand{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;padding:4px 0 14px;text-align:center}
+  .sd-brand img{width:58px;height:58px;border-radius:16px;background:#fff;padding:6px;margin-bottom:6px}
+  .sd-brand b{font-size:20px}.sd-brand small{color:#AFC0EC;font-size:12.5px}
+  .sd-ver{margin-top:4px;background:#5B3FD6;color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+  .sd-g{color:#7F93C9;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:14px 12px 4px}
+  .sd-me{margin-top:auto;padding-top:14px}
+  .sd-me>div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px;color:#fff}
+  .sd-me .sd-av{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:none}.sd-me .sd-av img{width:100%;height:100%;object-fit:cover}
+  .sd-me small{display:block;color:#AFC0EC;font-size:12px}
+  .sd-me button.sd-out{justify-content:center;margin-top:8px;background:rgba(255,255,255,.1)!important;color:#fff}
+  .sd-bg{display:none}
+  @media (min-width:900px){
+    body.signed{padding-left:250px}
+    body.signed .hsearch{display:flex}body.signed .hon{display:flex}
+    body.signed header img.lg,body.signed header .sp{display:none}
+    body.signed header{gap:14px}
+  }
+  @media (max-width:899px){
+    body.signed .hb{display:block}
+    nav.tabs{transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+    body.sd-open nav.tabs{transform:none}
+    body.sd-open .sd-bg{display:block;position:fixed;inset:0;background:rgba(10,20,50,.45);z-index:39}
+    header .me-chip .me-nm{display:none}header .me-chip{padding:3px}
+    #out{display:none}
+    header #hello{display:none}header b{font-size:17px;white-space:nowrap}
+  }
+  main{max-width:1280px}
+  /* dashboard */
+  .hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 26px;color:#fff;background:linear-gradient(120deg,var(--blue),#5B3FD6 70%,#8B5CF6);display:flex;align-items:center;gap:18px;box-shadow:0 10px 30px rgba(60,60,200,.25)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero-art{font-size:64px;line-height:1;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25));flex:none}
+  .hero h1{margin:0;font-size:26px}.hero p{margin:4px 0 12px;opacity:.9}
+  .hero-b{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;padding:8px 18px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{position:relative;overflow:hidden;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;cursor:pointer;background:#fff;border:1px solid var(--line);box-shadow:0 4px 18px rgba(15,36,102,.06);min-height:104px}
+  .kpi .ki{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+  .kpi small{display:block;color:var(--muted);font-size:13px;font-weight:600}.kpi b{display:block;font-size:24px;line-height:1.2;white-space:nowrap}
+  .kpi em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--good)}.kpi em.dn{color:var(--bad)}.kpi em.nt{color:var(--muted)}
+  .kpi svg{position:absolute;right:10px;bottom:10px;width:92px;height:34px}
+  .k1{background:linear-gradient(135deg,#EEF3FF,#fff)}.k1 .ki{background:#DCE6FF}
+  .k2{background:linear-gradient(135deg,#E9F8EF,#fff)}.k2 .ki{background:#CDEFDA}
+  .k3{background:linear-gradient(135deg,#F3EEFF,#fff)}.k3 .ki{background:#E3D9FF}
+  .k4{background:linear-gradient(135deg,#FFF3E6,#fff)}.k4 .ki{background:#FFE1C2}
+  .g2{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.ch h2{margin:0;flex:1;font-size:17px}
+  .ch a,.ch .lnk{color:var(--blue);font-weight:700;font-size:13.5px;text-decoration:none;background:#EEF2FB;border-radius:999px;padding:5px 12px;cursor:pointer}
+  .per{display:flex;gap:4px;background:#F2F5FB;border-radius:999px;padding:3px}.per button{background:none;color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12.5px}.per button.on{background:var(--blue);color:#fff}
+  .perf{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:stretch}
+  .pm{display:grid;gap:12px;align-content:start}.pm div{display:flex;gap:10px;align-items:center}.pm i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#EEF2FB;display:flex;align-items:center;justify-content:center;flex:none}
+  .pm small{display:block;color:var(--muted);font-size:12px}.pm b{font-size:19px}
+  #h-chart{width:100%;height:210px;display:block}
+  #h-chart text{font-size:10.5px;fill:var(--muted)}
+  .hmap{height:240px;border-radius:14px;overflow:hidden;background:#EAF0F7}
+  .lg3{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}.lg3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .hl{display:grid}.hl>div,.hl>button{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);background:none;color:var(--ink);border-radius:0;font-weight:400;text-align:left;width:100%}
+  .hl>:last-child{border-bottom:0}.hl .hi{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:#EEF2FB;font-size:14px}
+  .hl .hx{flex:1;min-width:0}.hl .hx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hl .hx small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hl .hr{text-align:right;font-size:12px;color:var(--muted);flex:none}.hl .hr b{display:block;color:var(--ink);font-size:14px}
+  .hl .nb{background:var(--blue);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;font-weight:700}
+  .qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .qa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:14px;font-size:13px;color:var(--ink)}
+  .qa button span{font-size:26px}
+  .qa .q1{background:#EEF3FF}.qa .q2{background:#E9F8EF}.qa .q3{background:#F3EEFF}.qa .q4{background:#FFF3E6}
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gl h3{margin:0 0 8px;font-size:14px;color:var(--muted)}
+  .gl .stat{grid-template-columns:1fr}.gl .stat div{display:flex;justify-content:space-between;align-items:center;padding:9px 12px}.gl .stat b{font-size:18px}
+  .empty{color:var(--muted);font-size:13.5px;padding:10px 0}
+  @media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g3>.card:last-child{grid-column:1/-1}}
+  @media (max-width:760px){.g2,.g3,.glance{grid-template-columns:1fr}.g3>.card:last-child{grid-column:auto}.perf{grid-template-columns:1fr}.pm{grid-template-columns:repeat(3,1fr)}.pm div{flex-direction:column;align-items:flex-start;gap:4px}.pm i{display:none}.hero{padding:18px}.hero h1{font-size:21px}.hero-art{font-size:46px}.kpi{min-height:96px;padding:12px;gap:10px}.kpi b{font-size:20px}.kpi .ki{width:42px;height:42px;font-size:20px}.kpi svg{width:64px;height:26px;opacity:.8}main{padding:12px}}
+  @media (max-width:420px){.kpi{flex-direction:column;align-items:flex-start}.kpi svg{top:12px;bottom:auto}}
+  html.adm-dark header{background:#151C2B!important}html.adm-dark .hsearch,html.adm-dark .hbell,html.adm-dark header .me-chip,html.adm-dark .per{background:#1A2333!important;color:var(--ink)}
+  html.adm-dark .kpi,html.adm-dark .qa button{background:#1A2333!important;color:var(--ink)}html.adm-dark .ch a,html.adm-dark .ch .lnk,html.adm-dark .hl .hi,html.adm-dark .pm i{background:#22304A}
+</style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>.leaflet-control-layers-expanded{font-size:14px;padding:8px 12px}.leaflet-control-layers label{display:flex!important;align-items:center;gap:6px;margin:2px 0;font-weight:600;cursor:pointer}.leaflet-control-layers label>span,.leaflet-control-layers label>div{display:flex;align-items:center;gap:6px}.leaflet-control-layers input{width:auto!important;display:inline-block!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}.leaflet-control-layers-toggle{width:44px!important;height:44px!important}#smap{height:62vh;min-height:320px;border-radius:14px;border:1px solid #e3e8f4;z-index:0}.nomap li{margin:4px 0}.mp b{display:block}.mp a{margin-right:8px}.mp-own{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(47,107,255,.08)}.mp-a{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mlist{display:grid;gap:6px}.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid rgba(127,127,127,.25);border-radius:10px}.mgo{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px}.mgo i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}.mgo small{display:block;opacity:.75}</style>
 </head>
 <body>
-<header><img class="lg" src="logo.svg" alt=""><div class="sp"><b>Tanza Admin</b><span id="hello">Subscriptions, payments and messages</span></div><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button class="sm sec" id="out" hidden>Sign out</button></header>
+<header><button class="hb" id="sd-tog" aria-label="Menu">☰</button><img class="lg" src="logo.svg" alt=""><div class="sp"><b>Tanza Admin</b><span id="hello">Subscriptions, payments and messages</span></div><label class="hsearch">🔍<input id="hq" placeholder="Search businesses, owners, phone, place…" autocomplete="off"></label><span style="flex:1" class="hgap"></span><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hbell" title="Payments and messages waiting">🔔<span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button class="sm sec" id="out" hidden>Sign out</button></header>
 
 <div id="login" class="card login" hidden>
   <h2>Developer sign in</h2>
@@ -96,37 +188,58 @@
 </div>
 
 <nav class="tabs" id="tabs" hidden>
-  <button data-tab="home" class="on">Home</button>
-  <button data-tab="shops">Businesses</button>
-  <button data-tab="pays">Payments<span class="dot" id="d-pays" hidden></span></button>
-  <button data-tab="msgs">Messages<span class="dot" id="d-msgs" hidden></span></button>
-  <button data-tab="owners">Owners</button>
-  <button data-tab="map">Map</button>
-  <button data-tab="codes">Codes</button>
-  <button data-tab="set">Settings</button>
+  <div class="sd-brand"><img src="logo.svg" alt=""><b>Tanza</b><small>Admin panel</small><span class="sd-ver">v__TZ_VER__</span></div>
+  <button data-tab="home" class="on"><i>🏠</i>Dashboard</button>
+  <div class="sd-g">Businesses</div>
+  <button data-tab="shops"><i>🏪</i>Shops and time</button>
+  <button data-tab="owners"><i>👤</i>Owners</button>
+  <button data-tab="map"><i>📍</i>Map</button>
+  <div class="sd-g">Money</div>
+  <button data-tab="pays"><i>💳</i>Payments<span class="dot" id="d-pays" hidden></span></button>
+  <button data-tab="codes"><i>🔑</i>Activation codes</button>
+  <div class="sd-g">Talk</div>
+  <button data-tab="msgs"><i>💬</i>Messages and news<span class="dot" id="d-msgs" hidden></span></button>
+  <div class="sd-g">App</div>
+  <button data-tab="set"><i>⚙️</i>Settings and updates</button>
+  <div class="sd-me"><div><span class="sd-av" id="sd-av">T</span><span><b id="sd-nm">Tanza</b><small>Developer</small></span></div><button class="sd-out" id="sd-out" type="button"><i>↪</i>Log out</button></div>
 </nav>
+<div class="sd-bg" id="sd-bg"></div>
 
 <main id="app" hidden>
   <!-- HOME -->
   <div class="tab on" id="t-home">
-    <section class="card">
-      <h2>Today</h2>
-      <div class="stat">
-        <div data-go="shops"><span class="muted">Customers</span><b id="s-acc">–</b></div>
-        <div data-go="shops"><span class="muted">Shops in all</span><b id="s-shops">–</b></div>
-        <div data-go="shops"><span class="muted">With time left</span><b id="s-active">–</b></div>
-        <div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used">–</b></div>
-        <div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div>
-        <div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div>
-        <div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div>
-        <div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div>
-        <div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div>
-        <div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div>
-      </div>
-    </section>
-    <section class="card"><h2>Where your shops are</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
+    <section class="hero"><div class="hero-art">🚀</div><div style="position:relative;z-index:1"><h1 id="h-hi">Welcome back 👋</h1><p>Here is what is happening with Tanza today.</p><button class="hero-b" data-go="shops">View businesses →</button></div></section>
+    <div class="kpis">
+      <div class="kpi k1" data-go="owners"><span class="ki">👥</span><div><small>Business owners</small><b id="s-acc">–</b><em id="k-own-d" class="nt"></em></div><svg id="sp-own" viewBox="0 0 92 34"></svg></div>
+      <div class="kpi k2" data-go="shops"><span class="ki">🏪</span><div><small>Shops</small><b id="s-shops">–</b><em id="k-shop-d" class="nt"></em></div><svg id="sp-shop" viewBox="0 0 92 34"></svg></div>
+      <div class="kpi k3" data-go="shops" data-f="used"><span class="ki">⚡</span><div><small>Active shops</small><b id="s-used">–</b><em id="k-act-d" class="nt"></em></div><svg id="sp-act" viewBox="0 0 92 34"></svg></div>
+      <div class="kpi k4" data-go="pays"><span class="ki">💰</span><div><small>Earnings · 30 days</small><b id="k-earn">–</b><em id="k-earn-d" class="nt"></em></div><svg id="sp-earn" viewBox="0 0 92 34"></svg></div>
+    </div>
+    <div class="g2">
+      <section class="card"><div class="ch"><h2>📈 Businesses growth</h2><div class="per" id="h-per"><button data-per="7">7D</button><button data-per="30" class="on">30D</button><button data-per="90">90D</button><button data-per="365">1Y</button></div></div>
+        <div class="perf"><div class="pm"><div><i>🆕</i><span><small>New businesses</small><b id="h-new">–</b></span></div><div><i>💳</i><span><small>Paying shops</small><b id="h-paid">–</b></span></div><div><i>✅</i><span><small>Payments approved</small><b id="h-okp">–</b></span></div></div><svg id="h-chart" viewBox="0 0 520 210" preserveAspectRatio="none"></svg></div></section>
+      <section class="card"><div class="ch"><h2>📍 Where shops are</h2><span class="lnk" data-go="map">View all →</span></div><div class="hmap" id="hmap"></div>
+        <div class="lg3"><span><i style="background:#1f9d55"></i>Has time</span><span><i style="background:#e8a33d"></i>Ends in 7 days</span><span><i style="background:#d64545"></i>Ended</span></div></section>
+    </div>
+    <div class="g3">
+      <section class="card"><div class="ch"><h2>💳 Recent payments</h2><span class="lnk" data-go="pays">View all →</span></div><div class="hl" id="h-pays"><div class="empty">Loading…</div></div></section>
+      <section class="card"><div class="ch"><h2>💬 Messages</h2><span class="lnk" data-go="msgs">Open chat →</span></div><div class="hl" id="h-msgs"><div class="empty">Loading…</div></div></section>
+      <section class="card"><div class="ch"><h2>⚡ Quick actions</h2></div><div class="qa">
+        <button class="q1" data-qa="upd"><span>🚀</span>Publish update</button>
+        <button class="q2" data-qa="codes"><span>🔑</span>Make codes</button>
+        <button class="q3" data-qa="bc"><span>📣</span>Message all owners</button>
+        <button class="q4" data-qa="set"><span>⚙️</span>Settings</button></div></section>
+    </div>
+    <section class="card"><div class="ch"><h2>👀 At a glance</h2></div><div class="glance">
+      <div class="gl"><h3>📅 Subscriptions</h3><div class="stat"><div data-go="shops" data-f="all"><span class="muted">With time left</span><b id="s-active">–</b></div><div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div><div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div></div></div>
+      <div class="gl"><h3>🔔 Waiting for you</h3><div class="stat"><div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div><div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div><div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div></div></div>
+      <div class="gl"><h3>💤 Activity</h3><div class="stat"><div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used2">–</b></div><div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div><div data-go="shops" data-f="all"><span class="muted">Shops in all</span><b id="s-all2">–</b></div></div></div>
+    </div></section>
+    <div class="g2">
+      <section class="card"><h2>🗺️ Towns</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
+      <section class="card" id="alerts-card"><h2>🔔 Alerts</h2><p class="muted" id="alerts-txt">Get an alert with sound when a customer writes or pays.</p><button class="sec" id="alerts-on">Turn on alerts</button></section>
+    </div>
     <section class="card" id="gone-card" hidden><h2>🗑️ Recently deleted shops</h2><div id="gone-list" class="muted"></div></section>
-    <section class="card" id="alerts-card"><h2>Alerts</h2><p class="muted" id="alerts-txt">Get an alert with sound when a customer writes or pays.</p><button class="sec" id="alerts-on">Turn on alerts</button></section>
   </div>
 
   <!-- SHOPS -->
@@ -395,10 +508,10 @@
   /* ---------- sign in ---------- */
   auth.onAuthStateChanged(async function(u){
     $("out").hidden = !u; if (!u) $("me-chip").hidden = true;
-    if (!u || u.isAnonymous){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; return; }
+    if (!u || u.isAnonymous){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); return; }
     var ok = false; try { ok = (await db.doc("admins/" + u.uid).get()).exists; } catch(e){}
-    if (!ok){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; msg("lmsg", "This account is not the developer yet. In Firebase › Firestore, add a collection named admins with a document whose ID is: " + u.uid); return; }
-    $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false; loadAll(); alertsOn(false);
+    if (!ok){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); msg("lmsg", "This account is not the developer yet. In Firebase › Firestore, add a collection named admins with a document whose ID is: " + u.uid); return; }
+    $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false; document.body.classList.add("signed"); loadAll(); alertsOn(false);
   });
   $("lf").addEventListener("submit", async function(ev){ ev.preventDefault(); msg("lmsg", "Signing in…", true);
     try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }
@@ -434,6 +547,76 @@
     if (f){ FILTER = f; paintChips(); drawShops(); } if (t === "msgs") drawConvs(); if (t === "map") drawMap(); if (t === "set") updLoad(); window.scrollTo(0, 0); }
   $("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   $("t-home").addEventListener("click", function(ev){ var d = ev.target.closest("[data-go]"); if (d) go(d.dataset.go, d.dataset.f || (d.dataset.go === "shops" ? "all" : null)); });
+
+  /* ---------- new dashboard ---------- */
+  go = (function(o){ return function(t, f){ o(t, f); document.body.classList.remove("sd-open"); if (t === "home") setTimeout(drawHome, 30); }; })(go);
+  $("sd-tog").addEventListener("click", function(){ document.body.classList.toggle("sd-open"); });
+  $("sd-bg").addEventListener("click", function(){ document.body.classList.remove("sd-open"); });
+  $("sd-out").addEventListener("click", function(){ $("out").click(); });
+  $("hbell").addEventListener("click", function(){ var p = SHOPS.filter(pendingPay).length; go(p ? "pays" : "msgs"); });
+  $("hq").addEventListener("keydown", function(e){ if (e.key !== "Enter") return; go("shops", "all"); $("q").value = this.value; $("q").dispatchEvent(new Event("input", {bubbles:true})); });
+  function onl(){ var o = navigator.onLine !== false, h = $("hon"); h.classList.toggle("off", !o); h.lastChild.textContent = o ? "Online" : "Offline"; }
+  window.addEventListener("online", onl); window.addEventListener("offline", onl); onl();
+  var HPER = 30, HMAP = null, HMAPL = null, HFIT = false;
+  $("h-per").addEventListener("click", function(e){ var b = e.target.closest("[data-per]"); if (!b) return; HPER = +b.dataset.per; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); drawHome(); });
+  $("t-home").addEventListener("click", function(e){
+    var q = e.target.closest("[data-qa]"); if (q){ var k = q.dataset.qa;
+      if (k === "upd"){ go("set"); setTimeout(function(){ var c = $("upd-card"); if (c) c.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); }
+      else if (k === "bc"){ go("msgs"); setTimeout(function(){ var c = document.querySelector(".bc-card"); if (c) c.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); }
+      else go(k); return; }
+    var c = e.target.closest("[data-hconv]"); if (c){ openConv(c.dataset.hconv); return; }
+  });
+  function ago(t){ var d = Math.max(0, Date.now() - t), m = Math.floor(d / 60000); if (m < 1) return "now"; if (m < 60) return m + "m ago"; var h = Math.floor(m / 60); if (h < 24) return h + "h ago"; var dd = Math.floor(h / 24); return dd < 30 ? dd + "d ago" : day(t); }
+  function spark(id, vals, col){ var el = $(id); if (!el) return; if (!vals || vals.length < 2 || !vals.some(function(v){ return v; })){ el.innerHTML = ""; return; }
+    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals), r = (mx - mn) || 1, pts = vals.map(function(v, i){ return [(i / (vals.length - 1)) * 90 + 1, 31 - ((v - mn) / r) * 27]; });
+    var d = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    el.innerHTML = '<path d="' + d + ' L91 34 L1 34Z" fill="' + col + '" opacity=".12"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function cum(times, days){ var t0 = Date.now() - days * DAY, base = times.filter(function(t){ return t && t < t0; }).length, out = []; for (var i = 1; i <= days; i++){ var e = t0 + i * DAY; out.push(base + times.filter(function(t){ return t >= t0 && t < e; }).length); } return out; }
+  function pct(a, b){ if (!b) return a ? "↑ new" : ""; var p = Math.round((a - b) / b * 100); return (p >= 0 ? "↑ +" : "↓ ") + p + "%"; }
+  function drawHome(){
+    if (!$("t-home")) return; var now = Date.now(), cur = SELLER.cur || "TSh";
+    var nm = (($("c-name") && $("c-name").value) || "").trim().split(/\s+/)[0]; $("h-hi").textContent = "Welcome back" + (nm ? ", " + nm : "") + "! 👋";
+    $("sd-nm").textContent = (($("c-name") && $("c-name").value) || "").trim() || "Tanza"; $("sd-av").innerHTML = PIC ? '<img src="' + esc(PIC) + '" alt="">' : esc(($("sd-nm").textContent || "T").charAt(0).toUpperCase());
+    var own = SHOPS.map(function(r){ return r.created; }), n30 = own.filter(function(t){ return t > now - 30 * DAY; }).length;
+    $("k-own-d").textContent = n30 ? "↑ " + n30 + " new in 30 days" : "No new owners in 30 days"; $("k-own-d").className = n30 ? "" : "nt"; spark("sp-own", cum(own, 30), "#2D6BE4");
+    var shopT = []; SHOPS.forEach(function(r){ for (var i = 0; i < Math.max(1, r.n || 1); i++) shopT.push(r.created); });
+    var on = SHOPS.filter(function(r){ return r.st && r.st.on; }).length; $("k-shop-d").textContent = on + " with time left"; spark("sp-shop", cum(shopT, 30), "#1f9d55");
+    var act = SHOPS.filter(function(r){ return !isDorm(r); }).length, dorm = SHOPS.length - act; $("s-used2").textContent = act; $("s-all2").textContent = $("s-shops").textContent;
+    $("k-act-d").textContent = SHOPS.length ? Math.round(act / SHOPS.length * 100) + "% of owners · " + dorm + " dormant" : ""; 
+    var seen = []; for (var i = 13; i >= 0; i--){ var e0 = now - i * DAY; seen.push(SHOPS.filter(function(r){ var u = lastUse(r); return u && u > e0 - DORM * DAY && u <= e0; }).length); } spark("sp-act", seen, "#7C4DFF");
+    var ok = PAYS.filter(function(p){ return p.status === "ok"; }), amt = function(a, b){ return ok.filter(function(p){ var t = ms(p.at); return t > now - a * DAY && t <= now - b * DAY; }).reduce(function(s, p){ return s + (+p.amount || 0); }, 0); };
+    var e30 = amt(30, 0), e60 = amt(60, 30); $("k-earn").textContent = money(e30, cur); var pe = pct(e30, e60); $("k-earn-d").textContent = pe ? pe + " vs last 30 days" : "From approved payments"; $("k-earn-d").className = /↓/.test(pe) ? "dn" : pe ? "" : "nt";
+    var ed = []; for (var j = 29; j >= 0; j--) ed.push(amt(j + 1, j)); var run = 0; spark("sp-earn", ed.map(function(v){ return run += v; }), "#F26B1D");
+    /* growth chart */
+    var P = HPER, nb = P <= 30 ? P : P === 90 ? 13 : 12, step = P * DAY / nb, t0 = now - P * DAY, bars = [], labs = [];
+    for (var k = 0; k < nb; k++){ var a0 = t0 + k * step, a1 = a0 + step; bars.push(own.filter(function(t){ return t >= a0 && t < a1; }).length); var dt = new Date(a1 - 1); labs.push(P === 365 ? dt.toLocaleDateString(undefined, {month:"short"}) : dt.toLocaleDateString(undefined, {day:"numeric", month:"short"})); }
+    $("h-new").textContent = bars.reduce(function(a, b){ return a + b; }, 0);
+    /* the line shows the total number of businesses growing over the period */
+    var base0 = own.filter(function(t){ return t && t < t0; }).length, acc = base0; bars = bars.map(function(v){ return acc += v; });
+    $("h-paid").textContent = SHOPS.filter(function(r){ return r.st && r.st.on && r.st.kind === "paid"; }).length;
+    $("h-okp").textContent = ok.filter(function(p){ return ms(p.at) > t0; }).length;
+    var W = 520, H = 210, L0 = 30, B = 22, mn0 = Math.max(0, Math.floor(Math.min.apply(null, bars) * 0.8)), mx = Math.max(mn0 + 2, Math.max.apply(null, bars)), sx = (W - L0 - 10) / Math.max(1, nb - 1), y = function(v){ return 10 + (H - B - 10) * (1 - (v - mn0) / (mx - mn0)); };
+    var g = ""; for (var q = 0; q <= 2; q++){ var v = Math.round(mn0 + (mx - mn0) * q / 2), yy = y(v); g += '<line x1="' + L0 + '" x2="' + (W - 6) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E3E8F2" stroke-dasharray="3 4"/><text x="' + (L0 - 6) + '" y="' + (yy + 4) + '" text-anchor="end">' + v + '</text>'; }
+    var pts = bars.map(function(v, i){ return [L0 + i * sx, y(v)]; }), path = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1); for (var z = 1; z < pts.length; z++){ var p0 = pts[z - 2] || pts[z - 1], p1 = pts[z - 1], p2 = pts[z], p3 = pts[z + 1] || p2; var lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]), cl = function(v){ return Math.max(lo, Math.min(hi, v)); }; path += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + cl(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + cl(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1); }
+    var every = Math.ceil(nb / 6); labs.forEach(function(l, i){ if (i % every === 0 || i === nb - 1) g += '<text x="' + pts[i][0] + '" y="' + (H - 5) + '" text-anchor="middle">' + esc(l) + '</text>'; });
+    g += '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D6BE4" stop-opacity=".28"/><stop offset="1" stop-color="#2D6BE4" stop-opacity="0"/></linearGradient></defs>';
+    g += '<path d="' + path + ' L' + pts[nb - 1][0] + ' ' + (H - B) + ' L' + L0 + ' ' + (H - B) + 'Z" fill="url(#hg)"/><path d="' + path + '" fill="none" stroke="#2D6BE4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function(p, i){ if (i % Math.max(1, Math.ceil(nb / 8)) === 0 || i === nb - 1) g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#2D6BE4" stroke="#fff" stroke-width="1.5"><title>' + esc(labs[i]) + ': ' + bars[i] + ' businesses</title></circle>'; });
+    $("h-chart").innerHTML = g;
+    /* recent payments */
+    $("h-pays").innerHTML = PAYS.length ? PAYS.slice(0, 5).map(function(p){ var r = rowOf(p.T) || {}, st = p.status === "pending" ? ["⏳", "#FFF4E5", "Waiting"] : p.status === "ok" ? ["✅", "#E6F4EA", "Approved"] : ["❌", "#FDECEC", "Not received"];
+      return '<div data-go="pays"><span class="hi" style="background:' + st[1] + '">' + st[0] + '</span><span class="hx"><b>' + esc(r.name || pretty(p.T)) + '</b><small>' + esc(p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months")) + ' · ' + st[2] + '</small></span><span class="hr"><b>' + (p.amount ? money(p.amount, cur) : "–") + '</b>' + ago(ms(p.at)) + '</span></div>'; }).join("") : '<div class="empty">No payments yet.</div>';
+    /* messages */
+    var cv = SHOPS.filter(function(r){ return r.sup; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); }).slice(0, 4);
+    $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + esc(r.owner || r.name || pretty(r.id)) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
+    /* mini map */
+    if (TAB === "home" && window.L){ try {
+      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19}).addTo(HMAP); HMAPL = L.layerGroup().addTo(HMAP); }
+      HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
+      mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
+      if (bb.length && !HFIT){ HFIT = true; HMAP.fitBounds(bb, {padding:[24, 24], maxZoom:12}); }
+    } catch(e){} }
+  }
 
   async function loadAll(){ await Promise.all([loadShops(), loadCodes(), loadSettings(), bcLoad()]); listenTenants(); bcCount(); setTimeout(function(){ bcRunDue().catch(function(){}); }, 4000); }
 
@@ -612,7 +795,7 @@
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
     var gl = []; SHOPS.forEach(function(r){ Object.keys(r.gone || {}).forEach(function(sid){ var g = r.gone[sid] || {}; if (+g.at > Date.now() - 30 * DAY) gl.push({n:g.n || "Shop", at:+g.at, o:r.owner || pretty(r.id)}); }); });
     gl.sort(function(a, b){ return b.at - a.at; }); $("gone-card").hidden = !gl.length; $("gone-list").innerHTML = gl.slice(0, 20).map(function(g){ return '<div>🏪 <b>' + esc(g.n) + '</b> · ' + esc(g.o) + ' · ' + day(g.at) + '</div>'; }).join("");
-    drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges();
+    drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges(); drawHome();
   }
   function paintChips(){ document.querySelectorAll("#chips button").forEach(function(b){ b.classList.toggle("on", b.dataset.f === FILTER); }); }
   $("chips").addEventListener("click", function(ev){ var b = ev.target.closest("[data-f]"); if (!b) return; FILTER = b.dataset.f; paintChips(); drawShops(); });
@@ -735,7 +918,7 @@
   function badges(){
     var pays = SHOPS.filter(pendingPay).length, un = SHOPS.filter(function(r){ return r.sup && r.sup.unread; }).length; iconBadge(pays + un);
     $("s-pays").textContent = pays; $("s-msgs").textContent = un;
-    $("d-pays").hidden = !pays; $("d-pays").textContent = pays; $("d-msgs").hidden = !un; $("d-msgs").textContent = un;
+    $("d-pays").hidden = !pays; $("d-pays").textContent = pays; $("d-msgs").hidden = !un; $("d-msgs").textContent = un; $("d-bell").hidden = !(pays + un); $("d-bell").textContent = pays + un;
   }
 
   /* ---------- owners: contacts ---------- */
@@ -821,6 +1004,7 @@
     }).join("") : '<p class="muted">No payments waiting.</p>';
     var done = PAYS.filter(function(p){ return p.status !== "pending"; }).slice(0, 50);
     $("pays-h").innerHTML = done.length ? done.map(function(p){ var r = rowOf(p.T) || {}; return '<tr><td>' + esc(r.name || pretty(p.T)) + '</td><td>' + esc(p.text || "") + '</td><td class="code">' + esc(p.ref || "") + '</td><td>' + when(ms(p.at)) + '</td><td>' + (p.status === "ok" ? '<span class="pill good">Approved</span>' : '<span class="pill bad">Not received</span>') + '</td></tr>'; }).join("") : '<tr><td colspan="5" class="muted">None yet.</td></tr>';
+    drawHome();
   }
   async function decidePay(T, id, ok, btn){
     var p = PAYS.find(function(x){ return x.id === id; }); if (!p) return;
@@ -1340,7 +1524,7 @@
     try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; } catch(e){}
     SHOPS.forEach(function(r){ r.st = statusOf(r); });
   }
-  function paintPic(){ $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC; $("hello").textContent = $("c-name").value ? "Hello, " + $("c-name").value : "Subscriptions, payments and messages"; }
+  function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC; $("hello").textContent = $("c-name").value ? "Hello, " + $("c-name").value : "Subscriptions, payments and messages"; }
   function priceEg(){ var p1 = +$("c-p1").value || 0, px = $("c-px").value === "" ? p1 : +$("c-px").value || 0, cur = $("c-cur").value || "TSh";
     $("c-eg").textContent = p1 ? "Example: 1 shop for 1 month = " + money(p1, cur) + ". 3 shops for 1 month = " + money(p1 + 2 * px, cur) + ". 1 shop for 1 year = " + money(p1 * 12 * (1 - (+$("c-d12").value || 0) / 100), cur) + "." : "Set a price so customers see how much to pay."; }
   ["c-p1", "c-px", "c-d12", "c-cur"].forEach(function(id){ $(id).addEventListener("input", priceEg); });
