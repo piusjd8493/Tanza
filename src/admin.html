@@ -185,6 +185,7 @@
   <form id="lf"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
   <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
   <div class="msg err" id="lmsg"></div><button type="submit" style="width:100%">Sign in</button></form>
+  <p style="text-align:center;margin:12px 0 0"><button type="button" class="sec sm" id="fpw">Forgot password?</button></p>
 </div>
 
 <nav class="tabs" id="tabs" hidden>
@@ -522,7 +523,17 @@
   });
   $("lf").addEventListener("submit", async function(ev){ ev.preventDefault(); msg("lmsg", "Signing in…", true);
     try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }
-    catch(e){ msg("lmsg", e.code === "auth/operation-not-allowed" ? "Turn on Email/Password in Firebase › Authentication › Sign-in method." : "Wrong email or password."); } });
+    catch(e){ var c = (e && e.code) || "", t = String((e && e.message) || "");
+      var M = {"auth/operation-not-allowed":"Turn on Email/Password in Firebase › Authentication › Sign-in method.",
+        "auth/network-request-failed":"No internet, or the connection is blocked. Check the internet and try again.",
+        "auth/too-many-requests":"Too many tries. Wait a few minutes, or tap Forgot password below.",
+        "auth/user-disabled":"This account is turned off in Firebase › Authentication.",
+        "auth/invalid-email":"The email is not written correctly.",
+        "auth/unauthorized-domain":"This web address is not allowed yet. In Firebase › Authentication › Settings › Authorized domains, add: " + location.hostname};
+      var m = M[c] || (/referer|referrer|API key|api-key/i.test(t) ? "The Firebase key blocks this web address. In Google Cloud › APIs › Credentials, allow " + location.hostname + " for the Browser key." : /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c) ? "Wrong email or password. Check them, or tap Forgot password below." : "Could not sign in.");
+      msg("lmsg", m + (c ? " (" + c + ")" : "")); } });
+  $("fpw").addEventListener("click", async function(){ var em = $("em").value.trim(); if (!em){ msg("lmsg", "Type your email first, then tap Forgot password."); return; }
+    try { await auth.sendPasswordResetEmail(em); msg("lmsg", "We sent a link to " + em + " to make a new password. Open your email.", true); } catch(e){ msg("lmsg", "Could not send the link" + (e && e.code ? " (" + e.code + ")" : "") + "."); } });
   $("out").addEventListener("click", function(){ auth.signOut(); });
   $("me-chip").addEventListener("click", function(){ go("set"); setTimeout(function(){ var e = $("c-name"); if (e){ e.scrollIntoView({block:"center", behavior:"smooth"}); } }, 120); });
 
