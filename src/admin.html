@@ -163,7 +163,7 @@
   .qa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:14px;font-size:13px;color:var(--ink)}
   .qa button span{font-size:26px}
   .qa .q1{background:#EEF3FF}.qa .q2{background:#E9F8EF}.qa .q3{background:#F3EEFF}.qa .q4{background:#FFF3E6}
-  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.cnts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px 22px}.cnt{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#EEF6F1;color:#1F6B45}#s-big{font-size:14px!important;max-width:60%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .gl h3{margin:0 0 8px;font-size:14px;color:var(--muted)}
   .gl .stat{grid-template-columns:1fr}.gl .stat div{display:flex;justify-content:space-between;align-items:center;padding:9px 12px}.gl .stat b{font-size:18px}
   .empty{color:var(--muted);font-size:13.5px;padding:10px 0}
@@ -174,7 +174,7 @@
   html.adm-dark .kpi,html.adm-dark .qa button{background:#1A2333!important;color:var(--ink)}html.adm-dark .ch a,html.adm-dark .ch .lnk,html.adm-dark .hl .hi,html.adm-dark .pm i{background:#22304A}
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<style>.leaflet-control-layers-expanded{font-size:14px;padding:8px 12px}.leaflet-control-layers label{display:flex!important;align-items:center;gap:6px;margin:2px 0;font-weight:600;cursor:pointer}.leaflet-control-layers label>span,.leaflet-control-layers label>div{display:flex;align-items:center;gap:6px}.leaflet-control-layers input{width:auto!important;display:inline-block!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}.leaflet-control-layers-toggle{width:44px!important;height:44px!important}#smap{height:62vh;min-height:320px;border-radius:14px;border:1px solid #e3e8f4;z-index:0}.nomap li{margin:4px 0}.mp b{display:block}.mp a{margin-right:8px}.mp-own{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(47,107,255,.08)}.mp-a{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mlist{display:grid;gap:6px}.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid rgba(127,127,127,.25);border-radius:10px}.mgo{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px}.mgo i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}.mgo small{display:block;opacity:.75}</style>
+<style>.leaflet-control-layers-expanded{font-size:14px;padding:8px 12px}.leaflet-control-layers label{display:flex!important;align-items:center;gap:6px;margin:2px 0;font-weight:600;cursor:pointer}.leaflet-control-layers label>span,.leaflet-control-layers label>div{display:flex;align-items:center;gap:6px}.leaflet-control-layers input{width:auto!important;display:inline-block!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}.leaflet-control-layers-toggle{width:44px!important;height:44px!important}#smap{height:62vh;min-height:320px;border-radius:14px;border:1px solid #e3e8f4;z-index:0}.nomap li{margin:4px 0}.mp b{display:block}.mp a{margin-right:8px}.mp-own{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(47,107,255,.08)}.mp-a{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mlist{display:grid;gap:6px}.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid rgba(127,127,127,.25);border-radius:10px}.mgo{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px}.mgo i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}.mgo small{display:block;opacity:.75}.map-views{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.map-views::-webkit-scrollbar{display:none}.map-views button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1.5px solid #e3e8f4;background:#fff;color:#334;font-weight:700;font-size:13px;cursor:pointer;min-height:0}.map-views button.on{background:#1F3FA8;border-color:#1F3FA8;color:#fff}body.map-big .map-views{position:fixed;bottom:30px;left:12px;right:12px;z-index:901}body.map-big .map-views button{box-shadow:0 3px 10px rgba(0,0,0,.2)}.map-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 10px;font-size:13px}.map-leg span{display:flex;align-items:center;gap:6px}.map-leg i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.12)}.mp-use{margin:6px 0 2px;font-size:12.5px}.mp-c{margin:4px 0 0!important}.mp-geo{font-size:11.5px;margin-top:4px}body.map-big #smap{position:fixed!important;inset:0;height:100vh!important;z-index:900;border-radius:0}body.map-big #map-big{position:fixed;top:12px;left:56px;z-index:901;box-shadow:0 4px 14px rgba(0,0,0,.25)}.shop.flash{animation:shflash 2s}@keyframes shflash{0%,60%{box-shadow:0 0 0 4px #F26A0F}100%{box-shadow:none}}</style>
 </head>
 <body>
 <header><button class="hb" id="sd-tog" aria-label="Menu">☰</button><img class="lg" src="logo.svg" alt=""><div class="sp"><b>Tanza Admin</b><span id="hello">Subscriptions, payments and messages</span></div><label class="hsearch">🔍<input id="hq" placeholder="Search businesses, owners, phone, place…" autocomplete="off"></label><span style="flex:1" class="hgap"></span><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hbell" title="Payments and messages waiting">🔔<span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button class="sm sec" id="out" hidden>Sign out</button></header>
@@ -235,6 +235,7 @@
       <div class="gl"><h3>📅 Subscriptions</h3><div class="stat"><div data-go="shops" data-f="all"><span class="muted">With time left</span><b id="s-active">–</b></div><div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div><div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div></div></div>
       <div class="gl"><h3>🔔 Waiting for you</h3><div class="stat"><div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div><div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div><div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div></div></div>
       <div class="gl"><h3>💤 Activity</h3><div class="stat"><div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used2">–</b></div><div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div><div data-go="shops" data-f="all"><span class="muted">Shops in all</span><b id="s-all2">–</b></div></div></div>
+      <div class="gl"><h3>👥 Workers and products</h3><div class="stat"><div data-go="owners"><span class="muted">👥 Workers in all</span><b id="s-wk">–</b></div><div data-go="owners"><span class="muted">📦 Products in all</span><b id="s-pr">–</b></div><div data-go="shops" data-f="all"><span class="muted">🏆 Most products</span><b id="s-big">–</b></div></div></div>
     </div></section>
     <div class="g2">
       <section class="card"><h2>🗺️ Towns</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
@@ -315,8 +316,11 @@
   <div class="tab" id="t-map">
     <section class="card">
       <h2>Where the businesses are</h2>
-      <p class="muted">Each shop is put on the map by itself when the owner opens Tanza with location (GPS) on. Tap a pin, or a name in the list under the map, to see the business and its owner's details and call them. Use the layers button at the top right to switch between street, satellite, terrain, light and dark maps.</p>
-      <div class="row"><div style="flex:1 1 auto"><b id="map-n"></b></div><div style="flex:0 0 auto"><button class="sec" id="map-fit">Show all</button></div></div>
+      <p class="muted">Each shop appears on the map by itself when the owner opens Tanza with location on. Pick <b>Street names</b> to see roads, streets and place names (zoom in with + or two fingers to see more), or <b>Satellite with names</b> for a photo view. Tap a pin to see the shop, its owner, workers and products.</p>
+      <div class="row"><div style="flex:1 1 auto"><b id="map-n"></b></div><div style="flex:0 0 auto"><button class="sec" id="map-fit">Show all</button> <button class="sec" id="map-big">⛶ Full screen</button></div></div>
+      <div class="map-views" id="map-views" role="radiogroup" aria-label="Map view">
+        <button data-mv="🗺️ Street"><span>🧭</span>Street names</button><button data-mv="🛰️ Satellite with names"><span>🛰️</span>Satellite with names</button><button data-mv="☀️ Light"><span>⚪</span>Simple</button></div>
+      <div class="map-leg" id="map-leg"></div>
       <div id="smap"></div>
       <div id="maplist"></div>
       <div id="nomap"></div>
@@ -330,7 +334,7 @@
       <p class="muted">Names and phone numbers come in by themselves when owners fill in their business details in Tanza.</p>
       <div class="row"><div style="flex:3 1 220px"><input id="oq" placeholder="Find a name, phone or place"></div><div style="flex:0 0 auto"><button class="sec" id="o-copy">Copy all numbers</button></div></div>
       <div class="msg" id="o-msg"></div>
-      <div class="tw"><table><thead><tr><th>Owner</th><th>Phone</th><th>Shops</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="owners"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Owner</th><th>Phone</th><th>Shops</th><th>👥 Workers</th><th>📦 Products</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="owners"></tbody></table></div>
     </section>
   </div>
 
@@ -632,7 +636,7 @@
     if (TAB === "home" && window.L){ try {
       if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19}).addTo(HMAP); HMAPL = L.layerGroup().addTo(HMAP); }
       HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
-      mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
+      mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).bindPopup(mpHTML(x), {maxWidth:280}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
       if (bb.length && !HFIT){ HFIT = true; HMAP.fitBounds(bb, {padding:[24, 24], maxZoom:12}); }
     } catch(e){} }
   }
@@ -775,7 +779,7 @@
     listed = true;
     try {
       var ts = await db.collection("tenants").get();
-      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || "", la:+x.la || 0, gone:x.gone || {}}); });
+      ts.docs.forEach(function(d){ if (/^LOGIN-/.test(d.id) || GONE[d.id]) return; var x = d.data() || {}; rows.push({id:d.id, created:ms(x.created), lic:lics[d.id], sup:x.sup || null, n:x.n || 0, nm:x.nm || "", ph:x.oph || x.ph || "", own:x.own || "", pl:x.pl || "", la:+x.la || 0, gone:x.gone || {}, cnt:x.cnt || null}); });
     } catch(e){ listed = false; Object.keys(lics).forEach(function(id){ rows.push({id:id, created:0, lic:lics[id]}); }); }
     await Promise.all(rows.map(loadDetails));
     rows.forEach(function(r){ r.st = statusOf(r); });
@@ -793,6 +797,10 @@
       r.ls = 0; await Promise.all(r.list.map(async function(x){ try { var from = new Date(Date.now() - 7 * DAY), fk = from.getFullYear() + "-" + String(from.getMonth() + 1).padStart(2, "0") + "-" + String(from.getDate()).padStart(2, "0");
         var q = await db.collection("tenants/" + r.id + "/shops/" + x.sid + "/sales").where(firebase.firestore.FieldPath.documentId(), ">=", fk).limit(1).get();
         q.docs.forEach(function(d){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.id); if (m){ var v = new Date(+m[1], +m[2] - 1, +m[3], 12, 0).getTime(); if (v > r.ls) r.ls = Math.min(v, Date.now()); } }); } catch(e){} }));
+      /* workers and products: the owner's app sends them; older apps don't, so count them here */
+      if (!r.cnt || r.list.some(function(x){ return !r.cnt[x.sid]; })){ r.cnt = r.cnt || {}; await Promise.all(r.list.map(async function(x){ if (r.cnt[x.sid]) return; try { var b = "tenants/" + r.id + "/shops/" + x.sid + "/";
+        var w = await db.collection(b + "staff").get(), p = await db.collection(b + "products").get();
+        r.cnt[x.sid] = {w:w.docs.filter(function(d){ var v = d.data() || {}; return !v.deleted && v.active !== false; }).length, p:p.docs.filter(function(d){ return !(d.data() || {}).deleted; }).length}; } catch(e){} })); }
       r.name = r.list.map(function(x){ return x.name; }).join(" · ") || (r.gone && Object.keys(r.gone).length ? "" : r.nm) || ""; r.n = r.list.length; if (!r.phone) r.phone = r.ph || ""; if (!r.owner) r.owner = r.own || "";
     } catch(e){ r.list = r.list || []; }
   }
@@ -803,6 +811,9 @@
   function useHTML(r){ var d = idleDays(r), u = lastUse(r);
     var when = !u ? "never used" : d <= 0 ? "used today" : d === 1 ? "used yesterday" : "last used " + d + " days ago";
     return '<span class="pill ' + (isDorm(r) ? "bad" : "good") + '">' + (isDorm(r) ? "💤 Dormant" : "🟢 Active") + '</span> <span class="muted">' + when + '</span>'; }
+  function cntOf(r, sid){ return (r.cnt && r.cnt[sid]) || null; }
+  function cntSum(r){ var w = 0, p = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; } }); return k ? {w:w, p:p} : null; }
+  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + '</span>' : ""; }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
@@ -812,6 +823,8 @@
     $("s-ended").textContent = SHOPS.filter(function(r){ return !r.st.on; }).length;
     $("s-used").textContent = SHOPS.filter(function(r){ return !isDorm(r); }).length;
     $("s-dorm").textContent = SHOPS.filter(isDorm).length;
+    var TW = 0, TP = 0, big = null; SHOPS.forEach(function(r){ var c = cntSum(r); if (!c) return; TW += c.w; TP += c.p; if (!big || c.p > big.p) big = {p:c.p, n:r.name || pretty(r.id)}; });
+    $("s-wk").textContent = TW; $("s-pr").textContent = TP; $("s-big").textContent = big && big.p ? big.n.split(" · ")[0] + " (" + big.p + ")" : "–";
     var pl = {}; SHOPS.forEach(function(r){ (r.list || []).forEach(function(s){ var k = (s.place || "").split(",").pop().trim() || "Place not set"; pl[k] = (pl[k] || 0) + 1; }); });
     var keys = Object.keys(pl).sort(function(a, b){ return pl[b] - pl[a]; });
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
@@ -838,7 +851,7 @@
     var s = r.st, pill = !s.on ? '<span class="pill bad">Ended ' + day(s.end) + '</span>' : '<span class="pill ' + (s.left <= 7 ? "warn" : "good") + '">' + s.left + (s.left === 1 ? " day" : " days") + ' left</span>';
     var kind = s.kind === "trial" ? "Free trial" : s.kind === "legacy" ? "Free until 1 Feb 2027" : s.kind === "free" ? esc((r.lic && r.lic.plan) || "Free time") : esc((r.lic && r.lic.plan) || "Paid");
     var n = r.n || (r.list ? r.list.length : 0);
-    var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">🏪 ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '</div>'; }).join("");
+    var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">🏪 ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>'; }).join("");
     var ph = r.phone;
     return '<div class="shop' + (SEL[r.id] ? " sel" : "") + '" id="sh-' + r.id + '"><div class="shop-h"><div><label class="pick"><input type="checkbox" data-sel="' + r.id + '"' + (SEL[r.id] ? " checked" : "") + ' aria-label="Select"></label><b>' + esc(r.name || "Shop not set up yet") + '</b> ' + (n > 1 ? '<span class="pill">' + n + ' businesses</span>' : "") + (pendingPay(r) ? ' <span class="pill warn">Payment waiting</span>' : "") +
       '<div class="owner-l">👤 <b>' + esc(r.owner || "Owner name not added yet") + '</b>' + (ph ? ' · 📞 <a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : ' · <span class="muted">no phone yet</span>') + '</div>' +
@@ -914,7 +927,7 @@
         var d = ch.doc; if (/^LOGIN-/.test(d.id) || (window.__GONE || {})[d.id]) return;
         var x = d.data() || {}, r = rowOf(d.id);
         if (ch.type === "removed"){ SHOPS = SHOPS.filter(function(y){ return y.id !== d.id; }); return; }
-        if (!r){ r = {id:d.id, created:ms(x.created), lic:null, list:[], n:x.n || 0}; SHOPS.push(r); loadDetails(r).then(function(){ r.st = statusOf(r); drawAll(); }); }
+        if (!r){ r = {id:d.id, created:ms(x.created), lic:null, list:[], n:x.n || 0, cnt:x.cnt || null}; SHOPS.push(r); loadDetails(r).then(function(){ r.st = statusOf(r); drawAll(); }); }
         if (x.pic) r.pic = x.pic; if ((x.supTy || 0) !== (r.supTy || 0)){ r.supTy = x.supTy || 0; TYU[d.id] = r.supTy ? Date.now() + 6000 : 0; admTyPaint(); }
         if ((x.supRec || 0) !== (r.supRec || 0)){ r.supRec = x.supRec || 0; RCU[d.id] = r.supRec ? Date.now() + 6000 : 0; admTyPaint(); }
         if (x.gone){ var gs = +(localStorage.getItem("adm-gone-seen") || 0), mx = gs, fresh2 = [];
@@ -923,7 +936,7 @@
           if (had){ r.list = (r.list || []).filter(function(sh){ return !x.gone[sh.sid]; }); r.n = r.list.length; r.name = r.list.map(function(q){ return q.name; }).join(" · "); if (!r.list.length) r.nm = ""; }
           if (mx > gs) localStorage.setItem("adm-gone-seen", String(mx));
           fresh2.forEach(function(n){ alertMe("🗑️ Shop deleted: " + n, (r.owner ? r.owner + " · " : "") + "The owner deleted this shop for good. It was removed from your lists."); }); }
-        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name && !x.gone){ r.nm = x.nm; r.name = x.nm; } r.n = x.gone ? (r.list || []).length || x.n || 0 : Math.max(r.n || 0, x.n || 0); if (+x.la > (r.la || 0)) r.la = +x.la; r.st = statusOf(r);
+        var old = r.sup && ms(r.sup.at); r.sup = x.sup || null; if ((x.oph || x.ph) && !r.phone) r.phone = x.oph || x.ph; if (x.own && !r.owner) r.owner = x.own; if (x.nm && !r.name && !x.gone){ r.nm = x.nm; r.name = x.nm; } r.n = x.gone ? (r.list || []).length || x.n || 0 : Math.max(r.n || 0, x.n || 0); if (+x.la > (r.la || 0)) r.la = +x.la; if (x.cnt) r.cnt = Object.assign({}, r.cnt || {}, x.cnt); r.st = statusOf(r);
         if (!firstLive && r.sup && r.sup.unread && ms(r.sup.at) > (old || 0)) fresh.push(r);
         if (x.ring && x.ring.from === "shop" && Date.now() - (x.ring.t || 0) < 45000) SCA.incoming(d.id, x.ring.id, (r.name || x.nm || pretty(d.id)) + (r.owner ? " · " + r.owner : ""), "");
       });
@@ -949,8 +962,8 @@
     var list = SHOPS.filter(function(r){ var hay = [r.owner, r.phone, r.name, r.pl].concat((r.list || []).map(function(s){ return s.place; })).join(" ").toLowerCase(); return !q || hay.includes(q); })
       .sort(function(a, b){ return (a.owner || "~").localeCompare(b.owner || "~"); });
     $("owners").innerHTML = list.length ? list.map(function(r){ var ph = r.phone, place = r.pl || ((r.list || [])[0] || {}).place || "";
-      return '<tr><td><b>' + esc(r.owner || "–") + '</b><div class="muted">' + esc(r.name || pretty(r.id)) + '</div></td><td>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '<span class="muted">–</span>') + '</td><td>' + (r.n || (r.list || []).length || 1) + '</td><td>' + esc(place) + '</td><td>' + (r.st.on ? '<span class="pill ' + (r.st.left <= 7 ? "warn" : "good") + '">' + r.st.left + ' days</span>' : '<span class="pill bad">Ended</span>') + '</td>' +
-        '<td style="white-space:nowrap">' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a> <a class="btnl" href="sms:' + esc(ph) + '">SMS</a> <a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a> ' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></td></tr>'; }).join("") : '<tr><td colspan="6" class="muted">No owners yet.</td></tr>';
+      return '<tr><td><b>' + esc(r.owner || "–") + '</b><div class="muted">' + esc(r.name || pretty(r.id)) + '</div></td><td>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '<span class="muted">–</span>') + '</td><td>' + (r.n || (r.list || []).length || 1) + '</td><td>' + (cntSum(r) ? cntSum(r).w : "–") + '</td><td>' + (cntSum(r) ? cntSum(r).p : "–") + '</td><td>' + esc(place) + '</td><td>' + (r.st.on ? '<span class="pill ' + (r.st.left <= 7 ? "warn" : "good") + '">' + r.st.left + ' days</span>' : '<span class="pill bad">Ended</span>') + '</td>' +
+        '<td style="white-space:nowrap">' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a> <a class="btnl" href="sms:' + esc(ph) + '">SMS</a> <a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a> ' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></td></tr>'; }).join("") : '<tr><td colspan="8" class="muted">No owners yet.</td></tr>';
   }
   /* ---------- map ---------- */
   var MAP = null, MAPL = null, PINS = {};
@@ -959,7 +972,10 @@
       '<div class="mp-own">👤 <b style="display:inline">' + esc(own || "Owner not set") + '</b>' + (ph ? '<br>📞 ' + esc(ph) : "") + (x.sh.email ? '<br>✉️ ' + esc(x.sh.email) : "") + '</div>' +
       (x.sh.place ? '📍 ' + esc(x.sh.place) + '<br>' : "") + '🔑 <span class="code">' + pretty(r.id) + '</span>' + (r.n > 1 ? ' · ' + r.n + ' businesses' : "") + '<br>' +
       '<span class="pill ' + (ok ? (r.st.left <= 7 ? "warn" : "good") : "bad") + '">' + (ok ? r.st.left + " days left" : "Time ended") + '</span>' + (g.acc ? ' <span class="muted">±' + Math.round(g.acc) + ' m</span>' : "") +
-      '<div class="mp-a">' + (ph ? '<a href="tel:' + esc(ph) + '">Call</a><a href="sms:' + esc(ph) + '">SMS</a><a href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '" target="_blank" rel="noopener">Directions</a><button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></div></div>'; }
+      '<div class="mp-use">' + useHTML(r) + '</div><div class="cnts mp-c">' + cntTxt(cntOf(r, x.sh.sid)) + '</div><div class="mp-geo muted">🌐 ' + (+g.lat).toFixed(5) + ', ' + (+g.lng).toFixed(5) + '</div>' +
+      '<div class="mp-a">' + (ph ? '<a href="tel:' + esc(ph) + '">Call</a><a href="sms:' + esc(ph) + '">SMS</a><a href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '" target="_blank" rel="noopener">Directions</a><button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button><button class="sm" data-shopgo="' + r.id + '">All details</button></div></div>'; }
+  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-shopgo]"); if (!t) return; var id = t.getAttribute("data-shopgo"); document.body.classList.remove("map-big"); $("q").value = ""; go("shops", "all");
+    setTimeout(function(){ var el = $("sh-" + id); if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 2200); } }, 120); });
   document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mgo]"); if (!t || !MAP) return; var m = PINS[t.getAttribute("data-mgo")]; if (!m) return; MAP.setView(m.getLatLng(), 16); m.openPopup(); $("smap").scrollIntoView({behavior:"smooth", block:"center"}); });
   function mapPins(){ var out = []; SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (sh.geo && isFinite(sh.geo.lat) && isFinite(sh.geo.lng)) out.push({r:r, sh:sh}); }); }); return out; }
   function drawMap(){
@@ -967,6 +983,8 @@
     var pins = mapPins(), none = [];
     SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (!sh.geo) none.push({r:r, sh:sh}); }); });
     $("map-n").textContent = pins.length + (pins.length === 1 ? " business on the map" : " businesses on the map");
+    var lg = {g:0, o:0, r:0}; pins.forEach(function(x){ var st = x.r.st || {}; if (!st.on) lg.r++; else if (st.left <= 7) lg.o++; else lg.g++; });
+    $("map-leg").innerHTML = '<span><i style="background:#1f9d55"></i>Paid up · <b>' + lg.g + '</b></span><span><i style="background:#e8a33d"></i>Ending in 7 days · <b>' + lg.o + '</b></span><span><i style="background:#d64545"></i>Time ended · <b>' + lg.r + '</b></span><span class="muted">Tap a pin to see everything</span>';
     $("nomap").innerHTML = none.length ? '<h3 style="margin:14px 0 4px">Not on the map yet (' + none.length + ')</h3><p class="muted" style="margin:0 0 6px">These owners have not opened Tanza with location on yet. You can still look up the place they wrote.</p><ul class="nomap">' + none.map(function(x){ var q = [x.sh.name, x.sh.place].filter(Boolean).join(", ");
       return '<li><b>' + esc(x.sh.name) + '</b>' + (x.sh.place ? ' · ' + esc(x.sh.place) + ' · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search map</a>' : ' · <span class="muted">no place written</span>') + (x.r.phone ? ' · <a href="tel:' + esc(x.r.phone) + '">Call ' + esc(x.r.owner || "owner") + '</a>' : "") + '</li>'; }).join("") + '</ul>' : "";
     if (!window.L){ $("smap").innerHTML = '<p class="muted" style="padding:16px">The map could not load. Check the internet and open this tab again.</p>'; return; }
@@ -988,7 +1006,8 @@
       (BASE[pick] || BASE["🗺️ Street"]).addTo(MAP);
       MAPL = L.layerGroup().addTo(MAP);
       L.control.layers(BASE, {"📍 Businesses": MAPL}, {collapsed:true, position:"topright"}).addTo(MAP);
-      MAP.on("baselayerchange", function(e){ try { localStorage.setItem("tz-map-layer", e.name); } catch(err){} });
+      MAP.on("baselayerchange", function(e){ try { localStorage.setItem("tz-map-layer", e.name); } catch(err){} mvPaint(e.name); });
+      MAPB = BASE; mvPaint(BASE[pick] ? pick : "🗺️ Street");
       L.control.scale({imperial:false}).addTo(MAP); }
     setTimeout(function(){ MAP.invalidateSize(); }, 50);
     MAPL.clearLayers(); PINS = {};
@@ -998,9 +1017,16 @@
       m.bindPopup(mpHTML(x), {maxWidth:280}); m.bindTooltip(esc(x.sh.name) + (r.owner || x.sh.owner ? " · " + esc(x.sh.owner || r.owner) : ""), {direction:"top", offset:[0, -8]}); PINS[r.id + "/" + x.sh.sid] = m;
       m.addTo(MAPL); b.push([g.lat, g.lng]); });
     $("maplist").innerHTML = pins.length ? '<h3 style="margin:14px 0 6px">Businesses and owners on the map (' + pins.length + ')</h3><div class="mlist">' + pins.slice().sort(function(a, c){ return (a.sh.name || "").localeCompare(c.sh.name || ""); }).map(function(x){ var r = x.r, ok = r.st && r.st.on, ph = x.sh.phone || r.phone;
-      return '<div class="mrow"><button class="mgo" data-mgo="' + esc(r.id + "/" + x.sh.sid) + '"><i style="background:' + (ok ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545") + '"></i><span><b>' + esc(x.sh.name) + '</b><small>👤 ' + esc(x.sh.owner || r.owner || "–") + (ph ? ' · 📞 ' + esc(ph) : "") + (x.sh.place ? ' · ' + esc(x.sh.place) : "") + '</small></span></button>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a>' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></div>'; }).join("") + '</div>' : "";
+      return '<div class="mrow"><button class="mgo" data-mgo="' + esc(r.id + "/" + x.sh.sid) + '"><i style="background:' + (ok ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545") + '"></i><span><b>' + esc(x.sh.name) + '</b><small>👤 ' + esc(x.sh.owner || r.owner || "–") + (ph ? ' · 📞 ' + esc(ph) : "") + (x.sh.place ? ' · ' + esc(x.sh.place) : "") + '</small><span class="cnts" style="margin:3px 0 0">' + cntTxt(cntOf(r, x.sh.sid)) + '</span></span></button>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a>' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></div>'; }).join("") + '</div>' : "";
     if (b.length && !drawMap.fitted){ drawMap.fitted = true; MAP.fitBounds(b, {padding:[30, 30], maxZoom:14}); }
   }
+  var MAPB = null;
+  function mvPaint(n){ document.querySelectorAll("#map-views [data-mv]").forEach(function(b){ var on = b.dataset.mv === n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); }
+  $("map-views").addEventListener("click", function(e){ var b = e.target.closest("[data-mv]"); if (!b || !MAP || !MAPB) return; var n = b.dataset.mv;
+    Object.keys(MAPB).forEach(function(k){ if (MAP.hasLayer(MAPB[k])) MAP.removeLayer(MAPB[k]); }); MAPB[n].addTo(MAP); MAPB[n].bringToBack && MAPB[n].bringToBack();
+    try { localStorage.setItem("tz-map-layer", n); } catch(err){} mvPaint(n); if (n.indexOf("Terrain") >= 0 && MAP.getZoom() > 17) MAP.setZoom(17); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("map-big")) $("map-big").click(); });
+  $("map-big").addEventListener("click", function(){ var on = document.body.classList.toggle("map-big"); this.textContent = on ? "✕ Close full screen" : "⛶ Full screen"; if (on) $("smap").scrollIntoView(); setTimeout(function(){ if (MAP) MAP.invalidateSize(); }, 120); });
   $("map-fit").addEventListener("click", function(){ var b = mapPins().map(function(x){ return [x.sh.geo.lat, x.sh.geo.lng]; }); if (MAP && b.length) MAP.fitBounds(b, {padding:[30, 30], maxZoom:14}); });
 
   $("oq").addEventListener("input", drawOwners);

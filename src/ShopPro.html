@@ -6,7 +6,7 @@
 <title>ShopPro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="app-style">
 /* Layout idea: a ledger-style back office. Fixed side rail on desktop, scrolling tab bar on phones; summary tiles first, then working tables. */
 :root{
@@ -1551,7 +1551,13 @@ function rxTemplate(re){
 }
 function applyLangDir(){ var L = lang(); document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr"; }
 function loadLang(L){
-  if (L === "en" || L === "sw" || DICT[L] || !db) return;
+  if (L === "en" || L === "sw" || DICT[L]) return;
+  /* each language is its own small file, loaded only when it is picked (faster start) */
+  if ((window.SHOPPRO_I18N_LIST || []).indexOf(L) >= 0){ if (i18nBusy[L]) return; i18nBusy[L] = {done:0, total:1};
+    var sc = document.createElement("script"); sc.src = "i18n-" + L + ".js?v=" + (window.SHOPPRO_I18N_V || "");
+    sc.onload = function(){ var d = (window.SHOPPRO_I18N || {})[L]; delete i18nBusy[L]; if (d) setLang(L, d); };
+    sc.onerror = function(){ delete i18nBusy[L]; }; document.head.appendChild(sc); return; }
+  if (!db) return;
   if (i18nBusy[L]) return;
   db.doc("i18n/" + L).get().then(function(s){
     var d = s.exists ? s.data() : null;
@@ -1560,7 +1566,7 @@ function loadLang(L){
   }).catch(function(){ translateLang(L); });
 }
 var I18N_V = 1;
-window.__spSetLang = function(L){ prefs.lang = L; savePrefs(); try { applyLangDir(); } catch(e){} try { render(); } catch(e){} };
+window.__spSetLang = function(L){ prefs.lang = L; savePrefs(); if (L !== "en" && L !== "sw" && !DICT[L]) loadLang(L); try { applyLangDir(); } catch(e){} try { render(); } catch(e){} };
 function setLang(L, d){
   DICT[L] = d.d;
   RXS[L] = SW_RX.map(function(r, i){ return [r[0], (d.rx && d.rx[i]) || null]; });

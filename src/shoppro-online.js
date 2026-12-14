@@ -353,6 +353,9 @@
     addCss();
     var ov = document.createElement("div"); ov.className = "sp-ov"; document.body.appendChild(ov);
     var cur = null;
+    /* the words are ready a moment after this screen first shows: draw it again in the chosen language */
+    var redraw = function () { try { if (cur && ov.isConnected && !ov.querySelector("input:focus")) cur(); } catch (e) {} };
+    if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(redraw, 0); });
     function screenStart() {
       cur = screenStart;
       ov.innerHTML = '<div class="sp-card">' + langSel() + LOGO + '<h1>' + tr("Welcome to Tanza") + '</h1>' +
@@ -601,9 +604,32 @@
     if (goneWatch || !T) return;
     try { goneWatch = fs.doc("licenses/" + T).onSnapshot(function (d) { if (d.exists && d.data().gone) shopRemoved(); }, function () {}); } catch (e) {}
   }
+  /* tell the admin how many workers and products each shop has (at most every 25 minutes, read from the phone's own copy so it costs nothing) */
+  var cntBusy = false;
+  async function shopCounts(force) {
+    if (cntBusy || !T) return;
+    if (!force && +(lsGet("sp-cnt-at") || 0) > Date.now() - 25 * 60000) return;
+    cntBusy = true;
+    try {
+      var cnt = {}, W = 0, Pn = 0;
+      var s = await fs.collection("tenants/" + T + "/shops").get();
+      for (var i = 0; i < s.docs.length; i++) {
+        var d = s.docs[i], x = d.data() || {}; if (x.deleted) continue;
+        var one = async function (kind) { var path = "tenants/" + T + "/shops/" + d.id + "/" + kind, q = null;
+          try { q = await fs.collection(path).get({ source: "cache" }); } catch (e) {}
+          if (!q || q.empty) q = await fs.collection(path).get();
+          return q.docs.filter(function (z) { var v = z.data() || {}; return !v.deleted && (kind !== "staff" || v.active !== false); }).length; };
+        var w = await one("staff"), p = await one("products"); cnt[d.id] = { w: w, p: p }; W += w; Pn += p;
+      }
+      var key = JSON.stringify(cnt);
+      if (key !== lsGet("sp-cnt")) await fs.doc("tenants/" + T).set({ cnt: cnt, cw: W, cp: Pn, cat: Date.now() }, { merge: true });
+      lsSet("sp-cnt", key); lsSet("sp-cnt-at", String(Date.now()));
+    } catch (e) {} finally { cntBusy = false; }
+  }
+  window.__spShopCounts = shopCounts;
   async function licCheck() {
     if (licBusy || !T) return; licBusy = true;
-    watchGone();
+    watchGone(); setTimeout(function () { shopCounts(); }, 12000);
     try { var st = await licStatus(); if (st && st.over && (st.online || navigator.onLine === false)) subDialog(true); else { var lo = document.querySelector(".sp-lic-ov"); if (lo && !lo.querySelector('[data-a="close"]')) lo.remove(); paintBanner(); } }
     finally { licBusy = false; }
   }

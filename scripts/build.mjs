@@ -46,7 +46,7 @@ for (const [a, b] of texts) html = html.split(a).join(b);
 patch(
   "var DICT = {sw:SW}, RXS = {sw:SW_RX}, i18nBusy = {}, sampleApi = null, sampleImg = false;",
   "var DICT = {sw:SW}, RXS = {sw:SW_RX}, i18nBusy = {}, sampleApi = null, sampleImg = false;\n" +
-    "(function(){ var B = window.SHOPPRO_I18N || {}; LANGS = LANGS.filter(function(x){ return x[0] === \"en\" || x[0] === \"sw\" || B[x[0]]; }); Object.keys(B).forEach(function(L){ var d = B[L]; DICT[L] = d.d; RXS[L] = SW_RX.map(function(r, i){ return [r[0], (d.rx && d.rx[i]) || null]; }); }); })();",
+    "(function(){ var B = window.SHOPPRO_I18N || {}, LS = window.SHOPPRO_I18N_LIST || Object.keys(B); LANGS = LANGS.filter(function(x){ return x[0] === \"en\" || x[0] === \"sw\" || LS.indexOf(x[0]) >= 0; }); Object.keys(B).forEach(function(L){ var d = B[L]; DICT[L] = d.d; RXS[L] = SW_RX.map(function(r, i){ return [r[0], (d.rx && d.rx[i]) || null]; }); }); })();",
   "languages"
 );
 
@@ -93,7 +93,10 @@ if (existsSync(i18nDir)) for (const f of readdirSync(i18nDir)) {
   const d = JSON.parse(readFileSync(join(i18nDir, f), "utf8"));
   if (d && d.d) bundle[m[1]] = { d: d.d, rx: d.rx || [] };
 }
-writeFileSync(join(out, "i18n.js"), "window.SHOPPRO_I18N = " + JSON.stringify(bundle) + ";\n");
+/* one small file per language; i18n.js only knows the list and loads the language this phone uses */
+for (const L of Object.keys(bundle)) writeFileSync(join(out, "i18n-" + L + ".js"), "(window.SHOPPRO_I18N = window.SHOPPRO_I18N || {})[" + JSON.stringify(L) + "] = " + JSON.stringify(bundle[L]) + ";\n");
+writeFileSync(join(out, "i18n.js"), "window.SHOPPRO_I18N_LIST = " + JSON.stringify(Object.keys(bundle)) + "; window.SHOPPRO_I18N_V = " + JSON.stringify(V) + ";\n" +
+  "(function(){ var L = \"\"; try { L = (JSON.parse(localStorage.getItem(\"duka-prefs\") || \"{}\") || {}).lang || \"\"; } catch (e) {} if (L && window.SHOPPRO_I18N_LIST.indexOf(L) >= 0) document.write('<script src=\"i18n-' + L + '.js?v=' + window.SHOPPRO_I18N_V + '\"><\\/script>'); })();\n");
 console.log("Languages bundled:", ["en", "sw", ...Object.keys(bundle)].join(", "));
 
 // Firebase files are copied from node_modules so the app also opens with no internet.
