@@ -27,6 +27,7 @@ function val(f) {
   if ("arrayValue" in f) return (f.arrayValue.values || []).map(val);
   return null;
 }
+function vnum(v) { var m = /(\d+)\.(\d+)\.(\d+)/.exec(String(v || "")); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; }
 function obj(doc) { var o = {}, m = (doc && doc.fields) || {}; Object.keys(m).forEach(function (k) { o[k] = val(m[k]); }); return o; }
 
 addEventListener("check", async function (resolve, reject) {
@@ -88,6 +89,8 @@ addEventListener("check", async function (resolve, reject) {
         sup.forEach(function (m) { if (m.from === "dev") add("Tanza", m.text || tr("New message from Tanza", "New message from Tanza")); });
       }
     }
+    /* a new Tanza version from Admin: tell once, even when the app is closed */
+    try { var mine = vnum(C.ver); if (mine) { var up = await get("config/update"); if (up && vnum(up.ver) > mine && kvGet("updTold") !== String(up.ver)) { kvSet("updTold", String(up.ver)); add("🎉 Tanza " + up.ver, tr("upd", "A new version is ready. Open your profile to update.")); } } } catch (e) {}
     kvSet("last", now);
     if (out.length) {
       var list = out.length > 4 ? out.slice(-3).concat([{ t: "Tanza", b: "+" + (out.length - 3) + " " + tr("more", "more") }]) : out;

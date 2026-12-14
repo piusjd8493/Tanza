@@ -71,9 +71,9 @@
   .places{display:flex;gap:6px;flex-wrap:wrap}.places span{background:#F7F8F6;border-radius:999px;padding:4px 10px;font-size:13px}
   .pf{display:flex;gap:14px;align-items:center}.pf img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#EEF2FB}
   .back{display:none}
-  @media (max-width:700px){.conv{grid-template-columns:1fr}.conv.open .conv-l{display:none}.conv:not(.open) .conv-r{display:none}.back{display:inline-block}nav.tabs{top:66px}}
+  @media (max-width:700px){.ar{max-height:118px;padding:6px 8px}.ar-s{flex-basis:min(220px,72%);font-size:12.5px;padding:6px 8px}.ar-s small{display:none}.conv-r{max-height:calc(100vh - 150px)}.conv{grid-template-columns:1fr}.conv.open .conv-l{display:none}.conv:not(.open) .conv-r{display:none}.back{display:inline-block}nav.tabs{top:66px}}
   .ar{border-top:1px solid var(--line);padding:8px 10px;background:#F6F8FF;max-height:180px;overflow:auto}.ar:empty{display:none}
-  .ar-h{font-size:13px;margin-bottom:6px}.ar-l{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .ar-h{font-size:13px;margin-bottom:6px;display:flex;gap:6px;align-items:center;width:100%;background:none;color:var(--ink);padding:0;font-weight:400;text-align:left;border-radius:0}.ar-tg{margin-left:auto;color:var(--blue);font-weight:700;font-size:12px}.ar.min .ar-l{display:none}.ar.min .ar-h{margin:0}.ar.min{padding:6px 10px}.ar-l{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
   .ar-s{flex:0 0 min(260px,80%);text-align:left;background:#fff;color:var(--ink);border:1px solid #CFD8F5;border-radius:12px;padding:8px 10px;font-weight:400;font-size:13px;line-height:1.35;white-space:normal}
   .ar-s small{display:block;color:var(--blue);font-weight:700;font-size:11px;margin-bottom:2px}
   .ar-tog{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.ar-tog input{width:auto}
@@ -358,7 +358,7 @@
   <!-- SETTINGS -->
   <div class="tab" id="t-set">
     <section class="card" id="upd-card">
-      <h2>🚀 App update for shop owners</h2>
+      <h2>🚀 App update for everyone</h2>
       <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
       <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
       <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
@@ -407,7 +407,8 @@
     <section class="card">
       <h2>Prices and how to pay</h2>
       <div class="row">
-        <div><label for="c-cur">Currency</label><input id="c-cur" placeholder="TSh"></div>
+        <div><label for="c-curp">Currency for payments</label><select id="c-curp"><option value="TSh">TSh · Tanzania shilling</option><option value="KSh">KSh · Kenya shilling</option><option value="USh">USh · Uganda shilling</option><option value="RWF">RWF · Rwanda franc</option><option value="FBu">FBu · Burundi franc</option><option value="FC">FC · Congo franc</option><option value="ZK">ZK · Zambia kwacha</option><option value="MK">MK · Malawi kwacha</option><option value="MT">MT · Mozambique metical</option><option value="₦">₦ · Nigeria naira</option><option value="GH₵">GH₵ · Ghana cedi</option><option value="R">R · South Africa rand</option><option value="ETB">ETB · Ethiopia birr</option><option value="$">$ · US dollar</option><option value="€">€ · Euro</option><option value="£">£ · British pound</option><option value="other">Other…</option></select><input id="c-cur" placeholder="Type the currency, e.g. TSh" style="margin-top:6px" hidden></div>
+        <div><label for="c-curpos">How amounts look</label><select id="c-curpos"><option value="">TSh 10,000 (currency first)</option><option value="after">10,000 TSh (currency after)</option></select></div>
         <div><label for="c-p1">1 shop, per month</label><input id="c-p1" type="number" min="0" placeholder="e.g. 20000"></div>
         <div><label for="c-px">Each extra shop, per month</label><input id="c-px" type="number" min="0" placeholder="e.g. 10000"></div>
         <div><label for="c-d6">Discount for 6 months (%)</label><input id="c-d6" type="number" min="0" max="90" placeholder="e.g. 5"></div>
@@ -461,7 +462,7 @@
   function ms(x){ return x && x.toMillis ? x.toMillis() : (typeof x === "number" ? x : 0); }
   function waNum(p){ var d = String(p || "").replace(/[^0-9]/g, ""); if (/^0\d{9}$/.test(d)) d = (SELLER.cc || "255") + d.slice(1); return d; }
   function digits(p){ return String(p || "").replace(/[^0-9]/g, ""); }
-  function money(n, cur){ return (cur || "TSh") + " " + Math.round(+n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function money(n, cur){ var v = Math.round(+n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","), c = cur || "TSh"; return (SELLER && SELLER.curPos === "after") ? v + " " + c : c + " " + v; }
 
   /* ---------- alerts with sound (phone app, PC app, browser) ---------- */
   function plug(n){ var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins ? C.Plugins[n] : null; }
@@ -554,7 +555,7 @@
   $("u-pub").addEventListener("click", async function(){
     var v = $("u-ver").value.trim().replace(/^v/, ""); if (!/^\d+\.\d+\.\d+$/.test(v)) return msg("u-msg", "Type the version like 1.0.80.");
     try { await db.doc("config/update").set({ver:v, notes:$("u-notes").value.trim().slice(0, 600), apk:$("u-apk").value.trim() || UPD_APK, exe:$("u-exe").value.trim() || UPD_EXE, at:FV.serverTimestamp()});
-      msg("u-msg", "Published. Owners using an older version now see New version ready in their profile.", true); updLoad(); }
+      msg("u-msg", "Published. Owners, workers and buyers on an older version get an alert and see New version ready in their profile.", true); updLoad(); }
     catch(e){ msg("u-msg", "Not published. Check the internet and try again."); }
   });
   $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Owners no longer see the update notice.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
@@ -636,7 +637,9 @@
     } catch(e){} }
   }
 
-  async function loadAll(){ await Promise.all([loadShops(), loadCodes(), loadSettings(), bcLoad()]); listenTenants(); bcCount(); setTimeout(function(){ bcRunDue().catch(function(){}); }, 4000); }
+  /* open fast: show the last saved list at once, then bring it up to date */
+  function fromCache(){ try { var c = JSON.parse(localStorage.getItem("adm-shops") || "null"); if (!c || !c.length || SHOPS.length) return; c.forEach(function(r){ r.st = statusOf(r); }); SHOPS = c; drawAll(); } catch(e){} }
+  async function loadAll(){ fromCache(); await Promise.all([loadShops(), loadCodes(), loadSettings(), bcLoad()]); listenTenants(); bcCount(); setTimeout(function(){ bcRunDue().catch(function(){}); }, 4000); }
 
   /* ---------- shops ---------- */
   var SEL = {}, SHOWN = [];
@@ -777,6 +780,7 @@
     await Promise.all(rows.map(loadDetails));
     rows.forEach(function(r){ r.st = statusOf(r); });
     SHOPS = rows;
+    try { localStorage.setItem("adm-shops", JSON.stringify(rows.map(function(r){ var c = Object.assign({}, r); delete c.st; return c; }))); } catch(e){}
     msg("sh-msg", listed ? "" : "Showing only shops that already have time. To see every shop, publish the new rules in Firebase (see the setup steps).");
     drawAll();
   }
@@ -1088,9 +1092,12 @@
     var box = $("ar"); if (!box) return;
     if (!lastText){ box.innerHTML = ""; return; }
     var sg = arSuggest(lastText, kind);
-    box.innerHTML = '<div class="ar-h">🤖 <b>Suggested replies</b> <span class="muted">' + AR_LN[sg.lang] + '</span></div><div class="ar-l">' + sg.list.map(function(x, i){ return '<button type="button" class="ar-s" data-ar="' + i + '"><small>' + AR_LBL[x.i] + '</small>' + esc(x.t) + '</button>'; }).join("") + '</div>';
+    box.classList.toggle("min", localStorage.getItem("tz-ar-min") === "1");
+    box.innerHTML = '<button type="button" class="ar-h" data-armin="1">🤖 <b>Suggested replies</b> <span class="muted">' + AR_LN[sg.lang] + '</span><span class="ar-tg">' + (box.classList.contains("min") ? "Show ▴" : "Hide ▾") + '</span></button><div class="ar-l">' + sg.list.map(function(x, i){ return '<button type="button" class="ar-s" data-ar="' + i + '"><small>' + AR_LBL[x.i] + '</small>' + esc(x.t) + '</button>'; }).join("") + '</div>';
     box._list = sg.list;
   }
+  /* the suggestions fold down to one small line, so they never cover the chat */
+  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-armin]"); if (!b) return; var box = $("ar"); if (!box) return; var m = !box.classList.contains("min"); box.classList.toggle("min", m); localStorage.setItem("tz-ar-min", m ? "1" : "0"); var t = box.querySelector(".ar-tg"); if (t) t.textContent = m ? "Show ▴" : "Hide ▾"; });
   function arAuto(r){
     if (!AR.on || !r.sup || !r.sup.unread) return;
     var at = ms(r.sup.at), last = String(r.sup.last || "");
@@ -1536,13 +1543,16 @@
     try { var d = await db.doc("config/seller").get(); SELLER = d.exists ? d.data() : {}; } catch(e){ SELLER = {}; }
     var c = SELLER;
     $("c-name").value = c.name || ""; $("c-phone").value = c.phone || ""; $("c-email").value = c.email || ""; $("c-place").value = c.place || ""; $("c-note").value = c.note || "";
-    $("c-cur").value = c.cur || "TSh"; $("c-p1").value = c.price1 || ""; $("c-px").value = c.priceX == null ? "" : c.priceX; $("c-d6").value = c.disc6 || ""; $("c-d12").value = c.disc12 || ""; $("c-pay").value = c.pay || ""; $("c-pnet").value = c.payNet || ""; $("c-pno").value = c.payNo || ""; $("c-pname").value = c.payName || "";
+    $("c-cur").value = c.cur || "TSh"; curPick(); $("c-curpos").value = c.curPos || ""; $("c-p1").value = c.price1 || ""; $("c-px").value = c.priceX == null ? "" : c.priceX; $("c-d6").value = c.disc6 || ""; $("c-d12").value = c.disc12 || ""; $("c-pay").value = c.pay || ""; $("c-pnet").value = c.payNet || ""; $("c-pno").value = c.payNo || ""; $("c-pname").value = c.payName || "";
     TRIAL = typeof c.trialDays === "number" ? c.trialDays : 7; $("c-trial").value = TRIAL;
     PIC = c.photo || ""; paintPic(); priceEg();
     try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; } catch(e){}
     SHOPS.forEach(function(r){ r.st = statusOf(r); });
   }
   function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC; $("hello").textContent = $("c-name").value ? "Hello, " + $("c-name").value : "Subscriptions, payments and messages"; }
+  function curPick(){ var v = $("c-cur").value || "TSh", has = Array.prototype.some.call($("c-curp").options, function(o){ return o.value === v; }); $("c-curp").value = has ? v : "other"; $("c-cur").hidden = has; }
+  $("c-curp").addEventListener("change", function(){ if (this.value === "other"){ $("c-cur").hidden = false; $("c-cur").value = ""; $("c-cur").focus(); } else { $("c-cur").value = this.value; $("c-cur").hidden = true; } priceEg(); });
+  $("c-curpos").addEventListener("change", function(){ SELLER.curPos = this.value; priceEg(); });
   function priceEg(){ var p1 = +$("c-p1").value || 0, px = $("c-px").value === "" ? p1 : +$("c-px").value || 0, cur = $("c-cur").value || "TSh";
     $("c-eg").textContent = p1 ? "Example: 1 shop for 1 month = " + money(p1, cur) + ". 3 shops for 1 month = " + money(p1 + 2 * px, cur) + ". 1 shop for 1 year = " + money(p1 * 12 * (1 - (+$("c-d12").value || 0) / 100), cur) + "." : "Set a price so customers see how much to pay."; }
   ["c-p1", "c-px", "c-d12", "c-cur"].forEach(function(id){ $(id).addEventListener("input", priceEg); });
@@ -1555,7 +1565,7 @@
   $("c-go").addEventListener("click", async function(){
     var trial = Math.max(0, Math.min(365, Math.round(+$("c-trial").value || 0)));
     var body = {name:$("c-name").value.trim(), phone:$("c-phone").value.trim(), email:$("c-email").value.trim(), place:$("c-place").value.trim(), note:$("c-note").value.trim(), photo:PIC,
-      cur:$("c-cur").value.trim() || "TSh", price1:numOrNull($("c-p1").value) || 0, priceX:numOrNull($("c-px").value), disc6:numOrNull($("c-d6").value) || 0, disc12:numOrNull($("c-d12").value) || 0, pay:$("c-pay").value.trim(), payNet:$("c-pnet").value.trim(), payNo:$("c-pno").value.trim(), payName:$("c-pname").value.trim(), trialDays:trial};
+      cur:$("c-cur").value.trim() || "TSh", curPos:$("c-curpos").value, price1:numOrNull($("c-p1").value) || 0, priceX:numOrNull($("c-px").value), disc6:numOrNull($("c-d6").value) || 0, disc12:numOrNull($("c-d12").value) || 0, pay:$("c-pay").value.trim(), payNet:$("c-pnet").value.trim(), payNo:$("c-pno").value.trim(), payName:$("c-pname").value.trim(), trialDays:trial};
     this.disabled = true;
     try { await db.doc("config/seller").set(body); await db.doc("config/private").set({notes:$("c-priv").value}, {merge:true}); SELLER = body; TRIAL = trial; SHOPS.forEach(function(r){ r.st = statusOf(r); }); drawAll(); paintPic(); msg("c-msg", "Saved.", true); }
     catch(e){ msg("c-msg", "Could not save: " + (e.message || e)); }
