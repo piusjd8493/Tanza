@@ -898,6 +898,11 @@
     await ref.set(body, {merge:true});
     return until;
   }
+  /* tell the shop owner (message in the app + phone notification) that their subscription was added */
+  function subNotify(T, plan, amount, until){
+    var text = "🎉 Your Tanza subscription was added. Plan: " + plan + (amount ? ". Amount: " + amount : "") + ". Active until " + day(until) + ". Thank you!";
+    return supAdd(T, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", kind:"ok", text:text}).then(function(){ return db.doc("tenants/" + T).set({sup:{at:FV.serverTimestamp(), last:text, unread:false}}, {merge:true}); }).catch(function(){});
+  }
   var addTime = function(shop, days, lbl){ return changeTime(shop, days, lbl, "add", false); };
 
   /* ---------- deleting ---------- */
@@ -1081,7 +1086,8 @@
     try {
       var text;
       if (ok){ var until = await changeTime(T, p.days || (p.months || 1) * 30, p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months"), "add", false);
-        text = "✅ Payment received. Thank you! Tanza is active until " + day(until) + "."; }
+        var plbl = p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months");
+        text = "✅ Payment received. Thank you! Plan: " + plbl + (p.amount ? ". Amount: " + (+p.amount).toLocaleString("en-US") : "") + ". Tanza is active until " + day(until) + "."; }
       else text = "❌ We could not find your payment with code " + (p.ref || "") + ". Check the code and send it again, or call us.";
       await db.doc("tenants/" + T + "/support/" + id).update({status:ok ? "ok" : "no", doneAt:FV.serverTimestamp()});
       await supAdd(T, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", kind:ok ? "ok" : "no", text:text});
@@ -1644,6 +1650,7 @@
       if (!confirm(a === "set" ? what + "?" : what + nameOf(id) + "?")) return;
       b.disabled = true;
       try { var u = await changeTime(id, A.days, A.label, a, A.free); msg("sh-msg", nameOf(id) + (u > Date.now() ? " is now active until " + day(u) + "." : " is now locked (time ended " + day(u) + ")."), true);
+        if (a !== "sub") subNotify(id, (A.free ? "Free · " : "") + A.label, A.free ? "Free" : "", u);
         var r = rowOf(id); if (r){ r.lic = Object.assign({}, r.lic, {until:TS.fromMillis(u), free:A.free}); r.st = statusOf(r); } drawAll(); }
       catch(e){ alert("Could not save: " + (e.message || e)); }
       b.disabled = false;

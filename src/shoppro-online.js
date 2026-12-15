@@ -668,6 +668,16 @@
   window.__tzAppVer = function () { return TZ_VER; };
   /* first start after an update: clear the old notifications in the phone's list. What is still unread shows inside the app. */
   try { if (TZ_VER.indexOf("__") < 0 && lsGet("tz-ver-run") !== TZ_VER) { var firstRun = !lsGet("tz-ver-run"); lsSet("tz-ver-run", TZ_VER); if (!firstRun) setTimeout(function () { try { var PNv = plug("PushNotifications"); if (PNv && PNv.removeAllDeliveredNotifications) PNv.removeAllDeliveredNotifications().catch(function () {}); var LNv = plug("LocalNotifications"); if (LNv && LNv.getDeliveredNotifications) LNv.getDeliveredNotifications().then(function (r) { var l = (r && r.notifications) || []; if (l.length && LNv.removeDeliveredNotifications) return LNv.removeDeliveredNotifications({ notifications: l }); }).catch(function () {}); } catch (e) {} }, 3000); } } catch (e) {}
+  /* the reminder record: version | first day | last day told | times told (shared with the background check) */
+  function updDay() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function updRemDue(ver, owner) {
+    var p = String(lsGet("tz-upd-rem") || "").split("|"), today = updDay(), st = { v: p[0] || "", f: p[1] || "", l: p[2] || "", n: +p[3] || 0 };
+    if (st.v !== String(ver)) st = { v: String(ver), f: today, l: "", n: 0 };
+    var age = Math.round((new Date(today + "T00:00:00") - new Date(st.f + "T00:00:00")) / 864e5);
+    var due = st.l !== today && st.n < (owner ? 3 : 1) && age < 3;
+    if (due) { st.l = today; st.n++; }
+    lsSet("tz-upd-rem", [st.v, st.f, st.l, st.n].join("|")); return due;
+  }
   var updOn = false;
   function updNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
   function updApply(u) {
@@ -675,7 +685,8 @@
     window.__tzUpdate = mine && verNum(u.ver) > mine ? { ver: String(u.ver), notes: String(u.notes || ""), url: IS_PC ? (u.exe || UPD_DEF.exe) : (u.apk || UPD_DEF.apk), mine: TZ_VER } : null;
     if (had || window.__tzUpdate) { if (window.__spRender) window.__spRender(); if (window.__tzmRender) window.__tzmRender(); }
     /* tell once that a new version is ready (owner, worker and buyer) */
-    if (window.__tzUpdate && lsGet("tz-upd-told") !== window.__tzUpdate.ver) { lsSet("tz-upd-told", window.__tzUpdate.ver); setTimeout(function () { try { if (window.__spNotify) window.__spNotify("🎉 Tanza " + window.__tzUpdate.ver, tr("A new version is ready. Open your profile to update."), 2); } catch (e) {} }, 2500); }
+    /* remind about a new version: once a day, for the 3 days after it came out (the shop owner), once for workers and buyers; stops when installed */
+    if (window.__tzUpdate && updRemDue(window.__tzUpdate.ver, lsGet(K_ROLE) === "owner" && lsGet("tz-buyer") !== "1")) { lsSet("tz-upd-told", window.__tzUpdate.ver); setTimeout(function () { try { if (window.__spNotify) window.__spNotify("🎉 Tanza " + window.__tzUpdate.ver, tr("A new version is ready. Open your profile to update."), 2); } catch (e) {} }, 2500); }
     /* show the dot at once, even while the page waits to redraw (someone is typing) */
     var mb = document.querySelector(".me-btn"), dot = mb && mb.querySelector(".upd-dot");
     if (mb && window.__tzUpdate && !dot) { var i = document.createElement("i"); i.className = "upd-dot me-dot"; mb.insertBefore(i, mb.children[1] || null); }
@@ -787,7 +798,7 @@
     var buyer = lsGet("tz-buyer") === "1", info = (!buyer && window.__spBgInfo && window.__spBgInfo()) || {}, L = {};
     BG_L.forEach(function (k) { L[k] = tr(k); }); Object.keys(BG_ST).forEach(function (k) { L["st_" + k] = tr(BG_ST[k]); });
     L.upd = tr("A new version is ready. Open your profile to update.");
-    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, ver: TZ_VER, ut: lsGet("tz-upd-told") || "" };
+    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, ver: TZ_VER, ut: lsGet("tz-upd-told") || "", ur: lsGet("tz-upd-rem") || "" };
     if (buyer) { c.buyer = u.uid; c.bo = (window.__tzmBg && window.__tzmBg()) || { o: [], s: [] }; }
     else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; }
     else return;
