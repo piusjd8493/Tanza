@@ -36,6 +36,12 @@ addEventListener("check", async function (resolve, reject) {
     var C = JSON.parse(raw), L = C.L || {}, since = +kvGet("last") || (Date.now() - 20 * 60000), now = Date.now();
     if (now - since > 2 * 86400000) since = now - 2 * 86400000;
     var tr = function (k, d) { return L[k] || d; };
+    /* reminders the app planned (pay day, clock out): shown at their time, once, even with no internet */
+    try { var rl = +kvGet("remLast") || since, rout = [];
+      (C.rem || []).forEach(function (x) { if (x && +x.at > rl && +x.at <= now) rout.push({ t: String(x.t || "Tanza").slice(0, 80), b: String(x.b || "").slice(0, 180) }); });
+      kvSet("remLast", now);
+      if (rout.length) CapacitorNotifications.schedule(rout.slice(0, 4).map(function (n, k) { return { id: (now % 100000) * 10 + 5 + k, title: n.t, body: n.b, channelId: "tanza-sound", smallIcon: "ic_stat_tanza", autoCancel: true }; }));
+    } catch (e) {}
     /* fresh sign-in token from the saved refresh token */
     var tk = await fetch("https://securetoken.googleapis.com/v1/token?key=" + C.k, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(C.rt) });
     if (!tk.ok) return resolve();
@@ -52,7 +58,18 @@ addEventListener("check", async function (resolve, reject) {
     var out = [], iso = new Date(since).toISOString();
     function add(t, b) { out.push({ t: String(t || "Tanza").slice(0, 80), b: String(b || "").slice(0, 180) }); }
 
-    if (C.buyer) {
+    if (C.adm) {
+      /* developer admin: every day, the businesses whose time ends within 5 days */
+      try { var day = new Date(now).toISOString().slice(0, 10), told = {}; try { told = JSON.parse(kvGet("admSub") || "{}") || {}; } catch (e) {}
+        if (told.d !== day && new Date(now).getHours() >= 8) {
+          var lr = await fetch(BASE + "licenses?pageSize=300", { headers: H }), lj = lr.ok ? await lr.json() : {}, soon = [];
+          (lj.documents || []).forEach(function (d) { var o = obj(d), id = d.name.split("/").pop(), u = +o.until || 0; if (o.gone || !u) return; var left = Math.ceil((u - now) / 86400000); if (left >= 0 && left <= 5) soon.push({ n: (C.nm && C.nm[id]) || id, l: left }); });
+          soon.sort(function (a, b) { return a.l - b.l; });
+          if (soon.length) add("⏳ " + tr("subT", "Subscriptions ending soon"), soon.slice(0, 6).map(function (x) { return x.n + " · " + (x.l === 0 ? tr("today", "ends today") : x.l + " " + tr("days", "days")); }).join(", ") + (soon.length > 6 ? " +" + (soon.length - 6) : ""));
+          kvSet("admSub", JSON.stringify({ d: day }));
+        }
+      } catch (e) {}
+    } else if (C.buyer) {
       /* buyer: answers from businesses and order news */
       for (var i = 0; i < (C.bo && C.bo.o || []).length; i++) {
         var x = C.bo.o[i], o = await get("market/" + x.p + "/orders/" + x.o);
