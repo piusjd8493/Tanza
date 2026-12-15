@@ -666,6 +666,8 @@
   var TZ_VER = "__TZ_VER__", UPD_DEF = { apk: "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza.apk", exe: "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza-Setup.exe" };
   function verNum(v) { var m = /(\d+)\.(\d+)\.(\d+)/.exec(String(v || "")); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; }
   window.__tzAppVer = function () { return TZ_VER; };
+  /* first start after an update: clear the old notifications in the phone's list. What is still unread shows inside the app. */
+  try { if (TZ_VER.indexOf("__") < 0 && lsGet("tz-ver-run") !== TZ_VER) { var firstRun = !lsGet("tz-ver-run"); lsSet("tz-ver-run", TZ_VER); if (!firstRun) setTimeout(function () { try { var PNv = plug("PushNotifications"); if (PNv && PNv.removeAllDeliveredNotifications) PNv.removeAllDeliveredNotifications().catch(function () {}); var LNv = plug("LocalNotifications"); if (LNv && LNv.getDeliveredNotifications) LNv.getDeliveredNotifications().then(function (r) { var l = (r && r.notifications) || []; if (l.length && LNv.removeDeliveredNotifications) return LNv.removeDeliveredNotifications({ notifications: l }); }).catch(function () {}); } catch (e) {} }, 3000); } } catch (e) {}
   var updOn = false;
   function updNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
   function updApply(u) {
@@ -785,7 +787,7 @@
     var buyer = lsGet("tz-buyer") === "1", info = (!buyer && window.__spBgInfo && window.__spBgInfo()) || {}, L = {};
     BG_L.forEach(function (k) { L[k] = tr(k); }); Object.keys(BG_ST).forEach(function (k) { L["st_" + k] = tr(BG_ST[k]); });
     L.upd = tr("A new version is ready. Open your profile to update.");
-    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, ver: TZ_VER };
+    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, ver: TZ_VER, ut: lsGet("tz-upd-told") || "" };
     if (buyer) { c.buyer = u.uid; c.bo = (window.__tzmBg && window.__tzmBg()) || { o: [], s: [] }; }
     else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; }
     else return;
