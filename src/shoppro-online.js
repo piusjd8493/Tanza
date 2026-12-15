@@ -257,14 +257,22 @@
   /* ---------- pictures: kept small and stored in Firestore (free plan, works offline) ---------- */
   var imgs = {};
   window.__spImg = function (id) { return imgs[id] || ""; };
+  /* pictures are also kept on the device, so profile pictures and product photos show the moment Tanza opens */
+  var imgDB = null;
+  function idb() { if (imgDB) return imgDB; imgDB = new Promise(function (res) { try { var rq = indexedDB.open("tanza-img", 1); rq.onupgradeneeded = function () { rq.result.createObjectStore("i"); }; rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); return imgDB; }
+  function imgCacheLoad(t) { if (!t) return; idb().then(function (db) { if (!db) return; try { var g = db.transaction("i").objectStore("i").get(t); g.onsuccess = function () { var m = g.result || {}, n = 0; Object.keys(m).forEach(function (k) { if (!imgs[k]) { imgs[k] = m[k]; n++; } }); if (n && window.__spRender) window.__spRender(); }; } catch (e) {} }); }
+  var imgSaveT = 0;
+  function imgCacheSave() { clearTimeout(imgSaveT); imgSaveT = setTimeout(function () { if (!T) return; idb().then(function (db) { if (!db) return; try { db.transaction("i", "readwrite").objectStore("i").put(imgs, T); } catch (e) {} }); }, 1500); }
+  try { imgCacheLoad(localStorage.getItem("sp-tenant")); } catch (e) {}
   function listenImages() {
+    if (!Object.keys(imgs).length) imgCacheLoad(T);
     fs.collection(P("assets")).onSnapshot(function (snap) {
       var changed = false;
       snap.docChanges().forEach(function (ch) {
         if (ch.type === "removed") { delete imgs[ch.doc.id]; changed = true; return; }
         var d = ch.doc.data(); if (d && d.d && imgs[ch.doc.id] !== d.d) { imgs[ch.doc.id] = d.d; changed = true; }
       });
-      if (changed && window.__spRender) window.__spRender();
+      if (changed) { imgCacheSave(); if (window.__spRender) window.__spRender(); }
     }, function () {});
   }
   function blobToDataUrl(b) {
