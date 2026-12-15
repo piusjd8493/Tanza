@@ -5986,7 +5986,7 @@ function hw(ch, bold){ if (/[0-9]/.test(ch)) return 556; if (HW[ch] != null) ret
 var CP1252 = {"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"™":153};
 function pdfSafe(str){
   var out = "";
-  String(str == null ? "" : str).replace(/[−]/g, "-").replace(/[   ]/g, " ").split("").forEach(function(ch){
+  String(str == null ? "" : str).replace(/[−➖]/g, "-").replace(/➕/g, "+").replace(/[\uD800-\uDFFF\uFE0F\u200D\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF]/g, "").replace(/^\s+/, "").replace(/\s{2,}/g, " ").replace(/[   ]/g, " ").split("").forEach(function(ch){
     var c = ch.charCodeAt(0), code = CP1252[ch] != null ? CP1252[ch] : (c >= 32 && c < 127) || (c >= 160 && c < 256) ? c : 63;
     var e = String.fromCharCode(code);
     if (e === "(" || e === ")" || e === "\\") e = "\\" + e;
