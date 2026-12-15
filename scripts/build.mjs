@@ -78,6 +78,13 @@ patch(
 const V = Date.now().toString(36);
 html = html.replace(/<script src="((?:vendor\/)?[a-z0-9-]+\.js)"><\/script>/g, (m, f) => '<script src="' + f + "?v=" + V + '"></script>');
 html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
+// Speed: the big app script goes in its own file, so phones and browsers keep it compiled between starts (code cache).
+{
+  const a = html.indexOf('<script id="app-script">'), b = html.indexOf("</script>", a);
+  if (a < 0 || b < 0) throw new Error("app-script not found");
+  writeFileSync(join(out, "app.js"), html.slice(a + '<script id="app-script">'.length, b));
+  html = html.slice(0, a) + '<script id="app-script" src="app.js?v=' + V + '"></script>' + html.slice(b + "</script>".length);
+}
 writeFileSync(join(out, "index.html"), html);
 
 for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-refresh.js", "logo.svg", "manifest.webmanifest", "sw.js", "download.html", "admin.html"]) {
