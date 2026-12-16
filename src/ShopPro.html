@@ -3152,7 +3152,7 @@ function chatList(c){ var hid = chatHidden(); return Object.keys(chats).map(func
 function chatReadKey(){ return "tz-chat-read|" + state.id + "|" + chatMe(); }
 function chatRead(){ try { return JSON.parse(localStorage.getItem(chatReadKey()) || "{}"); } catch(e){ return {}; } }
 function chatMarkRead(c){ var r = chatRead(), top = Date.now(); chatList(c).forEach(function(m){ var t = new Date(m.at).getTime(); if (t > top) top = t; }); if (r[c] && r[c] >= top) { if (!document.hidden) chatReadWrite(c); return; } r[c] = top; try { localStorage.setItem(chatReadKey(), JSON.stringify(r)); } catch(e){} if (!document.hidden) chatReadWrite(c); }
-function chatUnread(c){ var r = chatRead(), me = chatMe(), sr = (chatSeen[me] && chatSeen[me].r) || {}; return chatList(c).filter(function(m){ var t = new Date(m.at).getTime(), s2 = sr[m.c] ? new Date(sr[m.c]).getTime() : 0; return m.f !== me && !m.del && t > (r[m.c] || 0) && t > s2; }).length; }
+function chatUnread(c){ if (live && state && state.id && !seenReady[state.id]) return 0; /* wait for what I already read online, so old messages never show as new */ var r = chatRead(), me = chatMe(), sr = (chatSeen[me] && chatSeen[me].r) || {}; return chatList(c).filter(function(m){ var t = new Date(m.at).getTime(), s2 = sr[m.c] ? new Date(sr[m.c]).getTime() : 0; return m.f !== me && !m.del && t > (r[m.c] || 0) && t > s2; }).length; }
 function chatNameOf(id){ if (id === "owner") return state.settings.owner || T("Owner"); var w = state.staff.find(function(s){ return s.id === id; }); return w ? w.name : ""; }
 function chatPhotoOf(id){ if (id === "owner") return state.settings.ownerPhoto; var w = state.staff.find(function(s){ return s.id === id; }); return w && w.photo; }
 function applyChat(sid, snap){
@@ -3171,6 +3171,7 @@ function applyChat(sid, snap){
 window.__tzOpenChat = function(c){ if (c) ui.chatC = c; if (route() === "chat") render(); else location.hash = "chat"; };
 function chatMuted(c){ return !!((prefs.mute || {})[(state.id || "") + "|" + c]); }
 function chatNotify(list){
+  var sr0 = (chatSeen[chatMe()] && chatSeen[chatMe()].r) || {}; list = list.filter(function(x){ return !(sr0[x.c] && sr0[x.c] >= x.at); }); if (!list.length) return;
   var m = list[list.length - 1], viewing = route() === "chat" && (ui.chatC || "all") === m.c && !document.hidden;
   if (viewing || chatMuted(m.c) || (isGrp(m.c) && !(grpOf(m.c) && grpIn(grpOf(m.c))))) return;
   var nm = (m.fn || chatNameOf(m.f) || T("Someone")) + (m.c === "all" ? " · " + T("Everyone") : isGrp(m.c) && grpOf(m.c) ? " · " + grpOf(m.c).name : "");
@@ -3276,7 +3277,8 @@ function chatSend(text){
 
 /* chat: sent / delivered / read ticks and "typing…" */
 var chatSeen = {}, typingNow = {}, typingSent = 0, seenSent = {};
-function applySeen(sid, snap){ if (sid !== state.id) return; snap.docs.forEach(function(d){ chatSeen[d.id] = d.data() || {}; }); var mine = chatSeen[chatMe()] || {}; if (+mine.bell > lastSeen){ lastSeen = +mine.bell; try { localStorage.setItem("duka-last-seen", String(lastSeen)); } catch(e){} paintBell(); } if (+mine.ord > ORD_AT){ ORD_AT = +mine.ord; setTimeout(paintOrdBadge, 0); } paintChat(); }
+var seenReady = {};
+function applySeen(sid, snap){ if (sid !== state.id) return; snap.docs.forEach(function(d){ chatSeen[d.id] = d.data() || {}; }); var wasReady = seenReady[sid]; seenReady[sid] = true; if (!wasReady){ paintChatBadge(); iconSync(); } var mine = chatSeen[chatMe()] || {}; if (+mine.bell > lastSeen){ lastSeen = +mine.bell; try { localStorage.setItem("duka-last-seen", String(lastSeen)); } catch(e){} paintBell(); } if (+mine.ord > ORD_AT){ ORD_AT = +mine.ord; setTimeout(paintOrdBadge, 0); } paintChat(); }
 function applyTyping(sid, snap){
   if (sid !== state.id) return;
   snap.docChanges ? snap.docChanges().forEach(function(ch){ var d = ch.doc.data() || {}; if (ch.doc.id === chatMe()) return; typingNow[ch.doc.id] = d.c ? {c:d.c, t:Date.now(), n:d.n || "", r:d.r ? 1 : 0} : null; }) : null;
@@ -4965,7 +4967,8 @@ function repNums(r){
   /* Buys = buy price of what was sold + buy price of what is in stock now: the value of all goods the business bought */
   var buys = s.cogs + stock, paid = buys + s.opex, cashIn = inNew + inOld;
   return {s:s, sales:s.rev, count:s.count, profit:s.net, gross:s.gross, cogs:s.cogs, sal:sal, opex:s.opex, exp:s.opex, cats:cats, agent:s.agentC || 0,
-    above:sum(s.sales, function(x){ return sum(x.items || [], function(i){ return i.lp > 0 && i.price > i.lp ? (i.price - i.lp) * i.qty : 0; }); }), kept:sum(s.sales, function(x){ return +x.kept || 0; }),
+    /* change a customer left is money above the price: it counts once, in Sold above price */
+    above:sum(s.sales, function(x){ return sum(x.items || [], function(i){ return i.lp > 0 && i.price > i.lp ? (i.price - i.lp) * i.qty : 0; }) + (+x.kept || 0); }), kept:0,
     below:sum(s.sales, function(x){ return (+x.disc || 0) + sum(x.items || [], function(i){ return i.lp > 0 && i.price < i.lp ? (i.lp - i.price) * i.qty : 0; }); }),
     stock:stock, stockSell:stockSell, stockProfit:stockSell - stock, K:K, buys:buys, paid:paid, cashIn:cashIn, inNew:inNew, inOld:inOld, notIn:Math.max(0, sum(s.sales, function(x){ return x.total; }) - inNew), cash:cashIn - paid};
 }
@@ -6342,7 +6345,7 @@ function ownerReportCSV(r, label){
   rows.push([state.settings.shopName, PL("Business report") + " · " + PL(label), periodText(r)], [PL("Amounts in") + " " + cur], []);
   var N = repNums(r); rows.push([PL("Summary")], [PL("Sales"), N.sales], [PL("Number of sales"), N.count], [PL("Buy price of goods sold"), N.cogs], [PL("Gross profit"), N.gross], [PL("Expenses"), N.opex], [PL("Profit"), N.profit], [],
     [PL("Money received"), N.cashIn], [PL("Buys"), N.buys], [PL("Expenses"), N.opex], [PL("Cash flow"), N.cash], [PL("Not paid yet"), N.notIn], [],
-    [PL("Stock now (buy price)"), N.stock], [PL("Stock now (sell price)"), N.stockSell], [PL("Profit waiting in stock"), N.stockProfit], [], [PL("Sold above price"), N.above], [PL("Sold below price"), N.below], [PL("Change left by customers"), N.kept], []);
+    [PL("Stock now (buy price)"), N.stock], [PL("Stock now (sell price)"), N.stockSell], [PL("Profit waiting in stock"), N.stockProfit], [], [PL("Sold above price"), N.above], [PL("Sold below price"), N.below], []);
   rows.push([PL("Expenses")]); N.cats.forEach(function(c){ rows.push([PL(c[0] === "Wages" ? "Salaries" : c[0]), c[1]]); }); rows.push([]);
   rows.push([PL("Product"), PL("Sold"), PL("Have now"), PL("Unit"), PL("Buy price value"), PL("Sell price value")]);
   stockRows(r).forEach(function(o){ rows.push([o.name, o.sold, o.now, o.unit, Math.max(0, o.now) * o.cost, Math.max(0, o.now) * o.price]); }); rows.push([]);

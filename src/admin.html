@@ -1011,9 +1011,10 @@
     db.collection("licenses").onSnapshot(function(s){ s.docChanges().forEach(function(ch){ var r = rowOf(ch.doc.id); if (r){ r.lic = ch.type === "removed" ? null : ch.doc.data(); r.st = statusOf(r); } }); drawAll(); }, function(){});
   }
   /* the number on the app icon: clear old notifications once nothing is waiting */
-  function iconBadge(n){ try { if (!n){ var PN0 = plug("PushNotifications"); if (PN0 && PN0.removeAllDeliveredNotifications) PN0.removeAllDeliveredNotifications().catch(function(){});
+  var badgeLast = -1;
+  function iconBadge(n){ var fell = badgeLast >= 0 && n < badgeLast; badgeLast = n; try { if (!n || fell){ var PN0 = plug("PushNotifications"); if (PN0 && PN0.removeAllDeliveredNotifications) PN0.removeAllDeliveredNotifications().catch(function(){});
       var LN0 = plug("LocalNotifications"); if (LN0 && LN0.getDeliveredNotifications) LN0.getDeliveredNotifications().then(function(r){ var l = (r && r.notifications) || []; if (l.length && LN0.removeDeliveredNotifications) return LN0.removeDeliveredNotifications({notifications:l}); }).catch(function(){});
-      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function(){}); } else if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function(){}); } catch(e){} }
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function(){}); } if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function(){}); } catch(e){} }
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) try { badges(); } catch(e){} });
   function badges(){
     var pays = SHOPS.filter(pendingPay).length, un = SHOPS.filter(function(r){ return r.sup && r.sup.unread; }).length; iconBadge(pays + un);

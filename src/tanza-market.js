@@ -696,7 +696,7 @@
     var k = B.opub + "/" + B.oid, o = B.orders[k];
     var h = shell(tr("Order"), o ? o.shopName : "", true) + '<div class="tzm-body">';
     if (!o) return h + '<div class="tzm-empty"><span>⏳</span>' + tr("Loading…") + '</div></div>';
-    lsSet("tzm-oseen-" + k, String(o.upd || Date.now()));
+    var sv = o.upd || Date.now(); if (+(lsGet("tzm-oseen-" + k) || 0) < sv) { lsSet("tzm-oseen-" + k, String(sv)); var os = {}; os[k.replace(/\//g, "|")] = sv; fs.doc(profKey()).set({ oseen: os }, { merge: true }).catch(function () {}); }
     var si = o.status === "delivering" ? 2 : STEPS.indexOf(o.status);
     h += '<div class="tzm-card"><div class="tzm-row"><b class="tzm-grow" style="font-size:16px">' + statusText(o) + '</b>' + (o.paid ? '<span class="tzm-pill ok">✓ ' + tr("Paid") + '</span>' : "") + '</div>' +
       (o.status === "cancelled" ? '<p class="tzm-muted">' + (o.cancelBy === "b" ? tr("You cancelled this order.") : tr("The business cancelled this order.")) + (o.reason ? " " + esc(o.reason) : "") + '</p>' :
@@ -916,7 +916,7 @@
     window.addEventListener("popstate", function () { if (B.view !== "home") { back(); try { history.pushState({ tzm: 1 }, ""); } catch (e) {} } });
     try { history.pushState({ tzm: 1 }, ""); } catch (e) {}
     FB.authReady.then(function () {
-      return fs.doc(profKey()).get().then(function (s) { if (s.exists) { B.prof = Object.assign({}, B.prof || {}, s.data()); lsSet("tzm-prof", JSON.stringify(B.prof)); } }).catch(function () {});
+      return fs.doc(profKey()).get().then(function (s) { if (s.exists) { var sd = s.data() || {}, os = sd.oseen || {}; Object.keys(os).forEach(function (kk) { var lk = "tzm-oseen-" + kk.replace(/\|/g, "/"); if (+os[kk] > +(lsGet(lk) || 0)) lsSet(lk, String(os[kk])); }); delete sd.oseen; B.prof = Object.assign({}, B.prof || {}, sd); lsSet("tzm-prof", JSON.stringify(B.prof)); } }).catch(function () {});
     }).then(function () {
       try { if (window.__tzReplyMe && B.prof && B.prof.name) window.__tzReplyMe("b", { fn: B.prof.name, ph: B.prof.phone || "" }); } catch (e) {}
       ((B.prof && B.prof.orders) || []).slice(0, 25).forEach(function (o) { watchOrder(o.pub, o.oid); });

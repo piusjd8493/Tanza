@@ -661,14 +661,17 @@
   function tr(s) { try { return typeof window.T === "function" ? window.T(s) : s; } catch (e) { return s; } }
   var IS_PC = /Electron/i.test(navigator.userAgent), alertNo = 1, alertReady = null;
   /* the red number on the app icon: set it to what is still unread, and clear old notifications once everything is read */
+  var badgeLast = -1;
   window.__tzIconBadge = function (n) {
-    n = Math.max(0, +n || 0);
+    n = Math.max(0, +n || 0); var fell = badgeLast >= 0 && n < badgeLast; badgeLast = n;
     try {
-      if (!n) {
+      /* something was read in the app: take its alerts off the phone's notification list too */
+      if (!n || fell) {
         var PN0 = plug("PushNotifications"); if (PN0 && PN0.removeAllDeliveredNotifications) PN0.removeAllDeliveredNotifications().catch(function () {});
         var LN0 = plug("LocalNotifications"); if (LN0 && LN0.getDeliveredNotifications) LN0.getDeliveredNotifications().then(function (r) { var l = (r && r.notifications) || []; if (l.length && LN0.removeDeliveredNotifications) return LN0.removeDeliveredNotifications({ notifications: l }); }).catch(function () {});
         if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
-      } else if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
+      }
+      if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
     } catch (e) {}
   };
   /* buyers: opening the app means they have seen their order news */
