@@ -43,3 +43,24 @@ else
   rm -f "$WEB/push.json"
   echo "No resources/google-services.json yet: push alerts are off in this build"
 fi
+
+# Phone fit: a big "font size" in the phone's settings made Android enlarge every word in the app,
+# so cards and tables ran off the screen. Keep the app's text at its designed size,
+# so every screen fits the phone.
+MA=$(find android/app/src/main/java -name MainActivity.java | head -1)
+if [ -n "$MA" ] && ! grep -q setTextZoom "$MA"; then
+  python3 - "$MA" <<'PY'
+import re,sys
+p=sys.argv[1];s=open(p).read()
+body='''{
+    @Override
+    public void onStart() {
+        super.onStart();
+        try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
+    }
+}'''
+s=re.sub(r'\{\s*\}\s*$',body+'\n',s,count=1)
+open(p,'w').write(s)
+PY
+  grep -q setTextZoom "$MA" && echo "Text zoom fixed at 100% in $MA"
+fi
