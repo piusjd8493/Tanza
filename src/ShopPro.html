@@ -7300,6 +7300,7 @@ function mktBoot(){
     if (g) rs.forEach(function(sh){ var s1 = sh.settings; if (s1.pub && (s1.grp !== g || (s1.grpName || "") !== gn)){ s1.grp = g; s1.grpName = gn; ch = true; } });
     if (ch){ if (on) logIt("Online shop turned on by itself so buyers can find the business"); commit(); }
     if (on) setTimeout(function(){ toast(T("Buyers on Tanza can now find your business. You can change this in Online business.")); }, 1500);
+    setTimeout(mktPublishAll, 12000);
   } catch(e){} }
   var k = mktOn() ? state.settings.pub + "|" + state.id : "";
   if (k === mktListening) return;
@@ -7308,6 +7309,15 @@ function mktBoot(){
   ui.ordKnown = null;
   window.TZM.listenShop(state.settings.pub, state.id, meName(), mktChanged);
   mktSoon(1500);
+}
+/* the owner's other shops (branches) are published too, not only the one open on screen */
+function mktPublishAll(){
+  if (!mktReady() || !amOwner || isWorker()) return;
+  var keep = state, chain = Promise.resolve();
+  readyShops().forEach(function(sh){
+    var s1 = sh.settings; if (sh === keep || !s1.pub || !(s1.mkt && s1.mkt.on)) return;
+    chain = chain.then(function(){ var data, was = state; try { state = sh; data = mktData(); } finally { state = was; } return window.TZM.publish(s1.pub, sh.id, meName(), data); }).catch(function(){});
+  });
 }
 function mktChanged(){
   var os = window.TZM.orders(), ids = {};
