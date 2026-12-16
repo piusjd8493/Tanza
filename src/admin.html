@@ -34,7 +34,10 @@
   button:disabled{opacity:.6}
   a.btnl{display:inline-block;padding:6px 10px;font-size:13px;font-weight:700;border-radius:10px;background:#EEF2FB;color:var(--blue);text-decoration:none}
   table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .tw{overflow-x:auto}
+  .tw{overflow-x:auto;max-width:100%}
+  html,body{max-width:100%;overflow-x:hidden}img,video,canvas,iframe{max-width:100%}input,select,textarea{max-width:100%}
+  /* phones: every table turns into neat cards that fit the screen */
+  @media (max-width:700px){.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}.tw thead{display:none}.tw tr{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:0 0 8px;background:var(--card,#fff)}.tw td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;word-break:break-word;white-space:normal!important}.tw td::before{content:attr(data-l);color:var(--muted);font-size:12px;font-weight:600;text-align:left;flex:none;max-width:45%}.tw td:not([data-l])::before,.tw td[data-l=""]::before{display:none}.tw td[data-l=""]{justify-content:flex-end;flex-wrap:wrap}.tw td[colspan]{justify-content:center;text-align:center}.tw td .own-c{justify-content:flex-end;text-align:right}}
   .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em}
   .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF2FB;color:var(--blue)}
   .pill.good{background:#E6F4EA;color:var(--good)}.pill.bad{background:#FDECEC;color:var(--bad)}.pill.warn{background:#FFF4E5;color:#8a4b00}
@@ -46,6 +49,7 @@
   .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat div{background:#F7F8F6;border-radius:12px;padding:10px 12px;cursor:default}.stat div[data-go]{cursor:pointer}.stat b{display:block;font-size:24px}
   .shops{display:grid;gap:10px;margin-top:10px}
   .shop{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+  .bav{display:inline-flex;flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;vertical-align:middle;margin-right:8px;box-shadow:0 1px 3px rgba(0,0,0,.15);background:#e8edf7}.bav img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}.bav.xs{width:22px;height:22px;font-size:10px;margin-right:4px}.own-c{display:flex;align-items:center;gap:4px}
   .shop-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
   .shop-h b{font-size:16px}
   .shop-a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.shop-a input{width:70px;padding:8px}.shop-a select{width:auto;padding:8px 10px}
@@ -810,8 +814,9 @@
   async function loadDetails(r){
     try { var s = await db.collection("tenants/" + r.id + "/shops").get(); r.list = []; r.owner = ""; r.phone = ""; r.places = [];
       s.docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted || (r.gone && r.gone[d.id])) return; var st = x.settings || {};
-        r.list.push({sid:d.id, name:st.shopName || "Business", place:[st.location, st.city].filter(Boolean).join(", "), geo:st.geo || null, phone:st.phone || "", owner:st.owner || "", biz:st.bizType || st.biz || "", email:st.email || "", logo:""});
+        r.list.push({sid:d.id, name:st.shopName || "Business", place:[st.location, st.city].filter(Boolean).join(", "), geo:st.geo || null, phone:st.phone || "", owner:st.owner || "", biz:st.bizType || st.biz || "", email:st.email || "", logo:st.logo || st.shopPhoto || ""});
         if (!r.owner && st.owner) r.owner = st.owner; if (!r.phone && st.phone) r.phone = st.phone; });
+      r.logo = (r.list.filter(function(x){ return x.logo; })[0] || {}).logo || "";
       /* last day with a sale, from each business */
       r.ls = 0; await Promise.all(r.list.map(async function(x){ try { var from = new Date(Date.now() - 7 * DAY), fk = from.getFullYear() + "-" + String(from.getMonth() + 1).padStart(2, "0") + "-" + String(from.getDate()).padStart(2, "0");
         var q = await db.collection("tenants/" + r.id + "/shops/" + x.sid + "/sales").where(firebase.firestore.FieldPath.documentId(), ">=", fk).limit(1).get();
@@ -856,6 +861,16 @@
   $("chips").addEventListener("click", function(ev){ var b = ev.target.closest("[data-f]"); if (!b) return; FILTER = b.dataset.f; paintChips(); drawShops(); });
   function mapLink(s){ if (s.geo && s.geo.lat != null) return "https://www.google.com/maps?q=" + s.geo.lat + "," + s.geo.lng; if (s.place) return "https://www.google.com/maps/search/" + encodeURIComponent(s.place); return ""; }
   function pendingPay(r){ return r.sup && r.sup.pay; }
+  /* business pictures (logo or shop photo), loaded once and kept on this device */
+  var PICS = {}, picBusy = {}, picT = null;
+  function picUrl(T, id){
+    if (!id) return ""; var k = T + "/" + id; if (PICS[k] != null) return PICS[k];
+    try { var c = localStorage.getItem("adm-pic-" + k); if (c){ PICS[k] = c; return c; } } catch(e){}
+    if (!picBusy[k]){ picBusy[k] = 1; db.doc("tenants/" + T + "/assets/" + id).get().then(function(d){ var u = d.exists ? (d.data().d || "") : ""; PICS[k] = /^data:image\//.test(u) ? u : ""; try { if (PICS[k] && PICS[k].length < 90000) localStorage.setItem("adm-pic-" + k, PICS[k]); } catch(e){} clearTimeout(picT); picT = setTimeout(drawAll, 250); }).catch(function(){ PICS[k] = ""; }); }
+    return "";
+  }
+  function bizAv(T, id, name, cls){ var u = picUrl(T, id), nm = String(name || "?").trim(), ini = nm.split(/\s+/).slice(0, 2).map(function(w){ return w.charAt(0); }).join("").toUpperCase() || "?", hue = 0; for (var i = 0; i < nm.length; i++) hue = (hue * 31 + nm.charCodeAt(i)) % 360;
+    return '<span class="bav ' + (cls || "") + '"' + (u ? "" : ' style="background:hsl(' + hue + ',55%,45%)"') + '>' + (u ? '<img src="' + u + '" alt="" data-zoom>' : esc(ini)) + '</span>'; }
   function drawShops(){
     var q = $("q").value.trim().toLowerCase(), qc = clean(q), f = FILTER;
     var list = SHOPS.filter(function(r){
@@ -871,9 +886,9 @@
     var s = r.st, pill = !s.on ? '<span class="pill bad">Ended ' + day(s.end) + '</span>' : '<span class="pill ' + (s.left <= 7 ? "warn" : "good") + '">' + s.left + (s.left === 1 ? " day" : " days") + ' left</span>';
     var kind = s.kind === "trial" ? "Free trial" : s.kind === "legacy" ? "Free until 1 Feb 2027" : s.kind === "free" ? esc((r.lic && r.lic.plan) || "Free time") : esc((r.lic && r.lic.plan) || "Paid");
     var n = r.n || (r.list ? r.list.length : 0);
-    var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">🏪 ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>'; }).join("");
+    var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">' + bizAv(r.id, x.logo, x.name, "xs") + ' ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>'; }).join("");
     var ph = r.phone;
-    return '<div class="shop' + (SEL[r.id] ? " sel" : "") + '" id="sh-' + r.id + '"><div class="shop-h"><div><label class="pick"><input type="checkbox" data-sel="' + r.id + '"' + (SEL[r.id] ? " checked" : "") + ' aria-label="Select"></label><b>' + esc(r.name || "Shop not set up yet") + '</b> ' + (n > 1 ? '<span class="pill">' + n + ' businesses</span>' : "") + (pendingPay(r) ? ' <span class="pill warn">Payment waiting</span>' : "") +
+    return '<div class="shop' + (SEL[r.id] ? " sel" : "") + '" id="sh-' + r.id + '"><div class="shop-h"><div><label class="pick"><input type="checkbox" data-sel="' + r.id + '"' + (SEL[r.id] ? " checked" : "") + ' aria-label="Select"></label>' + bizAv(r.id, r.logo, r.name) + '<b>' + esc(r.name || "Shop not set up yet") + '</b> ' + (n > 1 ? '<span class="pill">' + n + ' businesses</span>' : "") + (pendingPay(r) ? ' <span class="pill warn">Payment waiting</span>' : "") +
       '<div class="owner-l">👤 <b>' + esc(r.owner || "Owner name not added yet") + '</b>' + (ph ? ' · 📞 <a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : ' · <span class="muted">no phone yet</span>') + '</div>' +
       '<div class="muted"><span class="code">' + pretty(r.id) + '</span></div><div class="use-l">' + useHTML(r) + '</div>' + shopsL + '</div>' +
       '<div style="text-align:right">' + pill + '<div class="muted">' + kind + (s.on ? " · until " + day(s.end) : "") + '</div></div></div>' +
@@ -987,13 +1002,13 @@
     var list = SHOPS.filter(function(r){ var hay = [r.owner, r.phone, r.name, r.pl].concat((r.list || []).map(function(s){ return s.place; })).join(" ").toLowerCase(); return !q || hay.includes(q); })
       .sort(function(a, b){ return (a.owner || "~").localeCompare(b.owner || "~"); });
     $("owners").innerHTML = list.length ? list.map(function(r){ var ph = r.phone, place = r.pl || ((r.list || [])[0] || {}).place || "";
-      return '<tr><td><b>' + esc(r.owner || "–") + '</b><div class="muted">' + esc(r.name || pretty(r.id)) + '</div></td><td>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '<span class="muted">–</span>') + '</td><td>' + (r.n || (r.list || []).length || 1) + '</td><td>' + (cntSum(r) ? cntSum(r).w : "–") + '</td><td>' + (cntSum(r) ? cntSum(r).p : "–") + '</td><td>' + esc(place) + '</td><td>' + (r.st.on ? '<span class="pill ' + (r.st.left <= 7 ? "warn" : "good") + '">' + r.st.left + ' days</span>' : '<span class="pill bad">Ended</span>') + '</td>' +
+      return '<tr><td><div class="own-c">' + bizAv(r.id, r.logo, r.name || r.owner) + '<div><b>' + esc(r.owner || "–") + '</b><div class="muted">' + esc(r.name || pretty(r.id)) + '</div></div></div></td><td>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '<span class="muted">–</span>') + '</td><td>' + (r.n || (r.list || []).length || 1) + '</td><td>' + (cntSum(r) ? cntSum(r).w : "–") + '</td><td>' + (cntSum(r) ? cntSum(r).p : "–") + '</td><td>' + esc(place) + '</td><td>' + (r.st.on ? '<span class="pill ' + (r.st.left <= 7 ? "warn" : "good") + '">' + r.st.left + ' days</span>' : '<span class="pill bad">Ended</span>') + '</td>' +
         '<td style="white-space:nowrap">' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a> <a class="btnl" href="sms:' + esc(ph) + '">SMS</a> <a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a> ' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></td></tr>'; }).join("") : '<tr><td colspan="8" class="muted">No owners yet.</td></tr>';
   }
   /* ---------- map ---------- */
   var MAP = null, MAPL = null, PINS = {};
   function mpHTML(x){ var r = x.r, g = x.sh.geo, ph = x.sh.phone || r.phone, ok = r.st && r.st.on, own = x.sh.owner || r.owner || "";
-    return '<div class="mp"><b style="font-size:15px">🏪 ' + esc(x.sh.name) + '</b>' + (x.sh.biz ? '<span class="muted">' + esc(x.sh.biz) + '</span><br>' : "") +
+    return '<div class="mp"><div class="own-c">' + bizAv(r.id, x.sh.logo, x.sh.name) + '<b style="font-size:15px">' + esc(x.sh.name) + '</b></div>' + (x.sh.biz ? '<span class="muted">' + esc(x.sh.biz) + '</span><br>' : "") +
       '<div class="mp-own">👤 <b style="display:inline">' + esc(own || "Owner not set") + '</b>' + (ph ? '<br>📞 ' + esc(ph) : "") + (x.sh.email ? '<br>✉️ ' + esc(x.sh.email) : "") + '</div>' +
       (x.sh.place ? '📍 ' + esc(x.sh.place) + '<br>' : "") + '🔑 <span class="code">' + pretty(r.id) + '</span>' + (r.n > 1 ? ' · ' + r.n + ' businesses' : "") + '<br>' +
       '<span class="pill ' + (ok ? (r.st.left <= 7 ? "warn" : "good") : "bad") + '">' + (ok ? r.st.left + " days left" : "Time ended") + '</span>' + (g.acc ? ' <span class="muted">±' + Math.round(g.acc) + ' m</span>' : "") +
@@ -1710,6 +1725,11 @@
   function start(){ enhance(document); try { new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1){ if (n.matches && n.matches('input[type="password"]')) enhance(n.parentNode || document); else enhance(n); } }); }); }).observe(document.body, {childList:true, subtree:true}); } catch(e){} }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+</script>
+<script>
+/* label every table cell with its column name, so tables can show as cards on phones */
+(function(){ var t = null; function lab(){ document.querySelectorAll(".tw table").forEach(function(tb){ var hs = Array.prototype.map.call(tb.querySelectorAll("thead th"), function(h){ return h.textContent.trim(); }); if (!hs.length) return; tb.querySelectorAll("tbody tr").forEach(function(tr){ Array.prototype.forEach.call(tr.children, function(td, i){ if (!td.hasAttribute("data-l")) td.setAttribute("data-l", hs[i] || ""); }); }); }); }
+  new MutationObserver(function(){ clearTimeout(t); t = setTimeout(lab, 60); }).observe(document.documentElement, { childList: true, subtree: true }); setTimeout(lab, 500); })();
 </script>
 </body>
 </html>
