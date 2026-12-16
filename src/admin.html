@@ -184,6 +184,11 @@
   .send.wa .wa-go{flex:none;width:50px;height:50px;border-radius:50%;padding:0;font-size:20px;display:flex;align-items:center;justify-content:center}.send.wa .wa-send{display:none}.send.wa.has-t .wa-send{display:flex}.send.wa.has-t .wa-mic{display:none}
   html.adm-dark .send.wa .wa-pill{background:#1A2333}html.adm-dark .cv-i,html.adm-dark .fold-t{background:#22304A;color:var(--ink)}
   .conv>*{min-width:0}.conv-r{min-width:0;overflow:hidden}@media (max-width:700px){.conv{grid-template-columns:minmax(0,1fr)!important}}
+  .conv-find{display:grid;gap:8px;margin:0 0 8px}.cvq{display:flex;align-items:center;gap:8px;background:#F2F5FB;border-radius:999px;padding:0 14px;margin:0;font-weight:400;color:var(--muted)}.cvq input{border:0!important;background:transparent;outline:0;padding:10px 0;min-height:42px;flex:1;min-width:0}
+  .cvf{display:flex;gap:6px;flex-wrap:wrap}.cvf-b{background:#fff;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}.cvf-b.on{background:#EEF2FB;color:var(--blue);border-color:transparent}
+  .conv-lw{min-width:0;display:flex;flex-direction:column}@media (max-width:700px){.conv.open .conv-lw{display:none}}
+  /* PC: one long rounded bar like WhatsApp Desktop */
+  @media (min-width:821px){.send.wa{border:1px solid var(--line)!important;border-radius:28px;margin:8px 10px 10px;padding:3px 6px;align-items:center;background:#fff}.send.wa .wa-pill{border:0;background:transparent;padding:0}.send.wa .wa-pill>.att{order:-2}.send.wa .wa-pill>[data-tzemoji]{order:-1}.send.wa .wa-go{width:44px;height:44px;background:transparent;color:var(--muted)}.send.wa .wa-send{color:var(--orange)}html.adm-dark .send.wa{background:#1A2333}html.adm-dark .cvq,html.adm-dark .cvf-b{background:#1A2333;color:var(--ink)}}
   /* typing boxes: big, easy-to-read text on phones */
   @media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),textarea,select{font-size:17px!important;min-height:46px;line-height:1.35}textarea{padding-top:10px!important;padding-bottom:10px!important}}
   /* phone fit: nothing may push the page wider than the screen */
@@ -336,7 +341,7 @@
       <h2>Messages from businesses</h2>
       <details class="ar-d"><summary>🤖 <b>Auto-reply</b> <span class="muted" id="ar-st"></span><span class="fold-t">Settings ▾</span></summary>        <label class="ar-tog"><input type="checkbox" id="ar-tog"> 🤖 <span><b>Auto-reply</b> · The assistant answers new messages by itself, in the language the business wrote in, while this app is open. You still see every message and can reply yourself.</span></label></details>
       <div class="conv" id="conv">
-        <div class="conv-l" id="conv-l"></div>
+        <div class="conv-lw"><div id="conv-find" class="conv-find"><label class="cvq">🔍<input id="cvq" type="search" placeholder="Search a business or phone" autocomplete="off"></label><div class="cvf"><button type="button" class="cvf-b on" data-cvf="all">All</button><button type="button" class="cvf-b" data-cvf="unread">Unread</button><button type="button" class="cvf-b" data-cvf="pay">Payments</button></div></div><div class="conv-l" id="conv-l"></div></div>
         <div class="conv-r" id="conv-r"><div class="msgs"><p class="muted" style="margin:auto">Pick a business on the left.</p></div></div>
       </div>
     </section>
@@ -1531,8 +1536,12 @@
   var OPEN = null, convUnsub = null, MUTE = {};
   try { MUTE = JSON.parse(localStorage.getItem("tz-mute") || "{}"); } catch(e){ MUTE = {}; }
   function muteTog(id){ if (MUTE[id]) delete MUTE[id]; else MUTE[id] = 1; try { localStorage.setItem("tz-mute", JSON.stringify(MUTE)); } catch(e){} openConv(id); }
+  var CVQ = "", CVF = "all";
+  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "cvq"){ CVQ = ev.target.value; drawConvs(); } }, true);
+  document.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("[data-cvf]"); if (!b) return; CVF = b.dataset.cvf; document.querySelectorAll("[data-cvf]").forEach(function(x){ x.classList.toggle("on", x === b); }); drawConvs(); }, true);
   function drawConvs(){
-    var list = SHOPS.filter(function(r){ return r.sup; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); });
+    var q = String(CVQ || "").trim().toLowerCase();
+    var list = SHOPS.filter(function(r){ return r.sup; }).filter(function(r){ if (CVF === "unread" && !r.sup.unread) return false; if (CVF === "pay" && !r.sup.pay) return false; if (q && String((r.name || "") + " " + (r.phone || "") + " " + r.id).toLowerCase().indexOf(q) < 0) return false; return true; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); });
     $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + (r.pic ? '<img class="conv-pic" src="' + esc(r.pic) + '" alt="">' : "") + '<b>' + esc(r.name || pretty(r.id)) + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
   }
   function openConv(id){
