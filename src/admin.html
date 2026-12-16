@@ -174,6 +174,8 @@
   @media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g3>.card:last-child{grid-column:1/-1}}
   @media (max-width:760px){.g2,.g3,.glance{grid-template-columns:1fr}.g3>.card:last-child{grid-column:auto}.perf{grid-template-columns:1fr}.pm{grid-template-columns:repeat(3,1fr)}.pm div{flex-direction:column;align-items:flex-start;gap:4px}.pm i{display:none}.hero{padding:18px}.hero h1{font-size:21px}.hero-art{font-size:46px}.kpi{min-height:96px;padding:12px;gap:10px}.kpi b{font-size:20px}.kpi .ki{width:42px;height:42px;font-size:20px}.kpi svg{width:64px;height:26px;opacity:.8}main{padding:12px}}
   @media (max-width:420px){.kpi{flex-direction:column;align-items:flex-start}.kpi svg{top:12px;bottom:auto}}
+  /* typing boxes: big, easy-to-read text on phones */
+  @media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),textarea,select{font-size:17px!important;min-height:46px;line-height:1.35}textarea{padding-top:10px!important;padding-bottom:10px!important}}
   /* phone fit: nothing may push the page wider than the screen */
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.perf{grid-template-columns:170px minmax(0,1fr)}.qa{grid-template-columns:repeat(2,minmax(0,1fr))}

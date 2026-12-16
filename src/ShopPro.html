@@ -444,6 +444,8 @@ table.scan td{vertical-align:top}
 .kbd-hint{text-align:center;margin-top:6px}@media (pointer:coarse){.kbd-hint{display:none}}
 @media (min-width:1500px){.pos{grid-template-columns:minmax(0,1fr) 440px}.prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video,canvas,iframe{max-width:100%}
+/* typing boxes: big, easy-to-read text on phones */
+@media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),textarea,select:not(.rep-pick select){font-size:17px!important;min-height:46px;line-height:1.35}textarea{padding-top:10px!important;padding-bottom:10px!important}}
 @media (max-width:700px){.btn{max-width:100%;white-space:normal;text-align:center}.toolbar>*{min-width:0}}
 @media (max-width:700px){.btn{min-height:44px}.seg button{min-height:40px}.prod{min-height:96px}.input{min-height:44px;font-size:16px}}
 
