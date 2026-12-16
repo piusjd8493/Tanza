@@ -388,9 +388,18 @@
         '<form id="sp-login" autocomplete="on"><label class="sp-lbl" for="sp-user">' + tr("Username") + '</label><input class="sp-in" id="sp-user" autocomplete="username" autocapitalize="none" spellcheck="false" value="' + (user || "").replace(/"/g, "") + '">' +
         '<label class="sp-lbl" for="sp-pw">' + tr("Password") + '</label><input class="sp-in" id="sp-pw" type="password" autocomplete="current-password">' +
         '<div class="sp-err" id="sp-err">' + (err || "") + '</div><button class="sp-btn sp-pri" type="submit">' + tr("Log in") + '</button></form>' +
-        '<p style="font-size:13px;margin:6px 0 0">' + tr("Forgot your password? Workers ask the owner. First time on the new version? Use Join a shop with its code once.") + '</p>' +
+        '<button class="sp-btn sp-sec" data-a="forgot">🔑 ' + tr("Forgot password?") + '</button>' +
         '<button class="sp-btn" style="background:none;color:#4a5670" data-a="back">' + tr("Back") + '</button></div>';
       setTimeout(function () { var u = document.getElementById(user ? "sp-pw" : "sp-user"); if (u) u.focus(); }, 50);
+    }
+    function screenForgot(err) {
+      cur = function () { screenForgot(""); };
+      ov.innerHTML = '<div class="sp-card">' + langSel() + LOGO + '<h1>' + tr("Forgot password?") + '</h1><p>' + tr("Type your shop code. Owners then ask Tanza admin for a temporary password. Workers ask the owner for a new one.") + '</p>' +
+        '<input class="sp-in" id="sp-code" placeholder="XXXX-XXXX-XXXX" autocomplete="off">' +
+        '<div class="sp-hint" style="margin-top:12px">' + tr("Who are you?") + '</div>' +
+        '<div class="sp-row"><button class="sp-btn sp-sec" data-a="fg-worker">' + tr("Worker") + '</button><button class="sp-btn sp-sec" data-a="fg-owner">' + tr("Owner") + '</button></div>' +
+        '<p style="font-size:13px;margin:8px 0 0">' + tr("No shop code? Owners: message Tanza on WhatsApp. Workers: ask the owner.") + '</p>' +
+        '<div class="sp-err" id="sp-err">' + (err || "") + '</div><button class="sp-btn" style="background:none;color:#4a5670" data-a="login">' + tr("Back") + '</button></div>';
     }
     async function doLogin() {
       var u = String((document.getElementById("sp-user") || {}).value || "").trim().toLowerCase(), pw = String((document.getElementById("sp-pw") || {}).value || "");
@@ -453,6 +462,8 @@
       else if (a === "join") screenJoin("", fromLink);
       else if (a === "buyer") { lsSet("tz-buyer", "1"); ov.remove(); if (window.__tzBuyer) window.__tzBuyer(); }
       else if (a === "login") screenLogin("");
+      else if (a === "forgot") screenForgot("");
+      else if (a === "fg-worker" || a === "fg-owner") { lsSet("sp-forgot", "1"); join(a === "fg-owner" ? "owner" : "worker"); }
       else if (a === "join-worker") join("worker");
       else if (a === "join-owner") join("owner");
       else if (a === "back") screenStart();
@@ -1082,6 +1093,7 @@
   }
   function supUnread() { return SUP.list.filter(function (m) { return m.from === "dev" && supAt(m) > SUP.seen; }).length; }
   window.__spSupUnread = supUnread;
+  window.__spSupList = function () { return SUP.list; }; window.__spSupSend = function (b) { return supSend(b); };
   function paintSupBadge() { try { if (window.__spRender && supUnread() !== SUP.lastBadge) { SUP.lastBadge = supUnread(); window.__spRender(); } } catch (e) {} }
   function supMarkSeen() { var last = 0; SUP.list.forEach(function (m) { if (m.from === "dev") last = Math.max(last, supAt(m)); }); if (last > SUP.seen) { SUP.seen = last; lsSet("sp-sup-seen", String(last)); paintSupBadge(); if (T) fs.doc("tenants/" + T).set({ supSeen: last }, { merge: true }).catch(function () {}); } }
   async function supSend(body) {

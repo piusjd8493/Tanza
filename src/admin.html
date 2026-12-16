@@ -187,6 +187,7 @@
   header .sp b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header{gap:8px}
   @media (max-width:560px){.ch h2{flex:1 1 100%}.kpi>div{flex:1 1 auto}.kpi svg{position:static;flex:none;width:64px;height:26px;align-self:flex-end}}
   @media (max-width:340px){.pm{grid-template-columns:minmax(0,1fr)}.qa{grid-template-columns:minmax(0,1fr)}}
+  .pwr-b{margin-top:6px}.pw-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,20,50,.5);display:flex;align-items:center;justify-content:center;padding:16px}.pw-dlg{background:#fff;color:#17201C;border-radius:16px;padding:18px;max-width:420px;width:100%;display:grid;gap:10px}.pw-dlg h2{margin:0}.pw-cred{background:#F2F5FB;border-radius:12px;padding:12px;font-size:16px;overflow-wrap:anywhere;user-select:text}.pw-acts{display:flex;gap:8px;flex-wrap:wrap}.pw-a{flex:1 1 100px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px;background:#EEF2FB;color:var(--blue)}.pw-a.wa{background:#25D366;color:#fff}.pw-x{width:100%}
   html.adm-dark header{background:#151C2B!important}html.adm-dark .hsearch,html.adm-dark .hbell,html.adm-dark header .me-chip,html.adm-dark .per{background:#1A2333!important;color:var(--ink)}
   html.adm-dark .kpi,html.adm-dark .qa button{background:#1A2333!important;color:var(--ink)}html.adm-dark .ch a,html.adm-dark .ch .lnk,html.adm-dark .hl .hi,html.adm-dark .pm i{background:#22304A}
 </style>
@@ -1108,6 +1109,39 @@
     $("pays-h").innerHTML = done.length ? done.map(function(p){ var r = rowOf(p.T) || {}; return '<tr><td>' + esc(r.name || pretty(p.T)) + '</td><td>' + esc(p.text || "") + '</td><td class="code">' + esc(p.ref || "") + '</td><td>' + when(ms(p.at)) + '</td><td>' + (p.status === "ok" ? '<span class="pill good">Approved</span>' : '<span class="pill bad">Not received</span>') + '</td></tr>'; }).join("") : '<tr><td colspan="5" class="muted">None yet.</td></tr>';
     drawHome();
   }
+  /* forgot password: a business owner asked for help. Make a temporary password, save it the same way the shop app does
+     (PBKDF2, never readable), send it to the owner in the app and offer WhatsApp / SMS. The owner must change it at the next sign-in. */
+  function pwB64(buf){ var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  async function pwHash(pw, salt, iter){ var e = new TextEncoder(); var key = await crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveBits"]); return pwB64(await crypto.subtle.deriveBits({name:"PBKDF2", salt:e.encode(salt), iterations:iter, hash:"SHA-256"}, key, 256)); }
+  async function pwLoginId(user, pw){ var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("shoppro-login|" + String(user).trim().toLowerCase() + "|" + pw)); return "LOGIN-" + Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function pwTemp(){ var a = new Uint32Array(1); crypto.getRandomValues(a); return "tz" + String(100000 + a[0] % 900000); }
+  async function setTempPw(T, id, btn){
+    var req = await db.doc("tenants/" + T + "/support/" + id).get(); var q = req.exists ? req.data() : {};
+    var cur = await db.doc("tenants/" + T + "/auth/owner").get(); var od = cur.exists ? cur.data() : {};
+    var user = String(od.user || q.user || "owner").trim().toLowerCase();
+    if (!confirm("Set a temporary password for " + ((rowOf(T) || {}).name || "this business") + "?\n\nUsername: " + user + "\nTheir old password will stop working.")) return;
+    btn.disabled = true;
+    try {
+      var pw = pwTemp(), a = new Uint8Array(16); crypto.getRandomValues(a); var salt = pwB64(a), iter = 150000;
+      var c = {salt:salt, iter:iter, hash:await pwHash(pw, salt, iter), user:user, tmp:true, at:new Date().toISOString()};
+      await db.doc("tenants/" + T + "/auth/owner").set(c);
+      await db.doc("tenants/" + await pwLoginId(user, pw)).set({t:T, r:"owner", at:Date.now()});
+      var text = "🔑 Your temporary sign-in for Tanza:\nUsername: " + user + "\nPassword: " + pw + "\nSign in, then choose your own new password.";
+      await db.doc("tenants/" + T + "/support/" + id).update({status:"ok", doneAt:FV.serverTimestamp()});
+      await supAdd(T, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", kind:"pwtemp", text:text});
+      await db.doc("tenants/" + T).set({sup:{unread:false, at:FV.serverTimestamp(), last:"🔑 Temporary password sent"}}, {merge:true});
+      var ph = waNum(q.phone || ((rowOf(T) || {}).phone)), enc = encodeURIComponent(text);
+      pwShow(user, pw, ph, enc);
+    } catch(e){ alert("Could not set it: " + (e.message || e)); btn.disabled = false; }
+  }
+  function pwShow(user, pw, ph, enc){
+    var o = document.createElement("div"); o.className = "pw-ov";
+    o.innerHTML = '<div class="pw-dlg"><h2>🔑 Temporary password ready</h2><p class="muted">It was sent to the owner inside the app. You can also send it now:</p><div class="pw-cred">Username: <b>' + esc(user) + '</b><br>Password: <b>' + esc(pw) + '</b></div>' +
+      '<div class="pw-acts">' + (ph ? '<a class="pw-a wa" target="_blank" rel="noopener" href="https://wa.me/' + ph + '?text=' + enc + '">WhatsApp</a><a class="pw-a" href="sms:+' + ph + '?body=' + enc + '">SMS</a>' : '<span class="muted">No phone number on this business.</span>') + '<button class="sec" data-pwc="1">Copy</button></div><button class="pw-x" data-pwx="1">Done</button></div>';
+    document.body.appendChild(o);
+    o.addEventListener("click", function(ev){ var t = ev.target; if (t === o || t.dataset.pwx) o.remove(); if (t.dataset.pwc){ navigator.clipboard.writeText(decodeURIComponent(enc)).then(function(){ t.textContent = "Copied"; }); } });
+  }
+  document.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("[data-pwr]"); if (b) setTempPw(b.dataset.pwr, b.dataset.id, b); });
   async function decidePay(T, id, ok, btn){
     var p = PAYS.find(function(x){ return x.id === id; }); if (!p) return;
     btn.disabled = true;
@@ -1492,7 +1526,7 @@
     convUnsub = db.collection("tenants/" + id + "/support").orderBy("at").limitToLast(100).onSnapshot(function(s){
       var box = $("msgs"); if (!box || OPEN !== id) return;
       box.innerHTML = s.docs.map(function(d){ var m = d.data(), mine = m.from === "dev";
-        return (mine ? "" : '<div class="mr">' + avOf(r)) + '<div class="m' + (mine ? " me" : "") + (m.kind === "pay" ? " pay" : "") + '"' + TzReply.attrs(d.id, mine ? (SELLER.name || "Tanza") : (m.name || r.name || pretty(id)), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn("Reply") + TzReply.quote(m.rp) + tzAttHTML(m, esc, function(x){ return x; }) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, null, d.id) : "") + (m.kind === "pay" ? "💳 " : "") + ((m.img || m.file || m.vn) && /^(📷|📄|🎤) /.test(m.text || "") ? "" : esc(m.text || "").replace(/\n/g, "<br>")) + (m.kind === "pay" ? '<br><small>' + (m.status === "ok" ? "Approved" : m.status === "no" ? "Not received" : "Waiting: see Payments") + '</small>' : "") + '<small>' + when(ms(m.at) || m.t) + (m.who ? " · " + esc(m.who) : "") + '</small></div>' + (mine ? "" : '</div>'); }).join("") || '<p class="muted" style="margin:auto">No messages yet. Write first.</p>';
+        return (mine ? "" : '<div class="mr">' + avOf(r)) + '<div class="m' + (mine ? " me" : "") + (m.kind === "pay" ? " pay" : "") + '"' + TzReply.attrs(d.id, mine ? (SELLER.name || "Tanza") : (m.name || r.name || pretty(id)), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn("Reply") + TzReply.quote(m.rp) + tzAttHTML(m, esc, function(x){ return x; }) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, null, d.id) : "") + (m.kind === "pay" ? "💳 " : "") + ((m.img || m.file || m.vn) && /^(📷|📄|🎤) /.test(m.text || "") ? "" : esc(m.text || "").replace(/\n/g, "<br>")) + (m.kind === "pay" ? '<br><small>' + (m.status === "ok" ? "Approved" : m.status === "no" ? "Not received" : "Waiting: see Payments") + '</small>' : "") + (m.kind === "pwreset" ? '<br>' + (m.status === "ok" ? '<small>✅ Temporary password sent</small>' : '<button class="sm good pwr-b" data-pwr="' + id + '" data-id="' + d.id + '">🔑 Set temporary password</button>') : "") + '<small>' + when(ms(m.at) || m.t) + (m.who ? " · " + esc(m.who) : "") + '</small></div>' + (mine ? "" : '</div>'); }).join("") || '<p class="muted" style="margin:auto">No messages yet. Write first.</p>';
       box.scrollTop = box.scrollHeight;
       var lastShop = null; s.docs.forEach(function(d){ var m = d.data(); if (m.from === "shop") lastShop = m; else if (m.from === "dev") lastShop = lastShop && (ms(m.at) || m.t) < (ms(lastShop.at) || lastShop.t) ? lastShop : null; });
       arPaint(lastShop ? lastShop.text || "" : "", lastShop && lastShop.kind);
