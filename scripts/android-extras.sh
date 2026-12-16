@@ -52,15 +52,17 @@ if [ -n "$MA" ] && ! grep -q setTextZoom "$MA"; then
   python3 - "$MA" <<'PY'
 import re,sys
 p=sys.argv[1];s=open(p).read()
-body='''{
+add='''
     @Override
     public void onStart() {
         super.onStart();
         try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
     }
-}'''
-s=re.sub(r'\{\s*\}\s*$',body+'\n',s,count=1)
+}
+'''
+i=s.rstrip().rfind('}')
+s=s[:i].rstrip()+'\n'+add
 open(p,'w').write(s)
 PY
-  grep -q setTextZoom "$MA" && echo "Text zoom fixed at 100% in $MA"
+  if grep -q setTextZoom "$MA"; then echo "Text zoom fixed at 100% in $MA"; else echo "Could not set text zoom"; fi
 fi
