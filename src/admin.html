@@ -174,6 +174,16 @@
   @media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g3>.card:last-child{grid-column:1/-1}}
   @media (max-width:760px){.g2,.g3,.glance{grid-template-columns:1fr}.g3>.card:last-child{grid-column:auto}.perf{grid-template-columns:1fr}.pm{grid-template-columns:repeat(3,1fr)}.pm div{flex-direction:column;align-items:flex-start;gap:4px}.pm i{display:none}.hero{padding:18px}.hero h1{font-size:21px}.hero-art{font-size:46px}.kpi{min-height:96px;padding:12px;gap:10px}.kpi b{font-size:20px}.kpi .ki{width:42px;height:42px;font-size:20px}.kpi svg{width:64px;height:26px;opacity:.8}main{padding:12px}}
   @media (max-width:420px){.kpi{flex-direction:column;align-items:flex-start}.kpi svg{top:12px;bottom:auto}}
+  .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}.fold>summary::-webkit-details-marker{display:none}.fold>summary h2{margin:0;flex:1;min-width:0}.fold[open]>summary{margin-bottom:12px}.fold-t{flex:none;color:var(--blue);font-weight:700;font-size:13px;background:#EEF2FB;border-radius:999px;padding:4px 10px}.fold[open] .fold-t{font-size:0}.fold[open] .fold-t::after{content:"Close ▴";font-size:13px}
+  .ar-d{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.ar-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ar-d>summary::-webkit-details-marker{display:none}.ar-d>summary .fold-t{margin-left:auto}.ar-d .ar-tog{margin-top:8px}
+  .conv-h{flex-wrap:nowrap!important;gap:4px;padding:8px}.conv-h .back{flex:none;padding:6px 8px}.conv-h .cv-n{flex:1 1 auto;min-width:0}.conv-h .cv-n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}.conv-h .cv-n small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cv-i{flex:none;width:38px;height:40px;border-radius:50%;padding:0;background:none;color:var(--ink);font-size:18px;display:flex;align-items:center;justify-content:center}
+  .cv-x{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)}.cv-x[hidden]{display:none}
+  .send.wa{align-items:flex-end;gap:6px;padding:8px}.send.wa .wa-pill{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;border:1px solid var(--line);border-radius:26px;background:#fff;padding:2px 4px 2px 14px}.send.wa textarea{flex:1 1 auto;min-width:0;border:0;background:transparent;padding:11px 2px;min-height:44px;max-height:140px;resize:none;outline:0;border-radius:0}
+  .send.wa .wa-ib{flex:none;width:42px;height:44px;padding:0;background:none;color:var(--muted);font-size:20px;border-radius:50%}
+  .send.wa .wa-go{flex:none;width:50px;height:50px;border-radius:50%;padding:0;font-size:20px;display:flex;align-items:center;justify-content:center}.send.wa .wa-send{display:none}.send.wa.has-t .wa-send{display:flex}.send.wa.has-t .wa-mic{display:none}
+  html.adm-dark .send.wa .wa-pill{background:#1A2333}html.adm-dark .cv-i,html.adm-dark .fold-t{background:#22304A;color:var(--ink)}
+  .conv>*{min-width:0}.conv-r{min-width:0;overflow:hidden}@media (max-width:700px){.conv{grid-template-columns:minmax(0,1fr)!important}}
   /* typing boxes: big, easy-to-read text on phones */
   @media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),textarea,select{font-size:17px!important;min-height:46px;line-height:1.35}textarea{padding-top:10px!important;padding-bottom:10px!important}}
   /* phone fit: nothing may push the page wider than the screen */
@@ -305,8 +315,7 @@
 
   <!-- MESSAGES -->
   <div class="tab" id="t-msgs">
-    <section class="card bc-card">
-      <h2>📣 Send a message to business owners</h2>
+    <details class="card bc-card fold"><summary><h2>📣 Send a message to business owners</h2><span class="fold-t">Open ▾</span></summary>
       <p class="muted">Send to everyone at once, to a group, or to one business. It arrives in their Tanza app under Help and payments, with a sound.</p>
       <div class="bc-grid">
         <label>Send to<select id="bc-to"><option value="all">All businesses</option><option value="active">Businesses with time left</option><option value="soon">Time ends in 7 days or less</option><option value="ended">Time has ended</option><option value="trial">On free trial</option><option value="used">🟢 Active shops (used in the last 7 days)</option><option value="dorm">💤 Dormant shops (not used for 7+ days)</option><option value="pick">Choose businesses…</option></select></label>
@@ -322,10 +331,10 @@
         <div id="bc-auto"></div>
         <button class="sec sm" id="bc-auto-save">Save automatic messages</button><span class="msg" id="bc-auto-msg"></span>
       </details>
-    </section>
+    </details>
     <section class="card">
       <h2>Messages from businesses</h2>
-      <label class="ar-tog"><input type="checkbox" id="ar-tog"> 🤖 <span><b>Auto-reply</b> · The assistant answers new messages by itself, in the language the business wrote in, while this app is open. You still see every message and can reply yourself.</span></label>
+      <details class="ar-d"><summary>🤖 <b>Auto-reply</b> <span class="muted" id="ar-st"></span><span class="fold-t">Settings ▾</span></summary>        <label class="ar-tog"><input type="checkbox" id="ar-tog"> 🤖 <span><b>Auto-reply</b> · The assistant answers new messages by itself, in the language the business wrote in, while this app is open. You still see every message and can reply yourself.</span></label></details>
       <div class="conv" id="conv">
         <div class="conv-l" id="conv-l"></div>
         <div class="conv-r" id="conv-r"><div class="msgs"><p class="muted" style="margin:auto">Pick a business on the left.</p></div></div>
@@ -1205,11 +1214,16 @@
   function arFill(s){ var p = SELLER.price1 ? (SELLER.cur || "TSh") + " " + Number(SELLER.price1).toLocaleString("en-US") : "—", pay = [SELLER.payNet, SELLER.payNo, SELLER.payName ? "(" + SELLER.payName + ")" : ""].filter(Boolean).join(" ") || (SELLER.phone || "—"); return s.replace("{p}", p).replace("{pay}", pay); }
   function arSuggest(text, kind){ var L = arLang(text), I = kind === "pay" ? "paid" : arIntent(text); if (I === "price" && !SELLER.price1) I = "other"; var T = AR_T[L] || AR_T.en; var out = [{i:I, t:arFill(T[I])}]; if (I !== "other") out.push({i:"other", t:T.other}); if (I !== "greet" && I !== "thanks") out.push({i:"thanks", t:T.thanks}); return {lang:L, list:out}; }
   var AR_LBL = {greet:"Greeting", thanks:"Thanks", paid:"Payment received", price:"Price", problem:"Problem", login:"Sign-in help", howto:"How to", other:"We got your message"};
+  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "rep"){ var w = ev.target.closest(".send"); if (w) w.classList.toggle("has-t", !!ev.target.value.trim()); } }, true);
+  document.addEventListener("click", function(ev){ var x = ev.target.closest && ev.target.closest("[data-cvx]"); if (x){ var c = document.querySelector("#conv-r .cv-x"); if (c) c.hidden = !c.hidden; }
+    if (ev.target.closest && ev.target.closest('[data-act="reply"]')) setTimeout(function(){ var t = $("rep"), w = document.querySelector("#conv-r .send"); if (t && w) w.classList.toggle("has-t", !!t.value.trim()); }, 80); }, true);
+  function arStatus(){ var e = $("ar-st"), t = $("ar-tog"); if (e && t) e.textContent = t.checked ? "· On" : "· Off"; }
+  setInterval(arStatus, 1500); document.addEventListener("change", function(ev){ if (ev.target && ev.target.id === "ar-tog") arStatus(); }, true);
   function arPaint(lastText, kind){
     var box = $("ar"); if (!box) return;
     if (!lastText){ box.innerHTML = ""; return; }
     var sg = arSuggest(lastText, kind);
-    box.classList.toggle("min", localStorage.getItem("tz-ar-min") === "1");
+    box.classList.toggle("min", localStorage.getItem("tz-ar-min") !== "0");
     box.innerHTML = '<button type="button" class="ar-h" data-armin="1">🤖 <b>Suggested replies</b> <span class="muted">' + AR_LN[sg.lang] + '</span><span class="ar-tg">' + (box.classList.contains("min") ? "Show ▴" : "Hide ▾") + '</span></button><div class="ar-l">' + sg.list.map(function(x, i){ return '<button type="button" class="ar-s" data-ar="' + i + '"><small>' + AR_LBL[x.i] + '</small>' + esc(x.t) + '</button>'; }).join("") + '</div>';
     box._list = sg.list;
   }
@@ -1522,7 +1536,7 @@
   function openConv(id){
     OPEN = id; go("msgs"); $("conv").classList.add("open"); drawConvs();
     var r = rowOf(id) || {id:id};
-    $("conv-r").innerHTML = '<div class="conv-h"><button class="sm sec back" data-act="back">‹</button>' + avOf(r) + '<b>' + esc(r.name || pretty(id)) + '</b><button class="sm sec" data-mute="' + id + '" title="Turn sound and alerts for this business on or off">' + (MUTE[id] ? "🔔 Unmute" : "🔕 Mute") + '</button><button class="sm" data-acall="' + id + '" title="Voice call inside the app">📞 Call</button><button class="sm" data-vcall="' + id + '" title="Video call inside the app">🎥 Video</button>' + (r.phone ? '<a class="btnl" href="tel:' + esc(r.phone) + '">Phone</a><a class="btnl" href="https://wa.me/' + waNum(r.phone) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btnl" href="sms:' + esc(r.phone) + '">SMS</a>' : "") + '</div><div class="msgs" id="msgs"></div><div class="conv-ty" id="conv-ty" hidden></div><div class="ar" id="ar"></div><div class="send"><button class="sec att" data-att="1" title="Send a picture or file">📎</button><button class="sec att" data-avn="1" title="Record a voice note">🎤</button><input type="file" id="att-f" hidden><textarea id="rep" rows="2" placeholder="Reply…"></textarea><button data-act="reply" data-id="' + id + '">Send</button></div>';
+    $("conv-r").innerHTML = '<div class="conv-h"><button class="sm sec back" data-act="back">‹</button>' + avOf(r) + '<div class="cv-n"><b>' + esc(r.name || pretty(id)) + '</b>' + ((r.list && r.list[0] && r.list[0].owner) ? '<small>👤 ' + esc(r.list[0].owner) + (r.phone ? ' · ' + esc(r.phone) : '') + '</small>' : (r.phone ? '<small>' + esc(r.phone) + '</small>' : "")) + '</div><button class="cv-i" data-vcall="' + id + '" title="Video call inside the app" aria-label="Video call">🎥</button><button class="cv-i" data-acall="' + id + '" title="Voice call inside the app" aria-label="Call">📞</button>' + '<button class="cv-i" data-cvx="1" title="More" aria-label="More">⋮</button></div><div class="cv-x" hidden><button class="sm sec" data-mute="' + id + '" title="Turn sound and alerts for this business on or off">' + (MUTE[id] ? "🔔 Unmute" : "🔕 Mute") + '</button>' + (r.phone ? '<a class="btnl" href="tel:' + esc(r.phone) + '">📱 Phone</a><a class="btnl" href="https://wa.me/' + waNum(r.phone) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btnl" href="sms:' + esc(r.phone) + '">SMS</a>' : "") + '</div><div class="msgs" id="msgs"></div><div class="conv-ty" id="conv-ty" hidden></div><div class="ar" id="ar"></div><div class="send wa"><div class="wa-pill"><textarea id="rep" rows="1" placeholder="Message"></textarea><button class="wa-ib att" data-att="1" title="Send a picture or file" aria-label="Attach">📎</button></div><input type="file" id="att-f" hidden><button class="wa-go wa-mic" data-avn="1" title="Record a voice note" aria-label="Voice note">🎤</button><button class="wa-go wa-send" data-act="reply" data-id="' + id + '" aria-label="Send">➤</button></div>';
     ADMRP = null; $("conv-r").setAttribute("data-tzr", "adm");
     if (convUnsub) convUnsub();
     convUnsub = db.collection("tenants/" + id + "/support").orderBy("at").limitToLast(100).onSnapshot(function(s){
