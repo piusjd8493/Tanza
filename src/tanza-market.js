@@ -2,7 +2,7 @@
 /* tap a picture to see it big and zoom in, like WhatsApp: pinch, mouse wheel or double-tap to zoom, drag to move, ✕ or Back to close */
 (function () {
   if (window.__tzZoomOn) return; window.__tzZoomOn = 1;
-  var SEL = ".avatar.pic, .tzm-av, .sp-sup-who, .tz-av, [data-zoom], .tzm-gal img, .tzm-hero img, .tzm-pbig img, .thumb img, .pcell img, .ord-pic, .tzm-lpic, .d2-th img, .ph-img, .tzm-meav";
+  var SEL = ".avatar.pic, .tzm-av, .sp-sup-who, .tz-av, [data-zoom], .tzm-gal img, .tzm-hero img, .tzm-pbig img, .tzm-ps img, .thumb img, .pcell img, .ord-pic, .tzm-lpic, .d2-th img, .ph-img, .tzm-meav";
   function open(src) {
     var ov = document.createElement("div"); ov.className = "tz-lb";
     ov.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.94);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none";
@@ -298,6 +298,16 @@
     ".tzm-contact{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tzm-contact a,.tzm-contact button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:12px;background:#EEF2FB;color:#14307F;padding:9px 4px;font-size:12px;font-weight:600;text-decoration:none}.tzm-contact span{font-size:19px}" +
     ".tzm-chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0 6px;padding-bottom:4px}.tzm-chips button{border:1.5px solid #D5DCEA;background:#fff;border-radius:20px;padding:6px 12px;white-space:nowrap;font-size:13px;color:#14203a}.tzm-chips button.on{background:#14307F;border-color:#14307F;color:#fff}" +
     ".tzm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}" +
+    ".tzm-p{transition:transform .15s,box-shadow .15s}.tzm-p:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,32,58,.12)}.tzm-p button.im{border:0;padding:0;width:100%;cursor:pointer;position:relative;font:inherit}.tzm-npic{position:absolute;left:6px;bottom:6px;background:rgba(10,20,40,.65);color:#fff;font-size:11px;border-radius:99px;padding:2px 7px}" +
+    ".tzm-pn{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%}.tzm-pn small{color:#5d6980;font-size:12px;line-height:1.3}.tzm-more{color:#F26A0F;font-size:12px;font-weight:600}" +
+    ".tzm-pdv{padding-bottom:90px}.tzm-pbig-w{position:relative;margin:-14px -14px 10px;background:#0f1a33}.tzm-pbig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tzm-pbig::-webkit-scrollbar{display:none}.tzm-ps{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;height:min(62vh,440px)}.tzm-ps img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}" +
+    ".tzm-pnone{height:220px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#E7ECF7}.tzm-pcount{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:99px;padding:3px 9px}.tzm-zhint{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;border-radius:99px;padding:3px 9px;pointer-events:none}" +
+    ".tzm-pnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:24px;line-height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}.tzm-pnav.l{left:8px}.tzm-pnav.r{right:8px}" +
+    ".tzm-pthumbs{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding:2px}.tzm-pthumbs button{flex:none;width:58px;height:58px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#E7ECF7;cursor:pointer}.tzm-pthumbs button.on{border-color:#F26A0F}.tzm-pthumbs img{width:100%;height:100%;object-fit:cover}" +
+    ".tzm-ppills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tzm-ppills .tzm-pill{width:auto;margin:0;flex:0 0 auto}.tzm-p .tx>.tzm-pill{align-self:flex-start;flex:none;width:auto}" +
+    ".tzm-pname{margin:0 0 6px;font-size:21px;line-height:1.25}.tzm-pprice{font-size:24px;font-weight:800;color:#14307F;margin:10px 0 4px}.tzm-pprice small{font-size:14px;color:#5d6980;font-weight:400}.tzm-pdesc{white-space:pre-wrap;margin:8px 0;line-height:1.5;color:#2b3550}.tzm-padd{margin-top:10px}.tzm-padd .tzm-btn{width:100%;padding:12px;font-size:16px}" +
+    ".tzm-step.big button{width:42px;height:42px;font-size:20px}.tzm-psizes{margin-top:12px;border-top:1px solid #e6eaf2;padding-top:10px}.tzm-h3{margin:16px 2px 8px;font-size:16px}.tzm-hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}" +
+    ".tzm-mini{flex:0 0 130px;background:#fff;border:0;border-radius:12px;box-shadow:0 1px 3px rgba(20,32,58,.08);padding:0 0 8px;text-align:left;font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px}.tzm-mini .im{height:90px;background:#E7ECF7;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}.tzm-mini .im img{width:100%;height:100%;object-fit:cover}.tzm-mini b,.tzm-mini small{padding:0 8px}.tzm-mini b{font-size:13px}" +
     ".tzm-p{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,32,58,.08);display:flex;flex-direction:column}.tzm-p .im{aspect-ratio:4/3;background:#E7ECF7;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.tzm-p .im img{width:100%;height:100%;object-fit:cover}.tzm-p .im img.none{display:none}" +
     ".tzm-p .tx{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}.tzm-p b{font-size:14px;line-height:1.25}.tzm-p .pr{color:#0E7C5A;font-weight:700;font-size:15px}.tzm-p .ad{margin-top:auto;padding-top:6px}" +
     ".tzm-step{display:inline-flex;align-items:center;border:1.5px solid #D5DCEA;border-radius:12px;overflow:hidden;background:#fff}.tzm-step button{border:0;background:#fff;width:34px;height:34px;font-size:18px;color:#14307F}.tzm-step span{min-width:30px;text-align:center;font-weight:700}" +
@@ -347,12 +357,13 @@
   function render() {
     if (!B.el) return;
     var h = "";
-    if (B.view === "home") h = vHome(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe();
+    if (B.view === "home") h = vHome(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "prod") h = vProd(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe();
     var sc = B.el.querySelector(".tzm-body"), keep = sc && B.lastView === B.view ? sc.scrollTop : 0, focus = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute("data-bq");
     B.el.innerHTML = h; B.lastView = B.view;
     var nb = B.el.querySelector(".tzm-body"); if (nb) nb.scrollTop = B.view === "chat" ? nb.scrollHeight : keep;
     if (focus) { var q = B.el.querySelector("[data-bq]"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     fillImgs(B.el);
+    if (B.view === "prod") pbigSync(B.el.querySelector(".tzm-pdv"));
   }
   function go(v, push) { if (push !== false && B.view !== v) B.hist.push(B.view); B.view = v; render(); }
   function back() { var v = B.hist.pop() || "home"; if (B.munsub && v !== "chat") { B.munsub(); B.munsub = null; } B.view = v; render(); }
@@ -522,13 +533,50 @@
       var out = it.st === "out" || (it.kind === "rent" && it.av === 0), rent = it.kind === "rent";
       function ctl(k, lab) { var n = c[k] ? c[k].q : 0; return out ? "" : n ? '<span class="tzm-step"><button data-b="dec" data-v="' + esc(k) + '">−</button><span>' + (rent ? tf("{0} days", n) : n) + '</span><button data-b="inc" data-v="' + esc(k) + '">+</button></span>' : '<button class="tzm-btn sm go" data-b="inc" data-v="' + esc(k) + '">+ ' + (lab || tr("Add")) + '</button>'; }
       var pk = it.pk && it.pk.n > 1 && it.pk.price > 0 ? it.pk : null;
-      return '<div class="tzm-p"><div class="im">' + (it.photo ? '<img data-mimg="' + pub + '/' + esc(it.photo) + '" alt="">' : rent ? "🔁" : "🛍️") + '</div><div class="tx"><b>' + esc(it.name) + '</b>' +
+      var npic = (it.photo ? 1 : 0) + (it.photos || []).length;
+      return '<div class="tzm-p"><button type="button" class="im" data-b="pd" data-v="' + esc(it.id) + '" aria-label="' + esc(tr("See details")) + '">' + (it.photo || (it.photos && it.photos[0]) ? '<img data-mimg="' + pub + '/' + esc(it.photo || it.photos[0]) + '" alt="">' : rent ? "🔁" : "🛍️") + (npic > 1 ? '<span class="tzm-npic">📷 ' + npic + '</span>' : "") + '</button><div class="tx"><button type="button" class="tzm-pn" data-b="pd" data-v="' + esc(it.id) + '"><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc.slice(0, 60)) + (it.desc.length > 60 ? "…" : "") + '</small>' : "") + '<span class="tzm-more">' + tr("See details") + ' ›</span></button>' +
         (pk ? '<div class="tzm-opt"><span class="tzm-grow"><small>' + tr("Single") + (it.unit ? " · " + esc(it.unit) : "") + '</small><span class="pr">' + money(it.price, d) + '</span></span>' + ctl(it.id) + '</div><div class="tzm-opt pk"><span class="tzm-grow"><small>📦 ' + esc(tf("{0} of {1}", it.pk.u, it.pk.n)) + '</small><span class="pr">' + money(pk.price, d) + '</span></span>' + ctl(it.id + "|pk") + '</div>' + stockPill(it, d)
           : '<span class="pr">' + money(it.price, d) + (rent ? '<small style="color:#5d6980;font-weight:400"> / ' + tr("day") + '</small>' : it.unit ? '<small style="color:#5d6980;font-weight:400"> / ' + esc(it.unit) + '</small>' : "") + '</span>' + stockPill(it, d) + '<div class="ad">' + ctl(it.id, rent ? tr("Rent") : "") + '</div>') + '</div></div>';
     }).join("") + '</div>' : '<div class="tzm-empty"><span>📦</span>' + (B.items.length ? tr("No product matches.") : tr("This business has not added products yet.")) + '</div>';
     h += '</div>';
     if (cartCount(pub)) h += '<div class="tzm-bar"><button data-b="go" data-v="cart"><span>🧺 ' + tf("{0} in basket", cartCount(pub)) + '</span><span>' + money(cartTotal(pub), d) + ' ›</span></button></div>';
     return h;
+  }
+
+  /* ----- one product: all its pictures and details ----- */
+  function vProd() {
+    var d = B.shop, it = d && (B.items || []).filter(function (x) { return x.id === B.pid; })[0];
+    if (!d || !it) return shell(tr("Product"), "", true) + '<div class="tzm-body"><div class="tzm-empty"><span>📦</span>' + tr("This product is no longer available.") + '</div></div>';
+    var pub = d.id, c = cartOf(pub), out = it.st === "out" || (it.kind === "rent" && it.av === 0), rent = it.kind === "rent";
+    var pics = [it.photo].concat(it.photos || []).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    function ctl(k, lab) { var n = c[k] ? c[k].q : 0; return out ? "" : n ? '<span class="tzm-step big"><button data-b="dec" data-v="' + esc(k) + '">−</button><span>' + (rent ? tf("{0} days", n) : n) + '</span><button data-b="inc" data-v="' + esc(k) + '">+</button></span>' : '<button class="tzm-btn pri" data-b="inc" data-v="' + esc(k) + '">🧺 ' + (lab || tr("Add to basket")) + '</button>'; }
+    var pk = it.pk && it.pk.n > 1 && it.pk.price > 0 ? it.pk : null;
+    var h = shell(it.name, d.name || "", true, '<button class="tzm-ib" data-b="go" data-v="cart" aria-label="' + esc(tr("Basket")) + '">🧺' + (cartCount(pub) ? '<i>' + cartCount(pub) + '</i>' : "") + '</button>');
+    h += '<div class="tzm-body tzm-pdv">';
+    h += pics.length ? '<div class="tzm-pbig-w"><div class="tzm-pbig" data-pbig>' + pics.map(function (g) { return '<div class="tzm-ps"><img data-mimg="' + pub + '/' + esc(g) + '" alt=""></div>'; }).join("") + '</div>' + (pics.length > 1 ? '<span class="tzm-pcount" data-pcount>1 / ' + pics.length + '</span><button type="button" class="tzm-pnav l" data-pnav="-1" aria-label="‹">‹</button><button type="button" class="tzm-pnav r" data-pnav="1" aria-label="›">›</button>' : "") + '<span class="tzm-zhint">🔍 ' + tr("Tap a picture to zoom") + '</span></div>' +
+      (pics.length > 1 ? '<div class="tzm-pthumbs">' + pics.map(function (g, i) { return '<button type="button" data-pthumb="' + i + '"' + (i === 0 ? ' class="on"' : "") + '><img data-mimg="' + pub + '/' + esc(g) + '" alt=""></button>'; }).join("") + '</div>' : "")
+      : '<div class="tzm-pbig-w"><div class="tzm-pnone">' + (rent ? "🔁" : "🛍️") + '</div></div>';
+    h += '<div class="tzm-card"><h2 class="tzm-pname">' + esc(it.name) + '</h2>' + '<div class="tzm-ppills">' + (it.cat ? '<span class="tzm-pill">🏷️ ' + esc(tr(it.cat)) + '</span>' : "") + stockPill(it, d) + '</div>' +
+      '<div class="tzm-pprice">' + money(it.price, d) + (rent ? '<small> / ' + tr("day") + '</small>' : it.unit ? '<small> / ' + esc(it.unit) + '</small>' : "") + '</div>' +
+      (it.desc ? '<div class="tzm-pdesc">' + esc(it.desc) + '</div>' : "") +
+      (pk ? '<div class="tzm-opt"><span class="tzm-grow"><small>' + tr("Single") + (it.unit ? " · " + esc(it.unit) : "") + '</small><span class="pr">' + money(it.price, d) + '</span></span>' + ctl(it.id) + '</div><div class="tzm-opt pk"><span class="tzm-grow"><small>📦 ' + esc(tf("{0} of {1}", it.pk.u, it.pk.n)) + '</small><span class="pr">' + money(pk.price, d) + '</span></span>' + ctl(it.id + "|pk") + '</div>' : '<div class="tzm-padd">' + ctl(it.id, rent ? tr("Rent") : "") + '</div>') +
+      ((it.pks || []).length > 1 ? '<div class="tzm-psizes"><b>' + tr("Sizes and packs") + '</b>' + it.pks.map(function (o) { return '<div class="tzm-line"><span class="tzm-grow">📦 ' + esc(tf("{0} of {1}", o.u, o.n)) + '</span><b>' + money(o.price, d) + '</b></div>'; }).join("") + '<p class="tzm-muted" style="margin:4px 0 0">' + tr("Ask the business in the chat for other sizes.") + '</p></div>' : "") +
+      '<div class="tzm-contact" style="margin-top:12px"><button data-b="chat" data-v="' + pub + '"><span>💬</span>' + tr("Ask about it") + '</button>' + (d.phone ? '<a href="' + esc(waLink(d.phone, tf("Hello {0}, I saw {1} on Tanza. Is it available?", d.name, it.name))) + '" target="_blank" rel="noopener"><span>🟢</span>WhatsApp</a><a href="tel:' + esc(cleanPhone(d.phone)) + '"><span>📞</span>' + tr("Call") + '</a>' : "") + '<button data-b="pdshop"><span>🏬</span>' + tr("All products") + '</button></div></div>';
+    var more = (B.items || []).filter(function (x) { return x.id !== it.id && x.cat && x.cat === it.cat; }).slice(0, 8);
+    if (more.length) h += '<h3 class="tzm-h3">' + tr("More like this") + '</h3><div class="tzm-hscroll">' + more.map(function (x) { return '<button type="button" class="tzm-mini" data-b="pd" data-v="' + esc(x.id) + '"><span class="im">' + (x.photo ? '<img data-mimg="' + pub + '/' + esc(x.photo) + '" alt="">' : "🛍️") + '</span><b>' + esc(x.name) + '</b><small>' + money(x.price, d) + '</small></button>'; }).join("") + '</div>';
+    h += '</div>';
+    if (cartCount(pub)) h += '<div class="tzm-bar"><button data-b="go" data-v="cart"><span>🧺 ' + tf("{0} in basket", cartCount(pub)) + '</span><span>' + money(cartTotal(pub), d) + ' ›</span></button></div>';
+    return h;
+  }
+  function pbigSync(root) {
+    var g = root && root.querySelector("[data-pbig]"); if (!g || g._on) return; g._on = 1;
+    function idx() { return Math.round(g.scrollLeft / Math.max(1, g.clientWidth)); }
+    if (B.pidx) { g.style.scrollBehavior = "auto"; g.scrollLeft = B.pidx * g.clientWidth; }
+    function mark() { var i = idx(); B.pidx = i; var n = g.children.length, cEl = root.querySelector("[data-pcount]"); if (cEl) cEl.textContent = (i + 1) + " / " + n; root.querySelectorAll("[data-pthumb]").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-pthumb") === i); }); }
+    g.addEventListener("scroll", function () { clearTimeout(g._t); g._t = setTimeout(mark, 60); }, { passive: true });
+    if (B.pidx) mark();
+    root.addEventListener("click", function (e) { var t = e.target.closest("[data-pthumb],[data-pnav]"); if (!t || !root.contains(t)) return; var i = t.hasAttribute("data-pthumb") ? +t.getAttribute("data-pthumb") : Math.max(0, Math.min(g.children.length - 1, idx() + +t.getAttribute("data-pnav")));
+      g.scrollTo({ left: i * g.clientWidth, behavior: "smooth" }); });
   }
 
   /* ----- basket and order ----- */
@@ -582,18 +630,34 @@
         wrap.appendChild(img); load(0); return wrap; } });
       return new L.TileLayer.TzFb(url + "?blankTile=false", opt); }
     var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/", EA = "Tiles &copy; Esri", OA = "&copy; OpenStreetMap", CA = "&copy; OpenStreetMap &copy; CARTO";
-    function lab() { return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, detectRetina: true, maxNativeZoom: 17 }), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, detectRetina: true, maxNativeZoom: 17 })]); }
+    function lab() { return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17 }), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17 })]); }
     var o = {};
-    o["🗺️ " + tr("Street")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 21, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
-    o["🛰️ " + tr("Satellite")] = tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: EA });
-    o["🛰️ " + tr("Satellite with names")] = L.layerGroup([tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: EA }), lab()]);
-    o["⛰️ " + tr("Terrain")] = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 17, subdomains: "abc", attribution: OA + ", SRTM &copy; OpenTopoMap" });
-    o["🌍 " + tr("Physical")] = L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, detectRetina: true, maxNativeZoom: 17, attribution: EA });
-    o["🛣️ " + tr("Roads")] = L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, detectRetina: true, maxNativeZoom: 17, attribution: EA });
-    o["🤝 " + tr("Humanitarian")] = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, subdomains: "abc", attribution: OA });
-    o["☀️ " + tr("Light")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 21, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
-    o["🌙 " + tr("Dark")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 21, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
+    o["🗺️ " + tr("Street")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
+    o["🛰️ " + tr("Satellite")] = tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, maxNativeZoom: 20, attribution: EA });
+    o["🛰️ " + tr("Satellite with names")] = L.layerGroup([tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, maxNativeZoom: 20, attribution: EA }), lab()]);
+    o["⛰️ " + tr("Terrain")] = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 17, subdomains: "abc", attribution: OA + ", SRTM &copy; OpenTopoMap" });
+    o["🌍 " + tr("Physical")] = L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17, attribution: EA });
+    o["🛣️ " + tr("Roads")] = L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17, attribution: EA });
+    o["🤝 " + tr("Humanitarian")] = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 19, subdomains: "abc", attribution: OA });
+    o["☀️ " + tr("Light")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
+    o["🌙 " + tr("Dark")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
     return o;
+  }
+  /* map tools: full screen, zoom right in to the closest level, scale; the mouse wheel zooms once the map is tapped */
+  function mapTools(L, m, el, pt) {
+    try { L.control.scale({ imperial: false, position: "bottomleft" }).addTo(m); } catch (e) {}
+    var C = L.Control.extend({ options: { position: "topleft" }, onAdd: function () {
+      var d = L.DomUtil.create("div", "leaflet-bar tz-mtools");
+      d.innerHTML = '<a href="#" role="button" data-mt="fs" title="' + esc(tr("Full screen")) + '">⛶</a><a href="#" role="button" data-mt="close" title="' + esc(tr("Zoom in to the closest level")) + '">🔍</a>';
+      L.DomEvent.disableClickPropagation(d);
+      L.DomEvent.on(d, "click", function (e) { L.DomEvent.preventDefault(e); var t = e.target.closest("[data-mt]"); if (!t) return; var k = t.getAttribute("data-mt");
+        if (k === "close") { m.flyTo(pt || m.getCenter(), m.getMaxZoom(), { duration: 0.8 }); return; }
+        var on = !el.classList.contains("tz-mfs"); el.classList.toggle("tz-mfs", on); document.documentElement.classList.toggle("tz-mfs-on", on); t.textContent = on ? "✕" : "⛶";
+        if (on) m.scrollWheelZoom.enable(); setTimeout(function () { m.invalidateSize(); }, 80); });
+      return d; } });
+    m.addControl(new C());
+    m.on("click focus", function () { m.scrollWheelZoom.enable(); });
+    if (!document.getElementById("tz-mt-css")) { var st = document.createElement("style"); st.id = "tz-mt-css"; st.textContent = ".tz-mtools a{font-size:17px;line-height:30px;text-decoration:none;cursor:pointer}.tz-lmap.tz-mfs{position:fixed!important;inset:0!important;height:auto!important;width:auto!important;z-index:2147483000!important;margin:0!important;border-radius:0!important}html.tz-mfs-on body{overflow:hidden}"; document.head.appendChild(st); }
   }
   function initMaps() {
     var els = document.querySelectorAll(".tz-lmap:not(.on)"); if (!els.length) return;
@@ -601,12 +665,13 @@
       document.querySelectorAll(".tz-lmap:not(.on)").forEach(function (el) {
         el.classList.add("on");
         var lat = +el.getAttribute("data-lat"), lng = +el.getAttribute("data-lng");
-        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 21 }).setView([lat, lng], 16), base = baseLayers(L), keys = Object.keys(base);
+        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([lat, lng], 17), base = baseLayers(L), keys = Object.keys(base);
         var pick = 0; try { pick = +(localStorage.getItem("tz-map-li") || 0); } catch (e) {}
         (base[keys[pick]] || base[keys[0]]).addTo(m);
         L.control.layers(base, null, { collapsed: true, position: "topright" }).addTo(m);
         m.on("baselayerchange", function (e) { try { localStorage.setItem("tz-map-li", String(Math.max(0, keys.indexOf(e.name)))); } catch (er) {} });
         L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(m);
+        mapTools(L, m, el, [lat, lng]);
         el._lmap = m; setTimeout(function () { m.invalidateSize(); }, 200);
       });
     }).catch(function () {
@@ -640,7 +705,8 @@
     var map = null;
     leaflet().then(function (L) {
       var el = ov.querySelector(".tzm-pmap"), base = baseLayers(L), keys = Object.keys(base), pick = 0; try { pick = +(localStorage.getItem("tz-map-li") || 0); } catch (e) {}
-      map = L.map(el, { zoomControl: true, maxZoom: 21 }).setView([start.lat, start.lng], myPlace() ? 17 : 14);
+      map = L.map(el, { zoomControl: true, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([start.lat, start.lng], myPlace() ? 18 : 14);
+      try { L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map); } catch (e) {}
       (base[keys[pick]] || base[keys[0]]).addTo(map); L.control.layers(base, null, { collapsed: true, position: "topright" }).addTo(map);
       map.on("baselayerchange", function (e) { try { localStorage.setItem("tz-map-li", String(Math.max(0, keys.indexOf(e.name)))); } catch (er) {} });
       if (B.shop && B.shop.geo) L.circleMarker([B.shop.geo.lat, B.shop.geo.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(map).bindTooltip(B.shop.name || tr("The business"));
@@ -837,6 +903,8 @@
       myLoc().then(function (p) { B.loc = { lat: p.lat, lng: p.lng }; B.nearBusy = 0; render(); }, function () { B.nearBusy = 0; if (!myPlace()) { B.near = 0; B.nearErr = 1; } render(); }); return; }
     if (a === "code") { var c = cleanPub((B.el.querySelector("[data-bcode]") || {}).value); if (c.length < 6) { B.el.querySelector("#tzm-cerr").textContent = tr("Type the full customer code."); return; } B.hist.push(B.view); B.view = "shop"; return openShop(c); }
     if (a === "iqx") { B.iq = ""; return render(); }
+    if (a === "pd") { B.pid = v; B.pidx = 0; if (B.view === "prod") { B.view = "prod"; render(); var bd = B.el.querySelector(".tzm-body"); if (bd) bd.scrollTop = 0; return; } return go("prod"); }
+    if (a === "pdshop") return back();
     if (a === "cat") { B.cat = v; return render(); }
     if (a === "pcat") { B.pcat = v; return render(); }
     if (a === "mode") { B.mode = v; return render(); }
