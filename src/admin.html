@@ -267,8 +267,8 @@
   .chips{gap:8px}.chips button{padding:9px 15px;font-size:14.500px;font-weight:600;border-radius:12px;min-height:40px}.chips button.on{background:var(--blue)!important;color:#fff}
   #shops{gap:0;margin-top:12px;border-top:1px solid var(--line)}
   .shop{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}.shop:last-child{border-bottom:0}.shop.sel{background:var(--soft)}
-  .sh-t{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none!important;color:var(--ink);border-radius:0;text-align:start;font-weight:400}.sh-r{display:flex;align-items:center}.sh-r .sh-t{flex:1;min-width:0}.sh-t .bav{margin:0}.sh-n{flex:1;min-width:0}.sh-n b{display:block;font-size:16.500px;font-weight:600;overflow-wrap:anywhere}.sh-n small{display:block;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-t>.pill{flex:none}.sh-t>.ic{color:var(--muted);width:20px;height:20px}.shop.open .sh-t>.ic{transform:rotate(180deg)}
-  .sh-b{display:none;padding:2px 0 18px;gap:14px}.shop.open .sh-b{display:grid}.shop.open{background:none}.bav{font-weight:600}
+  .sh-t{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none!important;color:var(--ink);border-radius:0;text-align:start;font-weight:400}.sh-r{display:flex;align-items:center}.sh-r .sh-t{flex:1;min-width:0}.sh-t .bav{margin:0}.sh-n{flex:1;min-width:0}.sh-n b{display:block;font-size:16.500px;font-weight:600;overflow-wrap:anywhere}.sh-n small{display:block;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-t>.pill{flex:none}.sh-t>.ic{color:var(--muted);width:20px;height:20px;transform:rotate(-90deg)}
+  .bav{font-weight:600}
   .sh-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.sh-i>div{background:color-mix(in srgb,var(--ink) 4%,var(--sf));border-radius:14px;padding:11px 14px;min-width:0}.sh-i small{display:block;color:var(--muted);font-size:13.5px}.sh-i b{font-weight:600;overflow-wrap:anywhere}
   .tm-b{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}.shop-a input[type=number]{width:84px}.shop-a select{min-height:46px;padding:10px 12px}.tm-b .shop-a button{min-height:46px;padding:0 20px;font-size:15.500px}.shop-a label{color:var(--ink);font-size:15px}
   body:not(.selon) :is(.pick,.pick-all){display:none!important}
@@ -281,6 +281,31 @@
   /* settings: each group opens on its own */
   #t-set{gap:12px;width:100%}@media (min-width:1100px){#t-set.on{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#t-set .fold[open],#t-set .savebar{grid-column:1/-1}}#t-set .fold{padding:16px 18px}.savebar{position:sticky;bottom:16px;z-index:10;display:grid;gap:6px}.savebar button{min-height:54px;border-radius:16px;font-size:17px;box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}.savebar .msg{min-height:0;margin:0;text-align:center}.savebar .msg:empty{display:none}
   .map-views button{border-color:var(--line);background:var(--sf)!important;color:var(--ink);font-weight:600;border-radius:12px;padding:10px 15px;font-size:14.500px}.map-views button.on{background:var(--blue)!important;border-color:var(--blue);color:#fff}
+  /* owners: one tidy row each; long names are cut with … and "See more" shows everything */
+  #owners{container-type:inline-size;margin-top:6px}.ow{border-bottom:1px solid var(--line)}.ow:last-child{border-bottom:0}
+  .ow-m{display:grid;grid-template-columns:46px minmax(150px,1.5fr) minmax(120px,1fr) auto 72px 264px 92px;gap:6px 16px;align-items:center;padding:12px 0}.ow-m .bav{width:46px;height:46px;margin:0}
+  .ow-n{min-width:0;cursor:pointer}.ow-n b{display:block;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-n b.no{color:var(--muted);font-weight:500}.ow-s{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0}.ow-s span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.ow-s em{flex:none;font-style:normal;font-weight:600;font-size:13px;color:var(--blue);background:var(--soft);border-radius:999px;padding:1px 9px}html.adm-dark .ow-s em{color:#9DB8FF}
+  .ow-p{min-width:0}.ow-p a{color:var(--blue);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}html.adm-dark .ow-p a{color:#9DB8FF}.ow-p small{display:block;color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ow-k{display:grid;grid-template-columns:repeat(3,76px);text-align:center;cursor:pointer}.ow-k b{display:block;font-size:16px;font-weight:600;line-height:1.25}.ow-k small{color:var(--muted);font-size:12.5px}
+  .ow-t{--c:var(--good);display:grid;justify-items:center;gap:2px;cursor:pointer}.ow-t.warn{--c:#E08600}.ow-t.bad{--c:var(--bad)}.ow-t i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;color:var(--ink);background:radial-gradient(closest-side,var(--sf) 79%,transparent 81%),conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--c) 22%,var(--sf)) 0)}.ow-t small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .ow-a{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.ow-a>:only-child{grid-column:-2}.ow-a :is(a,button){display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;padding:7px 2px;margin:0;border-radius:11px;background:none;color:var(--blue);font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap}.ow-a :is(a,button):hover{background:var(--soft)}html.adm-dark .ow-a :is(a,button){color:#9DB8FF}
+  .ow-b{display:inline-flex;justify-content:flex-end;align-items:center;gap:4px;background:none!important;color:var(--blue);padding:8px 0;font-size:14px;white-space:nowrap;min-height:40px}html.adm-dark .ow-b{color:#9DB8FF}.ow-b .ic{width:18px;height:18px;transform:rotate(-90deg)}
+  .pop-l{display:grid;gap:14px}.pop-l .ow-a{background:var(--soft);border-radius:16px;padding:4px}.pop-3{grid-template-columns:repeat(3,minmax(0,1fr))!important;text-align:center}.pop-3 b{font-size:20px}.pop-t{flex:1;min-width:0;position:relative;z-index:1}.pop-t b{display:block;font:700 19px/1.25 var(--fd);overflow-wrap:anywhere}.pop-t small{font-size:14px;opacity:.9}.tzp-h .bav{width:58px;height:58px;margin:0;font-size:19px;border:3px solid rgba(255,255,255,.85);z-index:1}.tzp-h .ow-t{z-index:1;cursor:default}.tzp-h .ow-t i{width:46px;height:46px;background:radial-gradient(closest-side,#fff 76%,transparent 78%),conic-gradient(var(--c) var(--p),rgba(255,255,255,.35) 0);color:#14203a}.tzp-h .ow-t small{color:#fff}.tzp .mp>.own-c:first-child{display:none}.tzp .mp{font-size:15px;line-height:1.7}.tzp .msg:empty{display:none}.tzp .ow-a>:only-child{grid-column:1/-1}.tzp .sh-i{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}@media (max-width:560px){.tzp-h{flex-wrap:wrap;gap:8px 14px}.pop-t{flex:1 1 calc(100% - 80px)}.pop-t b{font-size:18px}.tzp-h .ow-t{margin-inline-start:72px;display:flex;align-items:center;gap:8px}.tzp-h .ow-t i{width:38px;height:38px}}
+  .leaflet-popup-content-wrapper{border-radius:20px;animation:mpop .36s cubic-bezier(.2,1.5,.4,1);transform-origin:50% 100%}@keyframes mpop{from{transform:scale(.3);opacity:0}}.tz-pin i{animation:pinin .4s cubic-bezier(.2,1.6,.4,1) backwards}#smap.still .tz-pin i{animation:none}@keyframes pinin{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.tz-pin i{animation:none}}
+  .ow-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+  .ow-i{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}.ow-i>div{flex:1;min-width:0}.ow-i .bav{width:38px;height:38px;margin:0}.ow-i b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.ow-i small{color:var(--muted);font-size:13.5px}.ow-i .cnts{margin:4px 0 0}.ow-i>:is(button,a){flex:none}
+  .ow-all{width:100%;margin-top:12px;min-height:46px}.ow-e{border-top:1px solid var(--line)}.ow-e>summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.ow-e>summary::-webkit-details-marker{display:none}.ow-e>summary b{font-weight:600}.ow-e>summary .ic{color:var(--blue)}.ow-e[open]>summary .ic{transform:rotate(180deg)}.ow-e>p{margin:0 0 4px}
+  @container (max-width:1040px){.ow-m{grid-template-columns:46px minmax(0,1fr) minmax(120px,.8fr) auto 72px}.ow-a{grid-column:2/4;max-width:290px;width:100%}.ow-a>:only-child{grid-column:1}.ow-b{grid-column:4/-1;justify-self:end}}
+  @container (max-width:640px){.ow-m{grid-template-columns:46px minmax(0,1fr) 84px;gap:6px 12px}.ow-t{grid-column:3;grid-row:1}.ow-p{grid-column:2/-1;display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}.ow-p small{min-width:0;max-width:100%}.ow-k{display:none}.ow-a{grid-column:1/-1;max-width:none;grid-row:4}.ow-b{grid-column:1/-1;justify-self:stretch;justify-content:center;grid-row:5;border-top:1px dashed var(--line);border-radius:0}.ow-m{padding-bottom:0}}
+  /* map: pins with the shop's name, and the list beside it on a computer */
+  .map-g{display:grid;gap:14px}.map-g>*{min-width:0}#maplist h3{margin:0 0 6px;font-size:15px}#maplist:empty{display:none}
+  .mlist{gap:0;grid-template-columns:minmax(0,1fr)}.mrow{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;gap:0 10px}.mgo{flex:1 1 0;min-width:0;background:none!important;color:var(--ink);font-weight:400;min-height:44px}.mgo>span{min-width:0;flex:1}.mgo b,.mgo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mgo b{font-weight:600;font-size:15px}.mgo small{font-size:13.5px;color:var(--muted);opacity:1}
+  .tzp .mp{overflow-wrap:anywhere}.mp .bav{flex:none}.mp .own-c{gap:8px}.mp .mp-a a,.mp .ow-a a{margin:0}.mp .mp-a button{color:#fff}.mp .ow-a{margin-top:8px}.mp .ow-a{grid-template-columns:repeat(4,auto)}.mp .ow-a :is(a,button){white-space:normal;overflow-wrap:normal;font-size:12px;text-align:center;justify-content:flex-start;line-height:1.2}
+  .tz-pin{display:flex;align-items:center}.tz-pin i{flex:none;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font:600 13px/1 "IBM Plex Sans",system-ui,sans-serif}.tz-pin span{position:absolute;left:calc(100% + 3px);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(14,22,40,.82);color:#fff;border-radius:7px;padding:2px 8px;font:600 12.5px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+  .mp-g{display:grid;gap:6px;max-height:260px;overflow:auto}.mp-g button{display:flex;align-items:center;gap:8px;text-align:start;padding:8px 10px;color:var(--ink)}.mp-g i{flex:none;width:12px;height:12px;border-radius:50%}.mp-g span{overflow-wrap:anywhere}
+  html.adm-dark :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:var(--sf);color:var(--ink)}
+  @media (max-width:700px){#smap:has(.leaflet-popup) .leaflet-top{display:none}}
+  @media (min-width:1200px){.map-g:has(#maplist:not(:empty)){grid-template-columns:minmax(0,1fr) 340px}#maplist{max-height:62vh;overflow:auto;padding-inline-end:6px}}
   .login{border-radius:20px}
   @media (max-width:899px){
     nav.tabs,.sd-bg,#out{display:none!important}
@@ -295,7 +320,6 @@
     .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-15px;padding-inline:15px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}#t-set .chips{flex-wrap:wrap}
     .rows{padding:4px 15px}#smap{height:calc(100dvh - 330px)}.savebar{bottom:calc(98px + env(safe-area-inset-bottom))}#t-shops>.card:first-child{min-height:calc(100dvh - 190px)}
     .conv{border:0;border-radius:0;min-height:calc(100dvh - 330px)}.conv-l{max-height:none}.conv-find{padding:0}.conv-i{padding:12px 0}.tw tr,html.adm-dark .tw tr{background:none;border-radius:14px;padding:8px 14px}
-    #owners{display:grid}#owners tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:12px 0}#owners td{width:auto;padding:0;text-align:start}#owners td::before{display:none}#owners .own-c div{text-align:start}#owners .own-c b{margin:0;display:block;text-align:start}#owners td:nth-child(n+2):nth-child(-n+6){display:none}#owners td:nth-child(8){grid-column:1/-1;justify-content:flex-start;padding-top:6px}
   }
   @media (max-width:700px){
     body.conv-on nav.mt,body.conv-on header,body.conv-on .bc-card,body.conv-on .ar-d{display:none!important}body.conv-on main{padding:0!important}body.conv-on #t-msgs>.card{border:0;border-radius:0;padding:0}body.conv-on .conv{border:0;border-radius:0}body.conv-on .conv-r{max-height:none;height:100dvh;border:0;padding-top:env(safe-area-inset-top)}
@@ -431,10 +455,9 @@
     <section class="card">
       <div class="row"><div style="flex:1 1 auto"><b id="map-n"></b></div><div style="flex:0 0 auto"><button class="sec" id="map-fit">Show all</button> <button class="sec" id="map-big">⛶ Full screen</button></div></div>
       <div class="map-views" id="map-views" role="radiogroup" aria-label="Map view">
-        <button data-mv="🗺️ Street"><span>🧭</span>Street names</button><button data-mv="🛰️ Satellite with names"><span>🛰️</span>Satellite with names</button><button data-mv="☀️ Light"><span>⚪</span>Simple</button></div>
+        <button data-mv="satn"><span>🛰️</span>Satellite with names</button><button data-mv="street"><span>🧭</span>Street names</button><button data-mv="light"><span>⚪</span>Simple</button></div>
       <div class="map-leg" id="map-leg"></div>
-      <div id="smap"></div>
-      <div id="maplist"></div>
+      <div class="map-g"><div id="smap"></div><div id="maplist"></div></div>
       <div id="nomap"></div>
     </section>
   </div>
@@ -444,7 +467,7 @@
     <section class="card">
       <div class="find"><input id="oq" type="search" placeholder="Find a name, phone or place"><button class="sec" id="o-copy">Copy numbers</button></div>
       <div class="msg" id="o-msg"></div>
-      <div class="tw"><table><thead><tr><th>Owner</th><th>Phone</th><th>Shops</th><th>Workers</th><th>Products</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="owners"></tbody></table></div>
+      <div id="owners"></div>
     </section>
   </div>
 
@@ -552,6 +575,8 @@
 <script src="tz-voice.js"></script>
 <script src="tz-emoji.js"></script>
 <script src="tz-refresh.js"></script>
+<script src="tz-map.js"></script>
+<script src="tz-pop.js"></script>
 <script>
 (function(){
   var CFG = window.SHOPPRO_FIREBASE || {}, DAY = 86400000, ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -569,7 +594,7 @@
   function when(ms){ return new Date(ms).toLocaleString(AdmLang.loc(), {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
   function newCode(){ var a = new Uint32Array(12), s = ""; crypto.getRandomValues(a); for (var i = 0; i < 12; i++) s += ALPHA[a[i] % ALPHA.length]; return s; }
   function label(n, unit){ n = +n; return unit == 30 ? n + (n === 1 ? " month" : " months") : unit == 365 ? n + (n === 1 ? " year" : " years") : n + (n === 1 ? " day" : " days"); }
-  function msg(id, t, ok){ var m = $(id); if (!m) return; m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); }
+  function msg(id, t, ok){ var m = $(id); if (!m) return; m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); var pm = id === "sh-msg" && document.querySelector(".tzp [data-pmsg]"); if (pm){ pm.textContent = t; pm.className = m.className; } }
   function ms(x){ return x && x.toMillis ? x.toMillis() : (typeof x === "number" ? x : 0); }
   function waNum(p){ var d = String(p || "").replace(/[^0-9]/g, ""); if (/^0\d{9}$/.test(d)) d = (SELLER.cc || "255") + d.slice(1); return d; }
   function digits(p){ return String(p || "").replace(/[^0-9]/g, ""); }
@@ -696,7 +721,9 @@
   /* ---------- tabs ---------- */
   var TAB = "home", TTL = {home:"Welcome back!", shops:"Shops", owners:"Owners", map:"Map", pays:"Payments", codes:"Codes", msgs:"Messages", set:"Settings", more:"More"}, SUBT = ["owners", "map", "codes", "set"];
   function ic(n){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICN[n] + '</svg>'; }
-  var ICN = {'cdown':'<path d="M6 9l6 6 6-6"/>','okc':'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>','warnt':'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/>','x':'<path d="M6 6l12 12M18 6L6 18"/>'};
+  var ICN = {'cdown':'<path d="M6 9l6 6 6-6"/>','okc':'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>','warnt':'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/>','x':'<path d="M6 6l12 12M18 6L6 18"/>',
+    'call':'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>','sms':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/>',
+    'wa':'<path d="M4 20l1.300-4A8 8 0 1 1 8.200 19z"/><path d="M9 9c0 3.300 2.700 6 6 6l.8-1.800-2-1-1 .8a5 5 0 0 1-1.800-1.800l.8-1-1-2z"/>','chat':'<path d="M20 12a7.500 7.500 0 0 1-11 6.600L4 20l1.400-4.500A7.500 7.500 0 1 1 20 12z"/><path d="M9 12h.01M12.500 12h.01M16 12h.01"/>'};
   function go(t, f){ TAB = t; document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t); }); document.querySelectorAll("#mtabs [data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t || (b.dataset.tab === "more" && SUBT.indexOf(t) >= 0)); });
     $("ttl").textContent = TTL[t] || "Tanza Admin"; document.body.classList.toggle("sub", SUBT.indexOf(t) >= 0); if (t !== "msgs") document.body.classList.remove("conv-on"); document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x.id === "t-" + t); });
     if (f){ FILTER = f; paintChips(); drawShops(); } if (t === "msgs") drawConvs(); if (t === "map") drawMap(); if (t === "set") updLoad(); window.scrollTo(0, 0); }
@@ -768,7 +795,7 @@
     $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + esc(r.owner || r.name || pretty(r.id)) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
     /* mini map */
     if (TAB === "home" && window.L && $("f-map").open){ try {
-      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:22, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:22, maxNativeZoom:20, subdomains:"abcd"}).addTo(HMAP); HMAPL = L.layerGroup().addTo(HMAP); }
+      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:22, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
       HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
       mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).bindPopup(mpHTML(x), {maxWidth:280}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
       if (bb.length && !HFIT){ HFIT = true; HMAP.fitBounds(bb, {padding:[24, 24], maxZoom:12}); }
@@ -967,7 +994,7 @@
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
     var gl = []; SHOPS.forEach(function(r){ Object.keys(r.gone || {}).forEach(function(sid){ var g = r.gone[sid] || {}; if (+g.at > Date.now() - 30 * DAY) gl.push({n:g.n || "Shop", at:+g.at, o:r.owner || pretty(r.id)}); }); });
     gl.sort(function(a, b){ return b.at - a.at; }); $("gone-card").hidden = !gl.length; $("gone-list").innerHTML = gl.slice(0, 20).map(function(g){ return '<div>🏪 <b>' + esc(g.n) + '</b> · ' + esc(g.o) + ' · ' + day(g.at) + '</div>'; }).join("");
-    drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges(); drawHome();
+    drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges(); drawHome(); popFresh();
     try { subSoonDraw(); subSoonAlerts(); bgSyncA(); } catch(e){}
   }
   function paintChips(){ document.querySelectorAll("#chips button").forEach(function(b){ b.classList.toggle("on", b.dataset.f === FILTER); }); }
@@ -992,29 +1019,41 @@
       var s = r.st; return f === "all" || (f === "soon" && s.on && s.left <= 7) || (f === "ended" && !s.on) || (f === "trial" && s.kind === "trial") || (f === "paid" && s.kind === "paid") || (f === "free" && (s.kind === "free" || s.kind === "legacy")) || (f === "pay" && pendingPay(r)) || (f === "multi" && (r.n || 0) > 1) || (f === "used" && !isDorm(r)) || (f === "dorm" && isDorm(r));
     }).sort(function(a, b){ if (f === "dorm") return idleDays(b) - idleDays(a); if (f === "used") return lastUse(b) - lastUse(a); return (pendingPay(b) ? 1 : 0) - (pendingPay(a) ? 1 : 0) || a.st.end - b.st.end; });
     SHOWN = list.map(function(r){ return r.id; });
-    $("shops").innerHTML = list.length ? list.map(shopHTML).join("") : '<p class="muted">No businesses match.</p>';
+    $("shops").innerHTML = list.length ? list.map(function(r){ return shopHTML(r); }).join("") : '<p class="muted">No businesses match.</p>';
     paintBulk();
   }
-  function shopHTML(r){
+  /* one row in the list; part "live" or "form" gives the two halves of its popup */
+  function shopHTML(r, part){
     var s = r.st, pill = !s.on ? '<span class="pill bad">Ended ' + day(s.end) + '</span>' : '<span class="pill ' + (s.left <= 7 ? "warn" : "good") + '">' + s.left + (s.left === 1 ? " day" : " days") + ' left</span>';
     var kind = s.kind === "trial" ? "Free trial" : s.kind === "legacy" ? "Free until 1 Feb 2027" : s.kind === "free" ? esc((r.lic && r.lic.plan) || "Free time") : esc((r.lic && r.lic.plan) || "Paid");
     var n = r.n || (r.list ? r.list.length : 0);
-    var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">' + bizAv(r.id, x.logo, x.name, "xs") + ' ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>'; }).join("");
     var ph = r.phone;
-    var id = r.id, op = !!OPENSH[id];
-    return '<div class="shop' + (SEL[id] ? " sel" : "") + (op ? " open" : "") + '" id="sh-' + id + '"><div class="sh-r"><label class="pick"><input type="checkbox" data-sel="' + id + '"' + (SEL[id] ? " checked" : "") + ' aria-label="Select"></label>' +
-      '<button type="button" class="sh-t" data-shopen="' + id + '" aria-expanded="' + op + '">' + bizAv(id, r.logo, r.name) + '<span class="sh-n"><b>' + esc(r.name || "Shop not set up yet") + '</b><small>' + esc(r.owner || "Owner name not added yet") + (n > 1 ? ' · ' + n + ' businesses' : "") + '</small></span>' + (pendingPay(r) ? '<span class="pill warn">To approve</span>' : pill) + ic("cdown") + '</button></div>' +
-      '<div class="sh-b"><div class="sh-i"><div><small>Plan</small><b>' + kind + '</b><div class="muted">' + (s.on ? "until " : "ended ") + day(s.end) + '</div></div><div><small>Use</small>' + useHTML(r) + '</div><div><small>Business code</small><b class="code">' + pretty(id) + '</b></div>' + (ph ? '<div><small>Phone</small><b>' + esc(ph) + '</b></div>' : "") + '</div>' + shopsL +
-      '<div class="shop-a"><button class="sm sec" data-act="chat" data-id="' + id + '">Message</button>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a><a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btnl" href="sms:' + esc(ph) + '">SMS</a>' : "") + '</div>' +
+    var id = r.id;
+    if (part) return part === "live" ? '<div class="sh-i"><div><small>Plan</small><b>' + kind + '</b><div class="muted">' + (s.on ? "until " : "ended ") + day(s.end) + '</div></div><div><small>Use</small>' + useHTML(r) + '</div><div><small>Business code</small><b class="code" data-nt>' + pretty(id) + '</b></div>' + (ph ? '<div><small>Phone</small><b data-nt>' + esc(ph) + '</b></div>' : "") + '</div>' + bizCards(r) : 
+      '<div class="msg" data-pmsg></div><div class="ow-a">' + callHTML(id, ph) + '</div>' +
       '<div class="tm-b"><b>Change the time</b><div class="shop-a"><input type="number" min="1" value="1" data-n="' + id + '" aria-label="How many"><select data-u="' + id + '" aria-label="Unit"><option value="1">Days</option><option value="30" selected>Months</option><option value="365">Years</option></select><label style="display:flex;gap:7px;align-items:center;margin:0;font-weight:600"><input type="checkbox" data-free="' + id + '" style="width:20px;height:20px"> Free</label></div>' +
       '<div class="shop-a"><button data-act="add" data-id="' + id + '">Add</button><button class="sec" data-act="sub" data-id="' + id + '">Remove</button><button class="sec" data-act="set" data-id="' + id + '">Set</button></div></div>' +
       '<div class="shop-a"><button class="sm sec" data-act="code" data-id="' + id + '">Make a code</button><button class="sm danger" data-act="stop" data-id="' + id + '">Stop now</button><button class="sm danger" data-act="more" data-id="' + id + '">Delete…</button></div>' +
-      '<div class="shop-x" id="sx-' + id + '"></div></div></div>';
+      '<div class="shop-x" id="sx-' + id + '"></div>';
+    return '<div class="shop' + (SEL[id] ? " sel" : "") + '" id="sh-' + id + '"><div class="sh-r"><label class="pick"><input type="checkbox" data-sel="' + id + '"' + (SEL[id] ? " checked" : "") + ' aria-label="Select"></label>' +
+      '<button type="button" class="sh-t" data-shopen="' + id + '" aria-haspopup="dialog">' + bizAv(id, r.logo, r.list && r.list[0] ? r.list[0].name : r.name) + '<span class="sh-n">' + (r.name ? '<b data-nt>' + esc(n > 1 && r.list && r.list[0] ? r.list[0].name : r.name) + '</b>' : '<b>Shop not set up yet</b>') + '<small>' + esc(r.owner || "Owner name not added yet") + (n > 1 ? ' · ' + n + ' businesses' : "") + '</small></span>' + (pendingPay(r) ? '<span class="pill warn">To approve</span>' : pill) + ic("cdown") + '</button></div></div>';
   }
-  /* which shops are open in the list, so a new message or payment does not close them */
-  var OPENSH = {};
-  function openShop(id, on){ if (on) OPENSH[id] = 1; else delete OPENSH[id]; var el = $("sh-" + id); if (el){ el.classList.toggle("open", !!on); var b = el.querySelector(".sh-t"); if (b) b.setAttribute("aria-expanded", !!on); } }
-  $("shops").addEventListener("click", function(ev){ if (ev.target.closest("[data-zoom]")) return; var b = ev.target.closest("[data-shopen]"); if (b) openShop(b.dataset.shopen, !OPENSH[b.dataset.shopen]); });
+  /* details open in one popup. POP says what is in it, so new numbers can be put in without closing it or losing what was typed */
+  var POP = null;
+  function popHead(av, title, none, sub, st){ return av + '<div class="pop-t">' + (title ? '<b data-nt>' + esc(title) + '</b>' : '<b>' + none + '</b>') + '<small>' + sub + '</small></div>' + leftHTML(st); }
+  function popParts(){
+    var r = rowOf(POP.id); if (!r) return null; var l = r.list || [], shop = (l[0] || {}).name || r.name || "", n = r.n || l.length || 1, own = POP.kind === "own", many = n + (n === 1 ? " business" : " businesses");
+    if (POP.kind === "map"){ var x = PINS[POP.pin]; return x && {name:x.sh.name, head:popHead(bizAv(r.id, x.sh.logo, x.sh.name), x.sh.name, "", esc(x.sh.owner || r.owner || "Owner not set"), r.st), live:mpHTML(x), form:'<button type="button" class="sec" data-mgo="' + esc(POP.pin) + '">Show on the map</button>'}; }
+    return own ? {name:r.owner || shop, head:popHead(bizAv(r.id, r.logo, shop || r.owner), r.owner, "Owner name not added yet", many, r.st), live:ownBody(r), form:'<button type="button" data-shopgo="' + r.id + '">All details</button>'}
+      : {name:shop, head:popHead(bizAv(r.id, r.logo, shop), shop, "Shop not set up yet", (r.owner ? '<span data-nt>' + esc(r.owner) + '</span>' : "Owner name not added yet") + (n > 1 ? ' · ' + many : ""), r.st), live:shopHTML(r, "live"), form:shopHTML(r, "form")}; }
+  function openPop(kind, id, pin){ var me = POP = {kind:kind, id:id, pin:pin}, p = popParts(); if (!p){ POP = null; return; }
+    me.live = p.live; me.head = p.head;
+    TzPop.open({label:p.name, head:p.head, body:'<div class="pop-l">' + p.live + '</div>' + p.form, done:function(){ if (POP === me) POP = null; }}); POP = me; }
+  function popFresh(){ var c = POP && TzPop.card(); if (!c) return; var p = popParts(); if (!p){ TzPop.close(); return; }
+    if (p.live !== POP.live){ POP.live = p.live; c.querySelector(".pop-l").innerHTML = p.live; } if (p.head !== POP.head){ POP.head = p.head; c.querySelector(".tzp-h").innerHTML = p.head; } }
+  /* leaving for a chat or the map closes the popup first */
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest('.tzp [data-act="chat"],.tzp [data-mgo]')) TzPop.close(true); });
+  $("shops").addEventListener("click", function(ev){ if (ev.target.closest("[data-zoom]")) return; var b = ev.target.closest("[data-shopen]"); if (b) openPop("shop", b.dataset.shopen); });
   function amountOf(id){ var n = Math.max(1, Math.floor(+document.querySelector('[data-n="' + id + '"]').value || 1)), u = +document.querySelector('[data-u="' + id + '"]').value; return {days:n * u, label:label(n, u), free:document.querySelector('[data-free="' + id + '"]').checked}; }
   function rowOf(id){ return SHOPS.find(function(x){ return x.id === id; }); }
   function nameOf(id){ var r = rowOf(id); return r && r.name ? r.name : "business " + pretty(id); }
@@ -1118,83 +1157,106 @@
     var q = ($("oq").value || "").trim().toLowerCase();
     var list = SHOPS.filter(function(r){ var hay = [r.owner, r.phone, r.name, r.pl].concat((r.list || []).map(function(s){ return s.place; })).join(" ").toLowerCase(); return !q || hay.includes(q); })
       .sort(function(a, b){ return (a.owner || "~").localeCompare(b.owner || "~"); });
-    $("owners").innerHTML = list.length ? list.map(function(r){ var ph = r.phone, place = r.pl || ((r.list || [])[0] || {}).place || "";
-      return '<tr><td><div class="own-c">' + bizAv(r.id, r.logo, r.name || r.owner) + '<div><b>' + esc(r.owner || "–") + '</b><div class="muted">' + esc(r.name || pretty(r.id)) + '</div></div></div></td><td>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '<span class="muted">–</span>') + '</td><td>' + (r.n || (r.list || []).length || 1) + '</td><td>' + (cntSum(r) ? cntSum(r).w : "–") + '</td><td>' + (cntSum(r) ? cntSum(r).p : "–") + '</td><td>' + esc(place) + '</td><td>' + (r.st.on ? '<span class="pill ' + (r.st.left <= 7 ? "warn" : "good") + '">' + r.st.left + ' days</span>' : '<span class="pill bad">Ended</span>') + '</td>' +
-        '<td style="white-space:nowrap">' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a> <a class="btnl" href="sms:' + esc(ph) + '">SMS</a> <a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a> ' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></td></tr>'; }).join("") : '<tr><td colspan="8" class="muted">No owners yet.</td></tr>';
+    /* people who opened Tanza but have not written a name, phone or business yet go in their own closed group at the end */
+    var full = list.filter(function(r){ return !bare(r); }), empty = list.filter(bare), lim = q ? full.length : OWLIM;
+    $("owners").innerHTML = (full.length ? full.slice(0, lim).map(ownHTML).join("") : empty.length ? "" : '<p class="muted">' + (q ? "No businesses match." : "No owners yet.") + '</p>') +
+      (full.length > lim ? '<button type="button" class="sec ow-all" data-owall>See more owners (' + (full.length - lim) + ')</button>' : "") +
+      (empty.length ? '<details class="ow-e"' + (OWEMPTY || q ? " open" : "") + '><summary><b>Not set up yet (' + empty.length + ')</b>' + ic("cdown") + '</summary><p class="muted">These people opened Tanza but have not added their name, phone or business yet.</p>' + empty.map(ownHTML).join("") + '</details>' : "");
   }
+  var OWLIM = 20, OWEMPTY = false;
+  function bare(r){ return !r.owner && !r.phone && !r.name; }
+  /* the time left as a ring: full at 30 days or more */
+  function leftHTML(st){ return '<span class="ow-t ' + (!st.on ? "bad" : st.left <= 7 ? "warn" : "good") + '" style="--p:' + (st.on ? Math.max(4, Math.min(100, Math.round(st.left / 30 * 100))) : 0) + '%"><i>' + (st.on ? st.left : "!") + '</i><small>' + (st.on ? (st.left === 1 ? "day left" : "days left") : "Time ended") + '</small></span>'; }
+  function callHTML(id, ph){ return (ph ? '<a href="tel:' + esc(ph) + '">' + ic("call") + 'Call</a><a href="sms:' + esc(ph) + '">' + ic("sms") + 'SMS</a><a href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">' + ic("wa") + 'WhatsApp</a>' : "") + '<button type="button" data-act="chat" data-id="' + id + '">' + ic("chat") + 'In app</button>'; }
+  function ownHTML(r){
+    var l = r.list || [], n = r.n || l.length || 1, c = cntSum(r), place = r.pl || (l[0] || {}).place || "", shop = (l[0] || {}).name || r.name || "";
+    var num = function(v, one, many){ return '<span><b>' + (v == null ? "–" : v) + '</b> <small>' + (v === 1 ? one : many) + '</small></span>'; };
+    return '<article class="ow" data-ow="' + r.id + '"><div class="ow-m">' + bizAv(r.id, r.logo, shop || r.owner) +
+      '<div class="ow-n">' + (r.owner ? '<b data-nt>' + esc(r.owner) + '</b>' : '<b class="no">Owner name not added yet</b>') + '<div class="ow-s">' + (shop ? '<span data-nt>' + esc(shop) + '</span>' : '<span class="code" data-nt>' + pretty(r.id) + '</span>') + (l.length > 1 ? '<em>+' + (l.length - 1) + ' more</em>' : "") + '</div></div>' +
+      '<div class="ow-p">' + (r.phone ? '<a href="tel:' + esc(r.phone) + '" data-nt>' + esc(r.phone) + '</a>' : '<span class="muted">No phone yet</span>') + (place ? '<small data-nt>' + esc(place) + '</small>' : "") + '</div>' +
+      '<div class="ow-k">' + num(n, "business", "businesses") + num(c ? c.w : null, "worker", "workers") + num(c ? c.p : null, "product", "products") + '</div>' + leftHTML(r.st) +
+      '<div class="ow-a">' + callHTML(r.id, r.phone) + '</div>' +
+      '<button type="button" class="ow-b" data-owx="' + r.id + '" aria-haspopup="dialog"><span>See more</span>' + ic("cdown") + '</button></div></article>';
+  }
+  function bizCards(r){ var l = r.list || []; return (l.length ? '<div class="ow-l">' + l.map(function(x){ var m = mapLink(x), pin = x.geo && isFinite(x.geo.lat) && isFinite(x.geo.lng);
+        return '<div class="ow-i">' + bizAv(r.id, x.logo, x.name) + '<div><b data-nt>' + esc(x.name) + '</b>' + (x.place ? '<small data-nt>' + esc(x.place) + '</small>' : '<small>Place not set</small>') + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>' + (pin ? '<button type="button" class="sm sec" data-mgo="' + esc(r.id + "/" + x.sid) + '">On the map</button>' : m ? '<a class="btnl" href="' + m + '" target="_blank" rel="noopener">Search map</a>' : "") + '</div>'; }).join("") + '</div>' : ""); }
+  function ownBody(r){ var c = cntSum(r), place = r.pl || ((r.list || [])[0] || {}).place || "", box = function(t, v){ return '<div><small>' + t + '</small><b>' + v + '</b></div>'; };
+    return '<div class="ow-a">' + callHTML(r.id, r.phone) + '</div><div class="sh-i pop-3">' + box("Businesses", r.n || (r.list || []).length || 1) + box("Workers", c ? c.w : "–") + box("Products", c ? c.p : "–") + '</div>' + bizCards(r) +
+      '<div class="sh-i">' + (r.phone ? '<div><small>Phone</small><b data-nt>' + esc(r.phone) + '</b></div>' : "") + (place ? '<div><small>Place</small><b data-nt>' + esc(place) + '</b></div>' : "") + '<div><small>Use</small>' + useHTML(r) + '</div><div><small>' + (r.st.on ? "Time ends" : "Time ended") + '</small><b>' + day(r.st.end) + '</b></div><div><small>Business code</small><b class="code" data-nt>' + pretty(r.id) + '</b></div></div>'; }
+  $("owners").addEventListener("click", function(e){
+    if (e.target.closest("[data-owall]")){ OWLIM = 1e9; drawOwners(); return; }
+    var row = e.target.closest(".ow"); if (!row || e.target.closest("[data-zoom]")) return;
+    if (e.target.closest("[data-owx],.ow-n,.ow-k,.ow-t")) openPop("own", row.dataset.ow); });
+  $("owners").addEventListener("toggle", function(e){ if (e.target.classList.contains("ow-e") && !$("oq").value) OWEMPTY = e.target.open; }, true);
   /* ---------- map ---------- */
-  var MAP = null, MAPL = null, PINS = {};
+  var MAP = null, MAPL = null, MAPV = null, PINS = {}, MLIM = 8, NLIM = 5;
   function mpHTML(x){ var r = x.r, g = x.sh.geo, ph = x.sh.phone || r.phone, ok = r.st && r.st.on, own = x.sh.owner || r.owner || "";
     return '<div class="mp"><div class="own-c">' + bizAv(r.id, x.sh.logo, x.sh.name) + '<b style="font-size:15px">' + esc(x.sh.name) + '</b></div>' + (x.sh.biz ? '<span class="muted">' + esc(x.sh.biz) + '</span><br>' : "") +
       '<div class="mp-own">👤 <b style="display:inline">' + esc(own || "Owner not set") + '</b>' + (ph ? '<br>📞 ' + esc(ph) : "") + (x.sh.email ? '<br>✉️ ' + esc(x.sh.email) : "") + '</div>' +
       (x.sh.place ? '📍 ' + esc(x.sh.place) + '<br>' : "") + '🔑 <span class="code">' + pretty(r.id) + '</span>' + (r.n > 1 ? ' · ' + r.n + ' businesses' : "") + '<br>' +
       '<span class="pill ' + (ok ? (r.st.left <= 7 ? "warn" : "good") : "bad") + '">' + (ok ? r.st.left + " days left" : "Time ended") + '</span>' + (g.acc ? ' <span class="muted">±' + Math.round(g.acc) + ' m</span>' : "") +
       '<div class="mp-use">' + useHTML(r) + '</div><div class="cnts mp-c">' + cntTxt(cntOf(r, x.sh.sid)) + '</div><div class="mp-geo muted">🌐 ' + (+g.lat).toFixed(5) + ', ' + (+g.lng).toFixed(5) + '</div>' +
-      '<div class="mp-a">' + (ph ? '<a href="tel:' + esc(ph) + '">Call</a><a href="sms:' + esc(ph) + '">SMS</a><a href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '" target="_blank" rel="noopener">Directions</a><button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button><button class="sm" data-shopgo="' + r.id + '">All details</button></div></div>'; }
+      '<div class="ow-a">' + callHTML(r.id, ph) + '</div><div class="mp-a"><a href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '" target="_blank" rel="noopener" class="btnl">Directions</a><button class="sm" data-shopgo="' + r.id + '">All details</button></div></div>'; }
   document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-shopgo]"); if (!t) return; var id = t.getAttribute("data-shopgo"); document.body.classList.remove("map-big"); $("q").value = ""; go("shops", "all");
-    setTimeout(function(){ openShop(id, true); var el = $("sh-" + id); if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 2200); } }, 120); });
-  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mgo]"); if (!t || !MAP) return; var m = PINS[t.getAttribute("data-mgo")]; if (!m) return; MAP.setView(m.getLatLng(), 16); m.openPopup(); $("smap").scrollIntoView({behavior:"smooth", block:"center"}); });
+    setTimeout(function(){ openPop("shop", id); var el = $("sh-" + id); if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 2200); } }, 120); });
+  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mgo]"); if (!t) return; if (TAB !== "map") go("map"); var x = PINS[t.getAttribute("data-mgo")]; if (!x || !MAP) return;
+    setTimeout(function(){ MAP.invalidateSize(); MAP.setView([x.sh.geo.lat, x.sh.geo.lng], 18, {animate:false}); mapPop(x); $("smap").scrollIntoView({behavior:"smooth", block:"center"}); }, 80); });
+  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mx],[data-mall],[data-nall]"); if (!t) return;
+    if (t.hasAttribute("data-mall")) MLIM = 1e9; else if (t.hasAttribute("data-nall")) NLIM = 1e9; else { var k = t.getAttribute("data-mx"); openPop("map", k.split("/")[0], k); return; }
+    drawMapLists(); });
+  function pinCol(r){ var st = r.st || {}; return !st.on ? "#d64545" : st.left <= 7 ? "#e8a33d" : "#1f9d55"; }
+  function pinKey(x){ return x.r.id + "/" + x.sh.sid; }
+  /* room is left above the box because Kiswahili words can make it taller */
+  function mapPop(x){ L.popup({autoPanPaddingTopLeft:[10, 30], maxWidth:290, minWidth:220, maxHeight:Math.max(200, MAP.getSize().y - 70), offset:[0, -6]}).setLatLng([x.sh.geo.lat, x.sh.geo.lng]).setContent(mpHTML(x)).openOn(MAP); }
+  /* pins that would sit on top of each other become one numbered pin; each other pin shows the shop's name when there is room for it */
+  function drawPins(quiet){
+    if (!MAP) return; $("smap").classList.toggle("still", quiet === true); /* pins pop in when the map opens or zooms, not each time new numbers arrive */ MAPL.clearLayers(); var z = MAP.getZoom(), groups = [], used = [];
+    mapPins().forEach(function(x){ var p = MAP.project([x.sh.geo.lat, x.sh.geo.lng], z), g = groups.filter(function(q){ return Math.abs(q.p.x - p.x) < 24 && Math.abs(q.p.y - p.y) < 24; })[0]; if (g) g.l.push(x); else groups.push({p:p, l:[x]}); });
+    groups.forEach(function(g){ used.push([g.p.x - 14, g.p.y - 14, g.p.x + 14, g.p.y + 14]); });
+    groups.forEach(function(g){ var x = g.l[0], at = [x.sh.geo.lat, x.sh.geo.lng], n = g.l.length, col = pinCol(n > 1 ? (g.l.filter(function(y){ return pinCol(y.r) === "#d64545"; })[0] || g.l.filter(function(y){ return pinCol(y.r) === "#e8a33d"; })[0] || x).r : x.r);
+      var nm = n > 1 ? "" : x.sh.name, w = Math.min(170, 18 + nm.length * 7.6), box = [g.p.x + 15, g.p.y - 12, g.p.x + 15 + w, g.p.y + 12];
+      var room = nm && z >= 9 && !used.some(function(u){ return u[0] < box[2] && u[2] > box[0] && u[1] < box[3] && u[3] > box[1]; }); if (room) used.push(box);
+      var m = L.marker(at, {title:n > 1 ? "" : nm, alt:n > 1 ? n + " businesses" : nm, icon:L.divIcon({className:"tz-pin", iconSize:n > 1 ? [32, 32] : [20, 20], html:'<i style="background:' + col + '" data-nt>' + (n > 1 ? n : "") + '</i>' + (room ? '<span data-nt>' + esc(nm) + '</span>' : "")})});
+      m.on("click", function(){
+        if (n === 1){ mapPop(x); return; }
+        var b = L.latLngBounds(g.l.map(function(y){ return [y.sh.geo.lat, y.sh.geo.lng]; })), far = MAP.getBoundsZoom(b, false, L.point(60, 60));
+        if (z < 19 && far > z){ MAP.fitBounds(b, {padding:[60, 60], maxZoom:Math.max(z + 2, Math.min(19, far))}); return; }
+        L.popup({maxWidth:290, minWidth:220, offset:[0, -6]}).setLatLng(at).setContent('<div class="mp-g"><b>' + n + ' businesses here</b>' + g.l.map(function(y){ return '<button type="button" class="sec" data-mpin="' + esc(pinKey(y)) + '"><i style="background:' + pinCol(y.r) + '"></i><span data-nt>' + esc(y.sh.name) + '</span></button>'; }).join("") + '</div>').openOn(MAP); });
+      m.addTo(MAPL); });
+  }
+  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mpin]"), x = t && PINS[t.getAttribute("data-mpin")]; if (x) mapPop(x); });
   function mapPins(){ var out = []; SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (sh.geo && isFinite(sh.geo.lat) && isFinite(sh.geo.lng)) out.push({r:r, sh:sh}); }); }); return out; }
   function drawMap(){
     if (TAB !== "map") return;
-    var pins = mapPins(), none = [];
-    SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (!sh.geo) none.push({r:r, sh:sh}); }); });
+    var pins = mapPins(); PINS = {}; pins.forEach(function(x){ PINS[pinKey(x)] = x; });
     $("map-n").textContent = pins.length + (pins.length === 1 ? " business on the map" : " businesses on the map");
     var lg = {g:0, o:0, r:0}; pins.forEach(function(x){ var st = x.r.st || {}; if (!st.on) lg.r++; else if (st.left <= 7) lg.o++; else lg.g++; });
     $("map-leg").innerHTML = '<span><i style="background:#1f9d55"></i>Paid up · <b>' + lg.g + '</b></span><span><i style="background:#e8a33d"></i>Ending in 7 days · <b>' + lg.o + '</b></span><span><i style="background:#d64545"></i>Time ended · <b>' + lg.r + '</b></span><span class="muted">Tap a pin to see everything</span>';
-    $("nomap").innerHTML = none.length ? '<h3 style="margin:14px 0 4px">Not on the map yet (' + none.length + ')</h3><p class="muted" style="margin:0 0 6px">These owners have not opened Tanza with location on yet. You can still look up the place they wrote.</p><ul class="nomap">' + none.map(function(x){ var q = [x.sh.name, x.sh.place].filter(Boolean).join(", ");
-      return '<li><b>' + esc(x.sh.name) + '</b>' + (x.sh.place ? ' · ' + esc(x.sh.place) + ' · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search map</a>' : ' · <span class="muted">no place written</span>') + (x.r.phone ? ' · <a href="tel:' + esc(x.r.phone) + '">Call ' + esc(x.r.owner || "owner") + '</a>' : "") + '</li>'; }).join("") + '</ul>' : "";
+    drawMapLists();
     if (!window.L){ $("smap").innerHTML = '<p class="muted" style="padding:16px">The map could not load. Check the internet and open this tab again.</p>'; return; }
     if (!MAP){ MAP = L.map("smap", {zoomControl:true, maxZoom:22}).setView([-6.37, 34.89], 5);
-    function tzSat(L, url, opt){ /* satellite: where a close-up photo is missing, show the nearest clearer zoom made bigger, never "Map data not yet available" */
-      if (!L.TileLayer.TzFb) L.TileLayer.TzFb = L.TileLayer.extend({ createTile: function(c, done){
-        var self = this, sz = this.getTileSize(), wrap = document.createElement("div"), img = document.createElement("img"); wrap.style.overflow = "hidden"; img.alt = ""; img.style.position = "absolute"; img.style.maxWidth = "none";
-        var nz = Math.min(c.z, self.options.maxNativeZoom || c.z);
-        function load(dz){ var s = 1 << dz, z = nz - dz; img.style.width = (sz.x * s) + "px"; img.style.height = (sz.y * s) + "px"; img.style.left = (-(c.x % s) * sz.x) + "px"; img.style.top = (-(c.y % s) * sz.y) + "px";
-          img.onload = function(){ done(null, wrap); }; img.onerror = function(){ if (dz < 6 && z > 1) load(dz + 1); else done(null, wrap); };
-          img.src = L.Util.template(self._url, {x:c.x >> dz, y:c.y >> dz, z:z}); }
-        wrap.appendChild(img); load(0); return wrap; } });
-      return new L.TileLayer.TzFb(url + "?blankTile=false", opt); }
-      var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/", EA = "Tiles &copy; Esri", OA = "&copy; OpenStreetMap", CA = "&copy; OpenStreetMap &copy; CARTO";
-      var esriLabels = function(){ return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, detectRetina:true, maxNativeZoom:17}), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, detectRetina:true, maxNativeZoom:17})]); };
-      var BASE = {
-        "🗺️ Street": L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:22, maxNativeZoom:20, subdomains:"abcd", attribution:CA}),
-        "🛰️ Satellite": tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, maxNativeZoom:20, attribution:EA}),
-        "🛰️ Satellite with names": L.layerGroup([tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, maxNativeZoom:20, attribution:EA}), esriLabels()]),
-        "⛰️ Terrain": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {maxZoom:22, maxNativeZoom:17, subdomains:"abc", attribution:OA + ", SRTM &copy; OpenTopoMap"}),
-        "🌍 Physical": L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, detectRetina:true, maxNativeZoom:17, attribution:EA}),
-        "🛣️ Roads (Esri)": L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:22, detectRetina:true, maxNativeZoom:17, attribution:EA}),
-        "🤝 Humanitarian": L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {maxZoom:22, maxNativeZoom:19, subdomains:"abc", attribution:OA}),
-        "☀️ Light": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {maxZoom:22, maxNativeZoom:20, subdomains:"abcd", attribution:CA}),
-        "🌙 Dark": L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {maxZoom:22, maxNativeZoom:20, subdomains:"abcd", attribution:CA})
-      };
-      var pick = ""; try { pick = localStorage.getItem("tz-map-layer") || ""; } catch(e){}
-      (BASE[pick] || BASE["🗺️ Street"]).addTo(MAP);
       MAPL = L.layerGroup().addTo(MAP);
-      L.control.layers(BASE, {"📍 Businesses": MAPL}, {collapsed:true, position:"topright"}).addTo(MAP);
-      MAP.on("baselayerchange", function(e){ try { localStorage.setItem("tz-map-layer", e.name); } catch(err){} mvPaint(e.name); });
-      MAPB = BASE; mvPaint(BASE[pick] ? pick : "🗺️ Street");
+      MAPV = TzMap.add(L, MAP, {over:{"📍 Businesses": MAPL}, on:mvPaint}); MAP.on("zoomend", drawPins);
       L.control.scale({imperial:false}).addTo(MAP); }
     setTimeout(function(){ MAP.invalidateSize(); }, 50);
-    MAPL.clearLayers(); PINS = {};
-    var b = [];
-    pins.forEach(function(x){ var g = x.sh.geo, r = x.r, ph = x.sh.phone || r.phone, ok = r.st && r.st.on;
-      var m = L.circleMarker([g.lat, g.lng], {radius:9, weight:2, color:"#fff", fillColor:ok ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1});
-      m.bindPopup(mpHTML(x), {maxWidth:280}); m.bindTooltip(esc(x.sh.name) + (r.owner || x.sh.owner ? " · " + esc(x.sh.owner || r.owner) : ""), {direction:"top", offset:[0, -8]}); PINS[r.id + "/" + x.sh.sid] = m;
-      m.addTo(MAPL); b.push([g.lat, g.lng]); });
-    $("maplist").innerHTML = pins.length ? '<h3 style="margin:14px 0 6px">Businesses and owners on the map (' + pins.length + ')</h3><div class="mlist">' + pins.slice().sort(function(a, c){ return (a.sh.name || "").localeCompare(c.sh.name || ""); }).map(function(x){ var r = x.r, ok = r.st && r.st.on, ph = x.sh.phone || r.phone;
-      return '<div class="mrow"><button class="mgo" data-mgo="' + esc(r.id + "/" + x.sh.sid) + '"><i style="background:' + (ok ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545") + '"></i><span><b>' + esc(x.sh.name) + '</b><small>👤 ' + esc(x.sh.owner || r.owner || "–") + (ph ? ' · 📞 ' + esc(ph) : "") + (x.sh.place ? ' · ' + esc(x.sh.place) : "") + '</small><span class="cnts" style="margin:3px 0 0">' + cntTxt(cntOf(r, x.sh.sid)) + '</span></span></button>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a>' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button></div>'; }).join("") + '</div>' : "";
-    if (b.length && !drawMap.fitted){ drawMap.fitted = true; MAP.fitBounds(b, {padding:[30, 30], maxZoom:14}); }
+    drawPins(!!drawMap.fitted); var b = pins.map(function(x){ return [x.sh.geo.lat, x.sh.geo.lng]; });
+    if (b.length && !drawMap.fitted){ drawMap.fitted = true; MAP.fitBounds(b, {padding:[40, 40], maxZoom:16}); }
   }
-  var MAPB = null;
+  /* the lists beside and under the map: short rows, "See more" opens one */
+  function drawMapLists(){
+    var pins = mapPins().sort(function(a, c){ return (a.sh.name || "").localeCompare(c.sh.name || ""); }), none = [];
+    SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (!sh.geo) none.push({r:r, sh:sh}); }); });
+    $("maplist").innerHTML = pins.length ? '<h3>Businesses and owners on the map (' + pins.length + ')</h3><div class="mlist">' + pins.slice(0, MLIM).map(function(x){ var r = x.r, k = pinKey(x), who = x.sh.owner || r.owner;
+      return '<div class="mrow"><button type="button" class="mgo" data-mgo="' + esc(k) + '" title="Show on the map"><i style="background:' + pinCol(r) + '"></i><span><b data-nt>' + esc(x.sh.name) + '</b><small' + (who ? ' data-nt' : "") + '>' + esc(who || "Owner not set") + '</small></span></button><button type="button" class="ow-b" data-mx="' + esc(k) + '" aria-haspopup="dialog"><span>See more</span>' + ic("cdown") + '</button></div>'; }).join("") + '</div>' + (pins.length > MLIM ? '<button type="button" class="sec ow-all" data-mall>See more businesses (' + (pins.length - MLIM) + ')</button>' : "") : "";
+    $("nomap").innerHTML = none.length ? '<h3 style="margin:14px 0 4px">Not on the map yet (' + none.length + ')</h3><p class="muted" style="margin:0 0 6px">These owners have not opened Tanza with location on yet. You can still look up the place they wrote.</p><ul class="nomap">' + none.slice(0, NLIM).map(function(x){ var q = [x.sh.name, x.sh.place].filter(Boolean).join(", ");
+      return '<li><b data-nt>' + esc(x.sh.name) + '</b>' + (x.sh.place ? ' · <span data-nt>' + esc(x.sh.place) + '</span> · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search map</a>' : ' · <span class="muted">no place written</span>') + (x.r.phone ? ' · <a href="tel:' + esc(x.r.phone) + '">Call ' + esc(x.r.owner || "owner") + '</a>' : "") + '</li>'; }).join("") + '</ul>' + (none.length > NLIM ? '<button type="button" class="sec ow-all" data-nall>See more (' + (none.length - NLIM) + ')</button>' : "") : "";
+  }
   function mvPaint(n){ document.querySelectorAll("#map-views [data-mv]").forEach(function(b){ var on = b.dataset.mv === n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); }
   $("hrf").addEventListener("click", function(){ if (window.__tzRefresh) window.__tzRefresh(); else location.reload(); });
-  $("map-views").addEventListener("click", function(e){ var b = e.target.closest("[data-mv]"); if (!b || !MAP || !MAPB) return; var n = b.dataset.mv;
-    Object.keys(MAPB).forEach(function(k){ if (MAP.hasLayer(MAPB[k])) MAP.removeLayer(MAPB[k]); }); MAPB[n].addTo(MAP); MAPB[n].bringToBack && MAPB[n].bringToBack();
-    try { localStorage.setItem("tz-map-layer", n); } catch(err){} mvPaint(n); if (n.indexOf("Terrain") >= 0 && MAP.getZoom() > 17) MAP.setZoom(17); });
+  $("map-views").addEventListener("click", function(e){ var b = e.target.closest("[data-mv]"); if (b && MAPV) MAPV.pick(b.dataset.mv); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("map-big")) $("map-big").click(); });
   $("map-big").addEventListener("click", function(){ var on = document.body.classList.toggle("map-big"); this.textContent = on ? "✕ Close full screen" : "⛶ Full screen"; if (on) $("smap").scrollIntoView(); setTimeout(function(){ if (MAP) MAP.invalidateSize(); }, 120); });
-  $("map-fit").addEventListener("click", function(){ var b = mapPins().map(function(x){ return [x.sh.geo.lat, x.sh.geo.lng]; }); if (MAP && b.length) MAP.fitBounds(b, {padding:[30, 30], maxZoom:14}); });
+  $("map-fit").addEventListener("click", function(){ var b = mapPins().map(function(x){ return [x.sh.geo.lat, x.sh.geo.lng]; }); if (MAP && b.length) MAP.fitBounds(b, {padding:[40, 40], maxZoom:16}); });
 
   $("oq").addEventListener("input", drawOwners);
   $("o-copy").addEventListener("click", function(){ var nums = SHOPS.map(function(r){ return r.phone; }).filter(Boolean); navigator.clipboard.writeText(nums.join(", ")).then(function(){ msg("o-msg", nums.length + " numbers copied. Paste them into your SMS or WhatsApp app.", true); }, function(){ msg("o-msg", nums.join(", "), true); }); });
@@ -1710,6 +1772,7 @@
   function backToast(t){ var d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:999px;z-index:2147483002;font:14px system-ui"; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
   function admBack(){
     var lb = document.querySelector(".tz-lb"); if (lb){ lb.remove(); return; }
+    if (TzPop.close()) return;
     if (document.querySelector(".tzc-ov")){ backToast("End the call first."); return; }
     var cv = $("conv"); if (cv && cv.classList.contains("open") && OPEN){ var bb = document.querySelector('#conv-r [data-act="back"]'); if (bb){ bb.click(); return; } }
     if (TAB && TAB !== "home"){ go("home"); window.scrollTo(0, 0); return; }
