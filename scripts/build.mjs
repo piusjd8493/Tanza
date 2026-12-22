@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSyn
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { runInNewContext } from "node:vm";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");
@@ -89,7 +90,7 @@ html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
 }
 writeFileSync(join(out, "index.html"), html);
 
-for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-pics.js", "logo.svg", "manifest.webmanifest", "sw.js", "download.html", "admin.html"]) {
+for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-pics.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
   copyFileSync(join(src, f), join(out, f));
 }
 for (const f of ["icon-192.png", "icon-512.png"]) {
@@ -112,6 +113,21 @@ for (const L of Object.keys(bundle)) writeFileSync(join(out, "i18n-" + L + ".js"
 writeFileSync(join(out, "i18n.js"), "window.SHOPPRO_I18N_LIST = " + JSON.stringify(Object.keys(bundle)) + "; window.SHOPPRO_I18N_V = " + JSON.stringify(V) + ";\n" +
   "(function(){ var L = \"\"; try { L = (JSON.parse(localStorage.getItem(\"duka-prefs\") || \"{}\") || {}).lang || \"\"; } catch (e) {} if (L && window.SHOPPRO_I18N_LIST.indexOf(L) >= 0) document.write('<script src=\"i18n-' + L + '.js?v=' + window.SHOPPRO_I18N_V + '\"><\\/script>'); })();\n");
 console.log("Languages bundled:", ["en", "sw", ...Object.keys(bundle)].join(", "));
+
+// Download page: the same languages as the app, with the words taken from the app's translations.
+{
+  const page = readFileSync(join(src, "download.html"), "utf8"), app = readFileSync(join(src, "ShopPro.html"), "utf8");
+  const keys = [...page.matchAll(/ data-t>([^<]+)</g)].map((m) => m[1]).concat("Language", page.match(/<meta name="description" content="([^"]+)"/)[1]);
+  const sw = runInNewContext([app.match(/^var SW = \{.*\};$/m)[0], ...app.match(/^Object\.assign\(SW, \{[\s\S]*?\}\);$/gm), "SW"].join("\n"));
+  const names = Object.fromEntries(runInNewContext("(" + app.match(/^var LANGS = (\[.*\]);$/m)[1] + ")").filter((x) => x[0] === "en" || x[0] === "sw" || bundle[x[0]]).map((x) => [x[0], x[1]]));
+  const words = {};
+  for (const L of Object.keys(names)) {
+    if (L === "en") continue;
+    const d = L === "sw" ? sw : bundle[L].d; words[L] = {};
+    for (const k of keys) { const v = d[k] || d[k.replace(/ShopPro/g, "Tanza")]; if (!v) throw new Error("Download page: no " + L + " translation for: " + k); words[L][k] = v; }
+  }
+  writeFileSync(join(out, "download.html"), page.replace("{/*WORDS*/}", () => JSON.stringify(words)).replace("{/*NAMES*/}", () => JSON.stringify(names)));
+}
 
 // Firebase files are copied from node_modules so the app also opens with no internet.
 mkdirSync(join(out, "runners"), { recursive: true });

@@ -785,10 +785,11 @@
   }
   function pushSave() {
     if (!PUSH.tok || !T || lsGet("tz-buyer") === "1") return;
-    var w = PUSH.who || "owner", key = T + "|" + w + "|" + PUSH.tok + "|r1";
+    var w = PUSH.who || "owner", L = curLang(), key = T + "|" + w + "|" + PUSH.tok + "|r1|" + L;
     if (lsGet("sp-push-saved") === key) return;
-    fs.doc("tenants/" + T + "/push/" + pushId(PUSH.tok)).set({ t: PUSH.tok, w: w, rv: 1, at: Date.now(), dev: String(navigator.userAgent || "").slice(0, 90) }).then(function () { lsSet("sp-push-saved", key); }).catch(function () {});
+    fs.doc("tenants/" + T + "/push/" + pushId(PUSH.tok)).set({ t: PUSH.tok, w: w, rv: 1, l: L, at: Date.now(), dev: String(navigator.userAgent || "").slice(0, 90) }).then(function () { lsSet("sp-push-saved", key); }).catch(function () {});
   }
+  setInterval(pushSave, 60000); /* the language picked on this phone goes with its alerts */
   /* the page says who uses this phone (owner or a worker), so alerts reach the right person */
   window.__spPushWho = function (w) { w = w || "owner"; if (w === PUSH.who) return; PUSH.who = w; pushSave(); };
   /* the buyer app asks for the token to save it in the buyer's profile */
@@ -816,7 +817,7 @@
     var buyer = lsGet("tz-buyer") === "1", info = (!buyer && window.__spBgInfo && window.__spBgInfo()) || {}, L = {};
     BG_L.forEach(function (k) { L[k] = tr(k); }); Object.keys(BG_ST).forEach(function (k) { L["st_" + k] = tr(BG_ST[k]); });
     L.upd = tr("A new version is ready. Open your profile to update.");
-    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, ver: TZ_VER, ut: lsGet("tz-upd-told") || "", ur: lsGet("tz-upd-rem") || "" };
+    var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, X: (!buyer && window.__spLogWords && window.__spLogWords()) || [], ver: TZ_VER, ut: lsGet("tz-upd-told") || "", ur: lsGet("tz-upd-rem") || "" };
     if (buyer) { c.buyer = u.uid; c.bo = (window.__tzmBg && window.__tzmBg()) || { o: [], s: [] }; }
     else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; }
     else return;

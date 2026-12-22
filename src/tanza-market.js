@@ -380,7 +380,7 @@
   /* the ways one item is sold: single, and every pack. "|pk" is the first pack, as older baskets call it */
   function optsOf(it) {
     var o = [{ k: it.id, lab: it.unit ? "1 " + it.unit : tr("Single"), price: it.price }], ps = it.pks && it.pks.length ? it.pks : it.pk ? [it.pk] : [];
-    ps.forEach(function (p, i) { if (p && p.u && p.n > 0 && p.price > 0) o.push({ k: it.id + (i ? "|u:" + p.u : "|pk"), lab: "1 " + p.u, sub: tf("{0} {1} inside", p.n, it.unit || tr("pieces")), price: p.price, n: p.n, u: p.u }); });
+    ps.forEach(function (p, i) { if (p && p.u && p.n > 0 && p.price > 0) o.push({ k: it.id + (i ? "|u:" + p.u : "|pk"), lab: "1 " + p.u, sub: tf("{0} {1} inside", p.n, tr(it.unit || "pieces")), price: p.price, n: p.n, u: p.u }); });
     return o;
   }
   function inCart(c, ids) { var n = 0; Object.keys(c).forEach(function (k) { if (ids.indexOf(k.split("|")[0]) >= 0) n += c[k].q; }); return n; }
@@ -587,7 +587,7 @@
     if (cats.length > 1) h += '<div class="tzm-chips"><button class="' + (B.cat ? "" : "on") + '" data-b="cat" data-v="">' + tr("All") + '</button>' + cats.map(function (k) { return '<button class="' + (B.cat === k ? "on" : "") + '" data-b="cat" data-v="' + esc(k) + '">' + esc(tr(k)) + '</button>'; }).join("") + '</div>';
     h += list.length ? '<div class="tzm-pg" style="margin-top:12px">' + grpItems(list).map(function (g) {
       var it = g.it, many = g.l.length > 1, ops = many ? 0 : optsOf(it).length - 1, rent = it.kind === "rent", out = g.l.every(isOut), pic = it.photo || (it.photos || [])[0] || (g.l.filter(function (x) { return x.photo; })[0] || {}).photo, n = inCart(c, g.l.map(function (x) { return x.id; }));
-      return '<button type="button" class="tzm-pc' + (n ? " in" : "") + (out ? " no" : "") + '" data-b="pd" data-v="' + esc(it.id) + '">' + (n ? '<span class="n">' + n + '</span>' : "") + '<span class="im">' + (pic ? '<img data-mimg="' + pub + '/' + esc(pic) + '" alt="">' : rent ? "🔁" : exPic(it.cat, it.vn || it.name)) + '</span><b>' + esc(many ? it.vn || it.name : it.name) + '</b><span class="p">' + (many ? tf("from {0}", money(minP(g.l), d)) : money(it.price, d) + (rent ? " / " + tr("day") : it.unit ? " / " + esc(it.unit) : "")) + '</span><small>' + (out ? tr(rent ? "All rented out now" : "Out of stock") : many ? tf("{0} sizes", g.l.length) : ops ? tf("Also sold by {0}", esc(optsOf(it).slice(1).map(function (o) { return o.u; }).join(", "))) : it.st === "low" ? tr("Few left") : it.st === "svc" ? tr("Service") : tr("Available")) + '</small></button>';
+      return '<button type="button" class="tzm-pc' + (n ? " in" : "") + (out ? " no" : "") + '" data-b="pd" data-v="' + esc(it.id) + '">' + (n ? '<span class="n">' + n + '</span>' : "") + '<span class="im">' + (pic ? '<img data-mimg="' + pub + '/' + esc(pic) + '" alt="">' : rent ? "🔁" : exPic(it.cat, it.vn || it.name)) + '</span><b>' + esc(many ? it.vn || it.name : it.name) + '</b><span class="p">' + (many ? tf("from {0}", money(minP(g.l), d)) : money(it.price, d) + (rent ? " / " + tr("day") : it.unit ? " / " + esc(tr(it.unit)) : "")) + '</span><small>' + (out ? tr(rent ? "All rented out now" : "Out of stock") : many ? tf("{0} sizes", g.l.length) : ops ? tf("Also sold by {0}", esc(optsOf(it).slice(1).map(function (o) { return o.u; }).join(", "))) : it.st === "low" ? tr("Few left") : it.st === "svc" ? tr("Service") : tr("Available")) + '</small></button>';
     }).join("") + '</div>' : '<div class="tzm-empty"><span>📦</span>' + (B.items.length ? tr("No product matches.") : tr("This business has not added products yet.")) + '</div>';
     h += '</div>';
     if (cartCount(pub)) h += '<div class="tzm-bar"><button data-b="go" data-v="cart"><span>🧺 ' + tf("{0} in basket", cartCount(pub)) + '</span><span>' + money(cartTotal(pub), d) + ' ›</span></button></div>';
@@ -609,7 +609,7 @@
       : '<div class="tzm-pbig-w"><div class="tzm-pnone">' + (rent ? "🔁" : exPic(it.cat, it.vn || it.name)) + '</div>' + (!rent && window.TzPic && TzPic.url(it.vn || it.name) ? '<span class="tzm-exn">' + tr("Example photo") + '</span>' : "") + '</div>';
     h += '<div class="tzm-card"><h2 class="tzm-pname">' + esc(title) + '</h2>' + '<div class="tzm-ppills">' + (it.cat ? '<span class="tzm-pill">🏷️ ' + esc(tr(it.cat)) + '</span>' : "") + (it.brand ? '<span class="tzm-pill">' + esc(it.brand) + '</span>' : "") + stockPill(it, d) + '</div>' +
       (many ? '<b class="tzm-lbl" style="margin-top:14px">' + tr("Choose the size") + '</b><div class="tzm-sz">' + sz.map(function (x) { return '<button type="button" class="' + (x.id === it.id ? "on" : "") + (isOut(x) ? " no" : "") + '" data-b="vz" data-v="' + esc(x.id) + '">' + esc(x.vs || x.name) + '</button>'; }).join("") + '</div>' : "") +
-      '<div class="tzm-pprice">' + money(it.price, d) + (rent ? '<small> / ' + tr("day") + '</small>' : it.unit ? '<small> / ' + esc(it.unit) + '</small>' : "") + '</div>' +
+      '<div class="tzm-pprice">' + money(it.price, d) + (rent ? '<small> / ' + tr("day") + '</small>' : it.unit ? '<small> / ' + esc(tr(it.unit)) + '</small>' : "") + '</div>' +
       (it.desc ? '<div class="tzm-pdesc">' + esc(it.desc) + '</div>' : "") +
       (ops.length > 1 ? ops.map(function (o) { return '<div class="tzm-ol"><span class="tzm-grow"><b>' + money(o.price, d) + '</b><small>' + esc(o.lab) + (o.sub ? " · " + esc(o.sub) : "") + '</small></span>' + ctl(o.k, tr("Add")) + '</div>'; }).join("") : '<div class="tzm-padd">' + ctl(it.id, rent ? tr("Rent") : "") + '</div>') +
       '<div class="tzm-contact" style="margin-top:12px"><button data-b="chat" data-v="' + pub + '"><span>💬</span>' + tr("Ask about it") + '</button>' + (d.phone ? '<a href="' + esc(waLink(d.phone, tf("Hello {0}, I saw {1} on Tanza. Is it available?", d.name, it.name))) + '" target="_blank" rel="noopener"><span>🟢</span>WhatsApp</a><a href="tel:' + esc(cleanPhone(d.phone)) + '"><span>📞</span>' + tr("Call") + '</a>' : "") + '<button data-b="pdshop"><span>🏬</span>' + tr("All products") + '</button></div></div>';
@@ -1054,7 +1054,7 @@
       try { if (window.__tzUpdListen) window.__tzUpdListen(); } catch (e) {}
       if (pubLink) { B.hist = ["home"]; B.view = "shop"; openShop(pubLink); } else render();
       try { if (window.__spAlertsSetup) window.__spAlertsSetup(false); } catch (e) {}
-      try { if (window.__tzPushTok) window.__tzPushTok(function (t) { if (lsGet("tzm-push") === uid() + t + "r") return; fs.doc(profKey()).set({ push: FV.arrayUnion(t), pushR: FV.arrayUnion(t) }, { merge: true }).then(function () { lsSet("tzm-push", uid() + t + "r"); }).catch(function () {}); }); } catch (e) {}
+      try { if (window.__tzPushTok) window.__tzPushTok(function (t) { var pl = (window.__spLang && window.__spLang()) || "en", pk = uid() + t + "r" + pl; if (lsGet("tzm-push") === pk) return; fs.doc(profKey()).set({ push: FV.arrayUnion(t), pushR: FV.arrayUnion(t), pushL: pl }, { merge: true }).then(function () { lsSet("tzm-push", pk); }).catch(function () {}); }); } catch (e) {}
     });
   };
 })();

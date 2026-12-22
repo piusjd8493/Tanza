@@ -36,6 +36,17 @@ addEventListener("check", async function (resolve, reject) {
     var C = JSON.parse(raw), L = C.L || {}, since = +kvGet("last") || (Date.now() - 20 * 60000), now = Date.now();
     if (now - since > 2 * 86400000) since = now - 2 * 86400000;
     var tr = function (k, d) { return L[k] || d; };
+    /* activity is saved in English: show it in this phone's language */
+    var say = function (t) { return String(t || "").split("\n").map(function (l) { var m = /^([^A-Za-z0-9{("']+ )([\s\S]+)$/.exec(l); return m ? m[1] + say1(m[2]) : say1(l); }).join("\n"); };
+    var say1 = function (t) {
+      var m, i, again = function (sep) { return t.split(sep).map(say1).join(sep); };
+      for (i = 0; i < (C.X || []).length; i++) { try { m = new RegExp(C.X[i][0]).exec(t); } catch (e) { m = null; } if (m) return C.X[i][1].replace(/\$(\$|\d)/g, function (x, n) { return n === "$" ? "$" : say1(m[+n] || ""); }); }
+      if (t.indexOf(" · ") >= 0) return again(" · ");
+      if ((m = /^([\s\S]+) \(([^()]+)\)$/.exec(t))) return say1(m[1]) + " (" + say1(m[2]) + ")";
+      if ((m = /^([^:]{2,50}): ([\s\S]+)$/.exec(t)) && say1(m[1]) !== m[1]) return say1(m[1]) + ": " + say1(m[2]);
+      if (/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat),/.test(t)) return again(", ");
+      if (/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (.+)$/.test(t)) return again(" ");
+      return t; };
     /* reminders the app planned (pay day, clock out): shown at their time, once, even with no internet */
     try { var rl = +kvGet("remLast") || since, rout = [];
       (C.rem || []).forEach(function (x) { if (x && +x.at > rl && +x.at <= now) rout.push({ t: String(x.t || "Tanza").slice(0, 80), b: String(x.b || "").slice(0, 180) }); });
@@ -96,13 +107,13 @@ addEventListener("check", async function (resolve, reject) {
       }
       if (C.sid) {
         var team = await query("tenants/" + C.T + "/shops/" + C.sid, "chat", "at", "GREATER_THAN", iso, 30);
-        team.forEach(function (m) { if (m.f === C.who) return; if (SR[m.c || "all"] && String(SR[m.c || "all"]) >= String(m.at)) return; if (m.c && m.c !== "all" && String(m.c).split("~").indexOf(C.who) < 0) return; add("💬 " + (m.fn || ""), m.text || (m.img ? "📷" : m.stk ? "🙂" : "")); });
+        team.forEach(function (m) { if (m.f === C.who) return; if (SR[m.c || "all"] && String(SR[m.c || "all"]) >= String(m.at)) return; if (m.c && m.c !== "all" && String(m.c).split("~").indexOf(C.who) < 0) return; add("💬 " + (m.fn || ""), (m.auto && m.en ? say(m.en) : m.text) || (m.img ? "📷" : m.stk ? "🙂" : "")); });
         var calls = await query("tenants/" + C.T + "/shops/" + C.sid, "calls", "at", "GREATER_THAN", iso, 10);
         calls.forEach(function (c) { if (c.to === C.who && c.from !== C.who) add("📞 " + (c.fn || ""), tr("Missed call", "Missed call")); });
         if (C.who === "owner") {
           var d = new Date(), day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
           var lg = await get("tenants/" + C.T + "/shops/" + C.sid + "/log/" + day);
-          if (lg) { var ev = Object.keys(lg).map(function (k) { return lg[k]; }).filter(function (e) { return e && e.who && e.at > iso && !(sBell && Date.parse(e.at) <= sBell); }); if (ev.length) { var e = ev[ev.length - 1]; add("🔔 " + (e.wn || ""), e.text + (ev.length > 1 ? " (+" + (ev.length - 1) + ")" : "")); } }
+          if (lg) { var ev = Object.keys(lg).map(function (k) { return lg[k]; }).filter(function (e) { return e && e.who && e.at > iso && !(sBell && Date.parse(e.at) <= sBell); }); if (ev.length) { var e = ev[ev.length - 1]; add("🔔 " + (e.wn || ""), say(e.text) + (ev.length > 1 ? " (+" + (ev.length - 1) + ")" : "")); } }
         }
       }
       if (C.who === "owner") {
