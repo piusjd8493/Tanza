@@ -865,6 +865,29 @@
     return false;
   };
 
+  /* ---------- duty reminders: set as phone alarms, so they ring before work even when Tanza is closed or offline ---------- */
+  var dutyBusy = false, dutyNext = null;
+  window.__spDutyAlarms = function (list) {
+    var LN = plug("LocalNotifications"); if (!LN) return;
+    if (dutyBusy) { dutyNext = list; return; }
+    dutyBusy = true;
+    (async function () {
+      var old = {}; try { old = JSON.parse(lsGet("tz-duty-al") || "{}") || {}; } catch (e) {}
+      if (lsGet("sp-alerts-off") === "1" || lsGet("tz-buyer") === "1") list = [];
+      if (!list.length && !(old.l || []).length) return;
+      /* exact time only where the phone already allows it: asking would open the phone's settings by itself */
+      var exact = false; try { exact = (await LN.checkExactNotificationSetting()).exact_alarm === "granted"; } catch (e) {}
+      var sig = JSON.stringify([exact, list]); if (old.sig === sig) return;
+      if (list.length && !(await alertsSetup(false))) return;
+      var now = Date.now(), ids = list.map(function (x) { return { id: 20000000 + Math.floor(x.at / 60000) % 10000000, at: x.at }; }), keep = {};
+      ids.forEach(function (x) { keep[x.id] = 1; });
+      var gone = (old.l || []).filter(function (x) { return x.at > now && !keep[x.id]; });
+      if (gone.length) await LN.cancel({ notifications: gone.map(function (x) { return { id: x.id }; }) });
+      if (list.length) await LN.schedule({ notifications: list.map(function (x, i) { return { id: ids[i].id, title: x.t, body: x.b, channelId: "tanza-sound", smallIcon: "ic_stat_tanza", iconColor: "#F26B1D", autoCancel: true, isExactNotification: exact, schedule: { at: new Date(x.at), allowWhileIdle: true } }; }) });
+      lsSet("tz-duty-al", JSON.stringify({ sig: sig, l: ids }));
+    })().catch(function () {}).then(function () { dutyBusy = false; if (dutyNext) { var n = dutyNext; dutyNext = null; window.__spDutyAlarms(n); } });
+  };
+
   /* ---------- talk to Tanza (the developer) and pay for the subscription ---------- */
   /* ---------- voice and video calls between a business and Tanza (support), inside the app ---------- */
   function TzSupCall(o) {
