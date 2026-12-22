@@ -819,7 +819,7 @@
     L.upd = tr("A new version is ready. Open your profile to update.");
     var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, X: (!buyer && window.__spLogWords && window.__spLogWords()) || [], ver: TZ_VER, ut: lsGet("tz-upd-told") || "", ur: lsGet("tz-upd-rem") || "" };
     if (buyer) { c.buyer = u.uid; c.bo = (window.__tzmBg && window.__tzmBg()) || { o: [], s: [] }; }
-    else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; }
+    else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; c.ns = info.ns || []; c.nsT = info.nsT || ""; c.nsB = info.nsB || ""; }
     else return;
     BR.dispatchEvent({ label: "com.tanza.check", event: "sync", details: { c: JSON.stringify(c), t: Date.now() } }).catch(function () {});
   }

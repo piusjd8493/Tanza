@@ -94,6 +94,23 @@ addEventListener("check", async function (resolve, reject) {
       /* what this person already read in the app (kept with the account): never ring for it again, even after an update */
       var S = {}; if (C.sid) { try { S = (await get("tenants/" + C.T + "/shops/" + C.sid + "/chatSeen/" + (C.who || "owner"))) || {}; } catch (e) { S = {}; } }
       var SR = S.r || {}, sOrd = +S.ord || 0, sBell = +S.bell || 0;
+      /* planned workers who have not started duty 30 minutes after work starts: tell the owner once for each worker and day */
+      try {
+        var nsOld = {}, nsTold = {}; try { nsOld = JSON.parse(kvGet("nsTold") || "{}") || {}; } catch (e) {}
+        Object.keys(nsOld).forEach(function (k) { if (now - nsOld[k] < 3 * 86400000) nsTold[k] = nsOld[k]; });
+        for (var q = 0; q < (C.ns || []).length; q++) {
+          var ns = C.ns[q]; if (now < ns.at || now >= ns.end) continue;
+          var miss = (ns.w || []).filter(function (p) { return !nsTold[ns.sid + "|" + ns.d + "|" + p.i]; }); if (!miss.length) continue;
+          /* no document means nobody has worked this month yet; any other error means we don't know, so try again next time */
+          var sr = await fetch(BASE + "tenants/" + C.T + "/shops/" + ns.sid + "/shifts/" + ns.d.slice(0, 7), { headers: H }); if (!sr.ok && sr.status !== 404) continue;
+          var rows = sr.ok ? obj(await sr.json()).r || {} : {}, came = {};
+          Object.keys(rows).forEach(function (k) { var s = rows[k]; if (s && s.in && (!s.out || Date.parse(s.in) >= ns.d0)) came[s.sid] = 1; });
+          miss = miss.filter(function (p) { return !came[p.i]; }); if (!miss.length) continue;
+          miss.forEach(function (p) { nsTold[ns.sid + "|" + ns.d + "|" + p.i] = now; });
+          add((C.nsT || "Not come to duty") + (ns.shop ? " · " + ns.shop : ""), String(C.nsB || "{0}. Work started at {1}.").split("{0}").join(miss.map(function (p) { return p.n; }).join(", ")).split("{1}").join(ns.fs));
+        }
+        kvSet("nsTold", JSON.stringify(nsTold));
+      } catch (e) {}
       if (C.pub) {
         var ords = await query("market/" + C.pub, "orders", "upd", "GREATER_THAN", since, 20);
         ords.forEach(function (o) {
