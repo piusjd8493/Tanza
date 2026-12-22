@@ -1433,6 +1433,87 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 @media (max-width:370px){.nl-ta{gap:5px}.nl-ib,.nl-ib.nl-chat{min-width:36px;width:36px;height:36px}.nl .me-btn .avatar{width:34px;height:34px}.nl h1{font-size:21px}.nl-card b{font-size:18px}.nl-card b.sm,.nl-card b.xs{font-size:15px}}
 [dir=rtl] .nl :is(.nl-card,.nl-row,.nl-hero,.nl-link) svg[data-f],[dir=rtl] .nl .nl-ci svg:last-child,[dir=rtl] .nl .nl-row>svg:last-child,[dir=rtl] .nl .nl-me>svg,[dir=rtl] .nl .cart-bar .go svg,[dir=rtl] .nl-ph-h .back-btn svg{transform:scaleX(-1)}
 [dir=rtl] .nl-per svg{right:auto;left:14px}[dir=rtl] .nl-per select{padding:0 18px 0 40px!important}[dir=rtl] .nl .cart-bar .go{margin-left:0;margin-right:auto}
+/* the welcome bar: Kilimanjaro and a sky that follows the time of day. Computers only, phones keep the slim bar */
+@media (min-width:821px){
+  .nl .main>.nl-top.nl-sky{min-height:104px;padding:16px 22px!important;border-radius:22px;color:#fff;isolation:isolate}
+  .nl .nl-skb{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;background:var(--sk)}
+  .nl-skb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,44,.5),rgba(6,12,44,.24) 32%,transparent 50%)}
+  .nl-skb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .nl-sky.dawn{--sk:linear-gradient(100deg,#2C2A78,#9A4A8E 38%,#EE8A6B 66%,#F2B36B);--m1:#6B4A8C;--m2:#4A3474;--m3:#2B1F52;--orb:#FFE9B0}
+  .nl-sky.day{--sk:linear-gradient(100deg,#0B4FB3,#1D84D6 45%,#4FB3E8 75%,#6CC5EC);--m1:#3E6FA8;--m2:#1F7A5C;--m3:#0F5240;--orb:#FFE27A}
+  .nl-sky.dusk{--sk:linear-gradient(100deg,#2A1A63,#8A2F7C 36%,#E4574F 62%,#F79A3E);--m1:#5B2C70;--m2:#3D1D59;--m3:#22103C;--orb:#FFD27A}
+  .nl-sky.night{--sk:linear-gradient(100deg,#0A1240,#17286B 45%,#2B3F92 75%,#3A3F8F);--m1:#22336F;--m2:#142152;--m3:#0A1236;--orb:#FFF3CF}
+  .nl-skb .m1{fill:var(--m1)}.nl-skb .m2{fill:var(--m2)}.nl-skb .m3{fill:var(--m3)}.nl-skb .orb{fill:var(--orb)}.nl-skb .gl{fill:var(--orb);opacity:.18}
+  .nl-skb .sn{fill:#fff;opacity:.94}.nl-sky.night .sn{fill:#C9D5FF;opacity:.8}.nl-sky:is(.dawn,.dusk) .sn{fill:#FFE6DC}
+  .nl-skb .cl{fill:#fff;opacity:.5;animation:nlCloud 90s ease-in-out infinite alternate}.nl-skb .stars{fill:#fff;opacity:.85}.nl-skb .tw{animation:nlTw 4s ease-in-out infinite}
+  .nl-skb .gl{transform-box:fill-box;transform-origin:center;animation:nlGlow 6s ease-in-out infinite}
+  .nl-skb .bd{animation:nlFly 40s linear infinite}.nl-skb .bd path{transform-box:fill-box;transform-origin:center;animation:nlFlap .9s ease-in-out infinite alternate}
+  .nl-skb .bd{fill:none;stroke:var(--m3);stroke-width:1.6;stroke-linecap:round}
+  .nl-skt{min-width:0}.nl .nl-sky h1{color:#fff;font-size:32px;text-shadow:0 2px 10px rgba(6,12,44,.45)}
+  .nl-sks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:7px;font-size:15px;font-weight:500;text-shadow:0 1px 6px rgba(6,12,44,.55)}
+  .nl-sky .nl-well,.nl-sky .nl-well:is(.warn,.bad){margin:0;padding:4px 11px 4px 8px;border-radius:99px;background:rgba(8,14,48,.5);color:#fff;font-size:13.5px;text-shadow:none}.nl-sky .nl-well svg{width:16px;height:16px;color:#7BE3A4}.nl-sky .nl-well.warn svg{color:#FFC95C}.nl-sky .nl-well.bad svg{color:#FF9A8F}
+  .nl-sky :is(.nl-ib,.nl-per){background:rgba(8,14,48,.5);border-color:rgba(255,255,255,.26);color:#fff}.nl-sky :is(.nl-ib,.nl-per):hover{background:rgba(8,14,48,.68);border-color:rgba(255,255,255,.6)}
+  .nl-sky .nl-per{border-radius:999px;height:46px}.nl-sky .nl-per select{color:#fff}.nl-sky .nl-ib .badge{box-shadow:0 0 0 2px rgba(8,14,48,.6)}
+  .nl .nl-sky .me-btn{box-shadow:0 0 0 2px #fff,0 4px 14px rgba(6,12,44,.4);background:transparent}
+  .nl-sky .me-dd{color:var(--ink)}
+  .nl-sky :is(.nl-ib,.me-btn,.nl-well):focus-visible,.nl-sky .nl-per:focus-within{outline:3px solid #fff;outline-offset:2px}
+  /* see-through panels: the bar of the other pages is a rounded panel like the cards, not a hard box */
+  :is(html.pc-glass,html.glass) .nl .main>.nl-top:not(.nl-sky){padding:8px 14px!important;border-radius:20px}
+  html.glass body.has-bg .nl .main>.nl-top.nl-sky,html.pc-glass body .nl .main>.nl-top.nl-sky{background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (min-width:821px) and (max-width:1080px){.nl .main>.nl-top.nl-sky{flex-wrap:wrap}.nl-sky .nl-tl{flex:1 0 100%}.nl-sky .nl-ta{margin-inline-start:auto}
+  .nl-skb::after{background:linear-gradient(90deg,rgba(6,12,44,.62) 45%,transparent)}.nl-home .nl-2{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media (min-width:821px) and (max-width:1180px){.nl .nl-sky h1{font-size:24px}.nl-sky .nl-ta{gap:8px}.nl-sks{font-size:14px}}
+@keyframes nlCloud{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+@keyframes nlGlow{50%{transform:scale(1.22)}}
+@keyframes nlFly{from{transform:translate(-160px,8px)}to{transform:translate(520px,-14px)}}
+@keyframes nlFlap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+/* Home: four full-colour cards, a softer chart and ranked best sellers */
+.nl-home .nl-card{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 14px 26px -16px var(--g2);transition:transform .2s,box-shadow .2s}
+.nl-home .nl-card.c1{--g1:#2563FF;--g2:#0B36BD}.nl-home .nl-card.c2{--g1:#12803F;--g2:#07552A}.nl-home .nl-card.c3{--g1:#7F3FEE;--g2:#4A1A9E}.nl-home .nl-card.c4{--g1:#BC5A08;--g2:#853A05}
+.nl-home .nl-card>*{position:relative;z-index:1}
+.nl-home .nl-card::after{content:"";position:absolute;inset-inline-end:-46px;bottom:-62px;width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.13) 0 9px,transparent 9px 19px);animation:nlRing 14s ease-in-out infinite}
+.nl-home .nl-card::before{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.17),transparent);transform:translateX(-120%);animation:nlShine 9s ease-in-out infinite}
+.nl-home .nl-card.c2::before{animation-delay:.35s}.nl-home .nl-card.c3::before{animation-delay:.7s}.nl-home .nl-card.c4::before{animation-delay:1.05s}
+.nl-home .nl-card .nl-ci svg:first-child{background:rgba(255,255,255,.2);color:#fff}
+@media (hover:hover){.nl-home .nl-card:hover{transform:translateY(-4px);box-shadow:0 20px 30px -16px var(--g2)}.nl-home .nl-card:hover .nl-ci svg:last-child{transform:translateX(4px)}[dir=rtl] .nl-home .nl-card:hover .nl-ci svg:last-child{transform:scaleX(-1) translateX(4px)}}
+.nl-home .nl-card .nl-ci svg:last-child{transition:transform .2s}
+.nl-home .nl-bh>svg{width:36px;height:36px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 15%,transparent)}.nl-home .nl-best .nl-bh>svg{color:#C77700;background:rgba(245,158,11,.18)}.app-dark .nl-home .nl-best .nl-bh>svg{color:#FFC04D}
+.nl-home .nl-bh small{padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px}
+.nl-trend .d2-plot .a{fill:url(#nlTa)}.nl-trend .s1{stop-color:var(--accent);stop-opacity:.42}.nl-trend .s2{stop-color:var(--accent);stop-opacity:.02}
+.nl-trend .d2-g{border-top-style:dashed}.nl-trend .d2-plot .l{stroke-width:3.5;filter:drop-shadow(0 5px 6px color-mix(in srgb,var(--accent) 35%,transparent))}
+.nl-trend .d2-dot:last-of-type{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:#F97A16}.nl-trend .d2-dot:last-of-type::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #F97A16;animation:nlPing 2.4s ease-out infinite}
+.nl-tip{position:absolute;z-index:2;transform:translate(calc(-100% + 12px),calc(-100% - 14px));padding:4px 10px;border-radius:10px;background:#F97A16;color:#1B1206;font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}.nl-tip.side{transform:translate(calc(-100% - 15px),-50%)}
+.nl-rk{flex:none;width:26px;height:26px;margin-inline-end:-4px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.nl-rk.r1{background:linear-gradient(135deg,#FFE08A,#F0A81C);color:#4A2E00}.nl-rk.r2{background:linear-gradient(135deg,#F1F4F8,#AEB9C7);color:#26303C}.nl-rk.r3{background:linear-gradient(135deg,#F3BE93,#C9793B);color:#3A1B04}
+.nl-home .nl-br>span:last-child{min-width:88px;text-align:end}
+.nl-qb{display:block;height:6px;margin-top:7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.nl-qb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#7FD0FF));transform-origin:left}[dir=rtl] .nl-qb i{transform-origin:right}
+/* the opening of Home, played once: cards rise, the line draws itself, the bars grow */
+.nl-go .nl-card{animation:nlRise .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--go)}.nl-go .nl-card.c2{animation-delay:calc(var(--go) + .08s)}.nl-go .nl-card.c3{animation-delay:calc(var(--go) + .16s)}.nl-go .nl-card.c4{animation-delay:calc(var(--go) + .24s)}
+.nl-go .nl-trend .d2-plot svg{animation:nlDraw 1.4s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(var(--go) + .25s)}
+.nl-go .nl-trend :is(.d2-dot,.nl-tip){animation:nlFade .35s both;animation-delay:calc(var(--go) + 1.45s)}
+.nl-go .nl-qb>i{animation:nlGrow .8s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--go) + .3s + var(--i) * .1s)}
+.nl-go .nl-br{animation:nlSlide .45s both;animation-delay:calc(var(--go) + .2s + min(var(--i),6) * .08s)}
+@keyframes nlRise{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes nlDraw{from{clip-path:inset(-20px 100% -20px -10px)}to{clip-path:inset(-20px -10px -20px -10px)}}
+@keyframes nlFade{from{opacity:0}}
+@keyframes nlGrow{from{transform:scaleX(0)}}
+@keyframes nlSlide{from{opacity:0;transform:translateY(10px)}}
+@keyframes nlPing{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
+@keyframes nlRing{50%{transform:scale(1.16) rotate(20deg)}}
+@keyframes nlShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+/* side menu on a computer: the page you are on glows, and the savannah stands at the foot of it */
+@media (min-width:821px){
+  .nl .nav .nl-n{transition:background .2s,transform .2s,color .2s}.nl .nav .nl-n svg{transition:transform .25s cubic-bezier(.2,.9,.3,1.6)}
+  .nl .nav .nl-n:hover{transform:translateX(3px)}[dir=rtl] .nl .nav .nl-n:hover{transform:translateX(-3px)}.nl .nav .nl-n:hover svg{transform:scale(1.14) rotate(-5deg)}
+  .nl .nav .nl-n.on-d,.nl .nav .nl-n.on-d:hover{background:linear-gradient(100deg,#2F6BFF,#1843C4);box-shadow:0 10px 20px -12px #2F6BFF}
+  .nl .nav .nl-n.on-d::before{content:"";position:absolute;inset-inline-start:-14px;top:22%;bottom:22%;width:5px;border-radius:0 6px 6px 0;background:#F97A16}[dir=rtl] .nl .nav .nl-n.on-d::before{border-radius:6px 0 0 6px}
+  .nl .rail>*{position:relative;z-index:1}
+  .nl .rail::after{content:"";position:absolute;inset:auto 0 0;height:150px;z-index:0;pointer-events:none;opacity:.13;background:no-repeat center bottom/cover url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 236 150'%3E%3Cg fill='%239DB8FF'%3E%3Cpath d='M0 120Q60 92 120 112T236 104V150H0z'/%3E%3Cpath d='M182 112l2-42-22-20 3-2 20 15 16-16 3 2-16 20 3 43zM132 52q8-15 30-15 14-12 34-6 26-2 40 18-24 8-52 4-28 5-52-1z'/%3E%3C/g%3E%3C/svg%3E")}
+}
+@keyframes nlTw{50%{opacity:.25}}
+[dir=rtl] .nl-skb{transform:scaleX(-1)}[dir=rtl] .nl .nl-top .me-dd{right:auto;left:0}
+@media (max-width:820px){.nl-home .nl-card::after{width:120px;height:120px;inset-inline-end:-44px;bottom:-54px;animation:none}}
 @media print{.nl-ta,.nl-tabs,.nl-arr,.nl-cta{display:none!important}}
 
 
@@ -4948,6 +5029,8 @@ function renderMain(){
   if (!state.settings.setupDone || state.settings.needsDetails){ $("#app").innerHTML = vSetup(); var f = $("#su-name"); if (f) f.focus(); return; }
   var r = route();
   var animIn = ui.animR !== r; ui.animR = r;
+  /* Home plays its opening once per visit, period or shop. Drawing the page again carries on from where it was. */
+  var goK = r === "overview" ? (ui.d2Q || "today") + ":" + (state && state.id) : ""; if (goK && (animIn || ui.goK !== goK)) ui.goAt = performance.now(); ui.goK = goK;
   /* stay exactly where the person is working when the page redraws (only a new page starts at the top) */
   var keepY = animIn ? null : window.scrollY, keepM = animIn ? null : (($(".main") || {}).scrollTop || 0);
   try { sessionStorage.setItem("duka-route", r); } catch(e){}
@@ -4965,7 +5048,7 @@ function renderMain(){
   paintStatus($("#save-status")); paintBell(); paintChatBadge();
   if (ui.findGo && (r === "stock" || r === "sell")){ ui.findGo = 0; nlFindSet(true); }
   try { mktBoot(); paintOrdBadge(); } catch(e){}
-  if (animIn) countUp();
+  if (animIn || nlGoing()) countUp();
   whatsNew();
   setTimeout(asDaily, 3500);
   if (r === "chat"){ paintMeetBar(); chatScroll(true); var ci = $("#chat-in"); if (ci && ui.chatC && window.matchMedia && matchMedia("(pointer:fine)").matches && !$(".overlay")) ci.focus(); }
@@ -5742,13 +5825,13 @@ function confirmBox(title, text, label, fn){ modal(title, '<p style="margin:0">'
 function calmMotion(){ try { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){ return false; } }
 function countUp(){
   if (calmMotion()) return;
-  document.querySelectorAll(".main .tile .v").forEach(function(el){
+  document.querySelectorAll(".main .tile .v,.nl-go .nl-card b").forEach(function(el){
     if (el.children.length) return;
     var txt = el.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/); if (!m) return;
     var raw = m[0], to = parseFloat(raw.replace(/,/g, "")); if (!isFinite(to) || to < 10) return;
-    var dec = m[1] ? m[1].length - 1 : 0, comma = raw.indexOf(",") >= 0, pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length), t0 = performance.now(), dur = 700;
+    var dec = m[1] ? m[1].length - 1 : 0, comma = raw.indexOf(",") >= 0, pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length), t0 = el.closest(".nl-go") ? ui.goAt : performance.now(), dur = el.closest(".nl-go") ? 1100 : 700;
     var fmtV = function(v){ var s2 = v.toFixed(dec); if (comma){ var parts = s2.split("."); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); s2 = parts.join("."); } return s2; };
-    (function step(now){ if (!el.isConnected) return; var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + fmtV(to * e) + post; if (k < 1) requestAnimationFrame(step); else el.textContent = txt; })(t0);
+    (function step(now){ if (!el.isConnected) return; var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + fmtV(to * e) + post; if (k < 1) requestAnimationFrame(step); else el.textContent = txt; })(t0);
   });
 }
 function celebrate(n){
@@ -7690,7 +7773,9 @@ function d2Detail(c){
   modal(title, '<div class="d2d">' + h + '</div>', T("Close"), function(){ return true; }, '<a class="btn" href="' + go + '" data-act="modal-close">' + T("Open the full page") + ' →</a>');
   modalNoCancel();
 }
-function d2Trend(ser){
+function nlGoing(){ return ui.goK && performance.now() - ui.goAt < 1900; }
+/* tip: show the newest amount in a small label beside the last point */
+function d2Trend(ser, tip){
   var vals = ser.map(function(x){ return x.v == null ? 0 : x.v; }), mx = Math.max.apply(null, vals.concat([1]));
   var step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step; if (top / step > 5 && step >= 10) top = Math.ceil(mx / (step / 2)) * (step / 2) ; if (!top || top < 4) top = 4;
   var n = ser.length, live = ser.filter(function(x){ return x.v != null; }).length, X = function(i){ return n < 2 ? 50 : i / (n - 1) * 100; }, Y = function(v){ return 100 - v / top * 100; };
@@ -7700,8 +7785,12 @@ function d2Trend(ser){
   var every = n > 16 ? Math.ceil(n / 8) : 1;
   var dots = n <= 16 ? pts.map(function(p, i){ return '<i class="d2-dot" style="left:' + p[0] + '%;top:' + p[1] + '%" title="' + esc(ser[i].l + ": " + money(ser[i].v || 0)) + '"></i>'; }).join("") : '<i class="d2-dot" style="left:' + pts[pts.length - 1][0] + '%;top:' + pts[pts.length - 1][1] + '%"></i>';
   return '<div class="d2-chart"><div class="d2-y">' + grid + '</div><div class="d2-plot">' + [0, 25, 50, 75, 100].map(function(g){ return '<b class="d2-g" style="top:' + g + '%"></b>'; }).join("") +
-    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="' + d + ' L' + pts[pts.length - 1][0] + ' 100 L' + pts[0][0] + ' 100 Z"/><path class="l" d="' + d + '" vector-effect="non-scaling-stroke"/></svg>' + dots + '</div>' +
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + (tip ? '<defs><linearGradient id="nlTa" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient></defs>' : "") + '<path class="a" d="' + d + ' L' + pts[pts.length - 1][0] + ' 100 L' + pts[0][0] + ' 100 Z"/><path class="l" d="' + d + '" vector-effect="non-scaling-stroke"/></svg>' + dots + (tip ? d2Tip(pts, ser) : "") + '</div>' +
     '<div class="d2-x">' + ser.map(function(x, i){ return '<span style="left:' + X(i) + '%">' + (i % every === 0 || i === n - 1 ? esc(x.l) : "") + '</span>'; }).join("") + '</div></div>';
+}
+function d2Tip(pts, ser){
+  var i = pts.length - 1, p = pts[i]; /* no room above the highest point: the label goes beside it */
+  return '<span class="nl-tip' + (i && p[1] < 14 ? " side" : "") + '" style="left:' + p[0] + '%;top:' + p[1] + '%" data-nt>' + shortN(ser[i].v || 0) + '</span>';
 }
 function nlWell(cls){
   var al = bzOwner() ? bzAlerts() : [], bad = al.some(function(x){ return x[0] === "bad"; });
@@ -7712,9 +7801,10 @@ function vDash2(){
   D2_PER.forEach(function(x){ if (x[0] === per) pl = x[1]; });
   var well = nlWell();
   var cards = '<div class="nl-cards">' + d2Card("c1", "sell", "Total sales", d2Money(d2Rev(q))) + d2Card("c2", "box", "Total products", fmtN(vzCount(), 0)) + d2Card("c3", "staff", "Customers served", fmtN(d2Cnt(q), 0)) + d2Card("c4", "exp", "Gross profit", d2Money(d2Gross(q))) + '</div>';
-  var tOpen = nlOpen("trend", true), trend = '<section class="card nl-box nl-trend' + (tOpen ? "" : " shut") + '"><div class="nl-bh">' + ic("rep") + '<h3>' + T("Sales trend") + '</h3><small>' + T(pl) + '</small></div>' + (tOpen ? d2Trend(d2Series(per, d2Rev)) + '<a class="nl-link" href="#reports">' + T("View report") + ' →</a>' : "") + nlArrow("trend", tOpen) + '</section>';
+  var tOpen = nlOpen("trend", true), trend = '<section class="card nl-box nl-trend' + (tOpen ? "" : " shut") + '"><div class="nl-bh">' + ic("rep") + '<h3>' + T("Sales trend") + '</h3><small>' + T(pl) + '</small></div>' + (tOpen ? d2Trend(d2Series(per, d2Rev), true) + '<a class="nl-link" href="#reports">' + T("View report") + ' →</a>' : "") + nlArrow("trend", tOpen) + '</section>';
   var sold = asSoldBy(r), items = Object.keys(sold).map(function(k){ return sold[k]; }), bOpen = nlOpen("best"), top = items.slice().sort(function(a, b){ return b.qty - a.qty; }).slice(0, bOpen ? 10 : 5);
-  var topH = top.length ? top.map(function(x){ var p = x.pid && prod(x.pid), u = p && p.photo && imgUrl(p.photo); return '<div class="nl-br"><span class="d2-th">' + (u ? '<img src="' + esc(u) + '" alt="">' : prodDraw(p || {name:x.name}) || esc((x.name || "?").charAt(0).toUpperCase())) + '</span><b class="grow" data-nt>' + esc(x.name) + '</b><span data-nt>' + fmtN(x.qty, x.qty % 1 ? 1 : 0) + (p && p.unit ? " " + esc(unitN(p.unit, x.qty)) : "") + '</span></div>'; }).join("") : '<div class="empty">' + T("No sales in this period yet.") + '</div>';
+  var most = top.length ? top[0].qty || 1 : 1;
+  var topH = top.length ? top.map(function(x, i){ var p = x.pid && prod(x.pid), u = p && p.photo && imgUrl(p.photo); return '<div class="nl-br" style="--i:' + i + '"><span class="nl-rk' + (i < 3 ? " r" + (i + 1) : "") + '" data-nt>' + fmtN(i + 1, 0) + '</span><span class="d2-th">' + (u ? '<img src="' + esc(u) + '" alt="">' : prodDraw(p || {name:x.name}) || esc((x.name || "?").charAt(0).toUpperCase())) + '</span><b class="grow" data-nt>' + esc(x.name) + '<i class="nl-qb"><i style="width:' + Math.max(4, 100 * x.qty / most).toFixed(1) + '%"></i></i></b><span data-nt>' + fmtN(x.qty, x.qty % 1 ? 1 : 0) + (p && p.unit ? " " + esc(unitN(p.unit, x.qty)) : "") + '</span></div>'; }).join("") : '<div class="empty">' + T("No sales in this period yet.") + '</div>';
   var byRev = items.slice().sort(function(a, b){ return b.rev - a.rev; }), tot = sum(byRev, function(x){ return x.rev; }) || 0;
   var DCOL = ["#2F6BFF","#16A34A","#F59E0B","#EC4899","#8B5CF6","#06B6D4","#94A3B8"], dist = byRev.slice(0, 6), oth = tot - sum(dist, function(x){ return x.rev; });
   if (oth > 0.5) dist = dist.concat([{name:T("Others"), rev:oth}]);
@@ -7725,7 +7815,7 @@ function vDash2(){
   var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(todayS.length, 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
   var recent = '<section class="card nl-rec"><button type="button" class="nl-fh" data-act="nl-fold" data-v="recent" data-on="' + (rOpen ? 1 : 0) + '" aria-expanded="' + rOpen + '">' + ic("file") + '<b>' + T("Recent sales") + '</b><small>' + recSum + '</small>' + ic(rOpen ? "cup" : "cdown") + '</button>' +
     (rOpen ? '<div class="nl-rl">' + rec.map(function(s){ var ow = owedOf(s) > 0.5; return '<div class="d2-rs"><span class="d2-av">' + ic("staff") + '</span><b class="grow" data-nt>' + esc(s.customer || T("Walk-in customer")) + '</b><span class="d2-amt">' + money(netOf(s)) + '</span><small class="d2-when">' + (dayKey(s.at) === today ? T("Today") + ", " + fmtTime(s.at) : esc(fmtDT(s.at))) + '</small><span class="d2-badge ' + (ow ? "owe" : "paid") + '">' + T(ow ? "Owes" : "Paid") + '</span></div>'; }).join("") + (state.sales.length ? '<button type="button" class="nl-link" data-act="nl-sales">' + T("View all") + ' →</button>' : "") + '</div>' : "") + '</section>';
-  return '<div class="d2 nl-home"><div class="nl-hi"><div><h2 class="nl-phone">' + nlHello() + '</h2>' + well + '</div>' + nlPeriod("nl-phone") + '</div>' + mktBanner("overview") + bizNudge() + needCostCard() + gsCompact() + cards + '<div class="nl-2 r1">' + trend + best + '</div>' + recent + '</div>';
+  return '<div class="d2 nl-home' + (nlGoing() ? ' nl-go" style="--go:-' + Math.round(performance.now() - ui.goAt) + 'ms' : "") + '"><div class="nl-hi"><div><h2 class="nl-phone">' + nlHello() + '</h2>' + well + '</div>' + nlPeriod("nl-phone") + '</div>' + mktBanner("overview") + bizNudge() + needCostCard() + gsCompact() + cards + '<div class="nl-2 r1">' + trend + best + '</div>' + recent + '</div>';
 }
 /* ---------- calendar: public holidays for the business's country, the owner's own notes and daily sales ---------- */
 var HOL_CC = [["TZ","Tanzania"],["KE","Kenya"],["UG","Uganda"],["RW","Rwanda"],["BI","Burundi"],["CD","DR Congo"],["ET","Ethiopia"],["ZM","Zambia"],["MW","Malawi"],["MZ","Mozambique"],["SS","South Sudan"],["NG","Nigeria"],["GH","Ghana"],["ZA","South Africa"]];
@@ -9277,12 +9367,40 @@ function nlPeriod(cls){ var q = ui.d2Q || "today"; return '<label class="nl-per 
 function nlTopBar(r, title, canOut){
   var boss = canDo("staff"), home = r === "overview";
   var btn = function(act, icon, label, cls, inner){ return '<button type="button" class="nl-ib ' + (cls || "") + '" data-act="' + act + '" title="' + esc(T(label)) + '" aria-label="' + esc(T(label)) + '">' + ic(icon) + (inner || "") + '</button>'; };
-  var ttl = home ? nlShopPick("nl-phone") + '<h1 class="nl-pc">' + nlHello() + '</h1>' + nlWell("nl-pc") : '<h1>' + nlT(title) + '</h1>';
-  return '<div class="top nl-top' + (NL_TOP[r] || isWorker() ? "" : " sub") + '"><div class="nl-tl">' + (NL_TOP[r] || (isWorker() && r === "calendar") ? "" : '<button class="back-btn nl-phone" data-act="go-back" aria-label="' + esc(T("Back")) + '" title="' + esc(T("Back")) + '">' + ic("back") + '</button>') + '<div class="nl-tt">' + ttl + '<span id="save-status" class="status" role="status"></span></div></div>' +
+  var ttl = home ? nlShopPick("nl-phone") + '<div class="nl-skt nl-pc"><h1>' + nlHello() + '</h1><div class="nl-sks"><span>' + nlGreet() + '</span>' + nlWell() + '</div></div>' : '<h1>' + nlT(title) + '</h1>';
+  return '<div class="top nl-top' + (NL_TOP[r] || isWorker() ? "" : " sub") + (home ? " nl-sky " + nlSkyKind() : "") + '">' + (home ? nlSky() : "") + '<div class="nl-tl">' + (NL_TOP[r] || (isWorker() && r === "calendar") ? "" : '<button class="back-btn nl-phone" data-act="go-back" aria-label="' + esc(T("Back")) + '" title="' + esc(T("Back")) + '">' + ic("back") + '</button>') + '<div class="nl-tt">' + ttl + '<span id="save-status" class="status" role="status"></span></div></div>' +
     '<div class="nl-ta">' + (home ? nlPeriod("nl-pc") : "") + (r === "money" ? '<button type="button" class="btn primary nl-pc" data-act="expense-new">' + ic("plus") + T("Add expense") + '</button>' : "") + (r === "stock" ? '<button type="button" class="btn primary nl-pc" data-act="nl-add-stock">' + ic("plus") + T("Add stock") + '</button>' : "") +
     btn("nl-find", "search", "Search", "nl-main") + btn("app-refresh", "refresh", "Refresh", "nl-rf") +
     '<a class="nl-ib nl-chat" href="#chat" title="' + esc(T("Chat")) + '" aria-label="' + esc(T("Chat")) + '">' + ic("chat") + '<span class="nl-pc">' + T("Chat") + '</span><span class="badge chat-n" hidden></span></a>' +
     (boss ? btn("updates", "bell", "Updates", "nl-main", '<span class="badge" id="bell-n" hidden></span>') : "") + meMenu(canOut) + '</div></div>';
+}
+/* the welcome bar on a computer: Kilimanjaro under a sky that follows the clock (morning, day, evening, night) */
+function nlSkyKind(){ var h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 16 ? "day" : h >= 16 && h < 19 ? "dusk" : "night"; }
+function nlGreet(){
+  var d = new Date(), h = d.getHours();
+  return T(h >= 4 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : "Good evening") + ' · <span data-nt>' + esc(d.toLocaleDateString(LOC(), {weekday:"long", day:"numeric", month:"long"})) + '</span>';
+}
+function nlSky(){
+  var k = nlSkyKind(), d = new Date(), h = d.getHours() + d.getMinutes() / 60, night = k === "night";
+  /* the sun crosses from 5:00 to 19:00, the moon from 19:00 to 5:00 */
+  var f = night ? ((h + 5) % 24) / 10 : (h - 5) / 14, x = Math.round(560 + f * 270), y = Math.round(62 - Math.sin(Math.PI * f) * 38);
+  /* drawing the page again must not make the clouds and stars jump, so they start where the clock says */
+  var at = ' style="animation-delay:-' + Math.round(d.getTime() / 1000 % 3600) + 's"', stars = "";
+  if (night) for (var i = 0; i < 46; i++) stars += '<circle cx="' + (i * 367 % 1600) + '" cy="' + (4 + i * 29 % 58) + '" r="' + (i % 5 ? 0.9 : 1.6) + '"' + (i % 3 ? "" : ' class="tw"' + at) + '/>';
+  var orb = night ? '<circle cx="' + x + '" cy="' + y + '" r="24" class="gl"/><path class="orb" d="M' + (x + 4) + ' ' + (y - 13) + 'a13 13 0 1 0 9 19a11 11 0 0 1-9-19z"/>'
+    : '<circle cx="' + x + '" cy="' + y + '" r="40" class="gl"/><circle cx="' + x + '" cy="' + y + '" r="26" class="gl"/><circle cx="' + x + '" cy="' + y + '" r="15" class="orb"/>';
+  var cloud = function(cx, cy, z){ return '<path transform="translate(' + cx + ' ' + cy + ') scale(' + z + ')" d="M0 16a8 8 0 0 1 3-15a13 13 0 0 1 24-3a10 10 0 0 1 16 6a6.500 6.500 0 0 1 1 12z"/>'; };
+  var tree = function(tx, ty, z){ return '<path transform="translate(' + tx + ' ' + ty + ') scale(' + z + ')" d="M-1.500 0L-.8-13L-9-20L-7.500-20.500L0-15.500L6-21L7.500-20.500L1.200-13L1.800 0zM-21-19q3-6 12-6q5-5 13-3q11-1 17 8q-10 3-21 1.500q-11 2-21-.5z"/>'; };
+  return '<div class="nl-skb nl-pc" aria-hidden="true"><svg viewBox="0 0 1600 100" preserveAspectRatio="xMidYMax slice">' +
+    (night ? '<g class="stars">' + stars + '</g>' : "") + orb +
+    (night ? "" : '<g class="cl"' + at + '>' + cloud(610, 12, 0.9) + cloud(930, 14, 0.8) + cloud(1260, 26, 1.1) + '</g>') +
+    '<path class="m1" d="M420 100C520 84 590 60 650 42Q672 30 692 27L742 26Q764 29 784 41C850 62 930 84 1060 100z"/>' +
+    '<path class="sn" d="M650 42Q672 30 692 27L742 26Q764 29 784 41L772 44L762 39L752 50L741 41L729 53L717 42L704 51L693 41L678 48L668 41z"/>' +
+    '<path class="m2" d="M0 90Q160 74 330 86T640 84T960 86T1280 80T1600 86V100H0z"/>' +
+    '<path class="m3" d="M0 95Q220 87 460 94T900 93T1300 92T1600 94V100H0z"/>' +
+    '<g class="m3">' + tree(556, 95, 1.25) + tree(600, 95, 0.8) + tree(872, 94, 1) + tree(1180, 94, 1.1) + '</g>' +
+    (k === "dawn" || k === "dusk" ? '<g class="bd"' + at + '><path d="M604 34q5-5 8 0q4-5 8 0M628 26q4-4 6.500 0q3-4 6.500 0M620 44q3-3 5 0q2.500-3 5 0"/></g>' : "") +
+    '</svg></div>';
 }
 function nlHello(){ return tf("Welcome back, {0}!", '<span data-nt>' + esc(((isStaff() ? meName() : state.settings.owner) || "").trim().split(/\s+/)[0] || T("Owner")) + '</span>'); }
 /* the small round arrow: show less or more of a box, remembered on this device */
