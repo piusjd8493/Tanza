@@ -343,6 +343,7 @@
     ".tzm-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.tzm-sh h2{margin:0}.tzm-lk{border:0;background:none;color:#1D49B8;font-weight:600;padding:6px 0;font-size:14px}" +
     ".tzm-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}.tzm-cat{border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#15181E;line-height:1.2;overflow:hidden}.tzm-cat span{font-size:22px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#E0F1E5}.tzm-cat:nth-child(4n+2) span{background:#FCEBD3}.tzm-cat:nth-child(4n+3) span{background:#E9E1FA}.tzm-cat:nth-child(4n) span{background:#DFE7FB}.tzm-cat em{font-style:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
     ".tzm-near{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.tzm-near>button{flex:0 0 156px;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:0 0 10px;text-align:left;overflow:hidden;color:inherit}.tzm-near .ph{height:84px;background:#E6ECFB;display:flex;align-items:center;justify-content:center;font-size:32px}.tzm-near .ph img{width:100%;height:100%;object-fit:cover}.tzm-near b,.tzm-near small{display:block;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tzm-near b{margin-top:8px;font-size:14px}.tzm-near small{color:#5B6370;font-size:12.5px}.tzm-near small.tzm-km,.tzm-pc small.tzm-km{color:#1D49B8;font-weight:600}.tzm-pill.km{background:#E6ECFB;color:#1D49B8}" +
+    ".tzm-ai{width:100%;display:flex;align-items:center;gap:12px;text-align:start;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:12px 14px;color:#15181E;margin-top:4px}.tzm-ai>span{flex:none;width:44px;height:44px;border-radius:12px;background:#E9E1FA;color:#6B3FC4;display:flex;align-items:center;justify-content:center}.tzm-ai svg{width:22px;height:22px;flex:none}.tzm-ai b{flex:1;min-width:0;font-size:16px}.tzm-ai small{display:block;font-weight:400;font-size:13.5px;color:#5B6370;margin-top:2px}.tzm-lr .tzm-line{font-size:14.5px;padding:8px 0}" +
     ".tzm-loc{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#1F55F0,#1238C4);color:#fff;padding:16px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}.tzm-loc svg{width:22px;height:22px}" +
     ".tzm-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tzm-pc{position:relative;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:2px;color:inherit;font:inherit;min-width:0}.tzm-pc.in{border:2px solid #1D49B8;background:#EEF3FF;padding:9px}.tzm-pc .im{height:104px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden;margin-bottom:6px;background:#F4F6F4}.tzm-pc .im img{width:100%;height:100%;object-fit:cover}.tzm-pc .im img.ex,.tzm-mini .im img.ex,.tzm-pnone img.ex{object-fit:contain;width:auto;max-width:100%;height:88%;background:none}.tzm-pbig-w{position:relative}.tzm-exn{position:absolute;right:12px;bottom:10px;background:#fff;color:#5B6370;border:1px solid #E0E4E0;border-radius:999px;padding:3px 10px;font-size:12px}.tzm-pc b{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}.tzm-pc .p{font-size:14.5px;color:#3F4650}.tzm-pc small{color:#5B6370;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tzm-pc .n{position:absolute;top:-7px;right:-5px;background:#1D49B8;color:#fff;border-radius:50%;min-width:26px;height:26px;line-height:26px;font-size:13px;font-weight:700}.tzm-pc.no{opacity:.6}" +
     ".tzm-sz{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.tzm-sz button{border:1.5px solid #D5DAD5;background:#fff;border-radius:12px;padding:10px 14px;min-width:64px;font-weight:600;color:#15181E}.tzm-sz button.on{border-color:#1D49B8;background:#EEF3FF;color:#1D49B8}.tzm-sz button.no{opacity:.5;text-decoration:line-through}.tzm-ol{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ECEFEC}.tzm-ol b{display:block;font-size:17px}.tzm-ol small{color:#5B6370;display:block}" +
@@ -359,7 +360,7 @@
   function saveProf(p) { B.prof = Object.assign(B.prof || {}, p); lsSet("tzm-prof", JSON.stringify(B.prof)); return fs.doc(profKey()).set(p, { merge: true }).catch(function () {}); }
   function bizEmoji(d) { var m = { shop: "🏪", supermarket: "🛒", wholesale: "📦", kiosk: "🏬", salon: "💇", barber: "💈", beauty: "💅", tailor: "🧵", restaurant: "🍲", fastfood: "🍟", cafe: "☕", bakery: "🥐", juice: "🥤", bar: "🍺", butchery: "🥩", fish: "🐟", greengrocer: "🥬", farm: "🌾", livestock: "🐄", agrovet: "🌱", pharmacy: "💊", clinic: "🩺", cosmetics: "💄", fashion: "👗", mitumba: "👕", electronics: "📱", repairs: "🔧", hardware: "🔨", garage: "🚗", spares: "⚙️", fuel: "⛽", stationery: "📚", mobile: "💸", transport: "🚚", carwash: "🧽", school: "🎓", lodge: "🛏️", events: "🎉", photo: "📷", gym: "🏋️", crafts: "🧺", furniture: "🪑", water: "💧", online: "🌐", rental: "👗", hire: "🚜" }; return m[d && d.biz] || "🛍️"; }
 
-  var IC = { home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cart: '<path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>', ord: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', me: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.4-6 7-6s6.3 2.2 7 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', back: '<path d="M15 18l-6-6 6-6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', out: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/>' };
+  var IC = { home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cart: '<path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>', ord: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', me: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.4-6 7-6s6.3 2.2 7 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', back: '<path d="M15 18l-6-6 6-6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', next: '<path d="M9 6l6 6-6 6"/>', out: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/>' };
   function ico(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
   /* a picture for a category: the owner writes the category in their own words */
   var CATI = [[/drink|bever|water|soda|juice|vinywaji/, "🥤"], [/fruit|veg|matunda|mboga/, "🥬"], [/grain|cereal|bean|pulse|rice|nafaka/, "🌾"], [/snack|bak|bread/, "🍪"], [/spice/, "🌶️"], [/meat|butch|fish|nyama|samaki/, "🥩"], [/food|grocer|chakula/, "🛒"], [/bed|mattress|furnit|godoro|samani/, "🛏️"], [/shoe|viatu/, "👟"], [/cloth|fashion|wear|shirt|nguo/, "👕"], [/phone|simu/, "📱"], [/electr|comput|laptop/, "🔌"], [/cosmet|makeup|perfume|hair|beauty|personal/, "💄"], [/pharm|medic|dawa/, "💊"], [/baby|toy|child/, "🧸"], [/build|hardware|iron|steel|paint|plumb|tool|tile|cement/, "🔨"], [/station|book|school|office/, "📚"], [/house|home|kitchen|clean|nyumba/, "🧼"], [/car|motor|spare|tyre/, "🚗"], [/farm|agri|seed|animal/, "🌱"], [/gas|charcoal/, "🔥"], [/service|huduma/, "✂️"], [/rent|hire/, "🔁"]];
@@ -394,14 +395,16 @@
     var unreadO = Object.keys(B.orders).filter(function (k) { var o = B.orders[k]; return o && o.upd > (+(lsGet("tzm-oseen-" + k) || 0)); }).length;
     var unreadC = Object.keys(B.chats).reduce(function (n, k) { return n + ((B.chats[k] && B.chats[k].unreadBuyer) || 0); }, 0);
     var it = [["home", "home", "Market"], ["orders", "ord", "My orders", unreadO], ["cart", "cart", "Basket", allCartCount()], ["chats", "chat", "Messages", unreadC], ["me", "me", "Me"]];
-    return '<div class="tzm-nav">' + it.map(function (x) { return '<button class="' + (B.view === x[0] || (x[0] === "home" && (B.view === "cat" || B.view === "shops")) ? "on" : "") + (x[0] === "cart" ? " bk" : "") + '" data-b="go" data-v="' + x[0] + '"><span>' + ico(x[1]) + '</span>' + tr(x[2]) + (x[3] ? '<i>' + x[3] + '</i>' : (x[0] === "me" && window.__tzUpdate ? '<i class="tzm-udot"></i>' : "")) + '</button>'; }).join("") + '</div>';
+    return '<div class="tzm-nav">' + it.map(function (x) { return '<button class="' + (B.view === x[0] || (x[0] === "home" && (B.view === "cat" || B.view === "shops" || B.view === "list")) ? "on" : "") + (x[0] === "cart" ? " bk" : "") + '" data-b="go" data-v="' + x[0] + '"><span>' + ico(x[1]) + '</span>' + tr(x[2]) + (x[3] ? '<i>' + x[3] + '</i>' : (x[0] === "me" && window.__tzUpdate ? '<i class="tzm-udot"></i>' : "")) + '</button>'; }).join("") + '</div>';
   }
   function render() {
     if (!B.el) return;
     var h = "";
-    if (B.view === "home") h = vHome(); else if (B.view === "cat") h = vCat(); else if (B.view === "shops") h = vShops(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "prod") h = vProd(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe();
+    if (B.view === "home") h = vHome(); else if (B.view === "cat") h = vCat(); else if (B.view === "shops") h = vShops(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "prod") h = vProd(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe(); else if (B.view === "list") h = vList();
     var sc = B.el.querySelector(".tzm-body"), keep = sc && B.lastView === B.view ? sc.scrollTop : 0, focus = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute("data-bq");
+    var la = document.activeElement, lf = B.view === "list" && la && la.hasAttribute && la.hasAttribute("data-blist") ? la.selectionStart : -1;
     B.el.innerHTML = h; B.lastView = B.view;
+    if (lf >= 0) { var lt = B.el.querySelector("[data-blist]"); if (lt) { lt.focus(); try { lt.setSelectionRange(lf, lf); } catch (er) {} } }
     var nb = B.el.querySelector(".tzm-body"); if (nb) nb.scrollTop = B.view === "chat" ? nb.scrollHeight : keep;
     if (focus) { var q = B.el.querySelector("[data-bq]"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     fillImgs(B.el);
@@ -456,7 +459,7 @@
     out.forEach(function (o) { if (o.cnt > 1) o.many = o.cnt; }); return out;
   }
   function findProds(q, cat) {
-    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c + " " + (q && x.c ? tr(x.c) : "")).indexOf(q) >= 0); });
+    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c + " " + (q && x.c ? tr(x.c) : "")).indexOf(q) >= 0 || (window.TZAI && TZAI.finds(q, x.n))); });
     L.sort(function (a, b) { var ka = a.k == null ? 1e9 : a.k, kb = b.k == null ? 1e9 : b.k; if (ka !== kb) return ka - kb; return (a.p == null ? 1e15 : a.p) - (b.p == null ? 1e15 : b.p); });
     return groupHits(L);
   }
@@ -474,6 +477,7 @@
       return h + '</div>' + nav();
     }
     var cats = prodCats();
+    if (window.TZAI && B.listed.length) h += '<button class="tzm-ai" data-b="go" data-v="list"><span>' + AI_IC + '</span><b>' + tr("Shopping list") + '<small>' + tr("Write what you need. See which shop has it and the total.") + '</small></b>' + ico("next") + '</button>';
     if (cats.length) h += '<div class="tzm-sh"><h2>' + tr("Categories") + '</h2>' + (cats.length > 8 ? '<button class="tzm-lk" data-b="allcats">' + tr(B.allCats ? "See less" : "See all") + '</button>' : "") + '</div><div class="tzm-cats">' + cats.slice(0, B.allCats ? 80 : 8).map(function (k) { return '<button class="tzm-cat" data-b="tocat" data-v="' + esc(k) + '"><span>' + catIcon(k) + '</span><em>' + esc(tr(k)) + '</em></button>'; }).join("") + '</div>';
     h += '<div class="tzm-sh"><h2>' + tr(here ? "Shops near you" : "Shops") + '</h2>' + (B.listed.length ? '<button class="tzm-lk" data-b="go" data-v="shops">' + tr("See all") + '</button>' : "") + '</div>';
     if (!here) h += '<button class="tzm-loc" data-b="near" style="margin-bottom:10px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show shops near me") + '</button>' + nearErr();
@@ -482,6 +486,34 @@
     if (mine.length) h += '<h2>' + tr("Your businesses") + '</h2>' + mine.slice(0, 5).map(function (m) { return bizCard({ id: m.pub, name: m.name, bizName: m.bizName, city: m.city, photos: m.photo ? [m.photo] : [], quiet: 1, geo: (B.listed.filter(function (x) { return x.id === m.pub; })[0] || shopCache[m.pub] || {}).geo }, " "); }).join("");
     h += '<div class="tzm-card" style="margin-top:20px"><b>' + tr("Have a customer code?") + '</b><div class="tzm-code" style="margin-top:8px"><input data-bcode placeholder="XXXX-XXXX" autocomplete="off"><button class="tzm-btn pri" data-b="code">' + tr("Open") + '</button></div><div class="tzm-err" id="tzm-cerr"></div></div>';
     return h + '</div>' + nav();
+  }
+  /* shopping list: the buyer writes what they need, Tanza compares every business */
+  var AI_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+  function listTxt() { if (B.lt == null) B.lt = lsGet("tzm-list") || ""; return B.lt; }
+  function listRows() { return TZAI.shopList(B.ltQ, B.listed, distTo); }
+  function vList() {
+    var h = shell(tr("Shopping list"), "", true) + '<div class="tzm-body"><div class="tzm-card"><label class="tzm-lbl" for="tzm-lt" style="margin-top:0">' + tr("What do you need?") + '</label><textarea id="tzm-lt" data-blist rows="4" maxlength="1000" placeholder="' + esc(tr("e.g. 2 sugar, 1 rice, 3 soap")) + '">' + esc(listTxt()) + '</textarea><button class="tzm-btn pri full" data-b="lfind">' + tr("Find the best shop") + '</button></div>';
+    if (B.ltQ) {
+      var r = listRows();
+      if (!B.listed.length) h += waitHTML();
+      else if (!r.rows.length) h += '<p class="tzm-muted">' + tr("No shop has these now. Try other words, or one product on each line.") + '</p>';
+      else h += r.rows.slice(0, 15).map(function (x, i) {
+        return '<div class="tzm-card tzm-lr"><div class="tzm-dh"><b>' + esc(x.d.name || "") + '</b><span class="tzm-pill' + (x.miss.length ? "" : " ok") + '">' + (x.miss.length ? tf("{0} of {1} products", x.hit.length, r.want) : tr("Has everything")) + '</span></div><small class="tzm-muted">' + esc([x.k != null ? kmTxt(x.k) : "", x.d.city].filter(Boolean).join(" · ")) + '</small>' +
+          x.hit.map(function (y) { return '<div class="tzm-line"><div class="tzm-grow">' + esc(y.n) + ' <span class="tzm-muted">× ' + y.q + '</span></div><span>' + esc(money(y.p * y.q, x.d)) + '</span></div>'; }).join("") +
+          (x.miss.length ? '<p class="tzm-muted" style="margin:8px 0 0">' + tf("Not found here: {0}", esc(x.miss.join(", "))) + '</p>' : "") +
+          '<div class="tzm-tot"><span>' + tr("Total") + '</span><span>' + esc(money(x.total, x.d)) + '</span></div><button class="tzm-btn full" data-b="lput" data-v="' + i + '">' + tr("Put in basket") + '</button></div>';
+      }).join("");
+    }
+    return h + '</div>' + nav();
+  }
+  /* uses the business's own page for the newest prices and stock, not the short list */
+  function listPut(x) {
+    if (B.lputBusy) return; B.lputBusy = 1; toast(tr("Loading…"));
+    openShop(x.d.id).then(function (ok) {
+      B.lputBusy = 0; if (!ok || B.pub !== x.d.id) return; var c = cartOf(x.d.id), n = 0;
+      x.hit.forEach(function (y) { var it = B.items.filter(function (z) { return y.i ? z.id === y.i : z.name === y.n; })[0]; if (!it || isOut(it) || it.kind === "rent") return; c[it.id] = { name: it.name, price: it.price, q: y.q }; n++; });
+      shopCache[x.d.id] = B.shop; saveCart(); toast(n === x.hit.length ? tr("Your list is in the basket. Check it and send the order.") : tf("{0} of {1} products are in the basket. The others are finished now.", n, x.hit.length)); if (n) go("cart"); else render();
+    });
   }
   /* products of one category (or all) from every shop, nearest first */
   function vCat() {
@@ -989,6 +1021,8 @@
       if (B.shop && B.shop.id === pub) shopCache[pub] = B.shop;
       saveCart(); return render();
     }
+    if (a === "lfind") { B.ltQ = listTxt().trim(); if (!B.ltQ) { toast(tr("Write what you need first.")); return; } if (document.activeElement) document.activeElement.blur(); return render(); }
+    if (a === "lput") { var lr = listRows().rows[+v]; if (lr) listPut(lr); return; }
     if (a === "cartp") { B.pub = v; return render(); }
     if (a === "place") return placeOrder(v);
     if (a === "order") { var p2 = v.split("/"); B.opub = p2[0]; B.oid = p2[1]; return go("order"); }
@@ -1021,6 +1055,7 @@
     B.el.appendChild(d);
   }
   function onInput(e) {
+    if (e.target.hasAttribute && e.target.hasAttribute("data-blist")) { B.lt = e.target.value; lsSet("tzm-list", B.lt); return; }
     var t = e.target;
     if (t.hasAttribute("data-msg")) { var sf = t.closest(".tzm-send"); if (sf) sf.classList.toggle("has-t", !!t.value.trim()); }
     if (t.hasAttribute("data-msg")) { if (B.chats[B.chatPub] && t.value.trim()) sendTyping(B.chatPub, uid(), "b"); return; }
