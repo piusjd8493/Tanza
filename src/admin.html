@@ -271,7 +271,7 @@
       <div class="gl"><h3>📅 Subscriptions</h3><div class="stat"><div data-go="shops" data-f="all"><span class="muted">With time left</span><b id="s-active">–</b></div><div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div><div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div></div></div>
       <div class="gl"><h3>🔔 Waiting for you</h3><div class="stat"><div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div><div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div><div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div></div></div>
       <div class="gl"><h3>💤 Activity</h3><div class="stat"><div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used2">–</b></div><div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div><div data-go="shops" data-f="all"><span class="muted">Shops in all</span><b id="s-all2">–</b></div></div></div>
-      <div class="gl"><h3>👥 Workers and products</h3><div class="stat"><div data-go="owners"><span class="muted">👥 Workers in all</span><b id="s-wk">–</b></div><div data-go="owners"><span class="muted">📦 Products in all</span><b id="s-pr">–</b></div><div data-go="shops" data-f="all"><span class="muted">🏆 Most products</span><b id="s-big">–</b></div></div></div>
+      <div class="gl"><h3>👥 Workers and products</h3><div class="stat"><div data-go="owners"><span class="muted">👥 Workers in all</span><b id="s-wk">–</b></div><div data-go="owners"><span class="muted">📦 Products in all</span><b id="s-pr">–</b></div><div data-go="owners"><span class="muted">📐 Counting every size</span><b id="s-vr">–</b></div><div data-go="shops" data-f="all"><span class="muted">🏆 Most products</span><b id="s-big">–</b></div></div></div>
     </div></section>
     <div class="g2">
       <section class="card"><h2>🗺️ Towns</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
@@ -855,7 +855,7 @@
       /* workers and products: the owner's app sends them; older apps don't, so count them here */
       if (!r.cnt || r.list.some(function(x){ return !r.cnt[x.sid]; })){ r.cnt = r.cnt || {}; await Promise.all(r.list.map(async function(x){ if (r.cnt[x.sid]) return; try { var b = "tenants/" + r.id + "/shops/" + x.sid + "/";
         var w = await db.collection(b + "staff").get(), p = await db.collection(b + "products").get();
-        r.cnt[x.sid] = {w:w.docs.filter(function(d){ var v = d.data() || {}; return !v.deleted && v.active !== false; }).length, p:p.docs.filter(function(d){ return !(d.data() || {}).deleted; }).length}; } catch(e){} })); }
+        r.cnt[x.sid] = {w:w.docs.filter(function(d){ var v = d.data() || {}; return !v.deleted && v.active !== false; }).length, p:prodN(p.docs), v:p.docs.filter(function(d){ return !(d.data() || {}).deleted; }).length}; } catch(e){} })); }
       r.name = r.list.map(function(x){ return x.name; }).join(" · ") || (r.gone && Object.keys(r.gone).length ? "" : r.nm) || ""; r.n = r.list.length; if (!r.phone) r.phone = r.ph || ""; if (!r.owner) r.owner = r.own || "";
     } catch(e){ r.list = r.list || []; }
   }
@@ -866,9 +866,11 @@
   function useHTML(r){ var d = idleDays(r), u = lastUse(r);
     var when = !u ? "never used" : d <= 0 ? "used today" : d === 1 ? "used yesterday" : "last used " + d + " days ago";
     return '<span class="pill ' + (isDorm(r) ? "bad" : "good") + '">' + (isDorm(r) ? "💤 Dormant" : "🟢 Active") + '</span> <span class="muted">' + when + '</span>'; }
+  /* the sizes of one product (vg) count as one product */
+  function prodN(docs){ var g = {}, n = 0; docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted) return; if (!x.vg) n++; else if (!g[x.vg]){ g[x.vg] = 1; n++; } }); return n; }
   function cntOf(r, sid){ return (r.cnt && r.cnt[sid]) || null; }
-  function cntSum(r){ var w = 0, p = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; } }); return k ? {w:w, p:p} : null; }
-  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + '</span>' : ""; }
+  function cntSum(r){ var w = 0, p = 0, v = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; v += +c.v || +c.p || 0; } }); return k ? {w:w, p:p, v:v} : null; }
+  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' with sizes' : "") + '</span>' : ""; }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
@@ -878,8 +880,8 @@
     $("s-ended").textContent = SHOPS.filter(function(r){ return !r.st.on; }).length;
     $("s-used").textContent = SHOPS.filter(function(r){ return !isDorm(r); }).length;
     $("s-dorm").textContent = SHOPS.filter(isDorm).length;
-    var TW = 0, TP = 0, big = null; SHOPS.forEach(function(r){ var c = cntSum(r); if (!c) return; TW += c.w; TP += c.p; if (!big || c.p > big.p) big = {p:c.p, n:r.name || pretty(r.id)}; });
-    $("s-wk").textContent = TW; $("s-pr").textContent = TP; $("s-big").textContent = big && big.p ? big.n.split(" · ")[0] + " (" + big.p + ")" : "–";
+    var TW = 0, TP = 0, TV = 0, big = null; SHOPS.forEach(function(r){ var c = cntSum(r); if (!c) return; TW += c.w; TP += c.p; TV += c.v; if (!big || c.p > big.p) big = {p:c.p, n:r.name || pretty(r.id)}; });
+    $("s-wk").textContent = TW; $("s-pr").textContent = TP; $("s-vr").textContent = TV; $("s-big").textContent = big && big.p ? big.n.split(" · ")[0] + " (" + big.p + ")" : "–";
     var pl = {}; SHOPS.forEach(function(r){ (r.list || []).forEach(function(s){ var k = (s.place || "").split(",").pop().trim() || "Place not set"; pl[k] = (pl[k] || 0) + 1; }); });
     var keys = Object.keys(pl).sort(function(a, b){ return pl[b] - pl[a]; });
     $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
