@@ -343,7 +343,8 @@
     ".tzm-nav button.bk span{width:58px;height:58px;border-radius:50%;background:#F97316;color:#15181E;border:4px solid #F1F3F1;margin-top:-30px}.tzm-nav button.bk svg{width:26px;height:26px}.tzm-nav button.bk i{top:-24px;left:60%}" +
     ".tzm-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.tzm-sh h2{margin:0}.tzm-lk{border:0;background:none;color:#1D49B8;font-weight:600;padding:6px 0;font-size:14px}" +
     ".tzm-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}.tzm-cat{border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#15181E;line-height:1.2;overflow:hidden}.tzm-cat span{font-size:22px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#E0F1E5}.tzm-cat:nth-child(4n+2) span{background:#FCEBD3}.tzm-cat:nth-child(4n+3) span{background:#E9E1FA}.tzm-cat:nth-child(4n) span{background:#DFE7FB}.tzm-cat em{font-style:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
-    ".tzm-near{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.tzm-near>button{flex:0 0 156px;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:0 0 10px;text-align:left;overflow:hidden;color:inherit}.tzm-near .ph{height:84px;background:#E6ECFB;display:flex;align-items:center;justify-content:center;font-size:32px}.tzm-near .ph img{width:100%;height:100%;object-fit:cover}.tzm-near b,.tzm-near small{display:block;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tzm-near b{margin-top:8px;font-size:14px}.tzm-near small{color:#5B6370;font-size:12.5px}" +
+    ".tzm-near{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.tzm-near>button{flex:0 0 156px;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:0 0 10px;text-align:left;overflow:hidden;color:inherit}.tzm-near .ph{height:84px;background:#E6ECFB;display:flex;align-items:center;justify-content:center;font-size:32px}.tzm-near .ph img{width:100%;height:100%;object-fit:cover}.tzm-near b,.tzm-near small{display:block;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tzm-near b{margin-top:8px;font-size:14px}.tzm-near small{color:#5B6370;font-size:12.5px}.tzm-near small.tzm-km,.tzm-pc small.tzm-km{color:#1D49B8;font-weight:600}.tzm-pill.km{background:#E6ECFB;color:#1D49B8}" +
+    ".tzm-ai{width:100%;display:flex;align-items:center;gap:12px;text-align:start;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:12px 14px;color:#15181E;margin-top:4px}.tzm-ai>span{flex:none;width:44px;height:44px;border-radius:12px;background:#E9E1FA;color:#6B3FC4;display:flex;align-items:center;justify-content:center}.tzm-ai svg{width:22px;height:22px;flex:none}.tzm-ai b{flex:1;min-width:0;font-size:16px}.tzm-ai small{display:block;font-weight:400;font-size:13.5px;color:#5B6370;margin-top:2px}.tzm-lr .tzm-line{font-size:14.5px;padding:8px 0}" +
     ".tzm-loc{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#1F55F0,#1238C4);color:#fff;padding:16px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}.tzm-loc svg{width:22px;height:22px}" +
     ".tzm-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tzm-pc{position:relative;border:1px solid #E0E4E0;background:#fff;border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:2px;color:inherit;font:inherit;min-width:0}.tzm-pc.in{border:2px solid #1D49B8;background:#EEF3FF;padding:9px}.tzm-pc .im{height:104px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden;margin-bottom:6px;background:#F4F6F4}.tzm-pc .im img{width:100%;height:100%;object-fit:cover}.tzm-pc .im img.ex,.tzm-mini .im img.ex,.tzm-pnone img.ex{object-fit:contain;width:auto;max-width:100%;height:88%;background:none}.tzm-pbig-w{position:relative}.tzm-exn{position:absolute;right:12px;bottom:10px;background:#fff;color:#5B6370;border:1px solid #E0E4E0;border-radius:999px;padding:3px 10px;font-size:12px}.tzm-pc b{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}.tzm-pc .p{font-size:14.5px;color:#3F4650}.tzm-pc small{color:#5B6370;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tzm-pc .n{position:absolute;top:-7px;right:-5px;background:#1D49B8;color:#fff;border-radius:50%;min-width:26px;height:26px;line-height:26px;font-size:13px;font-weight:700}.tzm-pc.no{opacity:.6}" +
     ".tzm-sz{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.tzm-sz button{border:1.5px solid #D5DAD5;background:#fff;border-radius:12px;padding:10px 14px;min-width:64px;font-weight:600;color:#15181E}.tzm-sz button.on{border-color:#1D49B8;background:#EEF3FF;color:#1D49B8}.tzm-sz button.no{opacity:.5;text-decoration:line-through}.tzm-ol{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ECEFEC}.tzm-ol b{display:block;font-size:17px}.tzm-ol small{color:#5B6370;display:block}" +
@@ -360,13 +361,15 @@
   function saveProf(p) { B.prof = Object.assign(B.prof || {}, p); lsSet("tzm-prof", JSON.stringify(B.prof)); return fs.doc(profKey()).set(p, { merge: true }).catch(function () {}); }
   function bizEmoji(d) { var m = { shop: "🏪", supermarket: "🛒", wholesale: "📦", kiosk: "🏬", salon: "💇", barber: "💈", beauty: "💅", tailor: "🧵", restaurant: "🍲", fastfood: "🍟", cafe: "☕", bakery: "🥐", juice: "🥤", bar: "🍺", butchery: "🥩", fish: "🐟", greengrocer: "🥬", farm: "🌾", livestock: "🐄", agrovet: "🌱", pharmacy: "💊", clinic: "🩺", cosmetics: "💄", fashion: "👗", mitumba: "👕", electronics: "📱", repairs: "🔧", hardware: "🔨", garage: "🚗", spares: "⚙️", fuel: "⛽", stationery: "📚", mobile: "💸", transport: "🚚", carwash: "🧽", school: "🎓", lodge: "🛏️", events: "🎉", photo: "📷", gym: "🏋️", crafts: "🧺", furniture: "🪑", water: "💧", online: "🌐", rental: "👗", hire: "🚜" }; return m[d && d.biz] || "🛍️"; }
 
-  var IC = { home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cart: '<path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>', ord: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', me: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.4-6 7-6s6.3 2.2 7 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', back: '<path d="M15 18l-6-6 6-6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', out: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/>' };
+  var IC = { home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cart: '<path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>', ord: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', me: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.4-6 7-6s6.3 2.2 7 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', back: '<path d="M15 18l-6-6 6-6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', next: '<path d="M9 6l6 6-6 6"/>', out: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/>' };
   function ico(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
   /* a picture for a category: the owner writes the category in their own words */
   var CATI = [[/drink|bever|water|soda|juice|vinywaji/, "🥤"], [/fruit|veg|matunda|mboga/, "🥬"], [/grain|cereal|bean|pulse|rice|nafaka/, "🌾"], [/snack|bak|bread/, "🍪"], [/spice/, "🌶️"], [/meat|butch|fish|nyama|samaki/, "🥩"], [/food|grocer|chakula/, "🛒"], [/bed|mattress|furnit|godoro|samani/, "🛏️"], [/shoe|viatu/, "👟"], [/cloth|fashion|wear|shirt|nguo/, "👕"], [/phone|simu/, "📱"], [/electr|comput|laptop/, "🔌"], [/cosmet|makeup|perfume|hair|beauty|personal/, "💄"], [/pharm|medic|dawa/, "💊"], [/baby|toy|child/, "🧸"], [/build|hardware|iron|steel|paint|plumb|tool|tile|cement/, "🔨"], [/station|book|school|office/, "📚"], [/house|home|kitchen|clean|nyumba/, "🧼"], [/car|motor|spare|tyre/, "🚗"], [/farm|agri|seed|animal/, "🌱"], [/gas|charcoal/, "🔥"], [/service|huduma/, "✂️"], [/rent|hire/, "🔁"]];
-  function catIcon(c) { var n = norm(c); for (var i = 0; i < CATI.length; i++) if (CATI[i][0].test(n)) return CATI[i][1]; return "🛍️"; }
+  /* the ready-made categories have a picture of their own */
+  var CATE = {"Groceries": "🛒", "Dairy & eggs": "🥛", "Meat & fish": "🥩", "Bakery": "🍞", "Snacks": "🍪", "Frozen": "🧊", "Spices & herbs": "🌶️", "Cooked food": "🍲", "Alcohol & spirits": "🍷", "Animal feed": "🐄", "Animal medicines": "💉", "Livestock & poultry": "🐔", "Farm tools": "⛏️", "Irrigation & water": "🚿", "Cash crops": "☕", "Phone accessories": "🎧", "Computers & laptops": "💻", "TV & audio": "📺", "Home appliances": "🔌", "Solar & power": "☀️", "Lights & electrical": "💡", "Cameras & security": "📹", "Women's clothes": "👗", "Children's clothes": "👶", "Bags & wallets": "👜", "Fabrics & kitenge": "🧵", "Jewellery & watches": "💍", "Uniforms": "🥼", "Hair & wigs": "💇", "Perfume": "🌸", "Medical supplies": "🩺", "Baby": "🍼", "Kitchenware": "🍳", "Cleaning supplies": "🧹", "Home decor": "🖼️", "Building materials": "🧱", "Iron & steel": "🔩", "Timber": "🪵", "Paint": "🎨", "Plumbing": "🚰", "Tools": "🔧", "Spare parts": "⚙️", "Tyres": "🛞", "Oils & lubricants": "🛢️", "Mobile money": "💸", "Printing & photocopy": "🖨️", "Repairs": "🛠️", "Gifts": "🎁", "Toys & sports": "⚽", "Seafood": "🦐", "Nuts & dried fruits": "🥜", "Ice cream & desserts": "🍨", "Hot drinks": "☕", "Fresh juice & smoothies": "🧃", "Fishing gear": "🎣", "Beekeeping": "🐝", "Flowers & plants": "🌷", "Farm machines": "🚜", "Tablets & smart watches": "⌚", "Gaming": "🎮", "Printers & internet": "🖨️", "Musical instruments": "🎸", "Sportswear": "🏃", "Underwear & socks": "🧦", "Wedding & formal wear": "👰", "Religious wear": "🧕", "Caps, belts & glasses": "🧢", "Skin care": "🧴", "Nails": "💅", "Salon & barber tools": "💈", "Vitamins & supplements": "💪", "Traditional medicine": "🌿", "Eye & dental care": "👓", "Gym & fitness": "🏋️", "Plastic goods": "🪣", "Carpets & mats": "🧶", "Garden": "🪴", "Party supplies": "🎈", "Tiles & flooring": "🔲", "Roofing": "🏠", "Doors, windows & glass": "🚪", "Safety gear": "🦺", "Cars & trucks": "🚘", "Motorbikes & bicycles": "🏍️", "Car batteries": "🔋", "Car care & accessories": "🧽", "Art & crafts": "🎨", "Handmade & souvenirs": "🪆", "Packaging": "📦", "Sewing & tailoring": "🧵", "Beauty services": "💇", "Transport & delivery": "🚚", "Rooms & lodging": "🛏️", "Health services": "🩺", "Laundry & cleaning services": "🧺", "Courses & training": "🎓", "Photo & video": "📷", "Events & tickets": "🎟️", "Digital products": "💾", "Land & houses": "🏡"};
+  function catIcon(c, name) { if (Object.prototype.hasOwnProperty.call(CATE, c)) return CATE[c]; if (name) c += " " + name; var n = norm(c); for (var i = 0; i < CATI.length; i++) if (CATI[i][0].test(n)) return CATI[i][1]; return "🛍️"; }
   /* a product with no photo of its own gets an example photo that fits its name, or the picture of its category */
-  function exPic(cat, name) { var u = window.TzPic ? TzPic.url(name) : ""; return u ? '<img class="ex" src="' + u + '" alt="" loading="lazy">' : catIcon(cat + " " + name); }
+  function exPic(cat, name) { var u = window.TzPic ? TzPic.url(name) : ""; return u ? '<img class="ex" src="' + u + '" alt="" loading="lazy">' : catIcon(cat, name); }
   /* sizes of one product are shown as one product: [{ it: the size to show, l: [every size] }] */
   function grpItems(L) {
     var by = {}, out = [];
@@ -393,14 +396,16 @@
     var unreadO = Object.keys(B.orders).filter(function (k) { var o = B.orders[k]; return o && o.upd > (+(lsGet("tzm-oseen-" + k) || 0)); }).length;
     var unreadC = Object.keys(B.chats).reduce(function (n, k) { return n + ((B.chats[k] && B.chats[k].unreadBuyer) || 0); }, 0);
     var it = [["home", "home", "Market"], ["orders", "ord", "My orders", unreadO], ["cart", "cart", "Basket", allCartCount()], ["chats", "chat", "Messages", unreadC], ["me", "me", "Me"]];
-    return '<div class="tzm-nav">' + it.map(function (x) { return '<button class="' + (B.view === x[0] || (x[0] === "home" && (B.view === "cat" || B.view === "shops")) ? "on" : "") + (x[0] === "cart" ? " bk" : "") + '" data-b="go" data-v="' + x[0] + '"><span>' + ico(x[1]) + '</span>' + tr(x[2]) + (x[3] ? '<i>' + x[3] + '</i>' : (x[0] === "me" && window.__tzUpdate ? '<i class="tzm-udot"></i>' : "")) + '</button>'; }).join("") + '</div>';
+    return '<div class="tzm-nav">' + it.map(function (x) { return '<button class="' + (B.view === x[0] || (x[0] === "home" && (B.view === "cat" || B.view === "shops" || B.view === "list")) ? "on" : "") + (x[0] === "cart" ? " bk" : "") + '" data-b="go" data-v="' + x[0] + '"><span>' + ico(x[1]) + '</span>' + tr(x[2]) + (x[3] ? '<i>' + x[3] + '</i>' : (x[0] === "me" && window.__tzUpdate ? '<i class="tzm-udot"></i>' : "")) + '</button>'; }).join("") + '</div>';
   }
   function render() {
     if (!B.el) return;
     var h = "";
-    if (B.view === "home") h = vHome(); else if (B.view === "cat") h = vCat(); else if (B.view === "shops") h = vShops(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "prod") h = vProd(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe();
+    if (B.view === "home") h = vHome(); else if (B.view === "cat") h = vCat(); else if (B.view === "shops") h = vShops(); else if (B.view === "grp") h = vGrp(); else if (B.view === "shop") h = vShop(); else if (B.view === "prod") h = vProd(); else if (B.view === "cart") h = vCart(); else if (B.view === "orders") h = vOrders(); else if (B.view === "order") h = vOrder(); else if (B.view === "chats") h = vChats(); else if (B.view === "chat") h = vChat(); else if (B.view === "me") h = vMe(); else if (B.view === "list") h = vList();
     var sc = B.el.querySelector(".tzm-body"), keep = sc && B.lastView === B.view ? sc.scrollTop : 0, focus = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute("data-bq");
+    var la = document.activeElement, lf = B.view === "list" && la && la.hasAttribute && la.hasAttribute("data-blist") ? la.selectionStart : -1;
     B.el.innerHTML = h; B.lastView = B.view;
+    if (lf >= 0) { var lt = B.el.querySelector("[data-blist]"); if (lt) { lt.focus(); try { lt.setSelectionRange(lf, lf); } catch (er) {} } }
     var nb = B.el.querySelector(".tzm-body"); if (nb) nb.scrollTop = B.view === "chat" ? nb.scrollHeight : keep;
     if (focus) { var q = B.el.querySelector("[data-bq]"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     fillImgs(B.el);
@@ -418,12 +423,12 @@
   }
   function bizCard(d, extra) {
     var ph = d.photos && d.photos[0] ? '<img data-mimg="' + d.id + '/' + esc(d.photos[0]) + '" alt="">' : (d.logo ? '<img data-mimg="' + d.id + '/' + esc(d.logo) + '" alt="">' : bizEmoji(d));
-    return '<button class="tzm-biz" data-b="open" data-v="' + d.id + '"><span class="ph">' + ph + '</span><span class="tzm-grow"><b>' + esc(d.name || "") + '</b><small>' + esc([tr(d.bizName || ""), d.city].filter(Boolean).join(" · ")) + '</small>' + (extra || (d.n ? '<span class="tzm-pill">' + tf("{0} products", d.n) + '</span>' : "")) + (d.deliver ? '<span class="tzm-pill ok">🚚 ' + tr("Delivery") + '</span>' : "") + openPill(d) + (d.geo && myPlace() ? '<span class="tzm-pill">📏 ' + kmTxt(km(myPlace(), d.geo)) + '</span>' : "") + '</span><span>›</span></button>' + (extra ? "" : grpBtn(d));
+    return '<button class="tzm-biz" data-b="open" data-v="' + d.id + '"><span class="ph">' + ph + '</span><span class="tzm-grow"><b>' + esc(d.name || "") + '</b><small>' + esc([tr(d.bizName || ""), d.city].filter(Boolean).join(" · ")) + '</small>' + (extra || (d.n ? '<span class="tzm-pill">' + tf("{0} products", d.n) + '</span>' : "")) + (d.deliver ? '<span class="tzm-pill ok">🚚 ' + tr("Delivery") + '</span>' : "") + openPill(d) + (d.quiet && !d.geo ? "" : distTag(d)) + '</span><span>›</span></button>' + (extra ? "" : grpBtn(d));
   }
   /* branches: shops of one business share a business id (grp) */
   function grpOf(g) { return g ? B.listed.filter(function (x) { return x.grp === g; }) : []; }
   function grpBtn(d) { var n = d.grp ? grpOf(d.grp).length : 0; return n > 1 ? '<button class="tzm-grpb" data-b="grp" data-v="' + esc(d.grp) + '">🏬 ' + tf("See all {0} branches", n) + ' ›</button>' : ""; }
-  function byNear(L) { var here = myPlace(); if (!here) return L; return L.slice().sort(function (x, y) { return (x.geo ? km(here, x.geo) : 1e9) - (y.geo ? km(here, y.geo) : 1e9); }); }
+  function byNear(L) { var here = herePlace(); if (!here) return L; return L.slice().sort(function (x, y) { return (x.geo ? km(here, x.geo) : 1e9) - (y.geo ? km(here, y.geo) : 1e9); }); }
   function vGrp() {
     var L = byNear(grpOf(B.grp)), f = L[0] || {};
     var h = shell(f.grpName || f.name || tr("Business"), tf("{0} branches", L.length), true) + '<div class="tzm-body">';
@@ -432,8 +437,8 @@
   }
   /* every product of every active business, with its price, shop and distance */
   function allProds() {
-    if (B.apL === B.listed && B.apAt === myPlace()) return B.ap;
-    var here = myPlace(), out = [];
+    if (B.apL === B.listed && B.apAt === herePlace()) return B.ap;
+    var here = herePlace(), out = [];
     B.listed.forEach(function (d) {
       var dist = here && d.geo ? km(here, d.geo) : null;
       if (d.pl && d.pl.length) d.pl.forEach(function (x) { out.push({ d: d, n: x.n, p: x.p, c: x.c || "", u: x.u || "", s: x.s, f: x.f || "", i: x.i, g: x.g || "", gn: x.gn || "", k: dist }); });
@@ -441,12 +446,12 @@
     });
     B.ap = out; B.apL = B.listed; B.apAt = here; return out;
   }
-  function prodCats() { var m = {}; allProds().forEach(function (x) { if (x.c) m[x.c] = (m[x.c] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 30); }
+  function prodCats() { var m = {}; allProds().forEach(function (x) { if (x.c) m[x.c] = (m[x.c] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 80); }
   function prodHit(x) {
     var d = x.d, ph = x.f ? '<img data-mimg="' + d.id + '/' + esc(x.f) + '" alt="">' : exPic(x.c, x.gn || x.n), nm = x.many ? x.gn : x.n;
     return '<button class="tzm-pc' + (x.s === "out" ? " no" : "") + '" data-b="open" data-v="' + d.id + '" data-q="' + esc(nm) + '"' + (x.i ? ' data-i="' + esc(x.i) + '"' : "") + '><span class="im">' + ph + '</span><b>' + esc(nm) + '</b>' +
       (x.p != null ? '<span class="p">' + (x.many ? tf("from {0}", esc(money(x.p, d))) : esc(money(x.p, d))) + '</span>' : "") +
-      '<small>' + esc(d.name || "") + (x.k != null ? '</small><small>' + kmTxt(x.k) : "") + '</small>' + (x.s === "out" ? '<small>' + tr("Out of stock") + '</small>' : x.many ? '<small>' + tf("{0} sizes", x.many) + '</small>' : "") + '</button>';
+      '<small>' + esc(d.name || "") + '</small>' + distLine(d) + (x.s === "out" ? '<small>' + tr("Out of stock") + '</small>' : x.many ? '<small>' + tf("{0} sizes", x.many) + '</small>' : "") + '</button>';
   }
   /* the sizes of one product in one shop become one result */
   function groupHits(L) {
@@ -455,7 +460,7 @@
     out.forEach(function (o) { if (o.cnt > 1) o.many = o.cnt; }); return out;
   }
   function findProds(q, cat) {
-    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c).indexOf(q) >= 0); });
+    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c + " " + (q && x.c ? tr(x.c) : "")).indexOf(q) >= 0 || (window.TZAI && TZAI.finds(q, x.n))); });
     L.sort(function (a, b) { var ka = a.k == null ? 1e9 : a.k, kb = b.k == null ? 1e9 : b.k; if (ka !== kb) return ka - kb; return (a.p == null ? 1e15 : a.p) - (b.p == null ? 1e15 : b.p); });
     return groupHits(L);
   }
@@ -463,7 +468,7 @@
   function waitHTML() { return '<div class="tzm-empty"><span>🏪</span>' + (B.listedErr ? tr("Could not load businesses. Check the internet.") : tr("Loading…")) + '</div>'; }
   function nearErr() { return B.nearErr ? '<p class="tzm-muted">' + tr("Allow location to see businesses near you.") + '</p>' : ""; }
   function vHome() {
-    var q = norm(B.q), mine = (B.prof && B.prof.shops) || [], here = myPlace();
+    var q = norm(B.q), mine = (B.prof && B.prof.shops) || [], here = herePlace();
     var h = shell(tr("Tanza Market"), "", false, '<button class="tzm-ib" data-b="first" aria-label="' + esc(tr("First screen")) + '" title="' + esc(tr("Back to the first screen (buyer, worker or owner)")) + '">' + ico("out") + '</button>');
     h += '<div class="tzm-body">';
     if (q) {
@@ -473,25 +478,54 @@
       return h + '</div>' + nav();
     }
     var cats = prodCats();
-    if (cats.length) h += '<div class="tzm-sh"><h2>' + tr("Categories") + '</h2>' + (cats.length > 8 ? '<button class="tzm-lk" data-b="allcats">' + tr(B.allCats ? "See less" : "See all") + '</button>' : "") + '</div><div class="tzm-cats">' + cats.slice(0, B.allCats ? 30 : 8).map(function (k) { return '<button class="tzm-cat" data-b="tocat" data-v="' + esc(k) + '"><span>' + catIcon(k) + '</span><em>' + esc(tr(k)) + '</em></button>'; }).join("") + '</div>';
+    if (window.TZAI && B.listed.length) h += '<button class="tzm-ai" data-b="go" data-v="list"><span>' + AI_IC + '</span><b>' + tr("Shopping list") + '<small>' + tr("Write what you need. See which shop has it and the total.") + '</small></b>' + ico("next") + '</button>';
+    if (cats.length) h += '<div class="tzm-sh"><h2>' + tr("Categories") + '</h2>' + (cats.length > 8 ? '<button class="tzm-lk" data-b="allcats">' + tr(B.allCats ? "See less" : "See all") + '</button>' : "") + '</div><div class="tzm-cats">' + cats.slice(0, B.allCats ? 80 : 8).map(function (k) { return '<button class="tzm-cat" data-b="tocat" data-v="' + esc(k) + '"><span>' + catIcon(k) + '</span><em>' + esc(tr(k)) + '</em></button>'; }).join("") + '</div>';
     h += '<div class="tzm-sh"><h2>' + tr(here ? "Shops near you" : "Shops") + '</h2>' + (B.listed.length ? '<button class="tzm-lk" data-b="go" data-v="shops">' + tr("See all") + '</button>' : "") + '</div>';
     if (!here) h += '<button class="tzm-loc" data-b="near" style="margin-bottom:10px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show shops near me") + '</button>' + nearErr();
-    h += B.listed.length ? '<div class="tzm-near">' + byNear(B.listed).slice(0, 12).map(function (d) { var pic = (d.photos && d.photos[0]) || d.logo; return '<button data-b="open" data-v="' + d.id + '"><span class="ph">' + (pic ? '<img data-mimg="' + d.id + '/' + esc(pic) + '" alt="">' : bizEmoji(d)) + '</span><b>' + esc(d.name || "") + '</b><small>' + esc([here && d.geo ? kmTxt(km(here, d.geo)) : d.city, tr(d.bizName || "")].filter(Boolean).join(" · ")) + '</small></button>'; }).join("") + '</div>' : waitHTML();
+    h += B.listed.length ? '<div class="tzm-near">' + byNear(B.listed).slice(0, 12).map(function (d) { var pic = (d.photos && d.photos[0]) || d.logo; return '<button data-b="open" data-v="' + d.id + '"><span class="ph">' + (pic ? '<img data-mimg="' + d.id + '/' + esc(pic) + '" alt="">' : bizEmoji(d)) + '</span><b>' + esc(d.name || "") + '</b><small>' + esc([d.city, tr(d.bizName || "")].filter(Boolean).join(" · ")) + '</small>' + distLine(d) + '</button>'; }).join("") + '</div>' : waitHTML();
     if (B.listed.length) h += '<div class="tzm-sh"><h2>' + tr(here ? "Products near you" : "Products") + '</h2><button class="tzm-lk" data-b="tocat" data-v="">' + tr("See all") + '</button></div>' + hitsHTML(findProds("", ""), 12);
-    if (mine.length) h += '<h2>' + tr("Your businesses") + '</h2>' + mine.slice(0, 5).map(function (m) { return bizCard({ id: m.pub, name: m.name, bizName: m.bizName, city: m.city, photos: m.photo ? [m.photo] : [] }, " "); }).join("");
+    if (mine.length) h += '<h2>' + tr("Your businesses") + '</h2>' + mine.slice(0, 5).map(function (m) { return bizCard({ id: m.pub, name: m.name, bizName: m.bizName, city: m.city, photos: m.photo ? [m.photo] : [], quiet: 1, geo: (B.listed.filter(function (x) { return x.id === m.pub; })[0] || shopCache[m.pub] || {}).geo }, " "); }).join("");
     h += '<div class="tzm-card" style="margin-top:20px"><b>' + tr("Have a customer code?") + '</b><div class="tzm-code" style="margin-top:8px"><input data-bcode placeholder="XXXX-XXXX" autocomplete="off"><button class="tzm-btn pri" data-b="code">' + tr("Open") + '</button></div><div class="tzm-err" id="tzm-cerr"></div></div>';
     return h + '</div>' + nav();
+  }
+  /* shopping list: the buyer writes what they need, Tanza compares every business */
+  var AI_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+  function listTxt() { if (B.lt == null) B.lt = lsGet("tzm-list") || ""; return B.lt; }
+  function listRows() { return TZAI.shopList(B.ltQ, B.listed, distTo); }
+  function vList() {
+    var h = shell(tr("Shopping list"), "", true) + '<div class="tzm-body"><div class="tzm-card"><label class="tzm-lbl" for="tzm-lt" style="margin-top:0">' + tr("What do you need?") + '</label><textarea id="tzm-lt" data-blist rows="4" maxlength="1000" placeholder="' + esc(tr("e.g. 2 sugar, 1 rice, 3 soap")) + '">' + esc(listTxt()) + '</textarea><button class="tzm-btn pri full" data-b="lfind">' + tr("Find the best shop") + '</button></div>';
+    if (B.ltQ) {
+      var r = listRows();
+      if (!B.listed.length) h += waitHTML();
+      else if (!r.rows.length) h += '<p class="tzm-muted">' + tr("No shop has these now. Try other words, or one product on each line.") + '</p>';
+      else h += r.rows.slice(0, 15).map(function (x, i) {
+        return '<div class="tzm-card tzm-lr"><div class="tzm-dh"><b>' + esc(x.d.name || "") + '</b><span class="tzm-pill' + (x.miss.length ? "" : " ok") + '">' + (x.miss.length ? tf("{0} of {1} products", x.hit.length, r.want) : tr("Has everything")) + '</span></div><small class="tzm-muted">' + esc([x.k != null ? kmTxt(x.k) : "", x.d.city].filter(Boolean).join(" · ")) + '</small>' +
+          x.hit.map(function (y) { return '<div class="tzm-line"><div class="tzm-grow">' + esc(y.n) + ' <span class="tzm-muted">× ' + y.q + '</span></div><span>' + esc(money(y.p * y.q, x.d)) + '</span></div>'; }).join("") +
+          (x.miss.length ? '<p class="tzm-muted" style="margin:8px 0 0">' + tf("Not found here: {0}", esc(x.miss.join(", "))) + '</p>' : "") +
+          '<div class="tzm-tot"><span>' + tr("Total") + '</span><span>' + esc(money(x.total, x.d)) + '</span></div><button class="tzm-btn full" data-b="lput" data-v="' + i + '">' + tr("Put in basket") + '</button></div>';
+      }).join("");
+    }
+    return h + '</div>' + nav();
+  }
+  /* uses the business's own page for the newest prices and stock, not the short list */
+  function listPut(x) {
+    if (B.lputBusy) return; B.lputBusy = 1; toast(tr("Loading…"));
+    openShop(x.d.id).then(function (ok) {
+      B.lputBusy = 0; if (!ok || B.pub !== x.d.id) return; var c = cartOf(x.d.id), n = 0;
+      x.hit.forEach(function (y) { var it = B.items.filter(function (z) { return y.i ? z.id === y.i : z.name === y.n; })[0]; if (!it || isOut(it) || it.kind === "rent") return; c[it.id] = { name: it.name, price: it.price, q: y.q }; n++; });
+      shopCache[x.d.id] = B.shop; saveCart(); toast(n === x.hit.length ? tr("Your list is in the basket. Check it and send the order.") : tf("{0} of {1} products are in the basket. The others are finished now.", n, x.hit.length)); if (n) go("cart"); else render();
+    });
   }
   /* products of one category (or all) from every shop, nearest first */
   function vCat() {
     var cats = prodCats(), L = findProds("", B.pcat);
     var h = shell(B.pcat ? tr(B.pcat) : tr("All products"), "", true) + '<div class="tzm-body">';
     if (cats.length) h += '<div class="tzm-chips" style="margin-top:0"><button class="' + (B.pcat ? "" : "on") + '" data-b="pcat" data-v="">' + tr("All") + '</button>' + cats.map(function (k) { return '<button class="' + (B.pcat === k ? "on" : "") + '" data-b="pcat" data-v="' + esc(k) + '">' + esc(tr(k)) + '</button>'; }).join("") + '</div>';
-    h += (myPlace() ? "" : '<button class="tzm-loc" data-b="near" style="margin:6px 0 12px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show the nearest first") + '</button>' + nearErr()) + hitsHTML(L, 120) + (L.length > 120 ? '<p class="tzm-muted">' + tr("Type in the search to find more.") + '</p>' : "");
+    h += (herePlace() ? "" : '<button class="tzm-loc" data-b="near" style="margin:6px 0 12px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show the nearest first") + '</button>' + nearErr()) + hitsHTML(L, 120) + (L.length > 120 ? '<p class="tzm-muted">' + tr("Type in the search to find more.") + '</p>' : "");
     return h + '</div>' + nav();
   }
   function vShops() {
-    var here = myPlace(), L = byNear(B.listed);
+    var here = herePlace(), L = byNear(B.listed);
     var h = shell(tr(here ? "Shops near you" : "Shops"), L.length ? tf("{0} active businesses on Tanza", L.length) : "", true) + '<div class="tzm-body">';
     if (!here) h += '<button class="tzm-loc" data-b="near" style="margin-bottom:12px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show shops near me") + '</button>' + nearErr();
     return h + (L.length ? L.slice(0, 150).map(function (d) { return bizCard(d); }).join("") : waitHTML()) + '</div>' + nav();
@@ -545,6 +579,23 @@
   }
   function kmTxt(v) { return v == null ? "" : v < 1 ? Math.round(v * 1000) + " m" : (v < 10 ? v.toFixed(1) : Math.round(v)) + " km"; }
   function myPlace() { return B.loc || (B.prof && B.prof.loc) || null; }
+  /* where the buyer is now, used only to show how far shops are. It stays on this phone; the delivery place (myPlace) is what an order sends. */
+  function herePlace() { return B.here || myPlace(); }
+  function distTo(d) { return d && d.geo ? km(herePlace(), d.geo) : null; }
+  function distTag(d) { var k = distTo(d); return k != null ? '<span class="tzm-pill km">📍 ' + tf("{0} from you", kmTxt(k)) + '</span>' : herePlace() && d && !d.geo ? '<span class="tzm-pill">' + tr("Distance not known") + '</span>' : ""; }
+  function distLine(d) { var k = distTo(d); return k != null ? '<small class="tzm-km">📍 ' + kmTxt(k) + '</small>' : herePlace() ? '<small>' + tr("Distance not known") + '</small>' : ""; }
+  /* finds the buyer when the market opens, and again on a tap. The last place (up to 12 hours old) is shown while looking. */
+  function locate(tap) {
+    if (B.nearBusy) return;
+    if (!B.here) { try { var o = JSON.parse(lsGet("tzm-here") || "null"); if (o && Date.now() - o.at < 432e5 && isFinite(o.lat) && isFinite(o.lng)) B.here = { lat: o.lat, lng: o.lng }; } catch (e) {} }
+    B.nearBusy = 1; B.nearErr = 0; if (tap) render();
+    myLoc().then(function (p) {
+      var old = B.here, far = !old || km(old, p) > 0.05; B.nearBusy = 0; if (far) B.here = { lat: p.lat, lng: p.lng };
+      lsSet("tzm-here", JSON.stringify({ lat: p.lat, lng: p.lng, at: Date.now() })); if (far) nearDraw();
+    }, function (e) { B.nearBusy = 0; B.nearErr = 1; if (e && e.code === 1) { B.here = null; lsSet("tzm-here", null); } nearDraw(); });
+  }
+  /* draws again only where distances show, and never while something is being typed there */
+  function nearDraw() { var a = document.activeElement; if (["home", "cat", "shops", "grp", "shop", "prod"].indexOf(B.view) >= 0 && !(a && B.el && B.el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.hasAttribute("data-bq"))) render(); }
   /* make a picture small enough to send */
   function shrink(file, max, q) {
     return new Promise(function (res, rej) {
@@ -576,7 +627,7 @@
     var h = shell(d.name || "", [tr(d.bizName || ""), d.city].filter(Boolean).join(" · "), true, '<button class="tzm-ib" data-b="go" data-v="home" aria-label="' + esc(tr("All businesses")) + '" title="' + esc(tr("All businesses")) + '">' + ico("home") + '</button><button class="tzm-ib" data-b="go" data-v="cart" aria-label="' + esc(tr("Basket")) + '">' + ico("cart") + (cartCount(pub) ? '<i>' + cartCount(pub) + '</i>' : "") + '</button>');
     h += '<div class="tzm-body"><div class="tzm-card">' + (gal.length ? '<div class="tzm-gal' + (gal.length === 1 ? " one" : "") + '">' + gal.map(function (g) { return '<img data-mimg="' + pub + '/' + esc(g) + '" alt="">'; }).join("") + '</div>' : "") +
       '<div class="tzm-row"><span style="font-size:28px">' + bizEmoji(d) + '</span><div class="tzm-grow"><b style="font-size:17px">' + esc(d.name) + '</b><div class="tzm-muted">' + esc([d.location, d.city].filter(Boolean).join(", ")) + '</div></div></div>' +
-      '<div style="margin-top:6px">' + (d.deliver ? '<span class="tzm-pill ok">🚚 ' + tr("Delivery") + (d.delNote ? " · " + esc(d.delNote) : "") + '</span>' : '<span class="tzm-pill">🏬 ' + tr("Pick up at the business") + '</span>') + openPill(d) + (d.geo && myPlace() ? '<span class="tzm-pill">📏 ' + tf("{0} from you", kmTxt(km(myPlace(), d.geo))) + '</span>' : "") + '</div>' +
+      '<div style="margin-top:6px">' + (d.deliver ? '<span class="tzm-pill ok">🚚 ' + tr("Delivery") + (d.delNote ? " · " + esc(d.delNote) : "") + '</span>' : '<span class="tzm-pill">🏬 ' + tr("Pick up at the business") + '</span>') + openPill(d) + distTag(d) + '</div>' +
       '<div class="tzm-contact">' + (d.phone ? '<a href="tel:' + esc(cleanPhone(d.phone)) + '"><span>📞</span>' + tr("Call") + '</a><a href="' + esc(waLink(d.phone, tf("Hello {0}, I saw your shop on Tanza.", d.name))) + '" target="_blank" rel="noopener"><span>🟢</span>WhatsApp</a>' : "") +
         '<button data-b="chat" data-v="' + pub + '"><span>💬</span>' + tr("Chat") + '</button>' + (d.map || d.geo ? '<a href="' + esc(d.map || ("https://www.google.com/maps?q=" + d.geo.lat + "," + d.geo.lng)) + '" target="_blank" rel="noopener"><span>📍</span>' + tr("Map") + '</a>' : "") + '</div>' +
       '<details class="tzm-about"' + (B.about === pub ? " open" : "") + ' data-about="' + pub + '"><summary>' + tr("About this shop") + ' ›</summary>' + (d.about ? '<p style="margin:10px 0 0;white-space:pre-wrap">' + esc(d.about) + '</p>' : "") + (d.pay ? '<p class="tzm-muted" style="margin:8px 0 0">💳 ' + esc(d.pay) + '</p>' : "") +
@@ -607,7 +658,7 @@
     h += pics.length ? '<div class="tzm-pbig-w"><div class="tzm-pbig" data-pbig>' + pics.map(function (g) { return '<div class="tzm-ps"><img data-mimg="' + pub + '/' + esc(g) + '" alt=""></div>'; }).join("") + '</div>' + (pics.length > 1 ? '<span class="tzm-pcount" data-pcount>1 / ' + pics.length + '</span><button type="button" class="tzm-pnav l" data-pnav="-1" aria-label="‹">‹</button><button type="button" class="tzm-pnav r" data-pnav="1" aria-label="›">›</button>' : "") + '<span class="tzm-zhint">🔍 ' + tr("Tap a picture to zoom") + '</span></div>' +
       (pics.length > 1 ? '<div class="tzm-pthumbs">' + pics.map(function (g, i) { return '<button type="button" data-pthumb="' + i + '"' + (i === 0 ? ' class="on"' : "") + '><img data-mimg="' + pub + '/' + esc(g) + '" alt=""></button>'; }).join("") + '</div>' : "")
       : '<div class="tzm-pbig-w"><div class="tzm-pnone">' + (rent ? "🔁" : exPic(it.cat, it.vn || it.name)) + '</div>' + (!rent && window.TzPic && TzPic.url(it.vn || it.name) ? '<span class="tzm-exn">' + tr("Example photo") + '</span>' : "") + '</div>';
-    h += '<div class="tzm-card"><h2 class="tzm-pname">' + esc(title) + '</h2>' + '<div class="tzm-ppills">' + (it.cat ? '<span class="tzm-pill">🏷️ ' + esc(tr(it.cat)) + '</span>' : "") + (it.brand ? '<span class="tzm-pill">' + esc(it.brand) + '</span>' : "") + stockPill(it, d) + '</div>' +
+    h += '<div class="tzm-card"><h2 class="tzm-pname">' + esc(title) + '</h2>' + '<div class="tzm-ppills">' + (it.cat ? '<span class="tzm-pill">🏷️ ' + esc(tr(it.cat)) + '</span>' : "") + (it.brand ? '<span class="tzm-pill">' + esc(it.brand) + '</span>' : "") + stockPill(it, d) + distTag(d) + '</div>' +
       (many ? '<b class="tzm-lbl" style="margin-top:14px">' + tr("Choose the size") + '</b><div class="tzm-sz">' + sz.map(function (x) { return '<button type="button" class="' + (x.id === it.id ? "on" : "") + (isOut(x) ? " no" : "") + '" data-b="vz" data-v="' + esc(x.id) + '">' + esc(x.vs || x.name) + '</button>'; }).join("") + '</div>' : "") +
       '<div class="tzm-pprice">' + money(it.price, d) + (rent ? '<small> / ' + tr("day") + '</small>' : it.unit ? '<small> / ' + esc(tr(it.unit)) + '</small>' : "") + '</div>' +
       (it.desc ? '<div class="tzm-pdesc">' + esc(it.desc) + '</div>' : "") +
@@ -638,7 +689,7 @@
     if (!pubs.length) return h + '<div class="tzm-empty"><span>🧺</span>' + tr("Your basket is empty. Open a business and add products.") + '</div></div>' + nav();
     var p = pubs.indexOf(B.pub) >= 0 ? B.pub : pubs[0], d = (B.shop && B.shop.id === p) ? B.shop : (shopCache[p] || {}), c = cartOf(p), prof = B.prof || {};
     if (pubs.length > 1) h += '<div class="tzm-chips">' + pubs.map(function (x) { var dx = (B.shop && B.shop.id === x) ? B.shop : (shopCache[x] || {}); return '<button class="' + (x === p ? "on" : "") + '" data-b="cartp" data-v="' + x + '">' + esc(dx.name || prettyPub(x)) + ' (' + cartCount(x) + ')</button>'; }).join("") + '</div>';
-    h += '<div class="tzm-card"><b>' + esc(d.name || prettyPub(p)) + '</b>' + Object.keys(c).map(function (id) { var l = c[id]; return '<div class="tzm-line"><div class="tzm-grow"><b style="font-size:14px">' + esc(l.name) + '</b><div class="tzm-muted">' + money(l.price, d) + '</div></div><span class="tzm-step"><button data-b="dec" data-v="' + esc(id) + '" data-p="' + p + '">−</button><span>' + l.q + '</span><button data-b="inc" data-v="' + esc(id) + '" data-p="' + p + '">+</button></span></div>'; }).join("") +
+    h += '<div class="tzm-card"><b>' + esc(d.name || prettyPub(p)) + '</b> ' + (d.geo ? distTag(d) : "") + Object.keys(c).map(function (id) { var l = c[id]; return '<div class="tzm-line"><div class="tzm-grow"><b style="font-size:14px">' + esc(l.name) + '</b><div class="tzm-muted">' + money(l.price, d) + '</div></div><span class="tzm-step"><button data-b="dec" data-v="' + esc(id) + '" data-p="' + p + '">−</button><span>' + l.q + '</span><button data-b="inc" data-v="' + esc(id) + '" data-p="' + p + '">+</button></span></div>'; }).join("") +
       '<div class="tzm-tot"><span>' + tr("Total") + '</span><span>' + money(cartTotal(p), d) + '</span></div></div>';
     h += '<div class="tzm-card"><b>' + tr("Your details") + '</b><p class="tzm-muted" style="margin:2px 0 0">' + tr("The business sees your name and phone so they can reach you.") + '</p>' +
       '<label class="tzm-lbl">' + tr("Your name") + '</label><input data-f="name" value="' + esc(prof.name || "") + '" autocomplete="name">' +
@@ -951,8 +1002,7 @@
     if (a === "allcats") { B.allCats = !B.allCats; return render(); }
     if (a === "tocat") { B.pcat = v; return go("cat"); }
     if (a === "vz") { B.pid = v; return render(); }
-    if (a === "near") { if (B.near && myPlace()) return; B.near = 1; B.nearErr = 0; if (myPlace() && B.loc) { render(); return; } B.nearBusy = 1; render();
-      myLoc().then(function (p) { B.loc = { lat: p.lat, lng: p.lng }; B.nearBusy = 0; render(); }, function () { B.nearBusy = 0; if (!myPlace()) { B.near = 0; B.nearErr = 1; } render(); }); return; }
+    if (a === "near") return locate(true);
     if (a === "code") { var c = cleanPub((B.el.querySelector("[data-bcode]") || {}).value); if (c.length < 6) { B.el.querySelector("#tzm-cerr").textContent = tr("Type the full customer code."); return; } B.hist.push(B.view); B.view = "shop"; return openShop(c); }
     if (a === "iqx") { B.iq = ""; return render(); }
     if (a === "pd") { B.pid = v; B.pidx = 0; if (B.view === "prod") { B.view = "prod"; render(); var bd = B.el.querySelector(".tzm-body"); if (bd) bd.scrollTop = 0; return; } return go("prod"); }
@@ -972,6 +1022,8 @@
       if (B.shop && B.shop.id === pub) shopCache[pub] = B.shop;
       saveCart(); return render();
     }
+    if (a === "lfind") { B.ltQ = listTxt().trim(); if (!B.ltQ) { toast(tr("Write what you need first.")); return; } if (document.activeElement) document.activeElement.blur(); return render(); }
+    if (a === "lput") { var lr = listRows().rows[+v]; if (lr) listPut(lr); return; }
     if (a === "cartp") { B.pub = v; return render(); }
     if (a === "place") return placeOrder(v);
     if (a === "order") { var p2 = v.split("/"); B.opub = p2[0]; B.oid = p2[1]; return go("order"); }
@@ -1004,6 +1056,7 @@
     B.el.appendChild(d);
   }
   function onInput(e) {
+    if (e.target.hasAttribute && e.target.hasAttribute("data-blist")) { B.lt = e.target.value; lsSet("tzm-list", B.lt); return; }
     var t = e.target;
     if (t.hasAttribute("data-msg")) { var sf = t.closest(".tzm-send"); if (sf) sf.classList.toggle("has-t", !!t.value.trim()); }
     if (t.hasAttribute("data-msg")) { if (B.chats[B.chatPub] && t.value.trim()) sendTyping(B.chatPub, uid(), "b"); return; }
@@ -1050,7 +1103,7 @@
       try { if (window.__tzReplyMe && B.prof && B.prof.name) window.__tzReplyMe("b", { fn: B.prof.name, ph: B.prof.phone || "" }); } catch (e) {}
       ((B.prof && B.prof.orders) || []).slice(0, 25).forEach(function (o) { watchOrder(o.pub, o.oid); });
       ((B.prof && B.prof.shops) || []).slice(0, 15).forEach(function (m) { listenChat(m.pub); });
-      loadListed();
+      loadListed(); locate();
       try { if (window.__tzUpdListen) window.__tzUpdListen(); } catch (e) {}
       if (pubLink) { B.hist = ["home"]; B.view = "shop"; openShop(pubLink); } else render();
       try { if (window.__spAlertsSetup) window.__spAlertsSetup(false); } catch (e) {}
