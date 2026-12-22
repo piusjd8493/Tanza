@@ -1310,7 +1310,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .nl .prod .pimg{width:auto;max-width:92%;height:clamp(76px,16vh,150px);aspect-ratio:auto;object-fit:contain;background:none;border-radius:12px;margin:0 0 8px;flex:none}
 .nl-ph{--h:220;display:grid;place-items:center;width:78px;height:78px;border-radius:20px;margin-bottom:10px;font-family:var(--font-display);font-weight:700;font-size:34px;background:color-mix(in srgb,hsl(var(--h) 75% 50%) 17%,var(--surface));color:color-mix(in srgb,hsl(var(--h) 75% 42%) 85%,var(--ink))}.nl-ph.h1{--h:145}.nl-ph.h2{--h:30}.nl-ph.h3{--h:265}.nl-ph.h4{--h:350}.nl-ph.h5{--h:190}
 .nl .prod b{flex:none;order:0;font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.nl .prod .pps{order:0;margin:0;align-items:center;text-align:center}.nl .prod .p{color:var(--muted);font-weight:400;font-size:15px;margin:0}
-.nl .prod .q{order:0;flex-basis:auto;display:none}.nl .prod.low .q,.nl .prod.out .q{display:block;font-size:12.5px;font-weight:600}
+.nl .prod .pk-1,.nl .prod .pps:has(.pk-1) .p small{display:none}.nl .prod .q{order:0;flex-basis:auto;display:none}.nl .prod.low .q,.nl .prod.out .q{display:block;font-size:12.5px;font-weight:600}
 .nl .prod.in{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:none}.nl .prod-w .pq{display:none}
 .nl .incart{top:-11px;right:-9px;transform:none;min-width:32px;height:32px;border-radius:16px;font-size:15px;box-shadow:0 0 0 2.5px var(--bg);background:var(--accent);color:var(--accent-ink)}
 .nl-hid{display:none!important}
@@ -1333,7 +1333,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .nl-opts .nl-fh{padding:6px 2px}.nl-opts .nl-fh b{font-size:15px;color:var(--muted)}.nl-optb{display:flex;flex-direction:column;gap:12px;padding:6px 0}.nl-optb .disc-row{margin:0}
 .nl-fin{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:6px}.nl .nl-fin .btn{width:100%;min-height:58px;border-radius:16px;font-size:18px;font-weight:600;background:#F97A16;border-color:#F97A16;color:#1B1206}.nl .nl-fin .btn svg{width:22px;height:22px}
 /* stock */
-.nl-stock{display:flex;flex-direction:column;gap:16px;flex:1 1 auto}.nl .nl-list{position:relative;padding-bottom:6px}.nl-list:has(>.nl-arr){padding-bottom:26px;margin-bottom:14px}
+.vz-ph{display:none}.nl-stock{display:flex;flex-direction:column;gap:16px;flex:1 1 auto}.nl .nl-list{position:relative;padding-bottom:6px}.nl-list:has(>.nl-arr){padding-bottom:26px;margin-bottom:14px}
 .nl-newp{width:100%;min-height:50px}.nl-or{margin:16px 0 8px;font-weight:600}.nl-asl{margin-top:8px;max-height:46vh;overflow-y:auto}.nl-asp{display:flex;align-items:center;gap:12px;width:100%;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.nl-asp b{flex:1;font-weight:600}
 .as-fab,.as-note{display:none!important}
 @media (min-width:1500px){.nl .prod-grid:not(.few){grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -1392,6 +1392,8 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl-pay{order:2;gap:12px}.nl-l{display:block;font-weight:600;font-size:16px;margin-bottom:-2px}.nl-pm{padding:15px 6px}.nl-amts button{min-height:50px}.nl-lines{order:3;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2px 14px}.nl-opts{order:4}
   .nl-fin{order:5;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}.nl .nl-fin .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}
   /* stock list: picture, name, price, what is left; tap for the rest */
+  .nl #stock-table tr.vz-g>td,.nl #stock-table tr.vz-s>td{background:none}.nl #stock-table tr.vz-s{background:var(--sunk)}.nl #stock-table tr.vz-s .pcell{padding:0}
+  .nl #stock-table .vz-tg{display:none}.nl #stock-table .vz-ph{display:inline}
   .nl #stock-table table,.nl #stock-table tbody{display:block}.nl #stock-table thead{display:none}
   .nl #stock-table tr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}.nl #stock-table tr:last-child{border-bottom:0}
   .nl #stock-table td{display:none;border:0!important;padding:0!important}.nl #stock-table td:nth-child(1),.nl #stock-table .pcell{display:contents}
@@ -5014,7 +5016,7 @@ function drawProducts(){
     var cls = prodOut(p) ? " out" : isLow(p) ? " low" : "";
     var inCart = 0; cart.forEach(function(l){ if (l.pid === p.id) inCart += cartBase(l); });
     var lastL = null; cart.forEach(function(l){ if (l.pid === p.id) lastL = l; });
-    return '<div class="prod-w' + (inCart ? " in" : "") + '"><button class="prod' + cls + (inCart ? " in" : "") + '" data-act="cart-add" data-id="' + p.id + '">' + (p.photo ? imgTag(p.photo, "pimg", "") : "") + '<b data-nt>' + esc(p.name) + '</b><span class="q">' + stockLine(p) + '</span><span class="pps"><span class="p">' + money(p.price) + (isWeighed(p) || hasPk(p) ? '<small> / ' + esc(p.unit || T("piece")) + '</small>' : "") + '</span>' + (hasPk(p) ? '<span class="p pk-p">' + money(pkAll(p)[0].price) + '<small> / ' + esc(pkAll(p)[0].u) + (pkAll(p).length > 1 ? ' · +' + (pkAll(p).length - 1) : "") + '</small></span>' : "") + (hasCyl(p) && cylNew(p) ? '<span class="p pk-p">' + money(cylNew(p)) + '<small> ' + T("new cylinder") + '</small></span>' : "") + '</span>' + (inCart ? '<span class="incart" data-nt>' + fmtN(roundQ(inCart), inCart % 1 ? 2 : 0) + '</span>' : "") + '</button>' +
+    return '<div class="prod-w' + (inCart ? " in" : "") + '"><button class="prod' + cls + (inCart ? " in" : "") + '" data-act="cart-add" data-id="' + p.id + '">' + (p.photo ? imgTag(p.photo, "pimg", "") : "") + '<b data-nt>' + esc(p.name) + '</b><span class="q">' + stockLine(p) + '</span><span class="pps"><span class="p">' + money(p.price) + (isWeighed(p) || hasPk(p) ? '<small> / ' + esc(p.unit || T("piece")) + '</small>' : "") + '</span>' + (hasPk(p) ? '<span class="p pk-p pk-1">' + money(pkAll(p)[0].price) + '<small> / ' + esc(pkAll(p)[0].u) + (pkAll(p).length > 1 ? ' · +' + (pkAll(p).length - 1) : "") + '</small></span>' : "") + (hasCyl(p) && cylNew(p) ? '<span class="p pk-p">' + money(cylNew(p)) + '<small> ' + T("new cylinder") + '</small></span>' : "") + '</span>' + (inCart ? '<span class="incart" data-nt>' + fmtN(roundQ(inCart), inCart % 1 ? 2 : 0) + '</span>' : "") + '</button>' +
       (lastL ? '<div class="pq"><button type="button" class="pq-b" data-act="tp-dec" data-id="' + p.id + '" aria-label="' + esc(T("One less")) + '">−</button><span class="pq-t" data-nt>' + fmtN(roundQ(lastL.qty), lastL.qty % 1 ? 2 : 0) + ' × ' + esc(lastL.pu || p.unit || T("piece")) + '</span><button type="button" class="pq-b" data-act="tp-inc" data-id="' + p.id + '" aria-label="' + esc(T("One more")) + '">+</button><button type="button" class="pq-b pq-x" data-act="tp-del" data-id="' + p.id + '" aria-label="' + esc(T("Remove")) + '">✕</button></div>' : "") + '</div>';
   }).join("") : '<div class="empty" style="grid-column:1/-1">No products match.' + (isWorker() ? ' Ask the owner to add products.' : ' <a href="#stock">Add products in Stock</a>.') + '</div>';
 }
@@ -5196,7 +5198,7 @@ function stockTable(list){
   return '<table><thead><tr><th>Product</th><th>Category</th><th class="n">In stock</th>' + (W ? "" : '<th class="n">Buy price</th>') + '<th class="n">Sell price</th>' + (W ? "" : '<th class="n">Margin</th>') + '<th></th></tr></thead><tbody>' + vzGroups(list).map(function(gr){
     if (!gr.g) return row(gr.p);
     var l = gr.l, p = gr.p, open = !!(ui.vzOpen && ui.vzOpen[p.vg]) || !!ui.stockLow, lo = l.filter(function(x){ return isLow(x); }).length, ph = vzPhoto(l), ms = l.map(function(x){ return x.price ? Math.round((x.price - unitCost(x)) / x.price * 100) : 0; }), m0 = Math.min.apply(null, ms), m1 = Math.max.apply(null, ms);
-    return '<tr class="vz-g"><td><div class="pcell"><span class="thumb">' + (ph ? imgTag(ph, "", "") : ic("stock")) + '</span><div><b data-nt>' + esc(p.vn) + '</b><div><button type="button" class="vz-tg" data-act="vz-tog" data-v="' + esc(p.vg) + '" aria-expanded="' + open + '">' + tf("{0} sizes", l.length) + ' ' + (open ? "▴" : "▾") + '</button></div></div></div></td><td>' + esc(p.category) + '</td><td class="n">' + vzQty(l) + (lo ? ' <span class="pill warn">' + tf("{0} low", lo) + '</span>' : "") + '</td>' + (W ? "" : '<td class="n"></td>') + '<td class="n">' + vzFrom(l) + '</td>' + (W ? "" : '<td class="n">' + (m0 === m1 ? m0 : m0 + "–" + m1) + '%</td>') +
+    return '<tr class="vz-g' + (open ? " open" : "") + '"><td><div class="pcell"><span class="thumb">' + (ph ? imgTag(ph, "", "") : ic("stock")) + '</span><div><b data-nt>' + esc(p.vn) + '</b><div><button type="button" class="vz-tg" data-act="vz-tog" data-v="' + esc(p.vg) + '" aria-expanded="' + open + '">' + tf("{0} sizes", l.length) + ' ' + (open ? "▴" : "▾") + '</button></div></div></div></td><td>' + esc(p.category) + '</td><td class="n">' + vzQty(l) + (lo ? ' <span class="pill warn">' + tf("{0} low", lo) + '</span>' : "") + '</td>' + (W ? "" : '<td class="n"></td>') + '<td class="n">' + vzFrom(l) + '<span class="vz-ph"> · ' + tf("{0} sizes", l.length) + '</span></td>' + (W ? "" : '<td class="n">' + (m0 === m1 ? m0 : m0 + "–" + m1) + '%</td>') +
       '<td><div class="row-actions"><button class="btn sm primary" data-act="vz-restock" data-id="' + p.id + '">Restock</button>' + (W ? "" : '<button class="btn sm" data-act="product-edit" data-id="' + p.id + '">Edit</button>') + '</div></td></tr>' + (open ? l.map(function(x){ return row(x, true); }).join("") : "");
   }).join("") + '</tbody></table>';
   function row(p, sub){
@@ -8838,7 +8840,7 @@ function nlAddStock(){
   if (!ps.length){ productForm(); return; }
   modal(T("Add stock"), '<button type="button" class="btn primary nl-newp" data-act="product-new">' + ic("plus") + T("New product") + '</button><div class="nl-or">' + T("Or tap the product that arrived") + '</div>' +
     '<label class="chat-q nl-asq">' + ic("search") + '<input id="nl-asq" autocomplete="off" placeholder="' + esc(T("Search products…")) + '" aria-label="' + esc(T("Search products…")) + '"></label><div class="nl-asl">' +
-    ps.map(function(p){ return '<button type="button" class="nl-asp" data-act="restock" data-id="' + p.id + '"><span class="thumb">' + (p.photo ? imgTag(p.photo, "", "") : ic("stock")) + '</span><b data-nt>' + esc(p.name) + '</b><span data-nt>' + pkFmt(p) + '</span></button>'; }).join("") + '</div>', T("Close"), function(){ return true; });
+    vzGroups(ps).map(function(g){ var p = g.p, ph = g.g ? vzPhoto(g.l) : p.photo; return '<button type="button" class="nl-asp" data-act="' + (g.g ? "vz-restock" : "restock") + '" data-id="' + p.id + '"><span class="thumb">' + (ph ? imgTag(ph, "", "") : ic("stock")) + '</span><b data-nt>' + esc(g.g ? p.vn : p.name) + '</b><span data-nt>' + (g.g ? vzQty(g.l) : pkFmt(p)) + '</span></button>'; }).join("") + '</div>', T("Close"), function(){ return true; });
   modalNoCancel();
   var q = $("#nl-asq"); if (q) q.addEventListener("input", function(){ var k = q.value.trim().toLowerCase(); document.querySelectorAll(".nl-asp").forEach(function(b){ b.hidden = !!k && b.textContent.toLowerCase().indexOf(k) < 0; }); });
 }
@@ -8851,7 +8853,7 @@ document.addEventListener("keydown", function(ev){
   if ($(".nl-find")) nlFindSet(true);
 });
 /* phone: tap a product row in Stock to see its buttons */
-document.addEventListener("click", function(ev){ var tr = ev.target.closest && ev.target.closest("#stock-table tbody tr"); if (tr && !ev.target.closest("button,a,input,select,img")) tr.classList.toggle("open"); });
+document.addEventListener("click", function(ev){ var tr = ev.target.closest && ev.target.closest("#stock-table tbody tr"); if (!tr || ev.target.closest("button,a,input,select,img")) return; var vt = tr.querySelector(".vz-tg"); if (vt) vt.click(); else tr.classList.toggle("open"); });
 BIZ_ACT["nl-find"] = nlFind;
 BIZ_ACT["nl-add-stock"] = nlAddStock;
 BIZ_ACT["nl-unpay"] = function(){ nlPay(false); };
