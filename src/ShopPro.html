@@ -1141,6 +1141,11 @@ label,.field>label{font-weight:600}
 }
 html.chat-full{overflow:hidden}
 .mute-btn{font-size:16px;min-width:38px}.mute-btn.on{background:var(--sunk)}
+/* ---- who is on duty today (Home) ---- */
+.nl-duty .card-h h2{display:flex;align-items:center;gap:8px}.nl-duty .card-h h2 svg{width:20px;height:20px;color:var(--accent)}
+.du-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 22px;padding:4px 18px 10px}
+.du-i{display:flex;align-items:center;gap:12px;padding:9px 0;min-width:0}.du-i .grow{flex:1;min-width:0}.du-i b{display:block;font-weight:600;overflow-wrap:anywhere}.du-i .pill{flex:none;max-width:52%;white-space:normal;text-align:center}
+.du-off{padding:0 18px 14px;margin:0}.du-off a{color:var(--accent);font-weight:600}
 /* ---- v1.0.47 calendar ---- */
 .cal-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.cal-top h2{margin:0;font-size:17px;flex:1;text-transform:capitalize}.cal-cc{width:auto;flex:0 0 auto}
 .cal-sum{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:4px 10px 0}.cal-sum>div{background:var(--accent-soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.cal-sum b{font-size:20px}.cal-sum small{color:var(--muted);font-size:12px;font-weight:600}.cal-sum .cal-next b{font-size:15px;color:var(--accent)}
@@ -3123,7 +3128,7 @@ function dutyPrompt(){
   if (!isWorker() || openShift(sess.staff)) return;
   modal("Start your duty?", '<p style="margin:0">Tap <b>Start duty</b> when you begin work. The owner is told straight away that you are on duty today.</p><p class="small" style="margin:8px 0 0">' + ic("pin") + ' ' + T("Your location is recorded when you start and end duty.") + '</p>', "Start duty", function(){ var sid = sess.staff; setTimeout(function(){ dutyWithLoc("in", sid); }, 60); return true; });
 }
-function signOut(){ try { localStorage.removeItem("tz-snap"); } catch(e){}
+function signOut(){ try { localStorage.removeItem("tz-snap"); if (window.__spDutyAlarms) window.__spDutyAlarms([]); } catch(e){}
   var wasWorker = isStaff();
   if (wasWorker){ logIt(meName() + " signed out", "login"); commit(); }
   sess = (!wasWorker && amOwner && ownerNoPw()) ? {kind:"out"} : null; saveSess(); cart = []; saveCart(); loginTab = ""; location.hash = ""; render();
@@ -3169,6 +3174,50 @@ function dutyTick(){
     /* workers may clock out at any hour: duty is no longer ended by itself after closing */
   });
   if (changed){ commit(); render(); }
+  dutyRemTick(now);
+}
+/* a worker is told before the work starts, on each planned duty day: 12 hours before, 2 hours before, or both */
+var DUTY_REM = [["both","Both"],["12","12 hours before"],["2","2 hours before"]];
+function dutyRemPick(){ return prefs.dutyRem === "12" || prefs.dutyRem === "2" ? prefs.dutyRem : "both"; }
+function dutyRemHours(){ var k = dutyRemPick(); return k === "both" ? [12, 2] : [+k]; }
+/* this worker's next work starts (planned day, shop open that day), kept in the shop that holds the worker's record */
+function dutyStarts(days){
+  var me = meStaff(), sh = me && shopById(sess.shop); if (!sh || me.active === false) return [];
+  return withShop(sh, function(){
+    var plan = wDays(me), now = new Date(), out = []; if (mktCfg().shut) return out;
+    for (var i = 0; i <= days; i++){
+      var d = addDays(sod(now), i), w = dayWin(d); if (!w || w.f <= now || (plan && plan.indexOf(d.getDay()) < 0)) continue;
+      if (i === 0 && (openShift(me.id) || dutyDoneToday(me.id))) continue;
+      out.push(w);
+    }
+    return out;
+  });
+}
+function dutyRemText(w, when){ return tf(dayKey(w.f) === dayKey(when) ? "You are on duty today. Work starts at {0}." : "You are on duty tomorrow. Work starts at {0}.", w.fs); }
+function dutyRemList(){
+  var now = Date.now(), out = [];
+  dutyStarts(14).forEach(function(w){ dutyRemHours().forEach(function(h){ var at = w.f.getTime() - h * 3600000; if (at > now) out.push({at:at, t:"⏰ " + T("Duty reminder"), b:dutyRemText(w, at)}); }); });
+  return out.sort(function(a, b){ return a.at - b.at; });
+}
+/* while Tanza is open: one message for the newest reminder that is due. In the Android app the phone's own alarm rings when Tanza is not on screen */
+function dutyRemTick(now){
+  if (!isStaff() || (window.__spAlertsNative && window.__spAlertsNative() && document.hidden)) return;
+  var sh = shopById(sess.shop); if (!sh) return;
+  dutyStarts(1).forEach(function(w){
+    var due = dutyRemHours().filter(function(h){ return now >= w.f.getTime() - h * 3600000; }); if (!due.length) return;
+    var fresh = withShop(sh, function(){ return due.map(function(h){ return remOnce("duty|" + dayKey(w.f) + "|" + w.fs + "|" + h); }).pop(); });
+    if (fresh) remShow("⏰ " + T("Duty reminder"), dutyRemText(w, now));
+  });
+}
+/* the Android app sets these as phone alarms, so they ring even when Tanza is closed and there is no internet */
+function dutyAlarmSync(){ try { if (window.__spDutyAlarms && live && state && state.id) window.__spDutyAlarms(isStaff() ? dutyRemList() : []); } catch(e){} }
+setInterval(dutyAlarmSync, 60000); setTimeout(dutyAlarmSync, 12000);
+document.addEventListener("visibilitychange", function(){ if (document.hidden) dutyAlarmSync(); });
+function dutyRemCard(){
+  var sh = shopById(sess.shop), noHrs = sh && withShop(sh, function(){ return !wkOk(mktCfg().wk); });
+  return '<p class="small" style="margin:0">' + T("Tanza reminds you before work starts on your duty days.") + '</p><div><div class="seg">' + DUTY_REM.map(function(x){ return '<button type="button" class="' + (dutyRemPick() === x[0] ? "on" : "") + '" data-act="duty-rem" data-v="' + x[0] + '">' + T(x[1]) + '</button>'; }).join("") + '</div></div>' +
+    (noHrs ? '<p class="small" style="margin:0">⚠️ ' + T("The owner has not set the opening hours yet.") + '</p>' : "") +
+    (window.__spAlertsNative && window.__spAlertsNative() ? "" : '<p class="small" style="margin:0">' + T("Here the reminder shows only while Tanza is open. The Android app also rings when it is closed.") + '</p>');
 }
 setInterval(function(){ try { dutyTick(); } catch(e){} }, 60000);
 [4000, 9000, 20000].forEach(function(ms){ setTimeout(function(){ try { dutyTick(); } catch(e){} }, ms); });
@@ -3335,7 +3384,7 @@ function vToday(){
   return '<section class="card duty' + (o ? " on" : "") + '"><div class="card-b duty-b"><div class="duty-who">' + avHTML(me.name, me.photo, "lg") + '<div><h2 data-nt>' + esc(me.name) + '</h2><div class="small">' + esc(me.role || (me.mgr ? T("Manager") : "Worker")) + '</div></div></div>' +
     '<div class="duty-state">' + (o ? '<span class="pill good">On duty</span><div class="small">Clocked in at ' + fmtTime(o.in) + ' · Today: ' + hrs(todayH) + '</div>' : '<span class="pill">Off duty</span><div class="small">Today: ' + hrs(todayH) + '</div>') + (o && o.inLoc ? '<div class="small">' + locPill(o.inLoc) + '</div>' : "") + '<div class="small">' + ic("pin") + ' ' + T("Your location is recorded when you start and end duty.") + '</div></div>' +
     (o ? '<button class="btn lg" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '' + startDutyBtn(me, " lg") + '') + '</div></section>' +
-    mySchedule(me) +
+    dutyHome() + mySchedule(me) +
     '<div class="tiles">' + tile("My sales today", money(total), mine.length + " sale" + (mine.length === 1 ? "" : "s")) + tile("Low or out of stock", fmtN(low.length, 0), "Tell the owner what to order", low.length ? "warn" : "") + '</div>' +
     '<div class="toolbar"><a class="btn primary lg" href="#sell">' + ic("sell") + 'New sale</a><a class="btn lg" href="#stock">' + ic("stock") + 'Receive stock</a><button class="btn lg" data-act="myday-pdf">' + ic("download") + 'Download my day</button></div>' +
     teamToday(r, me) +
@@ -5690,6 +5739,7 @@ function vMySettings(){
     grp("bg", "🖼️", T("Background"), T(prefs.wbg && prefs.wbg[meWho()] ? "My own" : "Same as the shop"), bgPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this background, on this device.") + '</p>' + (prefs.wbg && prefs.wbg[meWho()] ? '<button type="button" class="btn sm" data-act="bg-shop">' + T("Use the shop's background") + '</button>' : "")) +
     grp("text", "🔠", T("Text, eyes and display"), (d.eye ? T("Eye protection") + " · " : "") + (d.tz || 100) + "%", '<p class="small" style="margin:0">' + T("Make words and buttons bigger or smaller on this device.") + '</p>' + displayCard()) +
     '<section class="card"><div class="card-b toolbar"><button type="button" class="btn" data-act="look-reset">↺ ' + T("Back to default look") + '</button><span class="small">' + T("Theme, colour, background, text, eyes and see-through go back to how they were at the start.") + '</span></div></section>' +
+    grp("duty", "⏰", T("Duty reminder"), T(DUTY_REM.filter(function(x){ return x[0] === dutyRemPick(); })[0][1]), dutyRemCard()) +
     grp("hrs", "🕘", T("Opening hours"), (function(){ var o = wkNow(); return o ? esc(o.t) : ""; })(), hoursView()) +
     grp("lang", "🌐", T("Language"), "", langPicker("pref-lang")) +
     '<section class="card"><div class="card-b toolbar"><button type="button" class="btn" data-act="assistant"><span class="nav-em">✨</span>' + T("Assistant") + '</button><button type="button" class="btn" data-act="guide">' + ic("file") + T("App guide") + '</button><button type="button" class="btn" data-act="sign-out">' + ic("out") + T("Sign out") + '</button></div></section></div>';
@@ -7796,6 +7846,30 @@ function nlWell(cls){
   var al = bzOwner() ? bzAlerts() : [], bad = al.some(function(x){ return x[0] === "bad"; });
   return '<a class="nl-well' + (al.length ? (bad ? " bad" : " warn") : "") + (cls ? " " + cls : "") + '" href="#control">' + ic(al.length ? "warnt" : "okc") + '<span>' + (al.length ? tf("{0} things need your attention", al.length) : T("All good today")) + '</span></a>';
 }
+/* Home: who is on duty today. The owner and managers see the whole plan, workers see who is at work now */
+function dutyToday(){
+  var now = new Date(), dk = dayKey(now), wk = now.getDay(), wkc = mktCfg().wk, h = wkOk(wkc) ? wkc[wk] : null, shut = !!(h && !h.o), win = dayWin(now), in_ = [], off = [];
+  state.staff.filter(function(w){ return w.active !== false; }).forEach(function(w){
+    var o = openShift(w.id), sh = state.shifts.filter(function(x){ return x.sid === w.id && dayKey(x.in) === dk; }), days = wDays(w), planned = !shut && (!days || days.indexOf(wk) >= 0);
+    if (o) in_.push({w:w, k:0, cls:"good", t:T("On duty"), s:T("On duty since") + " " + (dayKey(o.in) === dk ? fmtTime(o.in) : fmtDT(o.in))});
+    else if (sh.length) in_.push({w:w, k:3, cls:"", t:T("Left"), s:sh.map(function(x){ return fmtTime(x.in) + " – " + fmtTime(x.out); }).join(", ")});
+    else if (!planned) off.push(w);
+    else if (win && now < win.f) in_.push({w:w, k:2, cls:"acc", t:tf("Starts at {0}", win.fs), s:win.fs + " – " + win.ts});
+    else if (win && now >= win.t) in_.push({w:w, k:4, cls:"bad", t:T("Did not come"), s:win.fs + " – " + win.ts});
+    else in_.push({w:w, k:1, cls:"warn", t:T("Not arrived yet"), s:win ? win.fs + " – " + win.ts : T("Duty day")});
+  });
+  in_.sort(function(a, b){ return a.k - b.k; });
+  return {list:in_, off:off, shut:shut, hours:wkOk(wkc)};
+}
+function dutyHome(){
+  if (!state.staff.some(function(w){ return w.active !== false; })) return "";
+  var d = dutyToday(), boss = !isWorker(), list = boss ? d.list : d.list.filter(function(x){ return x.k === 0; }), on = d.list.filter(function(x){ return x.k === 0; }).length;
+  return '<section class="card nl-duty"><div class="card-h"><h2>' + ic("staff") + T("On duty today") + '</h2><span class="pill' + (on ? " good" : "") + '">' + tf("{0} at work now", fmtN(on, 0)) + '</span></div>' +
+    (list.length ? '<div class="du-g">' + list.map(function(x){ return '<div class="du-i">' + avHTML(x.w.name, x.w.photo, x.k === 0 ? "on" : "") + '<div class="grow"><b data-nt>' + esc(x.w.name) + '</b><div class="small">' + esc(x.s) + '</div></div><span class="pill ' + x.cls + '">' + x.t + '</span></div>'; }).join("") + '</div>' :
+      '<div class="empty">' + T(!boss ? "Nobody" : d.shut ? "Shop closed" : "No workers planned for this day.") + '</div>') +
+    (boss && d.off.length && !d.shut ? '<p class="small du-off">😴 ' + T("Off today") + ': <span data-nt>' + esc(d.off.map(function(w){ return w.name; }).join(", ")) + '</span></p>' : "") +
+    (boss && !d.hours ? '<p class="small du-off">⏰ ' + T("Set the opening hours so workers are reminded before duty.") + (canDo("setup") ? ' <a href="#shop-setup" data-hrs-go>' + T("Opening hours") + '</a>' : "") + '</p>' : "") + '</section>';
+}
 function vDash2(){
   var per = ui.dPer || "month", r = range(per), q = range(ui.d2Q || "today"), pl = "";
   D2_PER.forEach(function(x){ if (x[0] === per) pl = x[1]; });
@@ -7810,6 +7884,7 @@ function vDash2(){
   if (oth > 0.5) dist = dist.concat([{name:T("Others"), rev:oth}]);
   var distH = bOpen && tot > 0 ? '<div class="small d2-dt">' + T("How your sales are shared") + '</div><div class="d2-dist"><div class="d2-dbar">' + dist.map(function(x, i){ return '<i style="width:' + (100 * x.rev / tot).toFixed(2) + '%;background:' + DCOL[i % DCOL.length] + '"></i>'; }).join("") + '</div>' +
     dist.map(function(x, i){ return '<div class="d2-drow"><span class="d2-ddot" style="background:' + DCOL[i % DCOL.length] + '"></span><b class="grow" data-nt>' + esc(x.name) + '</b><span class="d2-dv" data-nt>' + money(x.rev) + '</span><span class="d2-dp" data-nt>' + Math.round(100 * x.rev / tot) + '%</span></div>'; }).join("") + '</div>' : "";
+  cards += dutyHome();
   var best = '<section class="card nl-box nl-best"><div class="nl-bh">' + ic("star") + '<h3>' + T("Best sellers") + '</h3><small>' + T(pl) + '</small></div>' + topH + distH + (items.length ? nlArrow("best", bOpen) : "") + '</section>';
   var today = dayKey(new Date()), rOpen = nlOpen("recent"), todayS = state.sales.filter(function(x){ return dayKey(x.at) === today; }), rec = rOpen ? state.sales.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; }).slice(0, 12) : [];
   var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(todayS.length, 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
@@ -9536,6 +9611,7 @@ document.addEventListener("keydown", function(ev){
 });
 /* phone: tap a product row in Stock to see its buttons */
 document.addEventListener("click", function(ev){ var tr = ev.target.closest && ev.target.closest("#stock-table tbody tr"); if (!tr || ev.target.closest("button,a,input,select,img")) return; var vt = tr.querySelector(".vz-tg"); if (vt) vt.click(); else tr.classList.toggle("open"); });
+BIZ_ACT["duty-rem"] = function(t, id, v){ prefs.dutyRem = v; savePrefs(); dutyAlarmSync(); render(); };
 BIZ_ACT["nl-find"] = nlFind;
 BIZ_ACT["nl-add-stock"] = nlAddStock;
 BIZ_ACT["nl-unpay"] = function(){ nlPay(false); };
@@ -10265,6 +10341,22 @@ Object.assign(SW, {
 "Already have a shop?":"Tayari una biashara?",
 "Open Tanza, choose Join with code, type your shop code, then sign in with your username and password. All your sales, stock and workers come back, because everything is saved online.":"Fungua Tanza, chagua Jiunge kwa namba, andika namba ya biashara, kisha ingia kwa jina na nenosiri lako. Mauzo, bidhaa na wafanyakazi wako wote wanarudi, kwa sababu kila kitu kimehifadhiwa mtandaoni.",
 "All versions":"Matoleo yote"
+});
+/* who is on duty (Home) and duty reminders */
+Object.assign(SW, {
+"Duty reminder":"Kikumbusho cha zamu",
+"Both":"Yote mawili",
+"12 hours before":"Masaa 12 kabla",
+"2 hours before":"Masaa 2 kabla",
+"You are on duty today. Work starts at {0}.":"Uko zamu leo. Kazi inaanza saa {0}.",
+"You are on duty tomorrow. Work starts at {0}.":"Uko zamu kesho. Kazi inaanza saa {0}.",
+"Tanza reminds you before work starts on your duty days.":"Tanza inakukumbusha kabla kazi haijaanza kwenye siku zako za zamu.",
+"Here the reminder shows only while Tanza is open. The Android app also rings when it is closed.":"Hapa kikumbusho kinaonekana Tanza ikiwa wazi tu. App ya Android inalia hata ikiwa imefungwa.",
+"{0} at work now":"{0} wako kazini sasa",
+"Starts at {0}":"Anaanza saa {0}",
+"Not arrived yet":"Bado hajafika",
+"Off today":"Hawapo zamu leo",
+"Set the opening hours so workers are reminded before duty.":"Weka saa za kufungua ili wafanyakazi wakumbushwe kabla ya zamu."
 });
 /* alerts that come while Tanza is closed */
 Object.assign(SW, {
