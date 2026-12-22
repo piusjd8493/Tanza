@@ -7099,7 +7099,7 @@ function calTeamBox(dk){
   if (isWorker()) return ""; var tm = calTeam(dk, new Date(dk + "T00:00:00").getDay()), today = dayKey(new Date());
   return '<div class="cal-tb"><b>👥 ' + T("On duty this day") + '</b>' + (tm.length ? tm.map(function(t){
     var st = t.worked ? t.shifts.map(function(x){ return fmtTime(x.in) + " – " + (x.out ? fmtTime(x.out) : T("On duty")); }).join(", ") : t.miss ? T("Did not come") : (t.h ? esc(t.h.f) + " – " + esc(t.h.t) : T("Planned"));
-    return '<div class="cal-tr' + (t.worked ? " ok" : t.miss ? " miss" : "") + '">' + avHTML(t.w.name, t.w.photo) + '<div class="grow"><b>' + esc(t.w.name) + '</b><div class="small">' + (t.worked ? "✔ " : t.miss ? "✖ " : "💼 ") + st + '</div><div class="small">' + T("Duty days") + ': ' + escwDaysTxt(t.w) + '</div></div>' + (isBoss() ? '<button type="button" class="btn sm" data-act="staff-edit" data-id="' + esc(t.w.id) + '">' + T("Edit") + '</button>' : "") + '</div>';
+    return '<div class="cal-tr' + (t.worked ? " ok" : t.miss ? " miss" : "") + '">' + avHTML(t.w.name, t.w.photo) + '<div class="grow"><b>' + esc(t.w.name) + '</b><div class="small">' + (t.worked ? "✔ " : t.miss ? "✖ " : "💼 ") + st + '</div><div class="small">' + T("Duty days") + ': ' + esc(wDaysTxt(t.w)) + '</div></div>' + (isBoss() ? '<button type="button" class="btn sm" data-act="staff-edit" data-id="' + esc(t.w.id) + '">' + T("Edit") + '</button>' : "") + '</div>';
   }).join("") : '<div class="small">' + T("No workers planned for this day.") + '</div>') + '</div>';
 }
 /* first day a worker ever clocked in: days before it are not counted as missed */
