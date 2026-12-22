@@ -1317,6 +1317,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 /* drawn product pictures */
 .nl-pp{display:block;width:100%;height:100%;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(23,32,28,.18))}
 .nl .prod .nl-pp{width:88%;height:clamp(76px,16vh,150px);margin:0 0 10px;flex:none}
+.pf-pic{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:14px}.pf-pic[hidden]{display:none}.pf-pic .thumb{width:56px;height:56px;flex:none}.pf-pic .small{flex:1;min-width:0}.pf-pic b{display:block;color:var(--ink)}
 .thumb:has(>.nl-pp),.d2-th:has(>.nl-pp){background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-color:transparent;padding:4px}
 .nl .prod .pps small{display:none}.nl-moret:not(:focus-visible){outline:0}
 #cart:not(.opt) .chg-k:not(.on),.cart:has(#cart:not(.opt)) .nl-ph-h .btn{display:none}
@@ -2070,7 +2071,7 @@ function acOpen(input){
 function acPick(i){
   var o = ac.items[i], input = ac.input; if (!o || !input) return;
   var kind = input.getAttribute("data-ac");
-  if (kind === "product"){ input.value = o.v; productPicked(o, input); acClose(); input.focus(); return; }
+  if (kind === "product"){ input.value = o.v; productPicked(o, input); pfPicPaint(); acClose(); input.focus(); return; }
   if (kind === "list"){ input.value = o.v; input.setAttribute("data-auto", ""); input.classList.add("ac-done"); setTimeout(function(){ input.classList.remove("ac-done"); }, 500); try { input.dispatchEvent(new Event("input", {bubbles:true})); } catch(e){} acClose(); var nx = nextField(input); if (nx) nx.focus(); else input.focus(); return; }
   if (kind === "city") input.value = o.kind === "area" ? o.v + ", " + o.region : o.v;
   else {
@@ -2632,7 +2633,7 @@ function photoField(id, label, val){
 async function pickInto(fieldId){
   var id = await pickImage(1600); if (!id) return;
   var h = document.getElementById(fieldId), pv = document.getElementById(fieldId + "-prev");
-  if (h) h.value = id; if (pv) pv.innerHTML = imgTag(id, "", "");
+  if (h) h.value = id; if (pv) pv.innerHTML = imgTag(id, "", ""); pfPicPaint();
 }
 
 /* Photos page: pictures of deliveries, shelves, work done and problems */
@@ -4382,7 +4383,7 @@ function vzSave(p, isNew, v, mode){
   if (!bad && both && (!u || !(un > 0))) bad = T("Write the name of the pack and how many are inside.");
   if (!bad && both && !rows.some(function(x){ return x.k > 0; })) bad = T("Enter the price of the pack for at least one size.");
   if (bad) return modalErr(bad), false;
-  var vn = v.name.trim(), vg = p.vg || uid(), base = {category:v.category.trim(), unit:v.unit.trim(), reorder:String(v.reorder).trim() === "" ? "" : num(v.reorder), supplier:v.supplier.trim(), brand:String(v.brand || "").trim().slice(0, 40), photo:v.photo || ""}; pfApply(base, v);
+  var vn = v.name.trim(), vg = p.vg || uid(), base = {category:v.category.trim() || guessCategory(vn), unit:v.unit.trim(), reorder:String(v.reorder).trim() === "" ? "" : num(v.reorder), supplier:v.supplier.trim(), brand:String(v.brand || "").trim().slice(0, 40), photo:v.photo || ""}; pfApply(base, v);
   /* sizes that already exist only take what was changed in the form, so their own picture, supplier or low-stock level stays */
   var same = function(a, b){ return JSON.stringify(a == null ? "" : a) === JSON.stringify(b == null ? "" : b); }, was = {}, ch = {};
   Object.keys(base).forEach(function(k){ was[k] = p[k] == null ? (k === "photos" ? [] : "") : p[k]; if (!same(was[k], base[k])) ch[k] = base[k]; });
@@ -5667,7 +5668,7 @@ var GUIDE = [
 function openGuide(){
   modal(T("App guide"), '<p class="small" style="margin:0 0 10px">' + T("Step by step help for every part of Tanza. Tap a topic to open it.") + '</p><div class="guide">' +
     GUIDE.map(function(g, i){ return '<details class="guide-s"' + (i === 0 ? " open" : "") + '><summary><span class="guide-ic">' + g[0] + '</span><b>' + T(g[1]) + '</b></summary><ol>' + g[2].map(function(x){ return '<li>' + T(x) + '</li>'; }).join("") + '</ol></details>'; }).join("") +
-    '</div><p class="small" style="margin:12px 0 0">' + T("Still stuck? Open Help and payments and send a message to Tanza.") + '</p>', T("Done"), function(){ return true; });
+    '</div><p class="small" style="margin:12px 0 0">' + T("Still stuck? Open Help and payments and send a message to Tanza.") + '</p><p class="small" style="margin:6px 0 0"><a href="pics/credits.html">' + T("Photo credits") + '</a></p>', T("Done"), function(){ return true; });
 }
 /* ---------- Tanza Assistant: free, works on the phone with the shop's own data (no paid AI) ---------- */
 function tf(s){ var a = arguments; return T(s).replace(/\{(\d)\}/g, function(m, i){ var v = a[+i + 1]; return v == null ? "" : v; }); }
@@ -6071,7 +6072,7 @@ function productForm(p, one){
     '<div class="field full vz-kind"><label>' + T("What is it?") + '</label><div class="kind-seg">' + [["stock", "📦", "Goods I keep in stock"], ["service", "✂️", "Service (no stock)"], ["made", "🍲", "Made from my stock"], ["rent", "🔁", "For rent (hire out)"]].map(function(k){ return '<label class="kind-o"><input type="radio" name="kind" value="' + k[0] + '"' + (k0 === k[0] ? " checked" : "") + '><span><i>' + k[1] + '</i>' + T(k[2]) + '</span></label>'; }).join("") + '</div>' +
       '<div class="small kind-help" data-for="service">' + T("For haircuts, repairs, rides, lessons, rooms and other work. No stock count, it never runs out.") + '</div><div class="small kind-help" data-for="made">' + T("For food, juice, cakes and other things you make. Selling one takes its ingredients out of stock and counts their real cost.") + '</div><div class="small kind-help" data-for="rent">' + T("For outfits, gowns, tents, chairs, machines and tools you hire out and get back. The price is per day.") + '</div></div>' +
     '<div class="field k-rent"><label for="m-rqty">' + T("How many do you have to rent out?") + '</label><input class="input" id="m-rqty" name="rqty" value="' + esc(isRent(p) ? (p.qty || "") : "") + '" inputmode="numeric" placeholder="' + esc(T("e.g. 3")) + '"></div>' +
-    '<div class="field full ac-field"><label for="m-name">Product name</label><input class="input" id="m-name" name="name" value="' + esc(p.vg ? p.vn : p.name) + '" required placeholder="' + esc(eg ? T(eg) : T("e.g. Sugar 1kg")) + '" autocomplete="off"' + (isNew ? ' data-ac="product"' : "") + '><div class="small" id="m-name-note"></div><div class="pf-ex" id="pf-ex"></div></div>' + vzFormHTML(p, isNew, one) +
+    '<div class="field full ac-field"><label for="m-name">Product name</label><input class="input" id="m-name" name="name" value="' + esc(p.vg ? p.vn : p.name) + '" required placeholder="' + esc(eg ? T(eg) : T("e.g. Sugar 1kg")) + '" autocomplete="off"' + (isNew ? ' data-ac="product"' : "") + '><div class="small" id="m-name-note"></div><div class="pf-pic" id="pf-pic" hidden></div><div class="pf-ex" id="pf-ex"></div></div>' + vzFormHTML(p, isNew, one) +
     '<div class="field cat-field"><label for="m-category">' + T("Category") + '</label><div class="cat-row"><input class="input" id="m-category" name="category" value="' + esc(p.category || "") + '" data-ac="list" data-src="cat" autocomplete="off" placeholder="' + esc(T("e.g. Groceries")) + '"><button type="button" class="btn cat-all" data-catbrowse title="' + esc(T("All categories")) + '">' + ic("box") + '<span>' + T("All") + '</span></button></div></div>' + '<datalist id="cat-list">' + allCats().map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
     fld("m-unit", "Unit", p.unit, 'placeholder="pc, kg, L, pkt, btl" data-ac="list" data-src="unit" autocomplete="off"') + '<datalist id="unit-list">' + ["pc","kg","g","L","ml","pkt","btl","box","bag","bar","tin","tray","roll","can","jar","dozen","metre"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
     (isWorker() ? '<div class="field k-nomade vz-solo small w-cost-note">🔒 ' + T("Only the owner sets the buy price. The owner gets a note to add it.") + '</div>' : '<div class="field k-nomade vz-solo"><label for="m-cost"><span class="k-lab" data-for="stock">' + T("Buy price (per unit)") + '</span><span class="k-lab" data-for="service">' + T("Cost of materials per service (optional)") + '</span></label><input class="input" id="m-cost" name="cost" value="' + esc(p.cost == null ? "" : p.cost) + '" inputmode="decimal"></div>') + '<div class="vz-solo vz-pr">' + fld("m-price", '<span class="k-lab" data-for="stock">' + T("Sell price (per unit)") + '</span><span class="k-lab" data-for="rent">' + T("Rent price per day") + '</span>', p.price, 'inputmode="decimal" required') + '</div>' +
@@ -6103,7 +6104,7 @@ function productForm(p, one){
       if (kind === "rent" && !isNew && num(v.rqty) < rentOutN(p)) return modalErr(tf("{0} are rented out now. You cannot have fewer than that.", fmtN(rentOutN(p), 0))), false;
       if (kind === "made"){ document.querySelectorAll(".ing-row").forEach(function(r){ var pid = r.querySelector("select").value, q = num(r.querySelector("input").value); if (pid && q > 0 && pid !== p.id) ing.push({pid:pid, qty:q}); }); if (!ing.length) return modalErr(T("Add at least one ingredient, or choose another type.")), false; }
       if (kind === "stock" && !isWorker() && String(v.cost).trim() === "") return modalErr(T("Enter the buy price.")), false;
-      var data = {name:v.name.trim(), category:v.category.trim(), unit:v.unit.trim(), cost:kind === "made" ? 0 : num(v.cost), price:num(v.price), reorder:(String(v.reorder).trim() === "" ? "" : num(v.reorder)), supplier:v.supplier.trim(), photo:v.photo || "", barcode:String(v.barcode || "").trim(), brand:String(v.brand || "").trim().slice(0, 40), kind:kind, ing:ing}; pfApply(data, v);
+      var data = {name:v.name.trim(), category:v.category.trim() || guessCategory(v.name), unit:v.unit.trim(), cost:kind === "made" ? 0 : num(v.cost), price:num(v.price), reorder:(String(v.reorder).trim() === "" ? "" : num(v.reorder)), supplier:v.supplier.trim(), photo:v.photo || "", barcode:String(v.barcode || "").trim(), brand:String(v.brand || "").trim().slice(0, 40), kind:kind, ing:ing}; pfApply(data, v);
       if (p.vg){ data.vs = String(v.vs).trim(); data.vn = data.name; data.name = data.vn + " " + data.vs; }
       if (kind === "stock"){ delete data.kind; delete data.ing; } else if (kind === "service" || kind === "rent") delete data.ing;
       if (kind === "rent") data.qty = Math.round(num(v.rqty));
@@ -6130,8 +6131,16 @@ function productForm(p, one){
       return true;
     },
     isNew || isWorker() ? "" : '<button type="button" class="btn danger" data-act="' + (grp && vzMany(p) ? "vz-del" : "product-del") + '" data-id="' + p.id + '">Delete</button>');
-  setTimeout(ingPaint, 0); setTimeout(vzPaint, 0); setTimeout(pfExPaint, 0);
+  setTimeout(ingPaint, 0); setTimeout(vzPaint, 0); setTimeout(pfExPaint, 0); setTimeout(pfPicPaint, 0);
 }
+/* the picture the product gets by itself; the shop's own photo always comes first */
+function pfPicPaint(){
+  var b = $("#pf-pic"), n = $("#m-name"); if (!b || !n) return;
+  var h = $("#m-photo"), own = h ? h.value : "", k = document.querySelector(".pf input[name=kind]:checked"), ex = own || (k && (k.value === "service" || k.value === "rent")) ? "" : prodDraw({name:n.value, unit:($("#m-unit") || {}).value});
+  b.hidden = !own && !ex; if (b.hidden){ b.innerHTML = ""; return; }
+  b.innerHTML = '<span class="thumb">' + (own ? imgTag(own, "", "") : ex) + '</span><span class="small"><b>' + T(own ? "Your own photo" : "Automatic picture") + '</b>' + (own ? "" : T("Your own photo will replace it.")) + '</span>' + (assetsApi ? '<button type="button" class="btn sm" data-act="pick-photo" data-v="m-photo">' + ic("camera") + T(own ? "Change picture" : "Add picture") + '</button>' : "");
+}
+document.addEventListener("input", function(ev){ var t = ev.target; if (t && (t.id === "m-name" || t.id === "m-unit" || t.name === "kind") && $("#pf-pic")) setTimeout(pfPicPaint, 0); });
 function workerProductForm(p){
   modal(T("Edit product") + ": " + p.name,
     '<div class="form-grid"><div class="full w-pinfo"><b data-nt>' + esc(p.name) + '</b><div class="small">' + T("Sell price") + ': <b>' + money(p.price) + '</b>' + (noStock(p) ? "" : ' · ' + T("In stock") + ': <b data-nt>' + fmtN(p.qty, 0) + ' ' + esc(p.unit || "") + '</b>') + '</div>' +
@@ -8204,7 +8213,7 @@ document.addEventListener("click", function(ev){
     case "ai-one": readOneProduct(); return;
     case "ai-scan": scanStock(); return;
     case "restock-from-form": closeModal(); restockForm(prod(id)); return;
-    case "clear-photo": var ch = document.getElementById(v), cp = document.getElementById(v + "-prev"); if (ch) ch.value = ""; if (cp) cp.innerHTML = ic("camera"); return;
+    case "clear-photo": var ch = document.getElementById(v), cp = document.getElementById(v + "-prev"); if (ch) ch.value = ""; if (cp) cp.innerHTML = ic("camera"); pfPicPaint(); return;
     case "photo-new": photoForm(); return;
     case "photo-kind": ui.photoKind = v; render(); return;
     case "photo-view": photoView(state.photos.filter(function(x){ return x.id === id; })[0]); return;
@@ -8647,8 +8656,8 @@ function nfScan(){
   if (lines.length) lines.forEach(function(l){ nfQueue("all", l); });
 }
 function hrsTxt(){ var m = mktCfg(); if (m.shut) return T("Closed for now"); if (!wkOk(m.wk)) return ""; return [1,2,3,4,5,6,0].map(function(i){ var d = m.wk[i] || {}; return T(DAYS3[i]) + " " + (d.o ? d.f + "–" + d.t : T("Closed")); }).join(", ") + (m.hours ? " · " + m.hours : ""); }
-/* product sizes and cartons */
-Object.assign(SW, {"Add a product you already have":"Ongeza bidhaa ambayo tayari unayo","Add another pack":"Ongeza kifungashio kingine","Add at least one size.":"Ongeza angalau saizi moja.","Bottle and carton":"Chupa na katoni","Brand (optional)":"Chapa (si lazima)","Broken, expired or lost":"Imevunjika, imeisha muda au imepotea","Delete {0} and its {1} sizes?":"Futa {0} na saizi zake {1}?","Different sizes":"Saizi tofauti","Each size has its own price and its own stock. Selling one size never changes the others.":"Kila saizi ina bei yake na stoki yake. Kuuza saizi moja hakubadilishi nyingine.","Enter the buy price of {0}.":"Weka bei ya kununua ya {0}.","Enter the price of the pack for at least one size.":"Weka bei ya kifungashio kwa angalau saizi moja.","Enter the sell price of {0}.":"Weka bei ya kuuza ya {0}.","For each pack, fill the name, how many are inside and the sell price.":"Kwa kila kifungashio, jaza jina, idadi iliyomo na bei ya kuuza.","How do you sell it?":"Unaiuzaje?","How many are inside?":"Ndani zipo ngapi?","In stock now":"Zilizopo sasa","Leave the buy price empty to keep the last one.":"Acha bei ya kununua wazi ili ibaki ya mwisho.","More for this size":"Zaidi kwa saizi hii","Name of the pack":"Jina la kifungashio","Old prices":"Bei za zamani","One price":"Bei moja","Pack":"Kifungashio","Packs":"Vifungashio","Price of 1 {0}":"Bei ya {0} 1","Price of one pack":"Bei ya kifungashio kimoja","Received":"Zilizopokelewa","Sizes and cartons":"Saizi na katoni","Stock is counted in single units. Selling 1 carton of 12 takes 12 bottles out of stock by itself.":"Stoki inahesabiwa kwa kimoja kimoja. Ukiuza katoni 1 ya 12, chupa 12 zinatoka kwenye stoki zenyewe.","Take out":"Toa","The number on the shelf is different":"Idadi iliyopo rafuni ni tofauti","Until {0}":"Hadi {0}","Which size?":"Saizi gani?","Write the name of every size.":"Andika jina la kila saizi.","Write the name of the pack and how many are inside.":"Andika jina la kifungashio na idadi iliyomo.","e.g. 1 carton = 12 bottles, 1 tray = 30 eggs":"mf. katoni 1 = chupa 12, trei 1 = mayai 30","e.g. 5 × 6 ft, 2 kg, 40, XL":"mf. futi 5 × 6, kg 2, 40, XL","e.g. carton, crate, box":"mf. katoni, kreti, boksi","from {0}":"kuanzia {0}","sizes":"saizi","{0} counting every size":"{0} ukihesabu kila saizi","{0} is not sold in {1}.":"{0} haiuzwi kwa {1}.","{0} low":"{0} zimepungua","About this shop":"Kuhusu duka hili","Also sold by {0}":"Pia inauzwa kwa {0}","Categories":"Aina za bidhaa","Choose the size":"Chagua saizi","See less":"Ona chache","Shops":"Maduka","Shops near you":"Maduka karibu nawe","Show shops near me":"Nionyeshe maduka ya karibu","Show the nearest first":"Onyesha ya karibu kwanza"});
+/* product sizes and cartons, automatic pictures */
+Object.assign(SW, {"Automatic picture":"Picha ya kiotomatiki","Your own photo":"Picha yako mwenyewe","Your own photo will replace it.":"Picha yako itachukua nafasi yake.","Example photo":"Picha ya mfano","Photo credits":"Wapiga picha","Add a product you already have":"Ongeza bidhaa ambayo tayari unayo","Add another pack":"Ongeza kifungashio kingine","Add at least one size.":"Ongeza angalau saizi moja.","Bottle and carton":"Chupa na katoni","Brand (optional)":"Chapa (si lazima)","Broken, expired or lost":"Imevunjika, imeisha muda au imepotea","Delete {0} and its {1} sizes?":"Futa {0} na saizi zake {1}?","Different sizes":"Saizi tofauti","Each size has its own price and its own stock. Selling one size never changes the others.":"Kila saizi ina bei yake na stoki yake. Kuuza saizi moja hakubadilishi nyingine.","Enter the buy price of {0}.":"Weka bei ya kununua ya {0}.","Enter the price of the pack for at least one size.":"Weka bei ya kifungashio kwa angalau saizi moja.","Enter the sell price of {0}.":"Weka bei ya kuuza ya {0}.","For each pack, fill the name, how many are inside and the sell price.":"Kwa kila kifungashio, jaza jina, idadi iliyomo na bei ya kuuza.","How do you sell it?":"Unaiuzaje?","How many are inside?":"Ndani zipo ngapi?","In stock now":"Zilizopo sasa","Leave the buy price empty to keep the last one.":"Acha bei ya kununua wazi ili ibaki ya mwisho.","More for this size":"Zaidi kwa saizi hii","Name of the pack":"Jina la kifungashio","Old prices":"Bei za zamani","One price":"Bei moja","Pack":"Kifungashio","Packs":"Vifungashio","Price of 1 {0}":"Bei ya {0} 1","Price of one pack":"Bei ya kifungashio kimoja","Received":"Zilizopokelewa","Sizes and cartons":"Saizi na katoni","Stock is counted in single units. Selling 1 carton of 12 takes 12 bottles out of stock by itself.":"Stoki inahesabiwa kwa kimoja kimoja. Ukiuza katoni 1 ya 12, chupa 12 zinatoka kwenye stoki zenyewe.","Take out":"Toa","The number on the shelf is different":"Idadi iliyopo rafuni ni tofauti","Until {0}":"Hadi {0}","Which size?":"Saizi gani?","Write the name of every size.":"Andika jina la kila saizi.","Write the name of the pack and how many are inside.":"Andika jina la kifungashio na idadi iliyomo.","e.g. 1 carton = 12 bottles, 1 tray = 30 eggs":"mf. katoni 1 = chupa 12, trei 1 = mayai 30","e.g. 5 × 6 ft, 2 kg, 40, XL":"mf. futi 5 × 6, kg 2, 40, XL","e.g. carton, crate, box":"mf. katoni, kreti, boksi","from {0}":"kuanzia {0}","sizes":"saizi","{0} counting every size":"{0} ukihesabu kila saizi","{0} is not sold in {1}.":"{0} haiuzwi kwa {1}.","{0} low":"{0} zimepungua","About this shop":"Kuhusu duka hili","Also sold by {0}":"Pia inauzwa kwa {0}","Categories":"Aina za bidhaa","Choose the size":"Chagua saizi","See less":"Ona chache","Shops":"Maduka","Shops near you":"Maduka karibu nawe","Show shops near me":"Nionyeshe maduka ya karibu","Show the nearest first":"Onyesha ya karibu kwanza"});
 Object.assign(SW, {"Working hours changed":"Saa za kazi zimebadilika","{0}, your duty days changed. You now work on: {1}.":"{0}, siku zako za zamu zimebadilika. Sasa unafanya kazi: {1}.","…and {0} more":"…na {0} zaidi","New product":"Bidhaa mpya","{0} sizes":"saizi {0}","New price for {0}: {1} (was {2})":"Bei mpya ya {0}: {1} (ilikuwa {2})","Product removed":"Bidhaa imeondolewa","now {0}":"sasa {0}","Stock received: {0} +{1}":"Stoo imepokelewa: {0} +{1}","Stock changed: {0} {1}":"Stoo imebadilika: {0} {1}"});
 var BIZ_ACT = {}; Object.keys(BIZ_VZ).forEach(function(k){ BIZ_ACT[k] = BIZ_VZ[k]; });
 document.addEventListener("toggle", function(e){ var t = e.target; if (t && t.classList && t.classList.contains("tm-log")) ui.logOpen = t.open; }, true);
@@ -8825,6 +8834,7 @@ function ppSvg(kind, w, h){
 function prodDraw(p){
   if (!p || !p.name || (p.id && (isService(p) || isRent(p)))) return "";
   var nm = String(p.name).trim(), u = String(p.unit || "").trim(), key = nm + "|" + u; if (key in ppMem) return ppMem[key];
+  var pu = window.TzPic ? TzPic.url(nm) : ""; if (pu) return ppMem[key] = '<i class="nl-pp" aria-hidden="true" style="background-image:url(' + pu + ')"></i>';
   var kind = "", w = "", m, i; for (i = 0; i < PP_KIND.length && !kind; i++) if ((m = PP_KIND[i][1].exec(nm))){ kind = PP_KIND[i][0]; w = m[1]; }
   if (kind === "washp") w = nm.split(/\s+/)[0];
   if (!kind){ for (i = 0; i < PP_UNIT.length && !kind; i++) if (PP_UNIT[i][1].test(u)) kind = PP_UNIT[i][0]; w = nm.split(/[\s,./(-]+/)[0] || ""; if (w.length > 9) w = w.slice(0, 8) + "."; }
