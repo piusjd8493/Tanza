@@ -6122,7 +6122,7 @@ function aiTry(q){
   var n = norm(q), r = TZAI.parse(q, aiEnv());
   if (!r) return AI_W.next.test(n) ? AI_ANS.forecast() : AI_W.away.test(n) ? AI_ANS.away() : AI_W.together.test(n) ? AI_ANS.together() : "";
   AS.ctx = {};
-  if (r.kind === "no") return isWorker() ? T("You don't have permission for this. Ask the owner.") : T("This cannot be changed here now.");
+  if (r.kind === "no") return T(readOnly ? "This cannot be changed here now." : "You don't have permission for this. Ask the owner.");
   if (r.kind === "none") return '<p>' + tf("I could not find these in your products: {0}", '<b data-nt>' + esc(r.miss.join(", ")) + '</b>') + '</p>' + (aiMay("stock") ? '<p class="small">' + T("Add the product in Stock first, or write its name the way it is in Stock.") + '</p>' : "");
   var id = "c" + (++aiN); AI_CARD[id] = r; return aiCardHTML(id);
 }
