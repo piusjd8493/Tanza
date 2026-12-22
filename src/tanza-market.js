@@ -721,30 +721,6 @@
     });
     return lfLoad;
   }
-  function baseLayers(L) {
-    function tzSat(L, url, opt){ /* satellite: where a close-up photo is missing, show the nearest clearer zoom made bigger, never "Map data not yet available" */
-      if (!L.TileLayer.TzFb) L.TileLayer.TzFb = L.TileLayer.extend({ createTile: function(c, done){
-        var self = this, sz = this.getTileSize(), wrap = document.createElement("div"), img = document.createElement("img"); wrap.style.overflow = "hidden"; img.alt = ""; img.style.position = "absolute"; img.style.maxWidth = "none";
-        var nz = Math.min(c.z, self.options.maxNativeZoom || c.z);
-        function load(dz){ var s = 1 << dz, z = nz - dz; img.style.width = (sz.x * s) + "px"; img.style.height = (sz.y * s) + "px"; img.style.left = (-(c.x % s) * sz.x) + "px"; img.style.top = (-(c.y % s) * sz.y) + "px";
-          img.onload = function(){ done(null, wrap); }; img.onerror = function(){ if (dz < 6 && z > 1) load(dz + 1); else done(null, wrap); };
-          img.src = L.Util.template(self._url, {x:c.x >> dz, y:c.y >> dz, z:z}); }
-        wrap.appendChild(img); load(0); return wrap; } });
-      return new L.TileLayer.TzFb(url + "?blankTile=false", opt); }
-    var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/", EA = "Tiles &copy; Esri", OA = "&copy; OpenStreetMap", CA = "&copy; OpenStreetMap &copy; CARTO";
-    function lab() { return L.layerGroup([L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17 }), L.tileLayer(ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17 })]); }
-    var o = {};
-    o["🗺️ " + tr("Street")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
-    o["🛰️ " + tr("Satellite")] = tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, maxNativeZoom: 20, attribution: EA });
-    o["🛰️ " + tr("Satellite with names")] = L.layerGroup([tzSat(L, ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, maxNativeZoom: 20, attribution: EA }), lab()]);
-    o["⛰️ " + tr("Terrain")] = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 17, subdomains: "abc", attribution: OA + ", SRTM &copy; OpenTopoMap" });
-    o["🌍 " + tr("Physical")] = L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17, attribution: EA });
-    o["🛣️ " + tr("Roads")] = L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 22, detectRetina: true, maxNativeZoom: 17, attribution: EA });
-    o["🤝 " + tr("Humanitarian")] = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 19, subdomains: "abc", attribution: OA });
-    o["☀️ " + tr("Light")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
-    o["🌙 " + tr("Dark")] = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 22, maxNativeZoom: 20, subdomains: "abcd", attribution: CA });
-    return o;
-  }
   /* map tools: full screen, zoom right in to the closest level, scale; the mouse wheel zooms once the map is tapped */
   function mapTools(L, m, el, pt) {
     try { L.control.scale({ imperial: false, position: "bottomleft" }).addTo(m); } catch (e) {}
@@ -767,11 +743,8 @@
       document.querySelectorAll(".tz-lmap:not(.on)").forEach(function (el) {
         el.classList.add("on");
         var lat = +el.getAttribute("data-lat"), lng = +el.getAttribute("data-lng");
-        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([lat, lng], 17), base = baseLayers(L), keys = Object.keys(base);
-        var pick = 0; try { pick = +(localStorage.getItem("tz-map-li") || 0); } catch (e) {}
-        (base[keys[pick]] || base[keys[0]]).addTo(m);
-        L.control.layers(base, null, { collapsed: true, position: "topright" }).addTo(m);
-        m.on("baselayerchange", function (e) { try { localStorage.setItem("tz-map-li", String(Math.max(0, keys.indexOf(e.name)))); } catch (er) {} });
+        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([lat, lng], 17);
+        window.TzMap.add(L, m, { tr: tr });
         L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(m);
         mapTools(L, m, el, [lat, lng]);
         el._lmap = m; setTimeout(function () { m.invalidateSize(); }, 200);
@@ -806,11 +779,10 @@
     document.body.appendChild(ov);
     var map = null;
     leaflet().then(function (L) {
-      var el = ov.querySelector(".tzm-pmap"), base = baseLayers(L), keys = Object.keys(base), pick = 0; try { pick = +(localStorage.getItem("tz-map-li") || 0); } catch (e) {}
+      var el = ov.querySelector(".tzm-pmap");
       map = L.map(el, { zoomControl: true, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([start.lat, start.lng], myPlace() ? 18 : 14);
       try { L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map); } catch (e) {}
-      (base[keys[pick]] || base[keys[0]]).addTo(map); L.control.layers(base, null, { collapsed: true, position: "topright" }).addTo(map);
-      map.on("baselayerchange", function (e) { try { localStorage.setItem("tz-map-li", String(Math.max(0, keys.indexOf(e.name)))); } catch (er) {} });
+      window.TzMap.add(L, map, { tr: tr });
       if (B.shop && B.shop.geo) L.circleMarker([B.shop.geo.lat, B.shop.geo.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(map).bindTooltip(B.shop.name || tr("The business"));
       setTimeout(function () { map.invalidateSize(); }, 150);
     }).catch(function () { ov.querySelector(".tzm-pmap").innerHTML = '<p class="tzm-muted" style="padding:20px">' + tr("Could not load the map. Check the internet.") + '</p>'; });
