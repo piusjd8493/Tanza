@@ -9,7 +9,9 @@
     ov.innerHTML = '<img src="' + src.replace(/"/g, "&quot;") + '" alt="" draggable="false" style="position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;transition:transform .15s;border-radius:6px;will-change:transform">' +
       '<button type="button" data-zx aria-label="Close" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer">✕</button>' +
       '<div style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px"><button type="button" data-zz="-" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">−</button><button type="button" data-zz="0" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:0 16px;height:44px;border-radius:22px;cursor:pointer">1:1</button><button type="button" data-zz="+" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">+</button></div>';
-    var im = ov.querySelector("img"), s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, lastTap = 0;
+    var pic = ov.querySelector("img"), fit = function () { var w = pic.naturalWidth, h = pic.naturalHeight; if (!w || !h) return; var k = Math.min(innerWidth * .96 / w, innerHeight * .8 / h); if (k > 1) { k = Math.min(k, 4); pic.style.width = Math.round(w * k) + "px"; } }; /* small pictures fill the screen too */
+    pic.onload = fit; if (pic.complete) fit();
+    var im = pic, s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, lastTap = 0;
     function apply(anim) { im.style.transition = anim ? "transform .15s" : "none"; im.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px)) scale(" + s + ")"; }
     function zoomTo(ns, cx, cy) { ns = Math.max(1, Math.min(6, ns)); if (cx != null) { var r = ov.getBoundingClientRect(), ox = cx - r.width / 2 - x, oy = cy - r.height / 2 - y; x -= ox * (ns / s - 1); y -= oy * (ns / s - 1); } s = ns; if (s === 1) { x = 0; y = 0; } apply(true); }
     function close() { if (!ov.isConnected) return; ov.remove(); window.removeEventListener("popstate", onPop); if (pushed) { pushed = false; try { history.back(); } catch (e) {} } }
@@ -34,7 +36,8 @@
   document.addEventListener("click", function (ev) {
     var t = ev.target; if (!t.closest || t.closest(".tz-lb")) return;
     var w = t.closest(SEL); if (!w) return;
-    var b = w.closest("button, a"); if (b && !w.hasAttribute("data-zoom") && b !== w && !b.hasAttribute("data-zoom")) return;
+    var b = w.closest("button, a"); var face = w.matches(".avatar.pic, .tzm-av, .tz-av") && !w.closest(".me-btn, .call-ov, .meet-ov"); /* a face in a list opens big too, like WhatsApp; the rest of the row still opens the row */
+    if (b && !face && !w.hasAttribute("data-zoom") && b !== w && !b.hasAttribute("data-zoom")) return;
     var im = w.tagName === "IMG" ? w : w.querySelector("img"); if (!im || !im.src || /^data:,?$/.test(im.src) || im.classList.contains("none") || im.classList.contains("broken")) return;
     ev.preventDefault(); ev.stopPropagation(); open(im.currentSrc || im.src);
   }, true);
