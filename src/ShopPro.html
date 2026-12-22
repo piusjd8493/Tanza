@@ -1317,6 +1317,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 /* drawn product pictures */
 .nl-pp{display:block;width:100%;height:100%;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(23,32,28,.18))}
 .nl .prod .nl-pp{width:88%;height:clamp(76px,16vh,150px);margin:0 0 10px;flex:none}
+.kit .pf-ex-chips,#vz-ideas .pf-ex-chips{margin-top:8px}#vz-ideas:not(:empty){margin-bottom:10px}
 .pf-q{padding:12px;border:1px solid var(--line);border-radius:14px}.pf-q-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:8px 0 6px}.pf-q-sum{font-weight:600;color:var(--ink)}
 .pf-pic{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:14px}.pf-pic[hidden]{display:none}.pf-pic .thumb{width:56px;height:56px;flex:none}.pf-pic .small{flex:1;min-width:0}.pf-pic b{display:block;color:var(--ink)}
 .thumb:has(>.nl-pp),.d2-th:has(>.nl-pp){background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-color:transparent;padding:4px}
@@ -2467,6 +2468,7 @@ function productSuggest(q){
   q = norm(q); if (!q || q.length < 2) return [];
   var out = [], seen = {};
   state.products.forEach(function(p){ var n = norm(p.name); if (n.indexOf(q) >= 0){ out.push({v:p.name, hint:fmtN(p.qty, 0) + " " + (p.unit || "") + " · " + T("already in stock"), kind:"existing", pid:p.id, s:n.indexOf(q) === 0 ? 0 : 1}); seen[n] = 1; } });
+  bizKit().items.forEach(function(x){ var n = norm(x.n), i = n.indexOf(q); if (seen[n] || (i < 0 && !(" " + n).includes(" " + q))) return; seen[n] = 1; out.push({v:x.n, hint:T(x.c), kind:"catalog", cat:x.c, unit:kitUnit(x), s:i === 0 ? 1.4 : 1.6}); });
   CATALOG.forEach(function(c){ var n = norm(c[0]); if (seen[n]) return; var i = n.indexOf(q); if (i < 0 && !(" " + n).includes(" " + q)) return; out.push({v:c[0], hint:T(c[1]), kind:"catalog", cat:c[1], unit:c[2], s:i === 0 ? 2 : 3}); });
   out.sort(function(a, b){ return a.s - b.s || a.v.localeCompare(b.v); });
   return out.slice(0, 8);
@@ -2481,6 +2483,7 @@ function productPicked(o, input){
   var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit");
   if (cat && (!cat.value || cat.getAttribute("data-auto") === "1")){ cat.value = o.cat; cat.setAttribute("data-auto", "1"); }
   if (unit && (!unit.value || unit.getAttribute("data-auto") === "1")){ unit.value = o.unit; unit.setAttribute("data-auto", "1"); }
+  pfKindAuto(f, kitKind(o.cat, o.v, o.unit));
   if (note) note.innerHTML = '<span class="pill acc">' + T("Detected type") + '</span> <span>' + esc(T(o.cat)) + (o.unit ? " · " + esc(o.unit) : "") + '</span> <span class="small">' + T("You can change it") + '</span>';
   var nx = f.querySelector("#m-cost"); if (nx) setTimeout(function(){ nx.focus(); }, 0);
 }
@@ -4354,14 +4357,14 @@ function vzFormHTML(p, isNew, one){
   return '<div class="field full k-stock"><label>' + T("How do you sell it?") + '</label><div class="kind-seg vz-seg">' + opts.map(function(o){ return '<label class="kind-o"><input type="radio" name="soldm" value="' + o[0] + '"' + (o[0] === m ? " checked" : "") + '><span><i>' + o[1] + '</i>' + T(o[2]) + '</span></label>'; }).join("") + '</div></div>' +
     (p.vg && one ? '<div class="field full"><label for="m-vs">' + T("Size") + '</label><input class="input" id="m-vs" name="vs" maxlength="40" value="' + esc(p.vs || "") + '"></div>' : '<div class="full k-stock vz-box"><div class="vz-common form-grid">' +
       fld("m-vzu", T("Name of the pack"), k.u || "", 'list="pku-list" autocomplete="off" placeholder="' + esc(T("e.g. carton, crate, box")) + '"') + fld("m-vzn", T("How many are inside?"), k.n || "", 'inputmode="decimal" placeholder="12"') + '</div>' +
-      '<div id="vz-rows">' + l.map(vzRowHTML).join("") + '</div><div class="toolbar"><button type="button" class="btn sm" data-act="vz-row-add">＋ ' + T("Add another size") + '</button>' +
+      '<div id="vz-ideas"></div><div id="vz-rows">' + l.map(vzRowHTML).join("") + '</div><div class="toolbar"><button type="button" class="btn sm" data-act="vz-row-add">＋ ' + T("Add another size") + '</button>' +
       (free.length ? '<select class="input" id="vz-have" aria-label="' + esc(T("Add a product you already have")) + '"><option value="">' + T("Add a product you already have") + '</option>' + free.map(function(x){ return '<option value="' + x.id + '" data-nt>' + esc(x.name) + '</option>'; }).join("") + '</select>' : "") + '</div>' +
       '<div class="small" style="margin-top:6px">' + T("Each size has its own price and its own stock. Selling one size never changes the others.") + '</div></div>');
 }
 function vzNext(){ var n = 0; document.querySelectorAll("#vz-rows .vz-row").forEach(function(r){ n = Math.max(n, +r.getAttribute("data-n") + 1); }); return n; }
 function vzPaint(){ var f = document.querySelector(".pf"); if (!f) return; var r = f.querySelector("input[name=soldm]:checked"), k = f.getAttribute("data-k"); f.setAttribute("data-s", k === "stock" && r ? r.value : "one");
   if (r && r.value === "packs"){ var b = f.querySelector(".pk-box"); if (b) b.open = true; }
-  var u = (($("#m-vzu") || {}).value || "").trim(); f.querySelectorAll(".vz-f-k label").forEach(function(x){ x.textContent = u ? tf("Price of 1 {0}", u) : T("Price of one pack"); }); }
+  var u = (($("#m-vzu") || {}).value || "").trim(); f.querySelectorAll(".vz-f-k label").forEach(function(x){ x.textContent = u ? tf("Price of 1 {0}", u) : T("Price of one pack"); }); vzIdeas(); }
 document.addEventListener("change", function(e){ var t = e.target; if (!t || !t.closest || !t.closest(".pf")) return;
   if (t.id === "vz-have" && t.value){ var p = prod(t.value), box = $("#vz-rows"); if (p && box && !box.querySelector('[data-id="' + p.id + '"]')){
       var nm = norm(($("#m-name") || {}).value).split(" ").filter(Boolean), s = p.name.split(/\s+/).filter(function(w){ return nm.indexOf(norm(w)) < 0; }).join(" ") || p.name;
@@ -4369,7 +4372,7 @@ document.addEventListener("change", function(e){ var t = e.target; if (!t || !t.
       box.insertAdjacentHTML("beforeend", vzRowHTML(Object.assign({}, p, {vs:s}), vzNext())); }
     t.value = ""; }
   setTimeout(vzPaint, 0); });
-document.addEventListener("input", function(e){ if (e.target && e.target.id === "m-vzu") vzPaint(); });
+document.addEventListener("input", function(e){ var t = e.target; if (!t) return; if (t.id === "m-vzu") vzPaint(); else if ($("#vz-ideas") && (t.id === "m-category" || t.id === "m-name" || (t.getAttribute && t.getAttribute("data-vz") === "s"))) setTimeout(vzIdeas, 0); });
 /* save a product with sizes */
 function vzSave(p, isNew, v, mode){
   var W = isWorker(), rows = [], bad = "", seen = {}, u = String(v.vzu || "").trim().slice(0, 30), un = num(v.vzn), both = mode === "both";
@@ -4478,6 +4481,10 @@ var BIZ_CFG = {
 };
 function bizOf(){ return (state && state.settings.biz) || ""; }
 function bizCfg(){ return BIZ_CFG[bizOf()] || {}; }
+/* what this kind of business usually sells (tz-biz.js): {cats, items:[{n, c, u}], main} */
+function bizKit(){ return window.TzBiz && bizOf() ? TzBiz.kit(bizOf()) : {cats:[], items:[], main:""}; }
+function kitKind(cat, name, unit){ return window.TzBiz ? TzBiz.kind(cat, bizCfg().k || "stock", name, unit) : bizCfg().k || "stock"; }
+function kitUnit(x){ return kitKind(x.c, x.n, x.u) === "rent" ? "pc" : x.u; }
 function bizInfo(k){ for (var i = 0; i < BIZ.length; i++) if (BIZ[i][0] === k) return BIZ[i]; return null; }
 function bizSelect(id, cur){ return '<select class="input" id="' + id + '" name="biz"><option value=""' + (cur ? "" : " selected") + '>' + T("Choose your type of business…") + '</option>' + BIZ.map(function(b){ return '<option value="' + b[0] + '"' + (cur === b[0] ? " selected" : "") + '>' + b[1] + ' ' + esc(T(b[2])) + '</option>'; }).join("") + '</select>'; }
 function expCats(){ var top = (bizCfg().x || []).slice(); return top.concat(EXP_CATS.filter(function(c){ return top.indexOf(c) < 0; })); }
@@ -7011,7 +7018,7 @@ var WORLD = {
 /* ---------- more ready-made categories for every kind of business ---------- */
 var WORLD_MORE = {
   "Spices & herbs":["pkt","spice spices viungo pilau-masala masala curry-powder cinnamon mdalasini cardamom iliki black-pepper pilipili-manga turmeric manjano cumin jira cloves karafuu nutmeg royco stock-cube mchuzi-mix"],
-  "Cooked food":["pc","chipsi chips-mayai pilau biryani wali-nyama ugali-nyama meal plate-of-food samosa sambusa kebab mishkaki kuku-choma nyama-choma rolex burger pizza sandwich sausage-roll chapati-maharage supu soup"],
+  "Cooked food":["pc","mchuzi makange wali ugali chipsi chips-mayai pilau biryani wali-nyama ugali-nyama meal plate-of-food samosa sambusa kebab mishkaki kuku-choma nyama-choma rolex burger pizza sandwich sausage-roll chapati-maharage supu soup"],
   "Alcohol & spirits":["btl","whisky whiskey vodka gin konyagi brandy rum liquor pombe spirit wine mvinyo champagne"],
   "Grains & cereals":["kg","maize mahindi wheat sorghum mtama millet ulezi paddy mpunga barley oats"],
   "Beans & pulses":["kg","beans maharage green-grams choroko pojo cowpeas kunde pigeon-peas mbaazi chickpeas lentils dengu soya soybeans groundnuts"],
@@ -7142,7 +7149,7 @@ function catBrowseHTML(cur){
   var mine = cats().filter(function(c){ return !CAT_GROUPS.some(function(g){ return g[2].indexOf(c) >= 0; }); });
   var grp = function(name, em, list){ return '<div class="cb-g"><div class="cb-h">' + em + ' ' + T(name) + '</div><div class="cb-l">' + list.map(function(c){ return '<button type="button" class="cb-c' + (c === cur ? " on" : "") + '" data-catpick="' + esc(c) + '">' + esc(T(c)) + '</button>'; }).join("") + '</div></div>'; };
   return '<div class="cb-pop" role="dialog" aria-label="' + esc(T("All categories")) + '"><div class="cb-top"><b>' + T("All categories") + '</b><input class="input cb-q" placeholder="' + esc(T("Find a category")) + '" autocomplete="off"><button type="button" class="icon-btn" data-catclose aria-label="' + esc(T("Close")) + '">×</button></div><div class="cb-body">' +
-    (mine.length ? grp("Your categories", "⭐", mine) : "") + CAT_GROUPS.slice().sort(function(a, b){ var g = bizCfg().g; return (b[0] === g) - (a[0] === g); }).map(function(g){ return grp(g[0], g[1], g[2]); }).join("") + '</div></div>';
+    (bizKit().cats.length ? grp("For your business", (bizInfo(bizOf()) || ["", "🏪"])[1], bizKit().cats) : "") + (mine.length ? grp("Your categories", "⭐", mine) : "") + CAT_GROUPS.slice().sort(function(a, b){ var g = bizCfg().g; return (b[0] === g) - (a[0] === g); }).map(function(g){ return grp(g[0], g[1], g[2]); }).join("") + '</div></div>';
 }
 document.addEventListener("click", function(e){
   var t = e.target.closest && e.target.closest("[data-catbrowse],[data-catpick],[data-catclose]"); if (!t) { var op = document.querySelector(".cb-pop"); if (op && !op.contains(e.target)) op.remove(); return; }
@@ -7158,11 +7165,12 @@ document.addEventListener("input", function(e){
   pop.querySelectorAll(".cb-g").forEach(function(g){ var gm = !!n && norm(g.querySelector(".cb-h").textContent).indexOf(n) >= 0; g.querySelectorAll(".cb-c").forEach(function(b){ b.hidden = !!n && !gm && norm(b.textContent + " " + b.getAttribute("data-catpick")).indexOf(n) < 0; }); });
   pop.querySelectorAll(".cb-g").forEach(function(g){ g.hidden = !g.querySelector(".cb-c:not([hidden])"); });
 });
-var WORLD_IDX = null;
-function worldIndex(){
-  if (WORLD_IDX) return WORLD_IDX; WORLD_IDX = {};
-  Object.keys(WORLD).forEach(function(c){ var def = WORLD[c][0]; WORLD[c][1].split(" ").forEach(function(w){ if (!w) return; var p = w.split(":"); WORLD_IDX[p[0].replace(/-/g, " ")] = [c, p[1] || def, !!p[1]]; }); });
-  return WORLD_IDX;
+var WORLD_IDX = {};
+/* word -> [category, unit, own unit]. When a word fits several categories, the ones of this business (first) win, and the closer category before the wider one. */
+function worldIndex(first){
+  var key = (first || []).join("|"); if (WORLD_IDX[key]) return WORLD_IDX[key]; var ix = WORLD_IDX[key] = {};
+  Object.keys(WORLD).concat(Object.keys(WORLD).filter(function(c){ return (first || []).indexOf(c) >= 0; })).forEach(function(c){ var def = WORLD[c][0]; WORLD[c][1].split(" ").forEach(function(w){ if (!w) return; var p = w.split(":"); ix[p[0].replace(/-/g, " ")] = [c, p[1] || def, !!p[1]]; }); });
+  return ix;
 }
 function sizeUnit(name){
   var n = String(name).toLowerCase();
@@ -7181,14 +7189,18 @@ function detectProduct(name){
   var best = null, bestScore = 0;
   state.products.forEach(function(p){ if (!p.category) return; var pw = norm(p.name).split(" "), sc = 0; words.forEach(function(w){ if (pw.indexOf(w) >= 0) sc++; }); if (sc > bestScore){ bestScore = sc; best = p; } });
   if (best) return {cat:best.category, unit:sizeUnit(name) || best.unit || "", src:"shop"};
+  var kit = bizKit(), kx = kit.items.filter(function(x){ return norm(x.n) === n; })[0]; if (kx) return {cat:kx.c, unit:sizeUnit(name) || kitUnit(kx), src:"list"};
   for (var c0 = 0; c0 < CATALOG.length; c0++) if (norm(CATALOG[c0][0]) === n) return {cat:CATALOG[c0][1], unit:sizeUnit(name) || CATALOG[c0][2], src:"list"};
-  var idx = worldIndex(), padded = " " + n + " ";
+  var idx = worldIndex(kit.cats), padded = " " + n + " ";
   /* longest phrase first, so "toilet paper" beats "paper" */
   var keys = Object.keys(idx).sort(function(a, b){ return b.length - a.length; });
   /* two or more words that fit ("car battery") say more than one first word ("car") */
   for (var m = 0; m < keys.length; m++) if (keys[m].indexOf(" ") > 0 && padded.indexOf(" " + keys[m] + " ") >= 0) return {cat:idx[keys[m]][0], unit:idx[keys[m]][2] ? idx[keys[m]][1] : (sizeUnit(name) || idx[keys[m]][1]), src:"list"};
+  kx = kit.items.filter(function(x){ return words[0] && nameWords(x.n)[0] === words[0] && kitKind(x.c, x.n, x.u) !== "made"; })[0]; if (kx) return {cat:kx.c, unit:sizeUnit(name) || kitUnit(kx), src:"list"};
   for (var c = 0; c < CATALOG.length; c++) if (words[0] && norm(CATALOG[c][0]).split(" ")[0] === words[0]) return {cat:CATALOG[c][1], unit:sizeUnit(name) || CATALOG[c][2], src:"list"};
-  for (var k = 0; k < keys.length; k++){ var key = keys[k]; if (padded.indexOf(" " + key + " ") >= 0 || (key.length > 5 && n.indexOf(key) >= 0)) return {cat:idx[key][0], unit:idx[key][2] ? idx[key][1] : (sizeUnit(name) || idx[key][1]), src:"list"}; }
+  for (var k = 0; k < keys.length; k++){ var key = keys[k]; if (padded.indexOf(" " + key + " ") >= 0 || (key.length > 5 && padded.indexOf(" " + key) >= 0)) return {cat:idx[key][0], unit:idx[key][2] ? idx[key][1] : (sizeUnit(name) || idx[key][1]), src:"list"}; }
+  /* a name nobody knows, in a business that sells one kind of thing: a pharmacy's new medicine is still Pharmacy */
+  if (kit.main && n.length > 2) return {cat:kit.main, unit:sizeUnit(name), src:"biz"};
   return null;
 }
 function guessCategory(name){ var d = detectProduct(name); return d ? d.cat : ""; }
@@ -7202,12 +7214,20 @@ function learnProduct(name, cat, unit){
   if (changed) st.learn = L;
 }
 function allCats(){ var c = cats_(); Object.keys(WORLD).forEach(function(x){ if (c.indexOf(x) < 0) c.push(x); }); return c; }
+/* a new product also gets its kind (goods, service, made here, for rent) by itself, until the person picks one */
+function pfKindAuto(f, kind){
+  if (!f || f.hasAttribute("data-kt")) return; var x = f.querySelector('input[name=kind][value="' + kind + '"]'); if (!x || x.checked) return;
+  x.checked = true; x.dispatchEvent(new Event("change", {bubbles:true}));
+}
+document.addEventListener("change", function(e){ if (e.isTrusted && e.target && e.target.name === "kind" && e.target.form) e.target.form.setAttribute("data-kt", "1"); });
 function autoDetectProduct(input){
   var f = input.form; if (!f) return;
   var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit"), note = f.querySelector("#m-name-note");
   var d = detectProduct(input.value);
   if (cat && (!cat.value || cat.getAttribute("data-auto") === "1")){ var was = cat.value; cat.value = d ? d.cat : ""; cat.setAttribute("data-auto", d ? "1" : ""); if (d && was !== cat.value){ cat.classList.remove("auto-flash"); void cat.offsetWidth; cat.classList.add("auto-flash"); } }
   if (unit && d && d.unit && (!unit.value || unit.getAttribute("data-auto") === "1")){ unit.value = d.unit; unit.setAttribute("data-auto", "1"); }
+  else if (unit && unit.getAttribute("data-auto") === "1") unit.value = "";
+  pfKindAuto(f, d && d.src !== "biz" ? kitKind(d.cat, input.value, d.unit) : bizCfg().k || "stock");
   if (note && !note.querySelector(".pill.warn")) note.innerHTML = d ? '<span class="pill acc">' + T(d.src === "you" ? "Your usual type" : "Detected type") + '</span> <span>' + esc(T(d.cat)) + (d.unit ? " · " + esc(d.unit) : "") + '</span> <span class="small">' + T("You can change it") + '</span>' : "";
 }
 
@@ -8756,7 +8776,7 @@ function nfScan(){
 }
 function hrsTxt(){ var m = mktCfg(); if (m.shut) return T("Closed for now"); if (!wkOk(m.wk)) return ""; return [1,2,3,4,5,6,0].map(function(i){ var d = m.wk[i] || {}; return T(DAYS3[i]) + " " + (d.o ? d.f + "–" + d.t : T("Closed")); }).join(", ") + (m.hours ? " · " + m.hours : ""); }
 /* product sizes and cartons, automatic pictures */
-Object.assign(SW, {"Seafood":"Vyakula vya baharini","Nuts & dried fruits":"Karanga na matunda makavu","Ice cream & desserts":"Aiskrimu na vitamutamu","Hot drinks":"Vinywaji vya moto","Fresh juice & smoothies":"Juisi freshi na smoothie","Fishing gear":"Vifaa vya uvuvi","Beekeeping":"Ufugaji wa nyuki","Flowers & plants":"Maua na mimea","Farm machines":"Mashine za kilimo","Tablets & smart watches":"Tableti na saa janja","Gaming":"Michezo ya video","Printers & internet":"Printa na intaneti","Musical instruments":"Vyombo vya muziki","Sportswear":"Nguo za michezo","Underwear & socks":"Nguo za ndani na soksi","Wedding & formal wear":"Nguo za harusi na sherehe","Religious wear":"Mavazi ya dini","Caps, belts & glasses":"Kofia, mikanda na miwani","Skin care":"Utunzaji wa ngozi","Nails":"Kucha","Salon & barber tools":"Vifaa vya saluni na kinyozi","Vitamins & supplements":"Vitamini na virutubisho","Traditional medicine":"Dawa za asili","Eye & dental care":"Huduma ya macho na meno","Gym & fitness":"Vifaa vya mazoezi","Plastic goods":"Bidhaa za plastiki","Carpets & mats":"Mazulia na mikeka","Garden":"Bustani","Party supplies":"Vifaa vya sherehe","Tiles & flooring":"Vigae na sakafu","Roofing":"Vifaa vya paa","Doors, windows & glass":"Milango, madirisha na vioo","Safety gear":"Vifaa vya usalama","Cars & trucks":"Magari na malori","Motorbikes & bicycles":"Pikipiki na baiskeli","Car batteries":"Betri za magari","Car care & accessories":"Vifaa na usafi wa gari","Art & crafts":"Sanaa na ufundi wa mikono","Handmade & souvenirs":"Kazi za mikono na kumbukumbu","Sewing & tailoring":"Ushonaji","Beauty services":"Huduma za urembo","Transport & delivery":"Usafiri na uwasilishaji","Rooms & lodging":"Vyumba na malazi","Health services":"Huduma za afya","Laundry & cleaning services":"Huduma za usafi na dobi","Courses & training":"Kozi na mafunzo","Photo & video":"Picha na video","Events & tickets":"Matukio na tiketi","Digital products":"Bidhaa za kidijitali","Land & houses":"Viwanja na nyumba","Distance not known":"Umbali haujulikani","Buyers cannot see how far your shop is. Tap this when you are at the shop. Workers will then need to be at the shop to sell.":"Wanunuzi hawaoni duka lako liko umbali gani. Bonyeza hapa ukiwa dukani. Baada ya hapo wafanyakazi watahitaji kuwa dukani ili kuuza.","New delivery? Use Restock, so what you paid is counted too.":"Mzigo mpya? Tumia Ongeza stoo, ili ulicholipa kihesabiwe pia.","The quantity cannot be below zero.":"Idadi haiwezi kuwa chini ya sifuri.","Total: {0}":"Jumla: {0}","Automatic picture":"Picha ya kiotomatiki","Your own photo":"Picha yako mwenyewe","Your own photo will replace it.":"Picha yako itachukua nafasi yake.","Example photo":"Picha ya mfano","Photo credits":"Wapiga picha","Add a product you already have":"Ongeza bidhaa ambayo tayari unayo","Add another pack":"Ongeza kifungashio kingine","Add at least one size.":"Ongeza angalau saizi moja.","Bottle and carton":"Chupa na katoni","Brand (optional)":"Chapa (si lazima)","Broken, expired or lost":"Imevunjika, imeisha muda au imepotea","Delete {0} and its {1} sizes?":"Futa {0} na saizi zake {1}?","Different sizes":"Saizi tofauti","Each size has its own price and its own stock. Selling one size never changes the others.":"Kila saizi ina bei yake na stoki yake. Kuuza saizi moja hakubadilishi nyingine.","Enter the buy price of {0}.":"Weka bei ya kununua ya {0}.","Enter the price of the pack for at least one size.":"Weka bei ya kifungashio kwa angalau saizi moja.","Enter the sell price of {0}.":"Weka bei ya kuuza ya {0}.","For each pack, fill the name, how many are inside and the sell price.":"Kwa kila kifungashio, jaza jina, idadi iliyomo na bei ya kuuza.","How do you sell it?":"Unaiuzaje?","How many are inside?":"Ndani zipo ngapi?","In stock now":"Zilizopo sasa","Leave the buy price empty to keep the last one.":"Acha bei ya kununua wazi ili ibaki ya mwisho.","More for this size":"Zaidi kwa saizi hii","Name of the pack":"Jina la kifungashio","Old prices":"Bei za zamani","One price":"Bei moja","Pack":"Kifungashio","Packs":"Vifungashio","Price of 1 {0}":"Bei ya {0} 1","Price of one pack":"Bei ya kifungashio kimoja","Received":"Zilizopokelewa","Sizes and cartons":"Saizi na katoni","Stock is counted in single units. Selling 1 carton of 12 takes 12 bottles out of stock by itself.":"Stoki inahesabiwa kwa kimoja kimoja. Ukiuza katoni 1 ya 12, chupa 12 zinatoka kwenye stoki zenyewe.","Take out":"Toa","The number on the shelf is different":"Idadi iliyopo rafuni ni tofauti","Until {0}":"Hadi {0}","Which size?":"Saizi gani?","Write the name of every size.":"Andika jina la kila saizi.","Write the name of the pack and how many are inside.":"Andika jina la kifungashio na idadi iliyomo.","e.g. 1 carton = 12 bottles, 1 tray = 30 eggs":"mf. katoni 1 = chupa 12, trei 1 = mayai 30","e.g. 5 × 6 ft, 2 kg, 40, XL":"mf. futi 5 × 6, kg 2, 40, XL","e.g. carton, crate, box":"mf. katoni, kreti, boksi","from {0}":"kuanzia {0}","sizes":"saizi","{0} counting every size":"{0} ukihesabu kila saizi","{0} is not sold in {1}.":"{0} haiuzwi kwa {1}.","{0} low":"{0} zimepungua","About this shop":"Kuhusu duka hili","Also sold by {0}":"Pia inauzwa kwa {0}","Categories":"Aina za bidhaa","Choose the size":"Chagua saizi","See less":"Ona chache","Shops":"Maduka","Shops near you":"Maduka karibu nawe","Show shops near me":"Nionyeshe maduka ya karibu","Show the nearest first":"Onyesha ya karibu kwanza"});
+Object.assign(SW, {"Usual for your business":"Vya kawaida kwa biashara yako","Tap one to fill the form, or type your own.":"Bonyeza kimoja kujaza fomu, au andika chako.","For your business":"Kwa biashara yako","Seafood":"Vyakula vya baharini","Nuts & dried fruits":"Karanga na matunda makavu","Ice cream & desserts":"Aiskrimu na vitamutamu","Hot drinks":"Vinywaji vya moto","Fresh juice & smoothies":"Juisi freshi na smoothie","Fishing gear":"Vifaa vya uvuvi","Beekeeping":"Ufugaji wa nyuki","Flowers & plants":"Maua na mimea","Farm machines":"Mashine za kilimo","Tablets & smart watches":"Tableti na saa janja","Gaming":"Michezo ya video","Printers & internet":"Printa na intaneti","Musical instruments":"Vyombo vya muziki","Sportswear":"Nguo za michezo","Underwear & socks":"Nguo za ndani na soksi","Wedding & formal wear":"Nguo za harusi na sherehe","Religious wear":"Mavazi ya dini","Caps, belts & glasses":"Kofia, mikanda na miwani","Skin care":"Utunzaji wa ngozi","Nails":"Kucha","Salon & barber tools":"Vifaa vya saluni na kinyozi","Vitamins & supplements":"Vitamini na virutubisho","Traditional medicine":"Dawa za asili","Eye & dental care":"Huduma ya macho na meno","Gym & fitness":"Vifaa vya mazoezi","Plastic goods":"Bidhaa za plastiki","Carpets & mats":"Mazulia na mikeka","Garden":"Bustani","Party supplies":"Vifaa vya sherehe","Tiles & flooring":"Vigae na sakafu","Roofing":"Vifaa vya paa","Doors, windows & glass":"Milango, madirisha na vioo","Safety gear":"Vifaa vya usalama","Cars & trucks":"Magari na malori","Motorbikes & bicycles":"Pikipiki na baiskeli","Car batteries":"Betri za magari","Car care & accessories":"Vifaa na usafi wa gari","Art & crafts":"Sanaa na ufundi wa mikono","Handmade & souvenirs":"Kazi za mikono na kumbukumbu","Sewing & tailoring":"Ushonaji","Beauty services":"Huduma za urembo","Transport & delivery":"Usafiri na uwasilishaji","Rooms & lodging":"Vyumba na malazi","Health services":"Huduma za afya","Laundry & cleaning services":"Huduma za usafi na dobi","Courses & training":"Kozi na mafunzo","Photo & video":"Picha na video","Events & tickets":"Matukio na tiketi","Digital products":"Bidhaa za kidijitali","Land & houses":"Viwanja na nyumba","Distance not known":"Umbali haujulikani","Buyers cannot see how far your shop is. Tap this when you are at the shop. Workers will then need to be at the shop to sell.":"Wanunuzi hawaoni duka lako liko umbali gani. Bonyeza hapa ukiwa dukani. Baada ya hapo wafanyakazi watahitaji kuwa dukani ili kuuza.","New delivery? Use Restock, so what you paid is counted too.":"Mzigo mpya? Tumia Ongeza stoo, ili ulicholipa kihesabiwe pia.","The quantity cannot be below zero.":"Idadi haiwezi kuwa chini ya sifuri.","Total: {0}":"Jumla: {0}","Automatic picture":"Picha ya kiotomatiki","Your own photo":"Picha yako mwenyewe","Your own photo will replace it.":"Picha yako itachukua nafasi yake.","Example photo":"Picha ya mfano","Photo credits":"Wapiga picha","Add a product you already have":"Ongeza bidhaa ambayo tayari unayo","Add another pack":"Ongeza kifungashio kingine","Add at least one size.":"Ongeza angalau saizi moja.","Bottle and carton":"Chupa na katoni","Brand (optional)":"Chapa (si lazima)","Broken, expired or lost":"Imevunjika, imeisha muda au imepotea","Delete {0} and its {1} sizes?":"Futa {0} na saizi zake {1}?","Different sizes":"Saizi tofauti","Each size has its own price and its own stock. Selling one size never changes the others.":"Kila saizi ina bei yake na stoki yake. Kuuza saizi moja hakubadilishi nyingine.","Enter the buy price of {0}.":"Weka bei ya kununua ya {0}.","Enter the price of the pack for at least one size.":"Weka bei ya kifungashio kwa angalau saizi moja.","Enter the sell price of {0}.":"Weka bei ya kuuza ya {0}.","For each pack, fill the name, how many are inside and the sell price.":"Kwa kila kifungashio, jaza jina, idadi iliyomo na bei ya kuuza.","How do you sell it?":"Unaiuzaje?","How many are inside?":"Ndani zipo ngapi?","In stock now":"Zilizopo sasa","Leave the buy price empty to keep the last one.":"Acha bei ya kununua wazi ili ibaki ya mwisho.","More for this size":"Zaidi kwa saizi hii","Name of the pack":"Jina la kifungashio","Old prices":"Bei za zamani","One price":"Bei moja","Pack":"Kifungashio","Packs":"Vifungashio","Price of 1 {0}":"Bei ya {0} 1","Price of one pack":"Bei ya kifungashio kimoja","Received":"Zilizopokelewa","Sizes and cartons":"Saizi na katoni","Stock is counted in single units. Selling 1 carton of 12 takes 12 bottles out of stock by itself.":"Stoki inahesabiwa kwa kimoja kimoja. Ukiuza katoni 1 ya 12, chupa 12 zinatoka kwenye stoki zenyewe.","Take out":"Toa","The number on the shelf is different":"Idadi iliyopo rafuni ni tofauti","Until {0}":"Hadi {0}","Which size?":"Saizi gani?","Write the name of every size.":"Andika jina la kila saizi.","Write the name of the pack and how many are inside.":"Andika jina la kifungashio na idadi iliyomo.","e.g. 1 carton = 12 bottles, 1 tray = 30 eggs":"mf. katoni 1 = chupa 12, trei 1 = mayai 30","e.g. 5 × 6 ft, 2 kg, 40, XL":"mf. futi 5 × 6, kg 2, 40, XL","e.g. carton, crate, box":"mf. katoni, kreti, boksi","from {0}":"kuanzia {0}","sizes":"saizi","{0} counting every size":"{0} ukihesabu kila saizi","{0} is not sold in {1}.":"{0} haiuzwi kwa {1}.","{0} low":"{0} zimepungua","About this shop":"Kuhusu duka hili","Also sold by {0}":"Pia inauzwa kwa {0}","Categories":"Aina za bidhaa","Choose the size":"Chagua saizi","See less":"Ona chache","Shops":"Maduka","Shops near you":"Maduka karibu nawe","Show shops near me":"Nionyeshe maduka ya karibu","Show the nearest first":"Onyesha ya karibu kwanza"});
 Object.assign(SW, {"Working hours changed":"Saa za kazi zimebadilika","{0}, your duty days changed. You now work on: {1}.":"{0}, siku zako za zamu zimebadilika. Sasa unafanya kazi: {1}.","…and {0} more":"…na {0} zaidi","New product":"Bidhaa mpya","{0} sizes":"saizi {0}","New price for {0}: {1} (was {2})":"Bei mpya ya {0}: {1} (ilikuwa {2})","Product removed":"Bidhaa imeondolewa","now {0}":"sasa {0}","Stock received: {0} +{1}":"Stoo imepokelewa: {0} +{1}","Stock changed: {0} {1}":"Stoo imebadilika: {0} {1}"});
 var BIZ_ACT = {}; Object.keys(BIZ_VZ).forEach(function(k){ BIZ_ACT[k] = BIZ_VZ[k]; });
 document.addEventListener("toggle", function(e){ var t = e.target; if (t && t.classList && t.classList.contains("tm-log")) ui.logOpen = t.open; }, true);
@@ -9247,10 +9267,27 @@ function exFor(cat){ return EX_CAT[cat] || {d:"{n}. Good quality at a fair price
 function exGuess(name){ var n = norm(name); if (n.length < 3) return null; var best = null, bs = 0, words = n.split(" ").filter(function(w){ return w.length > 2; });
   CATALOG.forEach(function(c){ var cn = norm(c[0]), s = 0; words.forEach(function(w){ if ((" " + cn + " ").indexOf(" " + w) >= 0) s += w.length; }); if (s > bs){ bs = s; best = c; } });
   return bs >= 3 ? best : null; }
+/* a new product with no name yet: what this kind of business usually sells and does not have in stock yet */
+function kitHTML(){
+  var nm = $("#m-name"); if (!nm || nm.getAttribute("data-ac") !== "product") return "";
+  var have = {}; state.products.forEach(function(p){ have[norm(p.name)] = 1; });
+  var l = bizKit().items.filter(function(x){ return !have[norm(x.n)]; }).slice(0, 12); if (!l.length) return "";
+  return '<div class="kit"><b>' + (bizInfo(bizOf()) || ["", ""])[1] + ' ' + T("Usual for your business") + '</b><div class="small">' + T("Tap one to fill the form, or type your own.") + '</div><div class="pf-ex-chips">' + l.map(function(x){ return '<button type="button" class="chip" data-act="pf-ex-name" data-v="' + esc(x.n) + '" data-c="' + esc(x.c) + '" data-u="' + esc(kitUnit(x)) + '" data-nt>' + esc(x.n) + '</button>'; }).join("") + '</div></div>';
+}
+/* sizes people usually sell in this category, one tap each */
+function vzIdeas(){
+  var b = $("#vz-ideas"); if (!b) return; var used = {}; document.querySelectorAll('#vz-rows [data-vz="s"]').forEach(function(i){ used[norm(i.value)] = 1; });
+  var l = window.TzBiz ? TzBiz.sizes((($("#m-category") || {}).value || "").trim()).filter(function(x){ return !used[norm(x)]; }) : [];
+  b.innerHTML = l.length ? '<div class="small">' + T("Sizes people sell") + '</div><div class="pf-ex-chips">' + l.map(function(x){ return '<button type="button" class="chip" data-act="vz-idea" data-v="' + esc(x) + '">＋ ' + esc(T(x)) + '</button>'; }).join("") + '</div>' : "";
+}
+BIZ_ACT["vz-idea"] = function(t){
+  var free = function(){ return [].filter.call(document.querySelectorAll('#vz-rows [data-vz="s"]'), function(i){ return !i.value.trim(); })[0]; }, i = free();
+  if (!i){ BIZ_VZ["vz-row-add"](); i = free(); } if (i){ i.value = t.getAttribute("data-v"); i.dispatchEvent(new Event("input", {bubbles:true})); } vzIdeas();
+};
 function pfExPaint(){
   var box = $("#pf-ex"); if (!box) return;
   var name = (($("#m-name") || {}).value || "").trim(), catEl = $("#m-category"), cat = (catEl && catEl.value.trim()) || "", g = null;
-  if (!name && !cat){ box.innerHTML = ""; return; }
+  if (!name && !cat){ box.innerHTML = kitHTML(); return; }
   if (!cat && name){ g = exGuess(name); if (g) cat = g[1]; }
   var e = exFor(cat), same = CATALOG.filter(function(c){ return c[1] === cat && norm(c[0]) !== norm(name); }).slice(0, 8), cost = num(($("#m-cost") || {}).value), d = e.d.replace("{n}", name || T("This product"));
   var wasOpen = !!box.querySelector("details[open]"), h = '<details' + (wasOpen ? " open" : "") + '><summary class="pf-ex-h">💡 <b>' + T("Examples for you") + '</b>' + (cat ? ' · <span>' + esc(T(cat)) + '</span>' : "") + '</summary>';
