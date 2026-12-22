@@ -321,6 +321,7 @@
     .rows{padding:4px 15px}#smap{height:calc(100dvh - 330px)}.savebar{bottom:calc(98px + env(safe-area-inset-bottom))}#t-shops>.card:first-child{min-height:calc(100dvh - 190px)}
     .conv{border:0;border-radius:0;min-height:calc(100dvh - 330px)}.conv-l{max-height:none}.conv-find{padding:0}.conv-i{padding:12px 0}.tw tr,html.adm-dark .tw tr{background:none;border-radius:14px;padding:8px 14px}
   }
+  @media (max-width:899px){html.kb-open nav.mt{display:none!important}html.kb-open :is(input,textarea){scroll-margin:84px 0 20px}html.kb-open .savebar{bottom:8px}}
   @media (max-width:700px){
     body.conv-on nav.mt,body.conv-on header,body.conv-on .bc-card,body.conv-on .ar-d{display:none!important}body.conv-on main{padding:0!important}body.conv-on #t-msgs>.card{border:0;border-radius:0;padding:0}body.conv-on .conv{border:0;border-radius:0}body.conv-on .conv-r{max-height:none;height:100dvh;border:0;padding-top:env(safe-area-inset-top)}
   }
@@ -883,6 +884,19 @@
 })();
 
   
+/* typing on a phone: the Android app makes the page shorter for the keyboard, so the bottom menu steps aside and never covers the field */
+(function () {
+  var root = document.documentElement, w0 = 0, h0 = 0;
+  function check() {
+    var w = innerWidth, h = innerHeight, a = document.activeElement; if (w !== w0) { w0 = w; h0 = h; } else if (h > h0) h0 = h;
+    var typing = !!a && (a.tagName === "TEXTAREA" || a.isContentEditable || a.tagName === "INPUT" && !/^(checkbox|radio|range|color|file|button|submit|reset|image)$/i.test(a.type));
+    var on = typing && matchMedia("(pointer:coarse)").matches && (h0 - h > 120 || h < screen.height * .68);
+    root.classList.toggle("kb-open", on); if (on) setTimeout(function () { try { a.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 60);
+  }
+  check(); addEventListener("resize", check);
+  document.addEventListener("focusin", function () { setTimeout(check, 50); }); document.addEventListener("focusout", function () { setTimeout(check, 320); });
+})();
+
 /* tap a picture to see it big and zoom in, like WhatsApp: pinch, mouse wheel or double-tap to zoom, drag to move, ✕ or Back to close */
 (function () {
   if (window.__tzZoomOn) return; window.__tzZoomOn = 1;
@@ -893,7 +907,9 @@
     ov.innerHTML = '<img src="' + src.replace(/"/g, "&quot;") + '" alt="" draggable="false" style="position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;transition:transform .15s;border-radius:6px;will-change:transform">' +
       '<button type="button" data-zx aria-label="Close" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer">✕</button>' +
       '<div style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px"><button type="button" data-zz="-" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">−</button><button type="button" data-zz="0" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:0 16px;height:44px;border-radius:22px;cursor:pointer">1:1</button><button type="button" data-zz="+" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;width:48px;height:44px;border-radius:22px;cursor:pointer">+</button></div>';
-    var im = ov.querySelector("img"), s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, lastTap = 0;
+    var pic = ov.querySelector("img"), fit = function () { var w = pic.naturalWidth, h = pic.naturalHeight; if (!w || !h) return; var k = Math.min(innerWidth * .96 / w, innerHeight * .8 / h); if (k > 1) { k = Math.min(k, 4); pic.style.width = Math.round(w * k) + "px"; } }; /* small pictures fill the screen too */
+    pic.onload = fit; if (pic.complete) fit();
+    var im = pic, s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, lastTap = 0;
     function apply(anim) { im.style.transition = anim ? "transform .15s" : "none"; im.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px)) scale(" + s + ")"; }
     function zoomTo(ns, cx, cy) { ns = Math.max(1, Math.min(6, ns)); if (cx != null) { var r = ov.getBoundingClientRect(), ox = cx - r.width / 2 - x, oy = cy - r.height / 2 - y; x -= ox * (ns / s - 1); y -= oy * (ns / s - 1); } s = ns; if (s === 1) { x = 0; y = 0; } apply(true); }
     function close() { if (!ov.isConnected) return; ov.remove(); window.removeEventListener("popstate", onPop); if (pushed) { pushed = false; try { history.back(); } catch (e) {} } }
@@ -918,7 +934,8 @@
   document.addEventListener("click", function (ev) {
     var t = ev.target; if (!t.closest || t.closest(".tz-lb")) return;
     var w = t.closest(SEL); if (!w) return;
-    var b = w.closest("button, a"); if (b && !w.hasAttribute("data-zoom") && b !== w && !b.hasAttribute("data-zoom")) return;
+    var b = w.closest("button, a"); var face = w.matches(".avatar.pic, .tzm-av, .tz-av") && !w.closest(".me-btn, .call-ov, .meet-ov"); /* a face in a list opens big too, like WhatsApp; the rest of the row still opens the row */
+    if (b && !face && !w.hasAttribute("data-zoom") && b !== w && !b.hasAttribute("data-zoom")) return;
     var im = w.tagName === "IMG" ? w : w.querySelector("img"); if (!im || !im.src || /^data:,?$/.test(im.src) || im.classList.contains("none") || im.classList.contains("broken")) return;
     ev.preventDefault(); ev.stopPropagation(); open(im.currentSrc || im.src);
   }, true);
@@ -1848,7 +1865,7 @@
     try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; if (AdmLang.chosen()) langSave(); else if (p.exists && p.data().lang === "sw"){ AdmLang.set("sw"); langPaint(); drawAll(); } } catch(e){}
     SHOPS.forEach(function(r){ r.st = statusOf(r); });
   }
-  function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC;  }
+  function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; $("p-img").toggleAttribute("data-zoom", !!PIC); var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC;  }
   function curPick(){ var v = $("c-cur").value || "TSh", has = Array.prototype.some.call($("c-curp").options, function(o){ return o.value === v; }); $("c-curp").value = has ? v : "other"; $("c-cur").hidden = has; }
   $("c-curp").addEventListener("change", function(){ if (this.value === "other"){ $("c-cur").hidden = false; $("c-cur").value = ""; $("c-cur").focus(); } else { $("c-cur").value = this.value; $("c-cur").hidden = true; } priceEg(); });
   $("c-curpos").addEventListener("change", function(){ SELLER.curPos = this.value; priceEg(); });
