@@ -1277,7 +1277,7 @@ button.nl-card,a.nl-card{cursor:pointer}button.nl-card:hover,a.nl-card:hover{tra
 .nl-box>.nl-arr,.nl-list>.nl-arr{position:absolute;left:50%;bottom:-21px;margin-left:-21px;z-index:3}
 .nl-link{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
 .nl-trend .d2-chart{flex:1 1 auto;height:auto;min-height:280px;margin-bottom:12px}.nl-trend .d2-plot{position:absolute;left:46px;right:6px;top:6px;bottom:26px;height:auto}
-.nl-br{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);flex:1 1 auto;max-height:86px;min-height:58px}.nl-br:has(+.nl-arr),.nl-br:has(+.d2-dt){border-bottom:0}.nl-br b{font-weight:600;font-size:16px;overflow-wrap:anywhere}.nl-br>span:last-child{font-weight:600;white-space:nowrap}
+.nl-br{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);flex:1 1 auto;max-height:118px;min-height:58px}.nl-br:has(+.nl-arr),.nl-br:has(+.d2-dt){border-bottom:0}.nl-br b{font-weight:600;font-size:16px;overflow-wrap:anywhere}.nl-br>span:last-child{font-weight:600;white-space:nowrap}
 .nl .d2-dt{margin:14px 0 6px}
 .nl-hi{display:flex;align-items:center;justify-content:space-between;gap:12px}.nl-hi h2{margin:0;font-family:var(--font-display);font-size:21px;font-weight:700;line-height:1.2}
 .nl-well{display:inline-flex;align-items:center;gap:7px;color:var(--good);font-weight:600;font-size:15px;text-decoration:none;margin-top:3px}.nl-well svg{width:18px;height:18px;flex:none}.nl-well.warn{color:var(--warn)}.nl-well.bad{color:var(--bad)}
@@ -1300,7 +1300,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .nl-find{display:none}.nl-find.on{display:flex;flex-direction:column;gap:10px}.nl-find .toolbar{display:flex;gap:10px;flex-wrap:nowrap}.nl-find .toolbar>*{flex:0 0 auto}.nl-find .sf-wrap,.nl-find #stock-q{flex:1 1 auto!important;min-width:0}.nl-find .input,.nl-find .btn{min-height:46px;border-radius:14px}.nl-find #stock-cat{width:auto;max-width:42%}
 .nl .pos{grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:20px;align-items:start}
 .nl .prod-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.nl .prod-w>.prod{overflow:visible;position:relative;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:3px;padding:14px 10px;border-radius:18px!important;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:clamp(168px,calc((100vh - 230px)/2),320px)}
+.nl .prod-w>.prod{overflow:visible;position:relative;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:3px;padding:14px 10px;border-radius:18px!important;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:clamp(168px,calc((100vh - 210px)/var(--r,2) - 14px),320px)}
 .nl .prod-grid:not(.few) .prod-w>.prod{min-height:168px}
 .nl .prod .pimg{width:auto;max-width:92%;height:clamp(76px,16vh,150px);aspect-ratio:auto;object-fit:contain;background:none;border-radius:12px;margin:0 0 8px;flex:none}
 .nl-ph{--h:220;display:grid;place-items:center;width:78px;height:78px;border-radius:20px;margin-bottom:10px;font-family:var(--font-display);font-weight:700;font-size:34px;background:color-mix(in srgb,hsl(var(--h) 75% 50%) 17%,var(--surface));color:color-mix(in srgb,hsl(var(--h) 75% 42%) 85%,var(--ink))}.nl-ph.h1{--h:145}.nl-ph.h2{--h:30}.nl-ph.h3{--h:265}.nl-ph.h4{--h:350}.nl-ph.h5{--h:190}
@@ -1330,7 +1330,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 /* stock */
 .nl-stock{display:flex;flex-direction:column;gap:16px;flex:1 1 auto}.nl .nl-list{position:relative;padding-bottom:6px}.nl-list:has(>.nl-arr){padding-bottom:26px;margin-bottom:14px}
 .nl-newp{width:100%;min-height:50px}.nl-or{margin:16px 0 8px;font-weight:600}.nl-asl{margin-top:8px;max-height:46vh;overflow-y:auto}.nl-asp{display:flex;align-items:center;gap:12px;width:100%;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.nl-asp b{flex:1;font-weight:600}
-.as-fab{display:none!important}
+.as-fab,.as-note{display:none!important}
 @media (min-width:1500px){.nl .prod-grid:not(.few){grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:821px){
   .nl .nav .nl-n:hover{background:rgba(255,255,255,.08)}.nl .nav .nl-n.on-d{background:#2857D8;color:#fff;font-weight:600}.nl .nav .badge{position:static;margin-inline-start:auto}
@@ -1359,7 +1359,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl .me-btn .avatar{width:38px;height:38px}.nl .me-btn{padding:2px!important;margin-inline-start:2px}
   .nl-top.sub .nl-main{display:none}
   .nl .nl-tt .nl-shop b{font-family:var(--font-display);font-size:19px;font-weight:700}
-  .nl .status{font-size:12.5px;padding:0;border:0;background:none;white-space:normal;line-height:1.2}
+  .nl .status{font-size:12.5px;padding:0;border:0;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2}
   .nl-r-overview .status.live,.nl-r-overview .status.saved,.nl-r-overview .status.saving{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}.nl-r-overview .status.live::before,.nl-r-overview .status.saved::before{content:"";width:8px;height:8px;border-radius:50%;background:#1A9A4B}
   .nl-tabs:not(.nl-two) a{flex:1}
   .nl-cards,.nl-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nl-card{padding:12px 13px 13px;border-radius:18px}.nl-ci{margin-bottom:8px}.nl-ci svg:first-child{width:34px;height:34px;padding:7px;border-radius:10px}.nl-card small{font-size:14px}.nl-card b{font-size:21px}.nl-card b.sm{font-size:19px}.nl-card b.xs{font-size:16px}
@@ -1379,7 +1379,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl .cart-bar:not([hidden]){left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}.nl .cart-bar button{border-radius:18px;padding:8px 8px 8px 18px;background:linear-gradient(135deg,#2059FB,#0C3CCB)}.nl .cart-bar button>b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.nl .cart-bar .go{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0C3CCB;border-radius:13px;padding:11px 16px;font-size:16px;font-weight:600}.nl .cart-bar .go svg{width:18px;height:18px}
   .nl-sell:has(.cart-bar:not([hidden])){padding-bottom:78px}
   /* get paid */
-  .nl:has(.nl-sell.paying) .rail,.nl:has(.nl-sell.paying) .nl-top,.nl:has(.nl-sell.paying) .main>.nl-tabs,.nl-sell.paying>:not(.pos),.nl-sell.paying .nl-prods{display:none!important}
+  .nl:has(.nl-sell.paying) .rail,.nl:has(.nl-sell.paying) .nl-top,.nl:has(.nl-sell.paying) .main>.nl-tabs,.nl:has(.nl-sell.paying) .duty-bar,.nl-sell.paying>:not(.pos),.nl-sell.paying .nl-prods{display:none!important}
   .nl .nl-sell.paying .pos>.cart{display:flex;position:static;border:0;background:none;padding:0;min-height:calc(100dvh - 30px);max-height:none;overflow:visible}
   .nl:has(.nl-sell.paying) .main{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .nl-ph-h{margin-bottom:12px}.nl-ph-h h2{font-family:var(--font-display);font-size:23px;font-weight:700}.nl-ph-h .back-btn{border-radius:50%}
@@ -1391,7 +1391,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl #stock-table tr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}.nl #stock-table tr:last-child{border-bottom:0}
   .nl #stock-table td{display:none;border:0!important;padding:0!important}.nl #stock-table td:nth-child(1),.nl #stock-table .pcell{display:contents}
   .nl #stock-table .thumb{grid-column:1;grid-row:1/3;width:46px;height:46px;border-radius:13px}.nl #stock-table .pcell>div{grid-column:2;grid-row:1;min-width:0}.nl #stock-table .pcell b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
-  .nl #stock-table td:nth-child(3){display:block;grid-column:3;grid-row:1/3;text-align:end;font-weight:600;max-width:42vw}.nl #stock-table td:nth-child(5),.nl #stock-table.w td:nth-child(4){display:block;grid-column:2;grid-row:2;text-align:start;color:var(--muted);font-size:14.5px}
+  .nl #stock-table td:nth-child(3){display:block;grid-column:3;grid-row:1/3;text-align:end;font-weight:600;max-width:42vw}.nl #stock-table:not(.w) td:nth-child(5),.nl #stock-table.w td:nth-child(4){display:block;grid-column:2;grid-row:2;text-align:start;color:var(--muted);font-size:14.5px}
   .nl #stock-table tr:not(.open) .pk-note,.nl #stock-table tr:not(.open) .pk-tot,.nl #stock-table tr:not(.open) .pcell .small:not(.bz-exp){display:none}
   .nl #stock-table tr.open td:nth-child(7),.nl #stock-table.w tr.open td:nth-child(5){display:block;grid-column:1/-1;grid-row:auto;padding-top:12px!important}.nl #stock-table .row-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nl #stock-table.w td:nth-child(5){grid-column:1/-1}
   .nl .nl-stock .nl-cta,.nl-money .nl-cta{position:sticky;bottom:calc(98px + env(safe-area-inset-bottom));z-index:6;flex:none;box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}
@@ -1403,6 +1403,28 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 [dir=rtl] .nl-per svg{right:auto;left:14px}[dir=rtl] .nl-per select{padding:0 18px 0 40px!important}[dir=rtl] .nl .cart-bar .go{margin-left:0;margin-right:auto}
 @media print{.nl-ta,.nl-tabs,.nl-arr,.nl-cta{display:none!important}}
 
+
+.tm .card-b{display:flex;flex-direction:column;gap:12px}
+.tm-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tm-sum>*{background:var(--accent-soft);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;color:var(--ink);text-decoration:none;min-width:0}
+.tm-sum b{font-size:22px;line-height:1.1;font-family:var(--font-display,inherit)}.tm-sum span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.tm-sum a{background:var(--sunk)}
+.tm-list{display:flex;flex-direction:column;gap:8px}
+.tm-row{display:grid;grid-template-columns:minmax(150px,1.2fr) auto minmax(120px,.8fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);border-left:4px solid var(--line)}
+.tm-row.on{border-left-color:var(--good)}
+.tm-who{display:flex;align-items:center;gap:10px;min-width:0}.tm-who .grow{display:flex;flex-direction:column;min-width:0}.tm-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-days{display:flex;gap:4px}
+.tm-d{min-width:40px;height:34px;padding:0 6px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tm-d.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.tm-d.now{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-soft)}
+.tm-st{min-width:0}.tm-st .pill{white-space:normal}
+.tm-act{display:flex;gap:6px;justify-content:flex-end}
+.tm-note{margin:0}
+details.tm-log>summary{cursor:pointer;list-style:none}details.tm-log>summary::-webkit-details-marker{display:none}
+details.tm-log>summary h2::after{content:" ▾";color:var(--muted)}details.tm-log[open]>summary h2::after{content:" ▴"}
+.tm-logbar{border-top:1px solid var(--line)}
+@media (max-width:1100px){.tm-row{grid-template-columns:1fr auto;}.tm-days{grid-column:1/-1;order:3}.tm-st{order:2}.tm-act{grid-column:1/-1;order:4;justify-content:flex-start}}
+@media (max-width:560px){.tm-days{justify-content:space-between}.tm-d{min-width:0;flex:1;padding:0 2px}.tm-sum b{font-size:18px}.tm-sum>*{padding:8px 10px}.tm-act .btn{flex:1}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 </head>
@@ -2111,6 +2133,7 @@ setInterval(function(){ if (pendingRender && !uiBusy()){ pendingRender = false; 
 
 /* Save: work out what changed and write only that */
 function commit(){
+  try { nfScan(); } catch(e){}
   state.savedAt = store.savedAt = Date.now();
   if (autoBk) scheduleAutoBackup();
   try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){}
@@ -2245,7 +2268,7 @@ function subscribeShop(sid){
   if (subs[sid]) return;
   subs[sid] = [];
   KINDS.forEach(function(kind){
-    subs[sid].push(db.collection("shops/" + sid + "/" + kind).onSnapshot(function(snap){ applyKind(sid, kind, snapDocs(snap)); scheduleRender(); }, function(){ }));
+    subs[sid].push(db.collection("shops/" + sid + "/" + kind).onSnapshot(function(snap){ applyKind(sid, kind, snapDocs(snap)); try { nfSeen(shopById(sid)); } catch(e){} scheduleRender(); }, function(){ }));
   });
   subs[sid].push(db.collection("shops/" + sid + "/groups").onSnapshot(function(snap){ applyGroups(sid, snap); }, function(){ }));
   subs[sid].push(db.collection("shops/" + sid + "/chatSeen").onSnapshot(function(snap){ applySeen(sid, snap); }, function(){ }));
@@ -3063,7 +3086,7 @@ function whoRole(e){ return e.who === "owner" ? "Owner" : e.who ? "Worker" : "";
 /* a worker's own plan for this week: duty days from the owner and the shop's hours */
 function mySchedule(me){
   var days = wDays(me), wk = mktCfg().wk, hasWk = wkOk(wk), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-  var list = [0,1,2,3,4,5,6].map(function(k){ var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + k), i = d.getDay(), duty = me.anyDay || !days || days.indexOf(i) >= 0, h = hasWk ? wk[i] : null, shut = h && !h.o, today = k === (now.getDay() + 6) % 7;
+  var list = [0,1,2,3,4,5,6].map(function(k){ var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + k), i = d.getDay(), duty = !days || days.indexOf(i) >= 0, h = hasWk ? wk[i] : null, shut = h && !h.o, today = k === (now.getDay() + 6) % 7;
     var hrsT = !duty ? T("Off") : shut ? T("Shop closed") : h ? esc(h.f) + " – " + esc(h.t) : T("Duty day"), hol = holOn(dayKey(d));
     return {d:d, i:i, on:duty && !shut, hrsT:hrsT, today:today, hol:hol}; });
   /* same plan on several days: one row, tap to see each day */
@@ -3099,7 +3122,7 @@ function vToday(){
   var total = sum(mine, function(s){ return s.total; }), low = lowList();
   return '<section class="card duty' + (o ? " on" : "") + '"><div class="card-b duty-b"><div class="duty-who">' + avHTML(me.name, me.photo, "lg") + '<div><h2 data-nt>' + esc(me.name) + '</h2><div class="small">' + esc(me.role || "Worker") + '</div></div></div>' +
     '<div class="duty-state">' + (o ? '<span class="pill good">On duty</span><div class="small">Clocked in at ' + fmtTime(o.in) + ' · Today: ' + hrs(todayH) + '</div>' : '<span class="pill">Off duty</span><div class="small">Today: ' + hrs(todayH) + '</div>') + (o && o.inLoc ? '<div class="small">' + locPill(o.inLoc) + '</div>' : "") + '<div class="small">' + ic("pin") + ' ' + T("Your location is recorded when you start and end duty.") + '</div></div>' +
-    (o ? '<button class="btn lg" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '<button class="btn primary lg" data-act="clock-in" data-id="' + me.id + '">Start duty</button>') + '</div></section>' +
+    (o ? '<button class="btn lg" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '' + startDutyBtn(me, " lg") + '') + '</div></section>' +
     mySchedule(me) +
     '<div class="tiles">' + tile("My sales today", money(total), mine.length + " sale" + (mine.length === 1 ? "" : "s")) + tile("Low or out of stock", fmtN(low.length, 0), "Tell the owner what to order", low.length ? "warn" : "") + '</div>' +
     '<div class="toolbar"><a class="btn primary lg" href="#sell">' + ic("sell") + 'New sale</a><a class="btn lg" href="#stock">' + ic("stock") + 'Receive stock</a><button class="btn lg" data-act="myday-pdf">' + ic("download") + 'Download my day</button></div>' +
@@ -3165,8 +3188,13 @@ function dutyNeed(){ return true; }
 /* the shop is closed right now by the owner's opening hours (null when no hours are set) */
 function shopClosedNow(){ var n = wkNow(); return !!(n && !n.open); }
 function geoNeed(){ if (!state.settings.geo) return false; var me = isWorker() && meStaff(); return !(me && me.anyPlace); }
-function wDays(w){ return w && Array.isArray(w.days) ? w.days : null; }
-function wDayOk(w){ if (w && w.anyDay) return true; var d = wDays(w); return !d || d.indexOf(new Date().getDay()) >= 0; }
+/* duty days live only on each worker (w.days, null = every day); the old separate week plan is moved in here once */
+function dutyMig(){ var st = state.settings; if (!st) return; var r = st.rota, has = r && Object.keys(r).some(function(k){ return (r[k] || []).length; });
+  if (has) state.staff.forEach(function(w){ if (!w.active) return; var d = [0,1,2,3,4,5,6].filter(function(i){ return (r[i] || []).indexOf(w.id) >= 0; }); w.days = d.length === 7 ? null : d; });
+  if (r) delete st.rota; state.staff.forEach(function(w){ if (w.anyDay){ if (!has) w.days = null; delete w.anyDay; } }); }
+function wDays(w){ if (state.settings && (state.settings.rota || state.staff.some(function(x){ return x.anyDay; }))) dutyMig(); return w && Array.isArray(w.days) ? w.days : null; }
+function wDayOk(w){ var d = wDays(w); return !d || d.indexOf(new Date().getDay()) >= 0; }
+function startDutyBtn(me, cls){ return wDayOk(me) ? '<button class="btn primary' + (cls || "") + '" data-act="clock-in" data-id="' + me.id + '">' + T("Start duty") + '</button>' : '<span class="pill warn">📅 ' + T("Today is not your duty day") + '</span>'; }
 function wDaysTxt(w){ var d = wDays(w); if (!d) return T("Every day"); if (!d.length) return T("No days planned yet"); return d.slice().sort().map(function(i){ return T(DAYS3[i]); }).join(", "); }
 var GEO = {t:0, ok:null, m:0, busy:false};
 async function geoCheck(force){
@@ -3182,6 +3210,7 @@ setInterval(function(){ if (isWorker() && geoNeed() && !document.hidden && route
 function sellGate(){
   if (!isWorker()) return "";
   var me = meStaff(); if (!me) return "";
+  if (!openShift(me.id) && !wDayOk(me)) return "day";
   if (shopClosedNow()) return "closed";
   if (dutyNeed() && !openShift(me.id)) return "duty";
   if (geoNeed() && !GEO.t) return "geo-wait";
@@ -3199,6 +3228,7 @@ function gateHTML(g){
 }
 var dutyBusy = false;
 async function dutyWithLoc(kind, id){
+  if (kind === "in" && isWorker() && !openShift(id) && !wDayOk(staffBy(id))){ modal("📅 " + T("Today is not your duty day"), '<p style="margin:0">' + T("You can start duty only on the days the owner planned for you.") + '</p><p class="small" style="margin:8px 0 0">' + T("Your duty days") + ': <b>' + esc(wDaysTxt(staffBy(id))) + '</b></p>', "OK", function(){ return true; }); return; }
   if (dutyBusy) return; dutyBusy = true;
   toast(T("Checking your location…"));
   var loc = locJudge(await getLoc(), kind); dutyBusy = false;
@@ -4617,6 +4647,7 @@ function autoLogin(){
 }
 function renderMain(){
   applyTheme(); applyLangDir();
+  try { if (state && state.id && !NF.seen[state.id]) nfSeen(state); } catch(e){}
   if (!db && wkDevice()){ $("#app").innerHTML = '<div class="login"><div class="login-card card"><p class="small center">' + (apiChecked ? T("Can't connect to your shop. Check the internet, then try again.") + '</p><button class="btn primary" type="button" onclick="location.reload()">' + T("Try again") + '</button>' : T("Opening your shop…") + '</p>') + '</div></div>'; return; }
   if (db && !authReady && sess && (sess.kind === "staff" || wkDevice())){ $("#app").innerHTML = '<div class="login"><div class="login-card card"><p class="small center">' + T("Opening your shop…") + '</p></div></div>'; return; }
   if (db && !sessValid()){ $("#app").innerHTML = vLogin(); var lf = $("#lg-user") || $("#oc-user") || $("#lg-pw"); if (lf && !$(".overlay")) lf.focus(); document.title = "ShopPro"; return; }
@@ -4735,7 +4766,7 @@ function vSell(){
   var duty = "";
   if (isWorker()){ var me = meStaff(), sh = me && openShift(me.id);
     duty = me ? '<div class="duty-bar' + (sh ? " on" : "") + '"><span class="dot"></span><span>' + (sh ? 'On duty since <b data-nt>' + fmtTime(sh.in) + '</b>' : 'You are not on duty') + '</span>' + (sh && sh.inLoc ? locPill(sh.inLoc) : "") +
-      (sh ? '<button class="btn" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '<button class="btn primary" data-act="clock-in" data-id="' + me.id + '">Start duty</button>') + '</div>' : ""; }
+      (sh ? '<button class="btn" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '' + startDutyBtn(me) + '') + '</div>' : ""; }
   if (isWorker()){ var g0 = sellGate(); if (geoNeed() && meStaff() && g0 !== "closed" && (!GEO.t || Date.now() - GEO.t > 4 * 60000)) setTimeout(geoCheck, 50); if (g0) return (g0 === "far" || g0 === "closed" ? duty : "") + gateHTML(g0); }
   var fOn = nlOpen("find-sell") || !!ui.sellQ || ui.sellCat !== "All", recOpen = nlOpen("rec");
   return duty + '<div class="nl-sell' + (ui.pay && cart.length ? " paying" : "") + '">' + (isWorker() ? nlSellTabs("sell") : "") + rentBoard() +
@@ -5043,22 +5074,16 @@ function vStaff(){
   var allShifts = state.shifts.filter(function(x){ return shiftHours(x, r) > 0 || within(x.in, r); }).filter(function(x){ return !ui.shiftWho || x.sid === ui.shiftWho; }).sort(function(a,b){ return a.in < b.in ? 1 : -1; });
   var shifts = allShifts.slice(0, ui.shiftN || 30);
   var labels = {week:"This week", month:"This month", lastmonth:"Last month"};
-  return rotaHTML() + '<section class="card"><div class="card-h"><h2>Attendance today</h2><div class="toolbar"><button class="btn" data-act="shift-new">Add a missed shift</button><button class="btn primary" data-act="staff-new">' + ic("plus") + 'Add staff</button></div></div><div class="card-b">' +
-    (state.staff.length ? '<div class="staff-cards">' + state.staff.filter(function(s){ return s.active; }).map(function(s){
-      var o = openShift(s.id), today = sum(state.shifts.filter(function(x){ return x.sid === s.id; }), function(x){ return shiftHours(x, todayR); });
-      return '<div class="scard' + (o ? " on" : "") + '"><div class="who">' + avHTML(s.name, s.photo, o ? "on" : "") + '<div class="grow"><b>' + esc(s.name) + '</b><span class="small">' + esc(s.role) + '</span>' + (loginOn() ? (credFor(s.id) ? '<span class="small">' + ic("key") + ' Signs in as <b data-nt>' + esc(credFor(s.id).user) + '</b></span>' : '<button class="link-btn" data-act="staff-edit" data-id="' + s.id + '">Set up app sign-in</button>') : "") + '</div>' + (o ? '<span class="pill good">Working</span>' : '<span class="pill">Off</span>') + '</div>' +
-        '<div class="small">' + (o ? "Clocked in at " + fmtTime(o.in) + " · " : "") + 'Today: ' + hrs(today) + '</div>' +
-        (o ? '<button class="btn" data-act="clock-out" data-id="' + s.id + '">Clock out</button>' : '<button class="btn primary" data-act="clock-in" data-id="' + s.id + '">Clock in</button>') + '</div>';
-    }).join("") + '</div>' : '<div class="empty">Add your workers to track their time and pay.</div>') + '</div></section>' +
+  return teamHTML() +
     '<section class="card"><div class="card-h"><h2>Pay</h2><div class="seg">' + ["week","month","lastmonth"].map(function(k){ return '<button class="' + (ui.payRange === k ? "on" : "") + '" data-act="pay-range" data-v="' + k + '">' + labels[k] + '</button>'; }).join("") + '</div></div>' +
     '<div class="card-b flush tbl-wrap">' + (pr.length ? '<table><thead><tr><th>Worker</th><th>Pay rate</th><th class="n">Days</th><th class="n">Hours</th><th class="n">Earned</th><th class="n">Paid</th><th class="n">Still to pay</th><th></th></tr></thead><tbody>' + pr.map(function(x){
-      return '<tr><td><b>' + esc(x.s.name) + '</b>' + (x.s.active ? "" : ' <span class="pill">Inactive</span>') + '<div class="small">' + esc(x.s.role) + (x.s.phone ? " · " + esc(x.s.phone) : "") + '</div>' + (x.s.email || x.s.addr || x.s.kin ? '<div class="small" data-nt>' + esc([x.s.email, x.s.addr, x.s.kin ? T("Emergency") + ": " + x.s.kin : ""].filter(Boolean).join(" · ")) + '</div>' : "") + '</td><td>' + payLabel(x.s) + (x.s.payType === "monthly" && ui.payRange === "week" ? '<div class="small">share of month</div>' : "") + '</td><td class="n">' + x.days + '</td><td class="n">' + hrs(x.hours) + '</td><td class="n">' + money(x.earned) + (x.comm ? '<div class="small">' + tf("{0} commission on {1}", money(x.comm), money(x.sold)) + '</div>' : "") + '</td><td class="n">' + money(x.paid) + '</td><td class="n">' + (x.due > 0 ? '<b>' + money(x.due) + '</b>' : '<span class="pill good">Paid up</span>') + '</td>' +
-        '<td><div class="row-actions"><button class="btn sm primary" data-act="pay-staff" data-id="' + x.s.id + '" data-due="' + Math.max(0, x.due) + '">Pay</button><button class="btn sm" data-act="staff-edit" data-id="' + x.s.id + '">Edit</button></div></td></tr>';
+      return '<tr><td><b>' + esc(x.s.name) + '</b>' + (x.s.active ? "" : ' <span class="pill">Inactive</span>') + '<div class="small">' + esc(x.s.role) + '</div></td><td>' + payLabel(x.s) + (x.s.payType === "monthly" && ui.payRange === "week" ? '<div class="small">share of month</div>' : "") + '</td><td class="n">' + x.days + '</td><td class="n">' + hrs(x.hours) + '</td><td class="n">' + money(x.earned) + (x.comm ? '<div class="small">' + tf("{0} commission on {1}", money(x.comm), money(x.sold)) + '</div>' : "") + '</td><td class="n">' + money(x.paid) + '</td><td class="n">' + (x.due > 0 ? '<b>' + money(x.due) + '</b>' : '<span class="pill good">Paid up</span>') + '</td>' +
+        '<td><div class="row-actions"><button class="btn sm primary" data-act="pay-staff" data-id="' + x.s.id + '" data-due="' + Math.max(0, x.due) + '">Pay</button></div></td></tr>';
     }).join("") + '</tbody></table>' : '<div class="empty">No staff yet.</div>') + '</div></section>' +
-    '<section class="card"><div class="card-h"><h2>Shift log</h2><div class="toolbar">' + shiftWhoSel() + '<span class="hint">' + labels[ui.payRange] + ' · <span data-nt>' + fmtN(allShifts.length, 0) + ' · ' + hrs(sum(allShifts, function(x){ return shiftHours(x, r); })) + '</span></span></div></div><div class="card-b flush tbl-wrap">' +
+    '<details class="card tm-log"' + (ui.logOpen ? " open" : "") + '><summary class="card-h"><h2>' + T("Shift log") + '</h2><span class="hint">' + T("Tap to see every clock in and out") + '</span></summary><div class="card-h tm-logbar"><div class="toolbar"><button class="btn sm" data-act="shift-new">' + T("Add a missed shift") + '</button>' + shiftWhoSel() + '<span class="hint">' + labels[ui.payRange] + ' · <span data-nt>' + fmtN(allShifts.length, 0) + ' · ' + hrs(sum(allShifts, function(x){ return shiftHours(x, r); })) + '</span></span></div></div><div class="card-b flush tbl-wrap">' +
     (shifts.length ? '<table class="shift-tbl"><thead><tr><th>Worker</th><th>Date</th><th>Clocked in</th><th>Clocked out</th><th class="n">Hours</th><th>Where</th><th></th></tr></thead><tbody>' + shifts.map(function(x){ var s = staffBy(x.sid);
       return '<tr><td>' + esc(s ? s.name : "Removed worker") + '</td><td>' + fmtDate(x.in) + '</td><td class="num">' + fmtTime(x.in) + (x.late ? ' <span class="pill warn">' + tf("Late {0}", minsTxt(x.late)) + '</span>' : "") + '</td><td class="num">' + (x.out ? fmtTime(x.out) + (x.auto ? ' <span class="pill bad">' + T("Did not clock out") + '</span>' : "") : '<span class="pill good">Still working</span>') + '</td><td class="n">' + hrs(shiftHours(x)) + '</td><td class="loc-td">' + (x.inLoc || x.outLoc ? (x.inLoc ? '<div><span class="small">' + T("Start") + ':</span> ' + locPill(x.inLoc) + '</div>' : "") + (x.outLoc ? '<div><span class="small">' + T("End") + ':</span> ' + locPill(x.outLoc) + '</div>' : "") : '<span class="small">–</span>') + '</td><td><div class="row-actions"><button class="btn sm" data-act="shift-edit" data-id="' + x.id + '">Edit</button></div></td></tr>';
-    }).join("") + '</tbody></table>' + (allShifts.length > shifts.length ? '<div class="more-row"><button class="more-btn" data-act="shift-more">Show more <span data-nt>(' + (allShifts.length - shifts.length) + ')</span></button></div>' : "") : '<div class="empty">No shifts recorded yet.</div>') + '</div></section>';
+    }).join("") + '</tbody></table>' + (allShifts.length > shifts.length ? '<div class="more-row"><button class="more-btn" data-act="shift-more">Show more <span data-nt>(' + (allShifts.length - shifts.length) + ')</span></button></div>' : "") : '<div class="empty">No shifts recorded yet.</div>') + '</div></details>';
 }
 function shiftWhoSel(){ return '<select class="input who-pick" data-input="shiftWho" aria-label="Worker" data-nt>' + [["", T("All workers")]].concat(state.staff.map(function(x){ return [x.id, x.name]; })).map(function(x){ return '<option value="' + esc(x[0]) + '"' + ((ui.shiftWho || "") === x[0] ? " selected" : "") + '>' + esc(x[1]) + '</option>'; }).join("") + '</select>'; }
 
@@ -6002,8 +6027,6 @@ function staffForm(s){
     fld("m-payDay", T("Pay day (day of the month)"), s.payDay || "", 'type="number" min="1" max="31" inputmode="numeric" placeholder="' + esc(T("e.g. 28")) + '"') + '<div class="small" style="align-self:end">' + T("You and the worker get a reminder each day for the 3 days before pay day.") + '</div>' +
     fld("m-comm", T("Commission (% of what they sell)"), s.comm || "", 'inputmode="decimal" placeholder="e.g. 10"', true) + '<div class="small full" style="margin-top:-6px">' + T("Good for salons, barbers, garages and sales people. At checkout choose who served the customer.") + '</div>' +
     (isNew ? "" : sel("m-active", "Status", s.active ? "1" : "0", [["1","Working here"],["0","No longer working"]], true)) +
-    '<div class="full duty-days"><b>📅 ' + T("Duty days") + '</b><p class="small" style="margin:2px 0 6px">' + T("The worker can start duty only on these days.") + '</p><div class="dd-row">' + [1,2,3,4,5,6,0].map(function(i){ var on = !wDays(s) || wDays(s).indexOf(i) >= 0; return '<label class="dd"><input type="checkbox" name="d' + i + '"' + (on ? " checked" : "") + '><span>' + T(DAYS3[i]) + '</span></label>'; }).join("") + '</div>' +
-      '<label class="perm" style="margin-top:8px"><input type="checkbox" name="anyDay"' + (s.anyDay ? " checked" : "") + '><span><b>' + T("Can start duty on any day") + '</b><small>' + T("Not ticked: only on the days above. This is the only place to set duty days.") + '</small></span></label></div>' +
     '<div class="full perm-box"><b>' + ic("key") + T("What this worker can do") + '</b><p class="small" style="margin:2px 0 6px">' + T("Selling, chat and duty are always on. Tick more only for people you trust.") + '</p>' +
       '<label class="perm"><input type="checkbox" name="canStock"' + (s.canStock ? " checked" : "") + '><span><b>' + T("Add and edit products") + '</b><small>' + T("Opens the Stock page: add products, change prices and receive stock.") + '</small></span></label>' +
       '<label class="perm"><input type="checkbox" name="canReports"' + (s.canReports ? " checked" : "") + '><span><b>' + T("See and print reports") + '</b><small>' + T("Opens the Reports page: sales, profit and downloads.") + '</small></span></label>' +
@@ -6027,8 +6050,7 @@ function staffForm(s){
         if (pw && pw.length < 6) return modalErr("Use at least 6 characters for the password."), false;
         if (u || had) lg = {u:u, pw:pw, changed:!had || had.user !== u || !!pw};
       }
-      var data = {name:v.name.trim(), role:v.role.trim(), phone:v.phone.trim(), payType:v.payType, rate:v.payType === "commission" ? 0 : num(v.rate), comm:num(v.comm) > 0 ? num(v.comm) : 0, photo:v.photo || "", canStock:!!v.canStock, canReports:!!v.canReports, anyPlace:!!v.anyPlace, anyDay:!!v.anyDay, payDay:Math.min(31, Math.max(0, Math.round(num(v.payDay)))) || 0};
-      var dd = [0,1,2,3,4,5,6].filter(function(i){ return !!v["d" + i]; }); data.days = dd.length === 7 ? null : dd;
+      var data = {name:v.name.trim(), role:v.role.trim(), phone:v.phone.trim(), payType:v.payType, rate:v.payType === "commission" ? 0 : num(v.rate), comm:num(v.comm) > 0 ? num(v.comm) : 0, photo:v.photo || "", canStock:!!v.canStock, canReports:!!v.canReports, anyPlace:!!v.anyPlace, payDay:Math.min(31, Math.max(0, Math.round(num(v.payDay)))) || 0};
       if (!isNew) data.active = v.active === "1";
       if (isNew){ data.id = uid(); data.active = true; state.staff.push(data); toast(data.name + " added"); logIt("Added worker " + data.name); } else { Object.assign(s, data); toast("Saved"); logIt("Edited worker " + data.name); }
       var target = isNew ? data : s;
@@ -7179,7 +7201,7 @@ function vCalendar(){
 function calDuty(dk, wk){
   if (!isWorker()) return null; var me = meStaff(); if (!me) return null;
   var sh = state.shifts.filter(function(x){ return x.sid === me.id && dayKey(x.in) === dk; });
-  var days = wDays(me), wkc = mktCfg().wk, h = wkOk(wkc) ? wkc[wk] : null, planned = (me.anyDay || !days || days.indexOf(wk) >= 0) && !(h && !h.o);
+  var days = wDays(me), wkc = mktCfg().wk, h = wkOk(wkc) ? wkc[wk] : null, planned = (!days || days.indexOf(wk) >= 0) && !(h && !h.o);
   if (!planned && !sh.length) return null;
   return {planned:planned, worked:sh.length > 0, shifts:sh, h:h && h.o ? h : null};
 }
@@ -7192,7 +7214,7 @@ function calTeamBox(dk){
   if (isWorker()) return ""; var tm = calTeam(dk, new Date(dk + "T00:00:00").getDay()), today = dayKey(new Date());
   return '<div class="cal-tb"><b>👥 ' + T("On duty this day") + '</b>' + (tm.length ? tm.map(function(t){
     var st = t.worked ? t.shifts.map(function(x){ return fmtTime(x.in) + " – " + (x.out ? fmtTime(x.out) : T("On duty")); }).join(", ") : t.miss ? T("Did not come") : (t.h ? esc(t.h.f) + " – " + esc(t.h.t) : T("Planned"));
-    return '<div class="cal-tr' + (t.worked ? " ok" : t.miss ? " miss" : "") + '">' + avHTML(t.w.name, t.w.photo) + '<div class="grow"><b>' + esc(t.w.name) + '</b><div class="small">' + (t.worked ? "✔ " : t.miss ? "✖ " : "💼 ") + st + '</div><div class="small">' + T("Duty days") + ': ' + esc(t.w.anyDay ? T("Any day") : wDaysTxt(t.w)) + '</div></div>' + (isBoss() ? '<button type="button" class="btn sm" data-act="staff-edit" data-id="' + esc(t.w.id) + '">' + T("Edit") + '</button>' : "") + '</div>';
+    return '<div class="cal-tr' + (t.worked ? " ok" : t.miss ? " miss" : "") + '">' + avHTML(t.w.name, t.w.photo) + '<div class="grow"><b>' + esc(t.w.name) + '</b><div class="small">' + (t.worked ? "✔ " : t.miss ? "✖ " : "💼 ") + st + '</div><div class="small">' + T("Duty days") + ': ' + esc(wDaysTxt(t.w)) + '</div></div>' + (isBoss() ? '<button type="button" class="btn sm" data-act="staff-edit" data-id="' + esc(t.w.id) + '">' + T("Edit") + '</button>' : "") + '</div>';
   }).join("") : '<div class="small">' + T("No workers planned for this day.") + '</div>') + '</div>';
 }
 /* first day a worker ever clocked in: days before it are not counted as missed */
@@ -7202,7 +7224,7 @@ function calTeam(dk, wk){
   if (isWorker() || !state.staff) return [];
   var wkc = mktCfg().wk, h = wkOk(wkc) ? wkc[wk] : null, shut = !!(h && !h.o);
   return state.staff.filter(function(w){ return w.active !== false; }).map(function(w){
-    var sh = state.shifts.filter(function(x){ return x.sid === w.id && dayKey(x.in) === dk; }), days = wDays(w), planned = (w.anyDay || !days || days.indexOf(wk) >= 0) && !shut;
+    var sh = state.shifts.filter(function(x){ return x.sid === w.id && dayKey(x.in) === dk; }), days = wDays(w), planned = (!days || days.indexOf(wk) >= 0) && !shut;
     var f1 = calFirst(w.id), miss = planned && !sh.length && dk < dayKey(new Date()) && !!f1 && dk >= f1;
     return (planned || sh.length) ? {w:w, planned:planned, worked:sh.length > 0, miss:miss, shifts:sh, h:h && h.o ? h : null} : null;
   }).filter(Boolean);
@@ -7315,25 +7337,30 @@ function hiMatch(text, q){
 
 /* ---------- weekly duty plan: which workers are on duty each day ---------- */
 var ROTA_DAYS = [[1,"Mon","Monday"],[2,"Tue","Tuesday"],[3,"Wed","Wednesday"],[4,"Thu","Thursday"],[5,"Fri","Friday"],[6,"Sat","Saturday"],[0,"Sun","Sunday"]];
-function rota(){ return state.settings.rota || {}; }
-function rotaDay(d){ var ids = rota()[d] || [], act = {}; state.staff.forEach(function(s){ if (s.active) act[s.id] = 1; }); return ids.filter(function(id){ return act[id]; }); }
+function rotaDay(d){ return state.staff.filter(function(s){ if (!s.active) return false; var w = wDays(s); return !w || w.indexOf(d) >= 0; }).map(function(s){ return s.id; }); }
 function plannedToday(){ var d = new Date().getDay(); return rotaDay(d).map(staffBy).filter(Boolean); }
-function rotaHasPlan(){ var r = rota(); return Object.keys(r).some(function(k){ return (r[k] || []).length; }); }
-function setRota(d, ids){ var r = Object.assign({}, rota()); r[d] = ids; state.settings.rota = r; }
-function rotaHTML(){
-  var staff = state.staff.filter(function(s){ return s.active; });
-  if (!staff.length) return "";
-  var today = new Date().getDay();
-  var head = '<tr><th>Worker</th>' + ROTA_DAYS.map(function(d){ var ids = rotaDay(d[0]), all = ids.length === staff.length;
-    return '<th class="' + (d[0] === today ? "today" : "") + '"><span>' + d[1] + '</span><button class="rota-all' + (all ? " on" : "") + '" data-act="rota-all" data-v="' + d[0] + '" title="Everyone on ' + d[2] + '">' + (all ? "None" : "All") + '</button></th>'; }).join("") + '<th></th></tr>';
+function rotaHasPlan(){ return state.staff.some(function(s){ return s.active && wDays(s); }); }
+function setDay(s, d, on){ var w = (wDays(s) || [0,1,2,3,4,5,6]).filter(function(x){ return x !== d; }); if (on) w.push(d); w.sort(); s.days = w.length === 7 ? null : w; }
+function setRota(d, ids){ state.staff.forEach(function(s){ if (s.active) setDay(s, d, ids.indexOf(s.id) >= 0); }); }
+/* one place for the team: each worker's duty days, who is working now, clock in or out, and Edit */
+function teamHTML(){
+  var staff = state.staff.filter(function(s){ return s.active; }), today = new Date().getDay(), todayR = range("today"), wn = wkNow();
+  var head = '<div class="card-h"><h2>' + ic("staff") + T("Team and duty plan") + '</h2><div class="toolbar"><button class="btn primary" data-act="staff-new">' + ic("plus") + T("Add staff") + '</button></div></div>';
+  if (!staff.length) return '<section class="card tm">' + head + '<div class="card-b"><div class="empty">' + T("Add your workers to plan their duty days and track their time and pay.") + '</div></div></section>';
+  var working = staff.filter(function(s){ return openShift(s.id); }).length, planned = rotaDay(today).length;
   var rows = staff.map(function(s){
-    return '<tr><td><b data-nt>' + esc(s.name) + '</b><span class="small">' + esc(s.role || "") + '</span></td>' + ROTA_DAYS.map(function(d){ var on = rotaDay(d[0]).indexOf(s.id) >= 0;
-      return '<td class="' + (d[0] === today ? "today" : "") + '"><button class="rota-cell' + (on ? " on" : "") + '" data-act="rota-tog" data-id="' + s.id + '" data-v="' + d[0] + '" aria-pressed="' + on + '" aria-label="' + esc(s.name) + ' on ' + d[2] + '">' + (on ? ic("check") : "") + '</button></td>'; }).join("") +
-      '<td><button class="link-btn" data-act="rota-row" data-id="' + s.id + '">Every day</button></td></tr>';
+    var o = openShift(s.id), th = sum(state.shifts.filter(function(x){ return x.sid === s.id; }), function(x){ return shiftHours(x, todayR); }), w = wDays(s), offToday = w && w.indexOf(today) < 0;
+    var days = ROTA_DAYS.map(function(d){ var on = !w || w.indexOf(d[0]) >= 0; return '<button type="button" class="tm-d' + (on ? " on" : "") + (d[0] === today ? " now" : "") + '" data-act="rota-tog" data-id="' + s.id + '" data-v="' + d[0] + '" aria-pressed="' + on + '" aria-label="' + esc(s.name + " · " + T(d[2])) + '">' + T(d[1]) + '</button>'; }).join("");
+    var st = o ? '<span class="pill good">● ' + tf("Working since {0}", fmtTime(o.in)) + '</span>' : offToday ? '<span class="pill">' + T("Not on duty today") + '</span>' : '<span class="pill warn">' + T("Not clocked in") + '</span>';
+    return '<div class="tm-row' + (o ? " on" : "") + '"><div class="tm-who">' + avHTML(s.name, s.photo, o ? "on" : "") + '<div class="grow"><b data-nt>' + esc(s.name) + '</b><span class="small">' + esc(s.role || T("Worker")) + (th ? ' · ' + T("Today") + ' ' + hrs(th) : "") + '</span>' + (loginOn() && !credFor(s.id) ? '<button class="link-btn" data-act="staff-edit" data-id="' + s.id + '">' + T("Set up app sign-in") + '</button>' : "") + '</div></div>' +
+      '<div class="tm-days" role="group" aria-label="' + esc(T("Duty days")) + '">' + days + '</div>' +
+      '<div class="tm-st">' + st + '</div>' +
+      '<div class="tm-act">' + (o ? '<button class="btn sm" data-act="clock-out" data-id="' + s.id + '">' + T("Clock out") + '</button>' : '<button class="btn sm primary" data-act="clock-in" data-id="' + s.id + '">' + T("Clock in") + '</button>') + '<button class="btn sm" data-act="staff-edit" data-id="' + s.id + '" title="' + esc(T("Edit worker")) + '">' + T("Edit") + '</button></div></div>';
   }).join("");
-  var counts = '<tr class="rota-n"><td class="small">On duty</td>' + ROTA_DAYS.map(function(d){ return '<td class="small' + (d[0] === today ? " today" : "") + '" data-nt>' + rotaDay(d[0]).length + '</td>'; }).join("") + '<td></td></tr>';
-  return '<section class="card"><div class="card-h"><h2>' + ic("staff") + 'Week plan</h2><div class="toolbar"><button class="btn" data-act="rota-copy" title="Use Monday\'s plan for every day">Copy Monday to every day</button><button class="btn" data-act="rota-everyone">Everyone every day</button><button class="btn" data-act="rota-clear">Clear</button></div></div>' +
-    '<div class="card-b"><p class="small" style="margin:0 0 10px">Tick who works each day. Tap <b>All</b> for a whole day, or <b>Every day</b> for one worker. The plan repeats every week.</p><div class="rota-wrap"><table class="rota">' + head + rows + counts + '</table></div></div></section>';
+  return '<section class="card tm">' + head + '<div class="card-b">' +
+    '<div class="tm-sum"><div><b data-nt>' + working + '</b><span>' + T("working now") + '</span></div><div><b data-nt>' + planned + '</b><span>' + T("planned today") + '</span></div><a href="#settings"><b>🕘</b><span data-nt>' + esc(wn ? wn.t : T("Set working hours")) + '</span></a></div>' +
+    '<div class="tm-list">' + rows + '</div>' +
+    '<p class="small tm-note">' + T("Tap a day to switch it on or off. Workers can start duty only on their blue days, and sell only during working hours.") + '</p></div></section>';
 }
 /* ---------- files: save to and open from this device ---------- */
 var dlApi = null, deskApi = null, installState = "unavailable", deskFull = "unavailable";
@@ -8146,7 +8173,7 @@ document.addEventListener("click", function(ev){
     case "geo-recheck": toast(T("Checking your location…")); geoCheck(true).then(function(){ render(); }); return;
     case "geo-clear": delete state.settings.geo; logIt("Removed the shop point for the duty location check"); commit(); render(); return;
     case "pay-range": ui.payRange = v; render(); return;
-    case "rota-tog": (function(){ var d = +v, ids = rotaDay(d).slice(), i = ids.indexOf(id); if (i >= 0) ids.splice(i, 1); else ids.push(id); setRota(d, ids); })(); mutated = true; break;
+    case "rota-tog": (function(){ var w = staffBy(id); if (!w) return; var d = +v, on = rotaDay(d).indexOf(id) < 0; setDay(w, d, on); nfQueue(chatKey(chatMe(), w.id), "📅 " + tf("{0}, your duty days changed. You now work on: {1}.", w.name, wDaysTxt(w)), "days:" + w.id); logIt(tf(on ? "{0} now works on {1}" : "{0} is off on {1}", w.name, T(DAYS3[d]))); })(); mutated = true; break;
     case "rota-all": (function(){ var d = +v, staff = state.staff.filter(function(s){ return s.active; }); setRota(d, rotaDay(d).length === staff.length ? [] : staff.map(function(s){ return s.id; })); })(); mutated = true; break;
     case "rota-row": (function(){ var allOn = ROTA_DAYS.every(function(d){ return rotaDay(d[0]).indexOf(id) >= 0; }); ROTA_DAYS.forEach(function(d){ var ids = rotaDay(d[0]).filter(function(x){ return x !== id; }); if (!allOn) ids.push(id); setRota(d[0], ids); }); })(); mutated = true; break;
     case "rota-copy": (function(){ var m = rotaDay(1); ROTA_DAYS.forEach(function(d){ setRota(d[0], m.slice()); }); toast("Monday's plan copied to every day"); })(); logIt("Changed the week plan"); mutated = true; break;
@@ -8310,7 +8337,7 @@ document.addEventListener("submit", function(ev){
     logIt("Changed the shop location"); commit(); if (window.__spSyncOwner) window.__spSyncOwner(); render(); toast("Location saved"); return;
   }
   if (kind === "salesset"){ saveSalesSettings(v); return; }
-  if (kind === "hours"){ if (!amOwner) return; state.settings.mkt = Object.assign({}, mktCfg(), {wk:wkRead(v), shut:!!v.shut, hours:String(v.hours || "").trim().slice(0, 100)}); logIt("Changed the opening hours"); commit(); mktSoon(500); render(); toast(T("Opening hours saved")); return; }
+  if (kind === "hours"){ if (!amOwner) return; var hrsWas = hrsTxt(); state.settings.mkt = Object.assign({}, mktCfg(), {wk:wkRead(v), shut:!!v.shut, hours:String(v.hours || "").trim().slice(0, 100)}); logIt("Changed the opening hours"); if (hrsTxt() !== hrsWas) nfQueue("all", "🕘 " + T("Working hours changed") + ":\n" + hrsTxt()); commit(); mktSoon(500); render(); toast(T("Opening hours saved")); return; }
   if (kind === "settings" && window.__spSyncOwner) window.__spSyncOwner();
   if (kind === "settings"){ ["payMobile","payMerchant","payBank","payName"].forEach(function(k){ state.settings[k] = String(v[k] || "").trim().slice(0, 120); }); state.settings.shopName = v.shopName.trim() || "My Shop"; state.settings.owner = v.owner.trim(); state.settings.phone = v.phone.trim(); var pick = v.currencyPick === "other" ? v.currencyOther.trim() : v.currencyPick; if (!pick){ toast("Enter the currency symbol"); return; } state.settings.currency = pick; state.settings.decimals = +v.decimals; state.settings.lowStock = num(v.lowStock); if (v.biz) state.settings.biz = v.biz; logIt("Changed the shop details"); commit(); render(); toast("Shop details saved"); return; }
 });
@@ -8401,7 +8428,39 @@ document.addEventListener("toggle", function(ev){ var d = ev.target; if (d.isCon
    stock count, reorder list, customers, budgets and repeating expenses, alerts,
    more product pictures and examples that fill in by themselves.
    =================================================================================== */
+
+/* ---- tell workers about changes (Dec 2026): duty days, working hours, new products, prices and stock.
+   Sent as a team chat message, so it rings on their phone and stays in the chat to read later. ---- */
+var NF = {q:{}, t:null, seen:{}};
+function nfSnap(sh){ var p = {}, r = {}; (sh.products || []).forEach(function(x){ p[x.id] = [x.name, +x.price || 0]; }); (sh.restocks || []).forEach(function(x){ r[x.id] = 1; }); return {p:p, r:r}; }
+function nfSeen(sh){ if (sh && sh.id) NF.seen[sh.id] = nfSnap(sh); }
+function nfQueue(to, text, key){ var q = NF.q[to] || (NF.q[to] = []); if (key){ for (var i = 0; i < q.length; i++) if (q[i].k === key){ q[i].t = text; return nfArm(); } } q.push({k:key || "", t:text}); nfArm(); }
+function nfArm(){ clearTimeout(NF.t); NF.t = setTimeout(nfFlush, 3500); }
+function nfFlush(){
+  if (!live || !db){ NF.q = {}; return; }
+  Object.keys(NF.q).forEach(function(to){ var l = NF.q[to].map(function(x){ return x.t; }); if (!l.length) return; var more = l.length - 12; l = l.slice(0, 12); if (more > 0) l.push(tf("…and {0} more", more));
+    try { chatPostTo(to, {text:l.join("\n"), auto:1}); } catch(e){} });
+  NF.q = {};
+}
+function nfScan(){
+  if (!state || !state.id) return;
+  var old = NF.seen[state.id], now = nfSnap(state); NF.seen[state.id] = now;
+  if (!old || !live || !db) return;
+  var lines = [], grp = {}, byId = {};
+  state.products.forEach(function(p){ byId[p.id] = p; });
+  state.products.forEach(function(p){ if (old.p[p.id]) return; var k = p.vg || p.id; if (grp[k]){ grp[k].n++; return; } grp[k] = {n:1, p:p}; });
+  Object.keys(grp).forEach(function(k){ var g = grp[k], p = g.p; lines.push("🆕 " + T("New product") + ": " + (g.n > 1 ? (p.vn || p.name) + " (" + tf("{0} sizes", g.n) + ")" : p.name + " · " + money(p.price))); });
+  state.products.forEach(function(p){ var o = old.p[p.id]; if (o && o[1] !== (+p.price || 0)) lines.push("💲 " + tf("New price for {0}: {1} (was {2})", p.name, money(p.price), money(o[1]))); });
+  Object.keys(old.p).forEach(function(id){ if (!now.p[id]) lines.push("🗑️ " + T("Product removed") + ": " + old.p[id][0]); });
+  state.restocks.forEach(function(x){ if (old.r[x.id] || (x.st && x.st !== meWho())) return; var p = byId[x.pid], left = p && !(typeof noStock === "function" && noStock(p)) ? " (" + tf("now {0}", fmtN(p.qty, 0)) + ")" : "", q = num(x.qty);
+    if (x.type === "restock") lines.push("📦 " + tf("Stock received: {0} +{1}", x.name, fmtN(q, 0)) + left);
+    else if (x.type === "adjust") lines.push("✏️ " + tf("Stock changed: {0} {1}", x.name, (q > 0 ? "+" : "−") + fmtN(Math.abs(q), 0)) + (x.reason ? " · " + T(x.reason) : "") + left); });
+  if (lines.length) lines.forEach(function(l){ nfQueue("all", l); });
+}
+function hrsTxt(){ var m = mktCfg(); if (m.shut) return T("Closed for now"); if (!wkOk(m.wk)) return ""; return [1,2,3,4,5,6,0].map(function(i){ var d = m.wk[i] || {}; return T(DAYS3[i]) + " " + (d.o ? d.f + "–" + d.t : T("Closed")); }).join(", ") + (m.hours ? " · " + m.hours : ""); }
+Object.assign(SW, {"Working hours changed":"Saa za kazi zimebadilika","{0}, your duty days changed. You now work on: {1}.":"{0}, siku zako za zamu zimebadilika. Sasa unafanya kazi: {1}.","…and {0} more":"…na {0} zaidi","New product":"Bidhaa mpya","{0} sizes":"saizi {0}","New price for {0}: {1} (was {2})":"Bei mpya ya {0}: {1} (ilikuwa {2})","Product removed":"Bidhaa imeondolewa","now {0}":"sasa {0}","Stock received: {0} +{1}":"Stoo imepokelewa: {0} +{1}","Stock changed: {0} {1}":"Stoo imebadilika: {0} {1}"});
 var BIZ_ACT = {};
+document.addEventListener("toggle", function(e){ var t = e.target; if (t && t.classList && t.classList.contains("tm-log")) ui.logOpen = t.open; }, true);
 function bzOwner(){ return isBoss() && !isWorker(); }
 function bzS(){ return state.settings; }
 function bzToday(){ return dayKey(new Date()); }
@@ -8526,7 +8585,7 @@ function nlTabs(r){
   var g = NL_TABS.filter(function(x){ return x.indexOf(r) >= 0; })[0]; if (!g || r === "money") return "";
   return '<nav class="nl-tabs' + (NL_TABS_PHONE[r] ? "" : " nl-pc") + '">' + g.map(function(k){ return '<a href="#' + k + '" class="' + (k === r ? "on" : "") + (NL_TABS_PHONE[r] && !NL_TABS_PHONE[k] ? " nl-pc" : "") + '">' + T(nlRoute(k)[1]) + '</a>'; }).join("") + '</nav>';
 }
-function nlSellTabs(r){ return '<nav class="nl-tabs nl-two' + (isWorker() ? "" : " nl-phone") + '"><a href="#sell" class="' + (r === "sell" ? "on" : "") + '">' + T("New sale") + '</a><a href="#orders" class="' + (r === "orders" ? "on" : "") + '">' + T("Orders") + '<span class="badge ord-n" hidden></span></a></nav>'; }
+function nlSellTabs(r){ return '<nav class="nl-tabs nl-two nl-phone"><a href="#sell" class="' + (r === "sell" ? "on" : "") + '">' + T("New sale") + '</a><a href="#orders" class="' + (r === "orders" ? "on" : "") + '">' + T("Orders") + '<span class="badge ord-n" hidden></span></a></nav>'; }
 function nlShopPick(cls){
   return '<label class="nl-shop ' + cls + '"><b data-nt>' + esc(state.settings.shopName) + '</b>' + ic("cdown") + '<select data-input="shop" aria-label="' + esc(T("Shop you are working in")) + '">' + readyShops().map(function(x){ return '<option value="' + x.id + '"' + (x === state ? " selected" : "") + '>' + esc(x.settings.shopName) + '</option>'; }).join("") + '<option value="__new">+ ' + T("Add another shop") + '</option></select></label>';
 }
@@ -8572,7 +8631,9 @@ function vMore(){
       (help ? (window.__spSupport ? sub("support", "chat", "Help and payments", supBadge()) : "") + sub("assistant", "spark", "Assistant") + sub("guide", "file", "App guide") + (window.__spSubscription ? sub("subscription", "bolt", "Subscription") : "") + (window.__spShowCode ? sub("shop-code", "key", "Shop code") : "") : "") + '</section></div>';
 }
 /* the products on the Sell page: the ones sold most come first, the rest are one tap away */
-var NL_FEW = 8, nlSoldAt = "", nlSoldBy = {};
+/* phone: 8 products and "More"; PC: as many rows of 4 as the screen has room for */
+function nlFew(){ var r = innerWidth <= 820 ? 2 : Math.min(4, Math.max(2, Math.floor((innerHeight - 210) / 195))); return {r:r, n:r * 4}; }
+var nlSoldAt = "", nlSoldBy = {};
 function nlSold(){
   var k = state.id + ":" + state.sales.length; if (k === nlSoldAt) return nlSoldBy; nlSoldAt = k; nlSoldBy = {};
   var from = addDays(sod(new Date()), -60).toISOString();
@@ -8580,13 +8641,13 @@ function nlSold(){
 }
 function nlTiles(){
   var g = $("#prod-grid"); if (!g) return;
-  var w = Array.prototype.slice.call(g.querySelectorAll(".prod-w"));
+  var w = Array.prototype.slice.call(g.querySelectorAll(".prod-w")), F = nlFew(); g.style.setProperty("--r", F.r);
   w.forEach(function(x){ var b = x.querySelector(".prod"), n = b && b.querySelector("b"); if (b && !b.querySelector(".pimg")){ var t = (n ? n.textContent : "?").trim(), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 6; b.insertAdjacentHTML("afterbegin", '<span class="nl-ph h' + h + '" aria-hidden="true" data-nt>' + esc(t.charAt(0).toUpperCase()) + '</span>'); } });
-  var few = w.length > NL_FEW + 1 && !ui.sellQ.trim() && ui.sellCat === "All", all = !few || nlOpen("prods");
+  var few = w.length > F.n + 1 && !ui.sellQ.trim() && ui.sellCat === "All", all = !few || nlOpen("prods");
   g.classList.toggle("few", !all); if (!few) return;
   if (!all){ var s = nlSold(), id = function(x){ var b = x.querySelector("[data-id]"); return b ? s[b.getAttribute("data-id")] || 0 : 0; };
     w = w.map(function(x, i){ return [x, id(x), i]; }).sort(function(a, b){ return b[1] - a[1] || a[2] - b[2]; }).map(function(x){ return x[0]; });
-    w.forEach(function(x, i){ g.appendChild(x); if (i >= NL_FEW && !x.classList.contains("in")) x.classList.add("nl-hid"); }); }
+    w.forEach(function(x, i){ g.appendChild(x); if (i >= F.n && !x.classList.contains("in")) x.classList.add("nl-hid"); }); }
   var n = g.querySelectorAll(".nl-hid").length;
   g.insertAdjacentHTML("beforeend", '<button type="button" class="nl-moret" data-act="nl-fold" data-v="prods" data-on="' + (all ? 1 : 0) + '" aria-expanded="' + all + '"><span class="nl-arr">' + ic(all ? "cup" : "cdown") + '</span><b>' + T(all ? "Show less" : "More") + '</b>' + (all ? "" : '<small>' + tf("{0} products", fmtN(n, 0)) + '</small>') + '</button>');
 }
@@ -8657,7 +8718,7 @@ function bzAlertsView(a){
   var list = a.length ? '<div class="bz-alerts">' + a.map(function(x){ return '<button type="button" class="bz-al ' + x[0] + '" data-act="bz-tab" data-v="' + x[4] + '"><span class="bz-ai">' + x[1] + '</span><span class="grow"><b>' + esc(x[2]) + '</b><small data-nt>' + esc(x[3] || "") + '</small></span><span class="bz-arr">›</span></button>'; }).join("") + '</div>'
     : '<div class="empty">✅ ' + T("All good. Nothing needs your attention now.") + '</div>';
   var ex = expSoon();
-  var exH = ex.length ? '<section class="card"><div class="card-h"><h2>📅 ' + T("Expiry dates") + '</h2><span class="hint">' + tf("Warn me {0} days before", expDays()) + ' <button type="button" class="btn sm" data-act="bz-expdays">' + T("Change") + '</button></span></div><div class="list">' +
+  var exH = ex.length ? '<section class="card"><div class="card-h"><h2>📅 ' + T("Expiry dates") + '</h2><span class="hint">' + tf("Warn me {0} days before", expDays()) + ' <button type="button" class="btn sm" data-act="bz-expdays">' + T("Edit") + '</button></span></div><div class="list">' +
     ex.map(function(p){ var d = bzDaysTo(p.exp); return '<div class="li"><div class="grow"><b data-nt>' + esc(p.name) + '</b><div class="small">' + (p.batch ? T("Batch") + ' ' + esc(p.batch) + ' · ' : "") + fmtN(p.qty, 0) + ' ' + esc(p.unit || "") + ' · ' + money(p.qty * unitCost(p)) + '</div></div><span class="pill ' + (d < 0 ? "bad" : "warn") + '">' + (d < 0 ? T("Expired") : d === 0 ? T("Today") : tf("{0} days", d)) + '</span><button class="btn sm" data-act="bz-loss" data-id="' + p.id + '">' + T("Remove from stock") + '</button><button class="btn sm" data-act="product-edit" data-id="' + p.id + '">' + T("Edit") + '</button></div>'; }).join("") + '</div></section>'
     : '<section class="card"><div class="card-b small">📅 ' + T("Add expiry dates to products (Edit product › More details) and Tanza warns you before they expire.") + ' <button type="button" class="btn sm" data-act="bz-expdays">' + tf("Warn me {0} days before", expDays()) + '</button></div></section>';
   return tiles + '<section class="card"><div class="card-h"><h2>🔔 ' + T("Needs your attention") + '</h2><span class="hint">' + T("Tap one to see it") + '</span></div><div class="card-b">' + list + '</div></section>' + exH;
@@ -8902,6 +8963,15 @@ setTimeout(function(){ try { recurTick(); } catch(e){} }, 8000);
 
 Object.assign(SW, {
 "Activity and photos":"Shughuli na picha","Add stock":"Ongeza bidhaa","All good today":"Leo kila kitu kiko sawa","Almost finished":"Zinakaribia kuisha","Calendar":"Kalenda","Change added to the sale":"Chenji imeongezwa kwenye mauzo","Change the price or remove":"Badilisha bei au ondoa","Customer pays":"Mteja analipa","Discount and more":"Punguzo na zaidi","Discount, customer name and more":"Punguzo, jina la mteja na zaidi","Finish sale":"Maliza mauzo","Get paid":"Pokea malipo","Help":"Msaada","Help and guide":"Msaada na mwongozo","Home":"Nyumbani","How do they pay?":"Analipa kwa njia gani?","Live":"Mtandaoni","Money left this month":"Pesa iliyobaki mwezi huu","Money they gave you":"Pesa aliyokupa","My shop":"Duka langu","Or tap the product that arrived":"Au gusa bidhaa iliyofika","Price for one":"Bei ya moja","Remind":"Kumbusha","Search":"Tafuta","See sales":"Tazama mauzo","Still missing":"Bado inapungua","Tap a product to start a sale.":"Gusa bidhaa kuanza mauzo.","This sale":"Mauzo haya","Type the amount":"Andika kiasi",
+"Team and duty plan":"Timu na ratiba ya zamu","working now":"wanafanya kazi sasa","planned today":"wamepangwa leo","Set working hours":"Weka saa za kazi",
+"Tap a day to switch it on or off. Workers can start duty only on their blue days, and sell only during working hours.":"Gusa siku kuiwasha au kuizima. Wafanyakazi wanaweza kuanza zamu siku zao za bluu tu, na kuuza wakati wa saa za kazi tu.",
+"Working since {0}":"Kazini tangu {0}","Not on duty today":"Hana zamu leo","Not clocked in":"Hajaingia kazini","Edit worker":"Badilisha mfanyakazi",
+"Add your workers to plan their duty days and track their time and pay.":"Ongeza wafanyakazi wako upange siku zao za zamu na kufuatilia muda na malipo yao.",
+"Tap to see every clock in and out":"Gusa kuona kila kuingia na kutoka kazini",
+"You can start duty only on the days the owner planned for you.":"Unaweza kuanza zamu siku ambazo mwenye duka amekupangia tu.",
+"{0} now works on {1}":"{0} sasa anafanya kazi {1}","{0} is off on {1}":"{0} hana zamu {1}",
+});
+Object.assign(SW, {
 "Business control":"Udhibiti wa biashara","Alerts":"Tahadhari","Stock count":"Kuhesabu stoo","Reorder":"Kuagiza tena","Customers":"Wateja","Budgets":"Bajeti","Losses":"Hasara",
 "Everything that needs you, in one place: stock, money and customers.":"Kila kinachohitaji uangalizi wako, mahali pamoja: stoo, pesa na wateja.",
 "All good. Nothing needs your attention now.":"Kila kitu kiko sawa. Hakuna kinachohitaji uangalizi wako sasa.","{0} things need your attention":"Mambo {0} yanahitaji uangalizi wako","Open Business control":"Fungua Udhibiti wa biashara",
@@ -8911,7 +8981,7 @@ Object.assign(SW, {
 "{0} has a birthday today":"{0} ana siku ya kuzaliwa leo","{0} has a birthday in {1} days":"{0} ana siku ya kuzaliwa baada ya siku {1}","Send a greeting or a small gift.":"Tuma salamu au zawadi ndogo.","Losses this month: {0}":"Hasara mwezi huu: {0}",
 "{0} records of damaged, expired or lost goods":"Rekodi {0} za bidhaa zilizoharibika, kuisha muda au kupotea","{0} products sell for less than they cost":"Bidhaa {0} zinauzwa chini ya bei ya kununua",
 "Sales this month":"Mauzo mwezi huu","Gross profit":"Faida ghafi","Net profit":"Faida halisi","Expenses":"Matumizi","Stock value":"Thamani ya stoo","Customers owe you":"Wateja wanakudai","Tap one to see it":"Gusa moja uione",
-"Expiry dates":"Tarehe za kuisha muda","Warn me {0} days before":"Nikumbushe siku {0} kabla","Change":"Badilisha","Batch":"Batch","Expired":"Imeisha muda","Remove from stock":"Ondoa stoo",
+"Expiry dates":"Tarehe za kuisha muda","Warn me {0} days before":"Nikumbushe siku {0} kabla","Batch":"Batch","Expired":"Imeisha muda","Remove from stock":"Ondoa stoo",
 "Add expiry dates to products (Edit product › More details) and Tanza warns you before they expire.":"Weka tarehe za kuisha muda kwenye bidhaa (Hariri bidhaa › Maelezo zaidi) na Tanza itakukumbusha kabla hazijaisha.",
 "Expires":"Inaisha","Expired {0} days ago":"Imeisha muda siku {0} zilizopita","Expires today":"Inaisha leo","Expires in {0} days":"Inaisha baada ya siku {0}",
 "Count what is on the shelf. Tanza shows the difference and fixes the stock in one go.":"Hesabu kilichopo rafuni. Tanza inaonyesha tofauti na kurekebisha stoo mara moja.","Search products":"Tafuta bidhaa","Tanza shows":"Tanza inaonyesha","I counted":"Nimehesabu","Difference":"Tofauti",
