@@ -1144,6 +1144,7 @@ html.chat-full{overflow:hidden}
 .nl-duty .card-h h2{display:flex;align-items:center;gap:8px}.nl-duty .card-h h2 svg{width:20px;height:20px;color:var(--accent)}
 .du-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 22px;padding:4px 18px 10px}
 .du-i{display:flex;align-items:center;gap:12px;padding:9px 0;min-width:0}.du-i .grow{flex:1;min-width:0}.du-i b{display:block;font-weight:600;overflow-wrap:anywhere}.du-i .pill{flex:none;max-width:52%;white-space:normal;text-align:center}
+.nl-duty .card-h .du-hide{margin-inline-start:8px;flex:none}
 .du-off{padding:0 18px 14px;margin:0}.du-off a{color:var(--accent);font-weight:600}
 /* ---- v1.0.47 calendar ---- */
 .cal-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.cal-top h2{margin:0;font-size:17px;flex:1;text-transform:capitalize}.cal-cc{width:auto;flex:0 0 auto}
@@ -2897,7 +2898,7 @@ setInterval(sendMyPic, 20000); setTimeout(sendMyPic, 6000);
 function tzPush(e, rel, extra){ try { if (window.__tzPushT) window.__tzPushT(e, rel, extra); } catch(er){} }
 function pushWho(){ try { if (window.__spPushWho && state && state.id) { var w = isStaff() ? meWho() : "owner"; if (w) window.__spPushWho(w); } } catch(e){} }
 setInterval(pushWho, 15000); setTimeout(pushWho, 5000);
-window.__spBgInfo = function(){ try { if (!state || !state.id || !live) return null; var w = isStaff() ? meWho() : "owner"; if (!w) return null; return {sid:state.id, pub:mktOn() ? state.settings.pub : "", who:w, rem:bgReminders()}; } catch(e){ return null; } };
+window.__spBgInfo = function(){ try { if (!state || !state.id || !live) return null; var w = isStaff() ? meWho() : "owner"; if (!w) return null; return {sid:state.id, pub:mktOn() ? state.settings.pub : "", who:w, rem:bgReminders(), ns:noShowList(), nsT:"⚠️ " + T("Not come to duty"), nsB:T("{0}. Work started at {1}.")}; } catch(e){ return null; } };
 function myPhoto(){ if (isStaff()){ var m = meStaff(); return m && m.photo || ""; } return state.settings.ownerPhoto || ""; }
 function initials(n){ return String(n || "?").trim().split(/\s+/).slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("") || "?"; }
 function verOf(d){ return d && d.hash ? String(d.hash).slice(0, 12) : ""; }
@@ -3158,7 +3159,7 @@ function minsTxt(m){ return m >= 60 ? tf("{0} h {1} min", Math.floor(m / 60), m 
 function remGet(){ try { return JSON.parse(localStorage.getItem("tz-rem-" + state.id) || "{}") || {}; } catch(e){ return {}; } }
 function remOnce(k){ var r = remGet(); if (r[k]) return false; r[k] = Date.now(); var cut = Date.now() - 40 * 86400000; Object.keys(r).forEach(function(x){ if (r[x] < cut) delete r[x]; }); try { localStorage.setItem("tz-rem-" + state.id, JSON.stringify(r)); } catch(e){} return true; }
 function hasBg(){ try { return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundRunner); } catch(e){ return false; } }
-function remShow(title, body){ toast(title + " · " + body); if (!hasBg() || document.visibilityState !== "visible") phoneAlert(title, body); try { beep(); } catch(e){} }
+function remShow(title, body){ toast(title + " · " + body); clearTimeout(toastT); toastT = setTimeout(function(){ var t = $(".toast"); if (t) t.remove(); }, 10000); if (!hasBg() || document.visibilityState !== "visible") phoneAlert(title, body); try { beep(); } catch(e){} }
 function dutyTick(){
   if (!state || !state.id || ui.lock) return;
   var now = new Date(), today = dayKey(now), changed = false, me = isStaff() ? meWho() : "owner";
@@ -3180,6 +3181,36 @@ function dutyTick(){
   });
   if (changed){ commit(); render(); }
   dutyRemTick(now);
+  noShowTick(now);
+}
+/* the owner (and managers who look after staff) are told when a planned worker has not started duty 30 minutes after work starts */
+var NOSHOW_MIN = 30, noShowFrom = Date.now() + 45000;
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) noShowFrom = Date.now() + 45000; });
+function noShowOn(){ return live && !!sess && canDo("staff"); }
+/* planned workers for the next days in one shop, leaving out the ones already told about on this device */
+function noShowPlan(days){
+  var now = new Date(), out = [], told = remGet(), me = meWho(); if (mktCfg().shut) return out;
+  for (var i = 0; i <= days; i++){
+    var d = addDays(sod(now), i), w = dayWin(d), dk = dayKey(d); if (!w || w.t <= now) continue;
+    var l = state.staff.filter(function(p){ var pd = wDays(p); return p.active !== false && p.id !== me && (!pd || pd.indexOf(d.getDay()) >= 0) && !told["noshow|" + dk + "|" + p.id]; });
+    if (l.length) out.push({sid:state.id, d:dk, d0:d.getTime(), at:Math.min(w.f.getTime() + NOSHOW_MIN * 60000, w.t.getTime() - 60000), end:w.t.getTime(), fs:w.fs, shop:readyShops().length > 1 ? state.settings.shopName || "" : "", w:l.map(function(p){ return {i:p.id, n:p.name}; })});
+  }
+  return out;
+}
+function noShowList(){ var out = []; if (noShowOn()) readyShops().forEach(function(sh){ out = out.concat(withShop(sh, function(){ return noShowPlan(7); })); }); return out; }
+/* while Tanza is open. In the Android app the background check does it when Tanza is not on screen. A short wait after opening lets the newest duty times arrive first */
+function noShowTick(now){
+  if (!noShowOn() || now < noShowFrom || navigator.onLine === false || (hasBg() && document.hidden)) return;
+  readyShops().forEach(function(sh){
+    if (!loadedKinds[sh.id + "|shifts"] || !loadedKinds[sh.id + "|staff"]) return;
+    withShop(sh, function(){
+      noShowPlan(0).forEach(function(x){
+        if (now < x.at) return;
+        var miss = x.w.filter(function(p){ return !openShift(p.i) && !state.shifts.some(function(s){ return s.sid === p.i && dayKey(s.in) === x.d; }) && remOnce("noshow|" + x.d + "|" + p.i); });
+        if (miss.length) remShow("⚠️ " + T("Not come to duty") + (x.shop ? " · " + x.shop : ""), tf("{0}. Work started at {1}.", miss.map(function(p){ return p.n; }).join(", "), x.fs));
+      });
+    });
+  });
 }
 /* a worker is told before the work starts, on each planned duty day: 12 hours before, 2 hours before, or both */
 var DUTY_REM = [["both","Both"],["12","12 hours before"],["2","2 hours before"]];
@@ -7339,6 +7370,9 @@ function displayCard(){
       dispRow(T("See-through panels"), '<label class="sw"><input type="checkbox" data-disp="glass"' + (d.glass ? " checked" : "") + '><i></i></label>') +
       (d.glass ? dispRow(T("How see-through"), '<input type="range" min="0" max="90" step="5" data-disp="glassL" value="' + (d.glassL == null ? 50 : d.glassL) + '"><b class="dsp-v" data-nt>' + (d.glassL == null ? 50 : d.glassL) + '%</b>') : "") +
       '<p class="small dsp-note">' + T("You see the background picture through the app. It needs a background picture or pattern.") + (d.glass && !(document.body.classList.contains("has-bg") || window.tanzaPC) ? ' <b>' + T(isStaff() ? "Ask the owner to set a background." : "Set one in Background.") + '</b>' : "") + '</p>') +
+    (state.staff.some(function(w){ return w.active !== false; }) ? dispGrp("👥", T("On duty today"),
+      dispRow(T("Show on Home"), '<label class="sw"><input type="checkbox" data-disp="duty"' + (d.duty === false ? "" : " checked") + '><i></i></label>') +
+      '<p class="small dsp-note">' + T("Only you see this change. Duty reminders keep working.") + '</p>') : "") +
     '</div>';
 }
 /* sliders: warmth and see-through change live; text size and boldness show in the preview while you slide and apply when you let go, so the screen does not jump */
@@ -7869,9 +7903,9 @@ function dutyToday(){
   return {list:in_, off:off, shut:shut, hours:wkOk(wkc)};
 }
 function dutyHome(){
-  if (!state.staff.some(function(w){ return w.active !== false; })) return "";
+  if (disp().duty === false || !state.staff.some(function(w){ return w.active !== false; })) return "";
   var d = dutyToday(), boss = !isWorker(), list = boss ? d.list : d.list.filter(function(x){ return x.k === 0; }), on = d.list.filter(function(x){ return x.k === 0; }).length;
-  return '<section class="card nl-duty"><div class="card-h"><h2>' + ic("staff") + T("On duty today") + '</h2><span class="pill' + (on ? " good" : "") + '">' + tf("{0} at work now", fmtN(on, 0)) + '</span></div>' +
+  return '<section class="card nl-duty"><div class="card-h"><h2>' + ic("staff") + T("On duty today") + '</h2><span class="pill' + (on ? " good" : "") + '">' + tf("{0} at work now", fmtN(on, 0)) + '</span><button type="button" class="btn sm du-hide" data-act="duty-hide">' + T("Hide") + '</button></div>' +
     (list.length ? '<div class="du-g">' + list.map(function(x){ return '<div class="du-i">' + avHTML(x.w.name, x.w.photo, x.k === 0 ? "on" : "") + '<div class="grow"><b data-nt>' + esc(x.w.name) + '</b><div class="small">' + esc(x.s) + '</div></div><span class="pill ' + x.cls + '">' + x.t + '</span></div>'; }).join("") + '</div>' :
       '<div class="empty">' + T(!boss ? "Nobody" : d.shut ? "Shop closed" : "No workers planned for this day.") + '</div>') +
     (boss && d.off.length && !d.shut ? '<p class="small du-off">😴 ' + T("Off today") + ': <span data-nt>' + esc(d.off.map(function(w){ return w.name; }).join(", ")) + '</span></p>' : "") +
@@ -9618,6 +9652,8 @@ document.addEventListener("keydown", function(ev){
 });
 /* phone: tap a product row in Stock to see its buttons */
 document.addEventListener("click", function(ev){ var tr = ev.target.closest && ev.target.closest("#stock-table tbody tr"); if (!tr || ev.target.closest("button,a,input,select,img")) return; var vt = tr.querySelector(".vz-tg"); if (vt) vt.click(); else tr.classList.toggle("open"); });
+/* each person hides or shows the on-duty card for themselves; the switch to bring it back is in Text, eyes and display */
+BIZ_ACT["duty-hide"] = function(){ setDisp("duty", false); render(); toast(tf("Hidden. To see it again, open Settings, then {0}.", T("Text, eyes and display"))); };
 BIZ_ACT["duty-rem"] = function(t, id, v){ prefs.dutyRem = v; savePrefs(); dutyAlarmSync(); render(); };
 BIZ_ACT["nl-find"] = nlFind;
 BIZ_ACT["nl-add-stock"] = nlAddStock;
@@ -10351,6 +10387,11 @@ Object.assign(SW, {
 });
 /* who is on duty (Home) and duty reminders */
 Object.assign(SW, {
+"Not come to duty":"Hajafika zamu",
+"{0}. Work started at {1}.":"{0}. Kazi ilianza saa {1}.",
+"Hidden. To see it again, open Settings, then {0}.":"Imefichwa. Kuiona tena, fungua Mipangilio, kisha {0}.",
+"Show on Home":"Onyesha kwenye Nyumbani",
+"Only you see this change. Duty reminders keep working.":"Ni wewe tu unaona badiliko hili. Vikumbusho vya zamu vinaendelea kufanya kazi.",
 "Duty reminder":"Kikumbusho cha zamu",
 "Both":"Yote mawili",
 "12 hours before":"Masaa 12 kabla",
