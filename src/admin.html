@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Tanza Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="icon" href="icon-192.png">
 <style>html.eye-on::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483646;background:#FF9628;opacity:var(--eye);mix-blend-mode:multiply}
   :root{--navy:#0F2466;--blue:#1E3FA8;--orange:#F26B1D;--ink:#17201C;--muted:#5D6964;--line:#DCE2DE;--bg:#F2F4F1;--good:#157a3d;--bad:#c0262d}
@@ -210,9 +213,97 @@
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>.leaflet-control-layers-expanded{font-size:14px;padding:8px 12px}.leaflet-control-layers label{display:flex!important;align-items:center;gap:6px;margin:2px 0;font-weight:600;cursor:pointer}.leaflet-control-layers label>span,.leaflet-control-layers label>div{display:flex;align-items:center;gap:6px}.leaflet-control-layers input{width:auto!important;display:inline-block!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}.leaflet-control-layers-toggle{width:44px!important;height:44px!important}#smap{height:62vh;min-height:320px;border-radius:14px;border:1px solid #e3e8f4;z-index:0}.nomap li{margin:4px 0}.mp b{display:block}.mp a{margin-right:8px}.mp-own{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(47,107,255,.08)}.mp-a{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mlist{display:grid;gap:6px}.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid rgba(127,127,127,.25);border-radius:10px}.mgo{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px}.mgo i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}.mgo small{display:block;opacity:.75}.subsoon{border:1.5px solid #F5C58A}.ss-r{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #eef1f6;flex-wrap:wrap}.ss-r:last-child{border-bottom:0}.ss-r .hx{flex:1 1 160px;min-width:0}.ss-r small{display:block;color:#6b7280}.map-views{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.map-views::-webkit-scrollbar{display:none}.map-views button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1.5px solid #e3e8f4;background:#fff;color:#334;font-weight:700;font-size:13px;cursor:pointer;min-height:0}.map-views button.on{background:#1F3FA8;border-color:#1F3FA8;color:#fff}body.map-big .map-views{position:fixed;bottom:30px;left:12px;right:12px;z-index:901}body.map-big .map-views button{box-shadow:0 3px 10px rgba(0,0,0,.2)}.map-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 10px;font-size:13px}.map-leg span{display:flex;align-items:center;gap:6px}.map-leg i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.12)}.mp-use{margin:6px 0 2px;font-size:12.5px}.mp-c{margin:4px 0 0!important}.mp-geo{font-size:11.5px;margin-top:4px}body.map-big #smap{position:fixed!important;inset:0;height:100vh!important;z-index:900;border-radius:0}body.map-big #map-big{position:fixed;top:12px;left:56px;z-index:901;box-shadow:0 4px 14px rgba(0,0,0,.25)}.shop.flash{animation:shflash 2s}@keyframes shflash{0%,60%{box-shadow:0 0 0 4px #F26A0F}100%{box-shadow:none}}</style>
+<style id="adm3">
+  /* ===== the simple Tanza look, the same as the shop app (Dec 2026) ===== */
+  :root{--sf:#fff;--soft:color-mix(in srgb,var(--blue) 9%,var(--sf));--fd:"Bricolage Grotesque",system-ui,sans-serif}
+  html.adm-dark{--sf:#1A2333}
+  body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+  svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+  button{border-radius:12px;font-weight:600}button{background:var(--blue)}button.sec,a.btnl,.pill{background:var(--soft)}button.danger{background:color-mix(in srgb,var(--bad) 11%,var(--sf))!important;color:var(--bad)}button.good{background:color-mix(in srgb,var(--good) 14%,var(--sf))!important;color:var(--good)}
+  button.sm,a.btnl{min-height:38px;padding:8px 13px;border-radius:11px;font-size:14px;font-weight:600}a.btnl{display:inline-flex;align-items:center}
+  html.adm-dark :is(a,button.sec,.pill:not(.good):not(.bad):not(.warn),.lnk){color:#9DB8FF}html.adm-dark{--good:#4CC07B;--bad:#FF7B7B}
+  html.adm-dark :is(#hrf,.me-in,.ch h2 .ic,.fold>summary h2 .ic,.fold>summary .cd,.cvf-b.on,.ar-tg,.ar-s small,td a){color:#9DB8FF!important}html.adm-dark header .me-chip{box-shadow:0 0 0 2px #5B84F5}html.adm-dark .dot{background:#D93A3A}
+  .cnt{font-weight:600;font-size:13px;background:color-mix(in srgb,var(--good) 12%,var(--sf));color:var(--good)}.ar{background:color-mix(in srgb,var(--blue) 7%,var(--sf))}.ar-s{background:var(--sf);border-color:var(--line)}html.adm-dark .cvq input{background:transparent!important}
+  .shop .muted a{color:var(--blue);font-weight:600;text-decoration:none}
+  .pill{font-weight:600;font-size:13px;padding:3px 10px}.pill.good{background:color-mix(in srgb,var(--good) 14%,var(--sf))}.pill.bad{background:color-mix(in srgb,var(--bad) 12%,var(--sf))}.pill.warn{background:color-mix(in srgb,#F59E0B 20%,var(--sf));color:color-mix(in srgb,#B45309 80%,var(--ink))}
+  input,select,textarea{border-radius:12px;min-height:46px}input[type=checkbox],input[type=range]{min-height:0}
+  .card{border-radius:20px;box-shadow:none;border:1px solid var(--line);background:var(--sf)}
+  .muted{font-size:14px}.stat div,.shop-x,.places span,.new-codes,.chips button,.per{background:color-mix(in srgb,var(--ink) 5%,var(--sf))}
+  h2{font-size:17px;font-weight:600}main{max-width:none;padding:4px 28px 28px;gap:16px}
+  /* top bar */
+  header,html.adm-dark header{background:var(--bg)!important;border:0;color:var(--ink);padding:16px 28px 12px;gap:12px;min-height:76px}
+  header h1{margin:0;font-family:var(--fd);font-weight:700;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .tl{flex:1;min-width:0;display:flex;align-items:center;gap:12px}header .tl .hbk,html.adm-dark header .tl .hbk{display:none}body{overflow-x:clip}
+  header .hbell,html.adm-dark header .hbell{position:relative;width:46px;height:46px;border:1px solid var(--line);background:var(--sf)!important;color:var(--ink);display:grid;place-items:center;overflow:visible}header .hbell:hover{border-color:var(--blue)}#hrf{color:var(--blue)}
+  header .hbell .dot{top:-5px;right:-5px;color:#fff;opacity:1;box-shadow:0 0 0 2px var(--bg)}
+  body.signed .hon{display:none}body.signed .hon.off{display:flex}header .hon{opacity:1}
+  header .me-chip,html.adm-dark header .me-chip{padding:3px;border:0;background:none!important;border-radius:50%;box-shadow:0 0 0 2px var(--blue)}header .me-chip .me-nm{display:none}.me-in,.me-pic{width:42px;height:42px;border:0}header .me-in{background:var(--soft);color:var(--blue);font-size:15px;opacity:1}
+  /* side menu (PC) and bottom menu (phone) */
+  nav.tabs,html.adm-dark nav.tabs{width:236px;padding:20px 14px;background:linear-gradient(180deg,var(--navy),color-mix(in srgb,var(--navy) 72%,#000))!important;gap:4px}
+  nav.tabs button,html.adm-dark nav.tabs button{gap:14px;padding:12px 14px;font-size:16px;font-weight:500;color:#E8EDFB;background:none!important;box-shadow:none!important}nav.tabs button.on,html.adm-dark nav.tabs button.on{background:color-mix(in srgb,var(--blue) 78%,#4F86FF)!important;font-weight:600;color:#fff!important}
+  .sd-brand{flex-direction:row;gap:12px;text-align:start;padding:0 4px 18px}.sd-brand img{width:46px;height:46px;border-radius:14px;margin:0;padding:5px}.sd-brand b{display:block;font-size:19px;font-weight:600;line-height:1.2}.sd-brand small{font-size:13.500px}
+  .sd-me{padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}nav.mt{display:none}
+  @media (min-width:900px){body.signed{padding-left:236px}.pho{display:none!important}}
+  /* home */
+  .att{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:none!important;color:var(--bad);padding:0;font-size:16px;font-weight:600;text-align:start}.att.ok{color:var(--good);cursor:default}
+  .kpis{gap:16px}.kpi,html.adm-dark .kpi{--c:#2563EB;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:16px 18px 18px;border:0;border-radius:20px;box-shadow:none;background:color-mix(in srgb,var(--c) 14%,var(--sf))!important;color:var(--ink);text-align:start;min-height:0;transition:transform .15s}.kpi:hover{transform:translateY(-2px)}
+  .kpi.k1,html.adm-dark .kpi.k1{background:linear-gradient(135deg,#2059FB,#0C3CCB)!important;color:#fff;box-shadow:0 12px 24px -14px rgba(32,89,251,.8)}.k2{--c:#16A34A!important}.k3{--c:#7C3AED!important}.k4{--c:#F59E0B!important}
+  .ci{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ci .ic:first-child{width:40px;height:40px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 26%,transparent);color:color-mix(in srgb,var(--c) 82%,var(--ink))}.ci .ic:last-child{width:20px;height:20px}.k1 .ci .ic:first-child{background:rgba(255,255,255,.2);color:#fff}
+  .kpi .ci svg{position:static;opacity:1;align-self:auto}.msg:empty{min-height:0;margin:0}td a{color:var(--blue);text-decoration:none;font-weight:600}
+  .kpi small,.kpi em{color:inherit}.kpi small{font-size:15px}.kpi b{font-size:27px;font-weight:600;white-space:normal;overflow-wrap:anywhere}.kpi em,.kpi em.nt,.kpi em.dn{font-size:13.5px;font-weight:500;color:inherit;opacity:.8}
+  .g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2.ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch h2{display:flex;align-items:center;gap:10px}.ch h2 .ic,.fold>summary h2 .ic{color:var(--blue)}.ch .lnk{background:none;padding:4px 0;font-weight:600;font-size:15px}.per button{font-weight:600;font-size:13.5px;padding:7px 12px}.per button:not(.on){background:none!important}
+  .perf{grid-template-columns:minmax(0,1fr)}.pm{grid-template-columns:repeat(3,minmax(0,1fr))}.pm b{font-size:21px;font-weight:600}.pm small{font-size:14px}.pm div{display:block}#h-chart{height:clamp(200px,calc(100vh - 560px),420px)}
+  .hl>div,.hl>button,html.adm-dark .hl>button{background:none!important;padding:11px 0}.hl .hx b,.hl .hr b{font-size:15.500px;font-weight:600}.hl .hx small,.hl .hr{font-size:13.5px}.hl .hi{width:40px;height:40px;border-radius:12px}.hl .hi .ic{width:20px;height:20px}.hl .tz-av{width:40px;height:40px;font-size:15px}
+  .hi.w{background:color-mix(in srgb,#F59E0B 20%,var(--sf))!important;color:#B45309}.hi.y{background:color-mix(in srgb,var(--good) 16%,var(--sf))!important;color:var(--good)}.hi.n{background:color-mix(in srgb,var(--bad) 13%,var(--sf))!important;color:var(--bad)}
+  .fold>summary h2{display:flex;align-items:center;gap:10px}.fold>summary .cd{color:var(--blue);transition:transform .15s}.fold[open]>summary .cd{transform:rotate(180deg)}.fold>summary small{color:var(--muted);font-size:14px}
+  .glance{gap:20px}.gl .stat{gap:8px}.gl .stat div{border-radius:12px;gap:10px;padding:11px 14px}.gl .stat b{font-weight:600}
+  /* list rows */
+  .rows{padding:4px 18px}.rowb{display:flex;align-items:center;gap:16px;width:100%;padding:15px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important;color:var(--ink);font-size:17px;font-weight:600;text-align:start}.rowb:last-child{border-bottom:0}.rowb b{flex:1;font-weight:600}.rowb>.ic:last-child{color:var(--muted);width:20px;height:20px}
+  .bi{--c:#2563EB;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,var(--sf));color:color-mix(in srgb,var(--c) 85%,var(--ink))}.bi.g{--c:#16A34A}.bi.o{--c:#E08600}.bi.p{--c:#7C3AED}
+  .meb{display:flex!important;align-items:center;gap:16px;width:100%;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#2059FB,#0C3CCB)!important;color:#fff;text-align:start;font-size:20px}.meb small{display:block;font-size:15px;font-weight:400}.meb>span:nth-child(2){flex:1;min-width:0}.meb .sd-av{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;overflow:hidden;font-weight:600;flex:none}.meb .sd-av img{width:100%;height:100%;object-fit:cover}
+  /* shops: one clean row each, tap to open */
+  .find{display:flex;gap:10px;align-items:center}.find input{flex:1;min-width:0}.find .sec{flex:none;min-height:46px}
+  .chips{gap:8px}.chips button{padding:9px 15px;font-size:14.500px;font-weight:600;border-radius:12px;min-height:40px}.chips button.on{background:var(--blue)!important;color:#fff}
+  #shops{gap:0;margin-top:12px;border-top:1px solid var(--line)}
+  .shop{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}.shop:last-child{border-bottom:0}.shop.sel{background:var(--soft)}
+  .sh-t{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none!important;color:var(--ink);border-radius:0;text-align:start;font-weight:400}.sh-r{display:flex;align-items:center}.sh-r .sh-t{flex:1;min-width:0}.sh-t .bav{margin:0}.sh-n{flex:1;min-width:0}.sh-n b{display:block;font-size:16.500px;font-weight:600;overflow-wrap:anywhere}.sh-n small{display:block;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-t>.pill{flex:none}.sh-t>.ic{color:var(--muted);width:20px;height:20px}.shop.open .sh-t>.ic{transform:rotate(180deg)}
+  .sh-b{display:none;padding:2px 0 18px;gap:14px}.shop.open .sh-b{display:grid}.shop.open{background:none}.bav{font-weight:600}
+  .sh-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.sh-i>div{background:color-mix(in srgb,var(--ink) 4%,var(--sf));border-radius:14px;padding:11px 14px;min-width:0}.sh-i small{display:block;color:var(--muted);font-size:13.5px}.sh-i b{font-weight:600;overflow-wrap:anywhere}
+  .tm-b{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}.shop-a input[type=number]{width:84px}.shop-a select{min-height:46px;padding:10px 12px}.tm-b .shop-a button{min-height:46px;padding:0 20px;font-size:15.500px}.shop-a label{color:var(--ink);font-size:15px}
+  body:not(.selon) :is(.pick,.pick-all){display:none!important}
+  .pay-c{border:1px solid var(--line);background:none;border-radius:16px;padding:16px;gap:10px}.pay-c .shop-a .good{flex:1 1 200px;min-height:48px;background:var(--good)!important;color:#fff}html.adm-dark .pay-c .shop-a .good{color:#06240F}
+  /* messages */
+  .conv{gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:max(420px,calc(100vh - 270px))}.conv-l,.conv-r{border:0;border-radius:0;max-height:calc(100vh - 230px)}.conv-r{border-inline-start:1px solid var(--line);max-height:calc(100vh - 170px)}.conv-find{padding:12px 12px 0}.cvq,.cvf-b{background:color-mix(in srgb,var(--ink) 5%,var(--sf))!important}.cvf-b{border:0;font-weight:600;color:var(--muted)}.cvf-b.on{background:var(--soft)!important;color:var(--blue)}
+  .conv-i{display:flex;gap:12px;align-items:center;padding:12px 14px;background:none!important}.conv-i.on{background:var(--soft)!important}.conv-i .tz-av{width:44px;height:44px;font-size:16px}.conv-i>span:last-child{flex:1;min-width:0}.conv-i b{font-size:15.500px;font-weight:600}.conv-i small{font-size:13.5px}
+  .msgs{background:color-mix(in srgb,var(--ink) 3%,var(--sf))}.m{font-size:15.500px;background:var(--sf)}.m.pay{background:color-mix(in srgb,#F59E0B 14%,var(--sf))!important}.cv-i,.send.wa .wa-ib,.send.wa .wa-go.wa-mic{background:none!important}
+  .send.wa .wa-send{background:var(--blue)!important;color:#fff}
+  /* settings: each group opens on its own */
+  #t-set{gap:12px;width:100%}@media (min-width:1100px){#t-set.on{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#t-set .fold[open],#t-set .savebar{grid-column:1/-1}}#t-set .fold{padding:16px 18px}.savebar{position:sticky;bottom:16px;z-index:10;display:grid;gap:6px}.savebar button{min-height:54px;border-radius:16px;font-size:17px;box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}.savebar .msg{min-height:0;margin:0;text-align:center}.savebar .msg:empty{display:none}
+  .map-views button{border-color:var(--line);background:var(--sf)!important;color:var(--ink);font-weight:600;border-radius:12px;padding:10px 15px;font-size:14.500px}.map-views button.on{background:var(--blue)!important;border-color:var(--blue);color:#fff}
+  .login{border-radius:20px}
+  @media (max-width:899px){
+    nav.tabs,.sd-bg,#out{display:none!important}
+    body.signed main{padding:4px 14px calc(108px + env(safe-area-inset-bottom));gap:14px}
+    header,html.adm-dark header{padding:calc(12px + env(safe-area-inset-top)) 14px 8px;min-height:62px;gap:8px}header h1{font-size:23px}header .hbell{width:40px;height:40px}header .hbell .ic{width:20px;height:20px}.me-in,.me-pic{width:36px;height:36px}
+    body.sub header .tl .hbk{display:grid!important}body.sub #hsr{display:none}@media (max-width:359px){#hsr{display:none}}
+    nav.mt{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--navy);padding:0 4px env(safe-area-inset-bottom)}nav.mt[hidden]{display:none!important}
+    nav.mt button{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 10px;border-radius:0;background:none!important;color:#C6D0EC;font-size:12.500px;font-weight:500}nav.mt .ic{width:46px;height:28px;padding:3px 0;border-radius:14px}nav.mt button.on{color:#fff;font-weight:600}nav.mt button.on .ic{background:color-mix(in srgb,var(--blue) 70%,#4F86FF)}
+    nav.mt .big .ic,nav.mt .big.on .ic{width:60px;height:60px;padding:16px;margin-top:-32px;border-radius:50%;background:#F97A16;color:#1B1206;box-shadow:0 0 0 4px var(--bg)}nav.mt .dot{position:absolute;top:2px;left:calc(50% + 8px);margin:0}nav.mt .big .dot{top:-26px;left:calc(50% + 14px)}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.kpi{flex-direction:column!important;align-items:stretch!important;padding:12px 13px 13px!important;border-radius:18px}.kpi b{font-size:21px}.kpi small{font-size:14px}.ci{margin-bottom:8px}.ci .ic:first-child{width:34px;height:34px;padding:7px;border-radius:10px}
+    .g2,.g2.ev{grid-template-columns:minmax(0,1fr)}.card{padding:16px 15px;border-radius:18px}#h-chart{height:200px}.ch h2{flex:1 1 auto}.pm b{font-size:18px}.pm small{font-size:13px}
+    .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-15px;padding-inline:15px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}#t-set .chips{flex-wrap:wrap}
+    .rows{padding:4px 15px}#smap{height:calc(100dvh - 330px)}.savebar{bottom:calc(98px + env(safe-area-inset-bottom))}#t-shops>.card:first-child{min-height:calc(100dvh - 190px)}
+    .conv{border:0;border-radius:0;min-height:calc(100dvh - 330px)}.conv-l{max-height:none}.conv-find{padding:0}.conv-i{padding:12px 0}.tw tr,html.adm-dark .tw tr{background:none;border-radius:14px;padding:8px 14px}
+    #owners{display:grid}#owners tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:12px 0}#owners td{width:auto;padding:0;text-align:start}#owners td::before{display:none}#owners .own-c div{text-align:start}#owners .own-c b{margin:0;display:block;text-align:start}#owners td:nth-child(n+2):nth-child(-n+6){display:none}#owners td:nth-child(8){grid-column:1/-1;justify-content:flex-start;padding-top:6px}
+  }
+  @media (max-width:700px){
+    body.conv-on nav.mt,body.conv-on header,body.conv-on .bc-card,body.conv-on .ar-d{display:none!important}body.conv-on main{padding:0!important}body.conv-on #t-msgs>.card{border:0;border-radius:0;padding:0}body.conv-on .conv{border:0;border-radius:0}body.conv-on .conv-r{max-height:none;height:100dvh;border:0;padding-top:env(safe-area-inset-top)}
+  }
+</style>
 </head>
 <body>
-<header><button class="hb" id="sd-tog" aria-label="Menu">☰</button><img class="lg" src="logo.svg" alt=""><div class="sp"><b>Tanza Admin</b><span id="hello">Subscriptions, payments and messages</span></div><label class="hsearch">🔍<input id="hq" placeholder="Search businesses, owners, phone, place…" autocomplete="off"></label><span style="flex:1" class="hgap"></span><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hrf" title="Refresh: load the newest data" aria-label="Refresh">🔄</button><button class="hbell" id="hbell" title="Payments and messages waiting">🔔<span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button class="sm sec" id="out" hidden>Sign out</button></header>
+<header><div class="tl"><button class="hbell hbk" id="hbk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="ttl">Tanza Admin</h1></div><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hsr" title="Search businesses" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="hbell" id="hrf" title="Refresh: load the newest data" aria-label="Refresh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg></button><button class="hbell" id="hbell" title="Payments and messages waiting" aria-label="Payments and messages waiting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button id="out" hidden style="display:none">Sign out</button></header>
 
 <div id="login" class="card login" hidden>
   <h2>Developer sign in</h2>
@@ -224,79 +315,68 @@
 </div>
 
 <nav class="tabs" id="tabs" hidden>
-  <div class="sd-brand"><img src="logo.svg" alt=""><b>Tanza</b><small>Admin panel</small><span class="sd-ver">v__TZ_VER__</span></div>
-  <button data-tab="home" class="on"><i>🏠</i>Dashboard</button>
-  <div class="sd-g">Businesses</div>
-  <button data-tab="shops"><i>🏪</i>Shops and time</button>
-  <button data-tab="owners"><i>👤</i>Owners</button>
-  <button data-tab="map"><i>📍</i>Map</button>
-  <div class="sd-g">Money</div>
-  <button data-tab="pays"><i>💳</i>Payments<span class="dot" id="d-pays" hidden></span></button>
-  <button data-tab="codes"><i>🔑</i>Activation codes</button>
-  <div class="sd-g">Talk</div>
-  <button data-tab="msgs"><i>💬</i>Messages and news<span class="dot" id="d-msgs" hidden></span></button>
-  <div class="sd-g">App</div>
-  <button data-tab="set"><i>⚙️</i>Settings and updates</button>
-  <div class="sd-me"><div><span class="sd-av" id="sd-av">T</span><span><b id="sd-nm">Tanza</b><small>Developer</small></span></div><button class="sd-out" id="sd-out" type="button"><i>↪</i>Log out</button></div>
+  <div class="sd-brand"><img src="logo.svg" alt=""><span><b>Tanza Admin</b><small>Version __TZ_VER__</small></span></div>
+  <button data-tab="home" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button data-tab="shops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></svg><span>Shops</span></button>
+  <button data-tab="pays"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg><span>Payments</span><span class="dot" id="d-pays" hidden></span></button>
+  <button data-tab="msgs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Messages</span><span class="dot" id="d-msgs" hidden></span></button>
+  <button data-tab="owners"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.8"/></svg><span>Owners</span></button>
+  <button data-tab="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Map</span></button>
+  <button data-tab="codes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg><span>Codes</span></button>
+  <button data-tab="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.6 2.600 1.900 1.100 2.600-.800 1.700 3-2 1.800v2.600l2 1.800-1.700 3-2.600-.800-1.900 1.100-.600 2.600h-3.400l-.600-2.600-1.900-1.100-2.600.800-1.700-3 2-1.800v-2.600l-2-1.800 1.700-3 2.600.800 1.900-1.100z"/></svg><span>Settings</span></button>
+  <div class="sd-me"><button class="sd-out" id="sd-out" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M19 12H9"/></svg><span>Log out</span></button></div>
 </nav>
-<div class="sd-bg" id="sd-bg"></div>
+<nav class="mt" id="mtabs" hidden><button data-tab="home" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button data-tab="shops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></svg><span>Shops</span></button><button data-tab="pays" class="big"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg><span>Payments</span><span class="dot" id="d-pays2" hidden></span></button><button data-tab="msgs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Messages</span><span class="dot" id="d-msgs2" hidden></span></button><button data-tab="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button></nav>
 
 <main id="app" hidden>
   <!-- HOME -->
   <div class="tab on" id="t-home">
-    <section class="hero"><div class="hero-art">🚀</div><div style="position:relative;z-index:1"><h1 id="h-hi">Welcome back 👋</h1><p>Here is what is happening with Tanza today.</p><button class="hero-b" data-go="shops">View businesses →</button></div></section>
+    <button type="button" class="att" id="h-att" hidden></button>
     <div class="kpis">
-      <div class="kpi k1" data-go="owners"><span class="ki">👥</span><div><small>Business owners</small><b id="s-acc">–</b><em id="k-own-d" class="nt"></em></div><svg id="sp-own" viewBox="0 0 92 34"></svg></div>
-      <div class="kpi k2" data-go="shops"><span class="ki">🏪</span><div><small>Shops</small><b id="s-shops">–</b><em id="k-shop-d" class="nt"></em></div><svg id="sp-shop" viewBox="0 0 92 34"></svg></div>
-      <div class="kpi k3" data-go="shops" data-f="used"><span class="ki">⚡</span><div><small>Active shops</small><b id="s-used">–</b><em id="k-act-d" class="nt"></em></div><svg id="sp-act" viewBox="0 0 92 34"></svg></div>
-      <div class="kpi k4" data-go="pays"><span class="ki">💰</span><div><small>Earnings · 30 days</small><b id="k-earn">–</b><em id="k-earn-d" class="nt"></em></div><svg id="sp-earn" viewBox="0 0 92 34"></svg></div>
+      <button type="button" class="kpi k1" data-go="owners"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.8"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><small>Business owners</small><b id="s-acc">–</b><em id="k-own-d" class="nt"></em></button>
+      <button type="button" class="kpi k2" data-go="shops"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><small>Shops</small><b id="s-shops">–</b><em id="k-shop-d" class="nt"></em></button>
+      <button type="button" class="kpi k3" data-go="shops" data-f="used"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><small>Active shops</small><b id="s-used">–</b><em id="k-act-d" class="nt"></em></button>
+      <button type="button" class="kpi k4" data-go="pays"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><small>Money in 30 days</small><b id="k-earn">–</b><em id="k-earn-d" class="nt"></em></button>
     </div>
     <div class="g2">
-      <section class="card"><div class="ch"><h2>📈 Businesses growth</h2><div class="per" id="h-per"><button data-per="7">7D</button><button data-per="30" class="on">30D</button><button data-per="90">90D</button><button data-per="365">1Y</button></div></div>
-        <div class="perf"><div class="pm"><div><i>🆕</i><span><small>New businesses</small><b id="h-new">–</b></span></div><div><i>💳</i><span><small>Paying shops</small><b id="h-paid">–</b></span></div><div><i>✅</i><span><small>Payments approved</small><b id="h-okp">–</b></span></div></div><svg id="h-chart" viewBox="0 0 520 210" preserveAspectRatio="none"></svg></div></section>
-      <section class="card"><div class="ch"><h2>📍 Where shops are</h2><span class="lnk" data-go="map">View all →</span></div><div class="hmap" id="hmap"></div>
-        <div class="lg3"><span><i style="background:#1f9d55"></i>Has time</span><span><i style="background:#e8a33d"></i>Ends in 7 days</span><span><i style="background:#d64545"></i>Ended</span></div></section>
+      <section class="card"><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 6-7"/></svg> Business growth</h2><div class="per" id="h-per"><button data-per="7">7D</button><button data-per="30" class="on">30D</button><button data-per="90">90D</button><button data-per="365">1Y</button></div></div>
+        <div class="perf"><div class="pm"><div><small>New</small><b id="h-new">–</b></div><div><small>Paying shops</small><b id="h-paid">–</b></div><div><small>Approved</small><b id="h-okp">–</b></div></div><svg id="h-chart" viewBox="0 0 520 210" preserveAspectRatio="none"></svg></div></section>
+      <section class="card"><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg> Recent payments</h2><span class="lnk" data-go="pays">View all</span></div><div class="hl" id="h-pays"><div class="empty">Loading…</div></div></section>
     </div>
-    <div class="g3">
-      <section class="card"><div class="ch"><h2>💳 Recent payments</h2><span class="lnk" data-go="pays">View all →</span></div><div class="hl" id="h-pays"><div class="empty">Loading…</div></div></section>
-      <section class="card"><div class="ch"><h2>💬 Messages</h2><span class="lnk" data-go="msgs">Open chat →</span></div><div class="hl" id="h-msgs"><div class="empty">Loading…</div></div></section>
-      <section class="card"><div class="ch"><h2>⚡ Quick actions</h2></div><div class="qa">
-        <button class="q1" data-qa="upd"><span>🚀</span>Publish update</button>
-        <button class="q2" data-qa="codes"><span>🔑</span>Make codes</button>
-        <button class="q3" data-qa="bc"><span>📣</span>Message all owners</button>
-        <button class="q4" data-qa="set"><span>⚙️</span>Settings</button></div></section>
+    <div class="g2 ev">
+      <section class="card"><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Messages</h2><span class="lnk" data-go="msgs">Open chat</span></div><div class="hl" id="h-msgs"><div class="empty">Loading…</div></div></section>
+      <section class="card subsoon" id="subsoon" hidden><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></svg> Time ends soon</h2><span class="lnk" data-go="shops" data-f="soon">View all</span></div><div class="hl" id="subsoon-l"></div></section>
+      <section class="card" id="alerts-card"><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg> Alerts</h2></div><p class="muted" id="alerts-txt">Get an alert with sound when a customer writes or pays.</p><button class="sec" id="alerts-on">Turn on alerts</button></section>
     </div>
-    <section class="card subsoon" id="subsoon" hidden><div class="ch"><h2>⏳ Subscriptions ending within 5 days</h2><span class="lnk" data-go="shops" data-f="soon">View all →</span></div><div class="hl" id="subsoon-l"></div></section>
-    <section class="card"><div class="ch"><h2>👀 At a glance</h2></div><div class="glance">
-      <div class="gl"><h3>📅 Subscriptions</h3><div class="stat"><div data-go="shops" data-f="all"><span class="muted">With time left</span><b id="s-active">–</b></div><div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div><div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div></div></div>
-      <div class="gl"><h3>🔔 Waiting for you</h3><div class="stat"><div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div><div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div><div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div></div></div>
-      <div class="gl"><h3>💤 Activity</h3><div class="stat"><div data-go="shops" data-f="used"><span class="muted">🟢 Active shops</span><b id="s-used2">–</b></div><div data-go="shops" data-f="dorm"><span class="muted">💤 Dormant shops</span><b id="s-dorm">–</b></div><div data-go="shops" data-f="all"><span class="muted">Shops in all</span><b id="s-all2">–</b></div></div></div>
-      <div class="gl"><h3>👥 Workers and products</h3><div class="stat"><div data-go="owners"><span class="muted">👥 Workers in all</span><b id="s-wk">–</b></div><div data-go="owners"><span class="muted">📦 Products in all</span><b id="s-pr">–</b></div><div data-go="owners"><span class="muted">📐 Counting every size</span><b id="s-vr">–</b></div><div data-go="shops" data-f="all"><span class="muted">🏆 Most products</span><b id="s-big">–</b></div></div></div>
-    </div></section>
-    <div class="g2">
-      <section class="card"><h2>🗺️ Towns</h2><div class="places" id="places"><span class="muted">Loading…</span></div></section>
-      <section class="card" id="alerts-card"><h2>🔔 Alerts</h2><p class="muted" id="alerts-txt">Get an alert with sound when a customer writes or pays.</p><button class="sec" id="alerts-on">Turn on alerts</button></section>
-    </div>
-    <section class="card" id="gone-card" hidden><h2>🗑️ Recently deleted shops</h2><div id="gone-list" class="muted"></div></section>
+    <details class="card fold" id="f-map"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Where shops are</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="hmap" id="hmap"></div><div class="lg3"><span><i style="background:#1f9d55"></i>Has time</span><span><i style="background:#e8a33d"></i>Ends in 7 days</span><span><i style="background:#d64545"></i>Ended</span></div><h3>Towns</h3><div class="places" id="places"></div></details>
+    <details class="card fold" id="f-num"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l1.8 1.3L8.5 3l1.8 1.3L12 3l1.8 1.3L15.500 3l1.7 1.300L19 3v18l-1.800-1.300L15.500 21l-1.700-1.300L12 21l-1.700-1.300L8.500 21l-1.700-1.300L5 21z"/><path d="M9 9h6M9 13h6"/></svg>More numbers</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="glance">
+      <div class="gl"><h3>Subscriptions</h3><div class="stat"><div data-go="shops" data-f="all"><span class="muted">With time left</span><b id="s-active">–</b></div><div data-go="shops" data-f="soon"><span class="muted">Ending in 7 days</span><b id="s-soon">–</b></div><div data-go="shops" data-f="ended"><span class="muted">Ended</span><b id="s-ended">–</b></div></div></div>
+      <div class="gl"><h3>Waiting for you</h3><div class="stat"><div data-go="pays"><span class="muted">Payments waiting</span><b id="s-pays">–</b></div><div data-go="msgs"><span class="muted">Unread messages</span><b id="s-msgs">–</b></div><div data-go="codes"><span class="muted">Unused codes</span><b id="s-codes">–</b></div></div></div>
+      <div class="gl"><h3>Activity</h3><div class="stat"><div data-go="shops" data-f="used"><span class="muted">Active shops</span><b id="s-used2">–</b></div><div data-go="shops" data-f="dorm"><span class="muted">Dormant shops</span><b id="s-dorm">–</b></div><div data-go="shops" data-f="all"><span class="muted">Shops in all</span><b id="s-all2">–</b></div></div></div>
+      <div class="gl"><h3>Workers and products</h3><div class="stat"><div data-go="owners"><span class="muted">Workers in all</span><b id="s-wk">–</b></div><div data-go="owners"><span class="muted">Products in all</span><b id="s-pr">–</b></div><div data-go="owners"><span class="muted">Counting every size</span><b id="s-vr">–</b></div><div data-go="shops" data-f="all"><span class="muted">Most products</span><b id="s-big">–</b></div></div></div>
+    </div></details>
+    <section class="card" id="gone-card" hidden><div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg> Recently deleted shops</h2></div><div id="gone-list" class="muted"></div></section>
+  </div>
+
+  <!-- MORE (phone) -->
+  <div class="tab" id="t-more">
+    <button type="button" class="meb" data-tab="set" data-sec="prof"><span class="sd-av" id="sd-av">T</span><span><b id="sd-nm">Tanza</b><small>My profile and picture</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <section class="card rows"><button type="button" class="rowb" data-tab="owners"><span class="bi p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.8"/></svg></span><b>Owners</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="map"><span class="bi g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><b>Map</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="codes"><span class="bi o"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg></span><b>Activation codes</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-qa="bc"><span class="bi "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l9 5V5L7 10z"/><path d="M19 9.500a4 4 0 0 1 0 5"/></svg></span><b>Message all owners</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-qa="upd"><span class="bi g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span><b>Publish an update</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="set"><span class="bi "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.6 2.600 1.900 1.100 2.600-.800 1.700 3-2 1.800v2.600l2 1.800-1.700 3-2.600-.800-1.900 1.100-.600 2.600h-3.400l-.600-2.600-1.900-1.100-2.600.800-1.700-3 2-1.800v-2.600l-2-1.800 1.700-3 2.600.800 1.900-1.100z"/></svg></span><b>Settings</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-out="1"><span class="bi o"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></span><b>Log out</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></section>
   </div>
 
   <!-- SHOPS -->
   <div class="tab" id="t-shops">
     <section class="card">
-      <h2>Businesses</h2>
-      <p class="muted">Each customer can have several businesses. Type a number, pick days, months or years, then tap <b>Add</b>, <b>Remove</b> or <b>Set</b>. Tick <b>Free</b> to give free time.</p>
-      <div class="row"><div style="flex:3 1 220px"><label for="q">Find</label><input id="q" placeholder="Business name, owner, phone, place or business code"></div>
-        <div style="flex:0 0 auto"><button class="sec" id="reload">Refresh</button></div></div>
+      <div class="find"><input id="q" type="search" placeholder="Find a business, owner, phone or place" aria-label="Find"><button class="sec" id="sel-tog" type="button">Select</button><button id="reload" hidden>Refresh</button></div>
       <div class="chips" id="chips">
-        <button data-f="all" class="on">All</button><button data-f="used">🟢 Active</button><button data-f="dorm">💤 Dormant</button><button data-f="pay">Waiting payment</button><button data-f="soon">Ending in 7 days</button><button data-f="ended">Ended</button><button data-f="trial">Free trial</button><button data-f="free">Free time</button><button data-f="paid">Paid</button><button data-f="multi">More than 1 business</button>
+        <button data-f="all" class="on">All</button><button data-f="used">Active</button><button data-f="dorm">Not used</button><button data-f="pay">Waiting payment</button><button data-f="soon">Ending in 7 days</button><button data-f="ended">Ended</button><button data-f="trial">Free trial</button><button data-f="free">Free time</button><button data-f="paid">Paid</button><button data-f="multi">More than 1 business</button>
       </div>
       <div class="msg" id="sh-msg"></div>
       <label class="pick-all"><input type="checkbox" id="sel-all"> Select all shown</label>
       <div class="bulk" id="bulk" hidden><b id="bulk-n"></b><input id="bulk-c" placeholder="Type DELETE"><button class="danger" id="bulk-del">Delete selected for good</button><button class="sec sm" id="bulk-x">Clear</button><div class="msg" id="bulk-msg" style="flex-basis:100%"></div></div>
       <div id="shops" class="shops"></div>
     </section>
-    <section class="card">
-      <h2>Add time with a business code</h2>
+    <details class="card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg>Add time with a business code</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <p class="muted">For a business that is not in the list yet. The customer sees the business code in Tanza under "Business code".</p>
       <div class="row">
         <div style="flex:2 1 200px"><label for="d-shop">Business code</label><input id="d-shop" class="code" placeholder="XXXX-XXXX-XXXX"></div>
@@ -305,14 +385,14 @@
         <div style="flex:0 0 auto"><button id="d-go">Add time</button></div>
       </div>
       <div class="msg" id="d-msg"></div>
-    </section>
+</details>
   </div>
 
   <!-- PAYMENTS -->
   <div class="tab" id="t-pays">
     <section class="card">
-      <h2>Payments waiting for you</h2>
-      <p class="muted">When a business owner pays, they send the payment code from the app. Check it on your phone, then tap <b>Approve</b>. The days are added and their app opens by itself.</p>
+      <div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg>Waiting for you</h2></div>
+      <p class="muted" style="margin:0">Check the money on your phone, then tap <b>Approve</b>. The days are added by themselves.</p>
       <div id="pays" class="shops"></div>
     </section>
     <section class="card"><h2>Recent payments</h2><div class="tw"><table><thead><tr><th>Shop</th><th>What</th><th>Code</th><th>When</th><th>Status</th></tr></thead><tbody id="pays-h"></tbody></table></div></section>
@@ -320,28 +400,26 @@
 
   <!-- MESSAGES -->
   <div class="tab" id="t-msgs">
-    <details class="card bc-card fold"><summary><h2>📣 Send a message to business owners</h2><span class="fold-t">Open ▾</span></summary>
-      <p class="muted">Send to everyone at once, to a group, or to one business. It arrives in their Tanza app under Help and payments, with a sound.</p>
+    <details class="card bc-card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l9 5V5L7 10z"/><path d="M19 9.500a4 4 0 0 1 0 5"/></svg>Message many owners</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="bc-grid">
-        <label>Send to<select id="bc-to"><option value="all">All businesses</option><option value="active">Businesses with time left</option><option value="soon">Time ends in 7 days or less</option><option value="ended">Time has ended</option><option value="trial">On free trial</option><option value="used">🟢 Active shops (used in the last 7 days)</option><option value="dorm">💤 Dormant shops (not used for 7+ days)</option><option value="pick">Choose businesses…</option></select></label>
+        <label>Send to<select id="bc-to"><option value="all">All businesses</option><option value="active">Businesses with time left</option><option value="soon">Time ends in 7 days or less</option><option value="ended">Time has ended</option><option value="trial">On free trial</option><option value="used">Active shops (used in the last 7 days)</option><option value="dorm">Not used (not used for 7+ days)</option><option value="pick">Choose businesses…</option></select></label>
         <label>When<select id="bc-when"><option value="now">Send now</option><option value="later">Send later at…</option></select></label>
         <label id="bc-at-l" hidden>Date and time<input type="datetime-local" id="bc-at"></label>
       </div>
       <div id="bc-pick" class="bc-pick" hidden><input id="bc-q" placeholder="Search a business or owner"><div id="bc-list" class="bc-list"></div></div>
       <textarea id="bc-text" rows="3" placeholder="Type your message. Tip: {name} becomes the owner's name and {shop} the business name."></textarea>
-      <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><button class="sec sm" id="bc-pic-b">📎 Add a picture</button><input type="file" id="bc-pic" accept="image/*" hidden><span id="bc-pic-n" class="muted"></span><span style="flex:1"></span><b id="bc-count" class="muted"></b><button id="bc-go">Send</button></div>
+      <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><button class="sec sm" id="bc-pic-b">Add a picture</button><input type="file" id="bc-pic" accept="image/*" hidden><span id="bc-pic-n" class="muted"></span><span style="flex:1"></span><b id="bc-count" class="muted"></b><button id="bc-go">Send</button></div>
       <div class="msg" id="bc-msg"></div>
       <div id="bc-sched"></div>
-      <details class="bc-auto"><summary>🤖 <b>Automatic messages</b> · sent by themselves while this app is open</summary>
+      <details class="bc-auto"><summary><b>Automatic messages</b> · sent by themselves while this app is open</summary>
         <div id="bc-auto"></div>
         <button class="sec sm" id="bc-auto-save">Save automatic messages</button><span class="msg" id="bc-auto-msg"></span>
       </details>
     </details>
     <section class="card">
-      <h2>Messages from businesses</h2>
-      <details class="ar-d"><summary>🤖 <b>Auto-reply</b> <span class="muted" id="ar-st"></span><span class="fold-t">Settings ▾</span></summary>        <label class="ar-tog"><input type="checkbox" id="ar-tog"> 🤖 <span><b>Auto-reply</b> · The assistant answers new messages by itself, in the language the business wrote in, while this app is open. You still see every message and can reply yourself.</span></label></details>
+      <details class="ar-d"><summary><b>Auto-reply</b> <span class="muted" id="ar-st"></span><span class="fold-t">Settings ▾</span></summary>        <label class="ar-tog"><input type="checkbox" id="ar-tog"> <span><b>Auto-reply</b> · The assistant answers new messages by itself, in the language the business wrote in, while this app is open. You still see every message and can reply yourself.</span></label></details>
       <div class="conv" id="conv">
-        <div class="conv-lw"><div id="conv-find" class="conv-find"><label class="cvq">🔍<input id="cvq" type="search" placeholder="Search a business or phone" autocomplete="off"></label><div class="cvf"><button type="button" class="cvf-b on" data-cvf="all">All</button><button type="button" class="cvf-b" data-cvf="unread">Unread</button><button type="button" class="cvf-b" data-cvf="pay">Payments</button></div></div><div class="conv-l" id="conv-l"></div></div>
+        <div class="conv-lw"><div id="conv-find" class="conv-find"><label class="cvq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cvq" type="search" placeholder="Search a business or phone" autocomplete="off"></label><div class="cvf"><button type="button" class="cvf-b on" data-cvf="all">All</button><button type="button" class="cvf-b" data-cvf="unread">Unread</button><button type="button" class="cvf-b" data-cvf="pay">Payments</button></div></div><div class="conv-l" id="conv-l"></div></div>
         <div class="conv-r" id="conv-r"><div class="msgs"><p class="muted" style="margin:auto">Pick a business on the left.</p></div></div>
       </div>
     </section>
@@ -350,8 +428,6 @@
   <!-- MAP -->
   <div class="tab" id="t-map">
     <section class="card">
-      <h2>Where the businesses are</h2>
-      <p class="muted">Each shop appears on the map by itself when the owner opens Tanza with location on. Pick <b>Street names</b> to see roads, streets and place names (zoom in with + or two fingers to see more), or <b>Satellite with names</b> for a photo view. Tap a pin to see the shop, its owner, workers and products.</p>
       <div class="row"><div style="flex:1 1 auto"><b id="map-n"></b></div><div style="flex:0 0 auto"><button class="sec" id="map-fit">Show all</button> <button class="sec" id="map-big">⛶ Full screen</button></div></div>
       <div class="map-views" id="map-views" role="radiogroup" aria-label="Map view">
         <button data-mv="🗺️ Street"><span>🧭</span>Street names</button><button data-mv="🛰️ Satellite with names"><span>🛰️</span>Satellite with names</button><button data-mv="☀️ Light"><span>⚪</span>Simple</button></div>
@@ -365,19 +441,16 @@
   <!-- OWNERS -->
   <div class="tab" id="t-owners">
     <section class="card">
-      <h2>Business owners</h2>
-      <p class="muted">Names and phone numbers come in by themselves when owners fill in their business details in Tanza.</p>
-      <div class="row"><div style="flex:3 1 220px"><input id="oq" placeholder="Find a name, phone or place"></div><div style="flex:0 0 auto"><button class="sec" id="o-copy">Copy all numbers</button></div></div>
+      <div class="find"><input id="oq" type="search" placeholder="Find a name, phone or place"><button class="sec" id="o-copy">Copy numbers</button></div>
       <div class="msg" id="o-msg"></div>
-      <div class="tw"><table><thead><tr><th>Owner</th><th>Phone</th><th>Shops</th><th>👥 Workers</th><th>📦 Products</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="owners"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Owner</th><th>Phone</th><th>Shops</th><th>Workers</th><th>Products</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="owners"></tbody></table></div>
     </section>
   </div>
 
   <!-- CODES -->
   <div class="tab" id="t-codes">
     <section class="card">
-      <h2>Make activation codes</h2>
-      <p class="muted">A code adds time to whichever business types it in. If the business still has time left, the new time is added after it.</p>
+      <div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg>Make activation codes</h2></div>
       <div class="row">
         <div><label for="g-n">Length</label><input id="g-n" type="number" min="1" value="1"></div>
         <div><label for="g-u">Unit</label><select id="g-u"><option value="30">Months</option><option value="1">Days</option><option value="365">Years</option></select></div>
@@ -396,43 +469,7 @@
 
   <!-- SETTINGS -->
   <div class="tab" id="t-set">
-    <section class="card" id="upd-card">
-      <h2>🚀 App update for everyone</h2>
-      <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
-      <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
-      <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
-      <details style="margin:8px 0"><summary class="muted" style="cursor:pointer">Download links (already filled in)</summary>
-        <label for="u-apk">Phone file (APK)</label><input id="u-apk">
-        <label for="u-exe">Computer file (Windows)</label><input id="u-exe"></details>
-      <div class="row" style="gap:8px"><button id="u-pub">Publish update</button><button class="sec" id="u-stop">Stop showing</button></div>
-      <div class="msg" id="u-msg"></div>
-      <p class="muted" id="u-now"></p>
-    </section>
-    <section class="card">
-      <h2>👁️ Eye protection</h2>
-      <p class="muted">A warm screen that is easier on your eyes, especially at night.</p>
-      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="eye-on"> Turn on eye protection</label>
-      <label style="display:flex;gap:10px;align-items:center">Warmth <input type="range" id="eye-l" min="10" max="70" step="5" style="flex:1"> <b id="eye-v"></b></label>
-    </section>
-    <section class="card" id="disp-card">
-      <h2>🎨 Appearance</h2>
-      <p class="muted">Only on this device.</p>
-      <h3 style="margin:10px 0 6px;font-size:15px">Theme</h3>
-      <div class="chips" data-adg="th"><button type="button" class="sm sec" data-adk="th" data-adv2="">☀️ Light</button> <button type="button" class="sm sec" data-adk="th" data-adv2="dark">🌙 Dark</button></div>
-      <h3 style="margin:12px 0 6px;font-size:15px">Colour</h3>
-      <div class="chips" data-adg="ac"><button type="button" class="sm sec" data-adk="ac" data-adv2="">🔵 Blue</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="green">🟢 Green</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="purple">🟣 Purple</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="orange">🟠 Orange</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="pink">🌸 Pink</button></div>
-      <h3 style="margin:12px 0 6px;font-size:15px">Background</h3>
-      <div class="chips" data-adg="bg"><button type="button" class="sm sec" data-adk="bg" data-adv2="">Plain</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="sunrise">🌅 Sunrise</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="ocean">🌊 Ocean</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="forest">🌿 Forest</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="lavender">💜 Lavender</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="dots">• Dots</button></div>
-      <h3 style="margin:12px 0 6px;font-size:15px">Text and see-through</h3>
-      <!--reset below-->
-      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Text size <input type="range" data-ad="tz" min="80" max="140" step="5" style="flex:1"> <b data-adv="tz"></b></label>
-      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Boldness <input type="range" data-ad="fw" min="300" max="900" step="100" style="flex:1"> <b data-adv="fw"></b></label>
-      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Font style <select data-ad="ff" style="flex:1"><option value="">Default</option><option value="plain">Plain</option><option value="book">Book</option><option value="round">Round</option><option value="type">Typewriter</option></select></label>
-      <label style="display:flex;gap:10px;align-items:center;margin:8px 0" id="ad-gl-row">See-through boxes <input type="range" data-ad="gl" min="0" max="90" step="5" style="flex:1"> <b data-adv="gl"></b></label>
-      <button type="button" class="sec" data-ad-reset="1" style="margin-top:8px">↺ Back to default look</button>
-    </section>
-    <section class="card">
-      <h2>Your profile</h2>
+    <details class="card fold" id="prof-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.200 2 8 6"/></svg>Your profile</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <p class="muted">Customers see your name, picture and contacts in "Help and payments" and on the lock screen.</p>
       <div class="pf"><img id="p-img" alt=""><div><button class="sec sm" id="p-pick">Change picture</button> <button class="sec sm" id="p-rm">Remove</button><input type="file" id="p-file" accept="image/*" hidden></div></div>
       <div class="row">
@@ -442,9 +479,8 @@
         <div><label for="c-place">Place</label><input id="c-place" placeholder="e.g. Dar es Salaam"></div>
       </div>
       <label for="c-note">Message on the lock screen</label><input id="c-note" placeholder="e.g. Pay to keep using Tanza. We answer every day 8am to 8pm.">
-    </section>
-    <section class="card">
-      <h2>Prices and how to pay</h2>
+</details>
+    <details class="card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 13h3v3h-3a1.5 1.5 0 0 1 0-3z"/></svg>Prices and how to pay</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="row">
         <div><label for="c-curp">Currency for payments</label><select id="c-curp"><option value="TSh">TSh · Tanzania shilling</option><option value="KSh">KSh · Kenya shilling</option><option value="USh">USh · Uganda shilling</option><option value="RWF">RWF · Rwanda franc</option><option value="FBu">FBu · Burundi franc</option><option value="FC">FC · Congo franc</option><option value="ZK">ZK · Zambia kwacha</option><option value="MK">MK · Malawi kwacha</option><option value="MT">MT · Mozambique metical</option><option value="₦">₦ · Nigeria naira</option><option value="GH₵">GH₵ · Ghana cedi</option><option value="R">R · South Africa rand</option><option value="ETB">ETB · Ethiopia birr</option><option value="$">$ · US dollar</option><option value="€">€ · Euro</option><option value="£">£ · British pound</option><option value="other">Other…</option></select><input id="c-cur" placeholder="Type the currency, e.g. TSh" style="margin-top:6px" hidden></div>
         <div><label for="c-curpos">How amounts look</label><select id="c-curpos"><option value="">TSh 10,000 (currency first)</option><option value="after">10,000 TSh (currency after)</option></select></div>
@@ -461,17 +497,47 @@
         <div><label for="c-pname">Name on the account</label><input id="c-pname" placeholder="e.g. PIUS J."></div>
       </div>
       <label for="c-pay">Extra note for customers (optional)</label><textarea id="c-pay" rows="2" placeholder="e.g. After paying, wait a few minutes for confirmation."></textarea>
-    </section>
-    <section class="card">
-      <h2>Free days for new businesses</h2>
+</details>
+    <details class="card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7c-5 0-5-4-2.500-4S12 7 12 7zm0 0c5 0 5-4 2.500-4S12 7 12 7z"/></svg>Free days for new businesses</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <p class="muted">How many free days a new business gets before it must pay. Put 0 to make every new business pay first. To give free time to one business, use <b>Free</b> in the Businesses tab.</p>
       <div class="row"><div style="flex:0 1 200px"><label for="c-trial">Free days</label><input id="c-trial" type="number" min="0" max="365" value="14"></div></div>
-    </section>
-    <section class="card">
-      <h2>Important details (only you see these)</h2>
+</details>
+    <details class="card fold" id="upd-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>App update for everyone</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
+      <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
+      <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
+      <details style="margin:8px 0"><summary class="muted" style="cursor:pointer">Download links (already filled in)</summary>
+        <label for="u-apk">Phone file (APK)</label><input id="u-apk">
+        <label for="u-exe">Computer file (Windows)</label><input id="u-exe"></details>
+      <div class="row" style="gap:8px"><button id="u-pub">Publish update</button><button class="sec" id="u-stop">Stop showing</button></div>
+      <div class="msg" id="u-msg"></div>
+      <p class="muted" id="u-now"></p>
+</details>
+    <details class="card fold" id="disp-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Appearance</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <p class="muted">Only on this device.</p>
+      <h3 style="margin:10px 0 6px;font-size:15px">Theme</h3>
+      <div class="chips" data-adg="th"><button type="button" class="sm sec" data-adk="th" data-adv2="">☀️ Light</button> <button type="button" class="sm sec" data-adk="th" data-adv2="dark">🌙 Dark</button></div>
+      <h3 style="margin:12px 0 6px;font-size:15px">Colour</h3>
+      <div class="chips" data-adg="ac"><button type="button" class="sm sec" data-adk="ac" data-adv2="">🔵 Blue</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="green">🟢 Green</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="purple">🟣 Purple</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="orange">🟠 Orange</button> <button type="button" class="sm sec" data-adk="ac" data-adv2="pink">🌸 Pink</button></div>
+      <h3 style="margin:12px 0 6px;font-size:15px">Background</h3>
+      <div class="chips" data-adg="bg"><button type="button" class="sm sec" data-adk="bg" data-adv2="">Plain</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="sunrise">🌅 Sunrise</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="ocean">🌊 Ocean</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="forest">🌿 Forest</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="lavender">💜 Lavender</button> <button type="button" class="sm sec" data-adk="bg" data-adv2="dots">• Dots</button></div>
+      <h3 style="margin:12px 0 6px;font-size:15px">Text and see-through</h3>
+      <!--reset below-->
+      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Text size <input type="range" data-ad="tz" min="80" max="140" step="5" style="flex:1"> <b data-adv="tz"></b></label>
+      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Boldness <input type="range" data-ad="fw" min="300" max="900" step="100" style="flex:1"> <b data-adv="fw"></b></label>
+      <label style="display:flex;gap:10px;align-items:center;margin:8px 0">Font style <select data-ad="ff" style="flex:1"><option value="">Default</option><option value="plain">Plain</option><option value="book">Book</option><option value="round">Round</option><option value="type">Typewriter</option></select></label>
+      <label style="display:flex;gap:10px;align-items:center;margin:8px 0" id="ad-gl-row">See-through boxes <input type="range" data-ad="gl" min="0" max="90" step="5" style="flex:1"> <b data-adv="gl"></b></label>
+      <button type="button" class="sec" data-ad-reset="1" style="margin-top:8px">↺ Back to default look</button>
+</details>
+    <details class="card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Eye protection</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <p class="muted">A warm screen that is easier on your eyes, especially at night.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="eye-on"> Turn on eye protection</label>
+      <label style="display:flex;gap:10px;align-items:center">Warmth <input type="range" id="eye-l" min="10" max="70" step="5" style="flex:1"> <b id="eye-v"></b></label>
+</details>
+    <details class="card fold"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private notes (only you see these)</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <textarea id="c-priv" rows="5" placeholder="e.g. Bank account, Firebase email, notes about customers…"></textarea>
-    </section>
-    <section class="card"><button id="c-go" style="width:100%">Save settings</button><div class="msg" id="c-msg"></div></section>
+</details>
+    <div class="savebar"><div class="msg" id="c-msg"></div><button id="c-go">Save settings</button></div>
   </div>
 </main>
 
@@ -547,7 +613,7 @@
     alertMe("⏳ " + (fresh.length === 1 ? "Subscription ending soon" : fresh.length + " subscriptions ending soon"), fresh.slice(0, 5).map(line).join(", ") + (fresh.length > 5 ? " +" + (fresh.length - 5) : ""));
   }
   function subSoonDraw(){ var soon = SHOPS.filter(function(r){ return r.st && r.st.on && r.st.left <= 5; }).sort(function(a, b){ return a.st.left - b.st.left; }); $("subsoon").hidden = !soon.length;
-    $("subsoon-l").innerHTML = soon.slice(0, 12).map(function(r){ var ph = r.phone; return '<div class="ss-r"><span class="pill ' + (r.st.left <= 2 ? "bad" : "warn") + '">' + (r.st.left <= 0 ? "Today" : r.st.left + (r.st.left === 1 ? " day" : " days")) + '</span><span class="hx"><b>' + esc((r.name || pretty(r.id)).split(" · ")[0]) + '</b><small>👤 ' + esc(r.owner || "–") + ' · until ' + day(r.st.end) + '</small></span>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a>' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">Message</button></div>'; }).join(""); }
+    $("subsoon-l").innerHTML = soon.slice(0, 12).map(function(r){ var ph = r.phone; return '<div class="ss-r"><span class="pill ' + (r.st.left <= 2 ? "bad" : "warn") + '">' + (r.st.left <= 0 ? "Today" : r.st.left + (r.st.left === 1 ? " day" : " days")) + '</span><span class="hx"><b>' + esc((r.name || pretty(r.id)).split(" · ")[0]) + '</b><small>' + esc(r.owner || "–") + ' · until ' + day(r.st.end) + '</small></span>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a>' : "") + '<button class="sm sec" data-act="chat" data-id="' + r.id + '">Message</button></div>'; }).join(""); }
   async function pushOn(){
     var PN = plug("PushNotifications"); if (!PN || PUSHA.on) return; PUSHA.on = true;
     try { var r = await fetch("push.json", {cache:"no-store"}); var cfg = r.ok ? await r.json() : null; if (!cfg || !cfg.on){ PUSHA.on = false; return; } } catch(e){ PUSHA.on = false; return; }
@@ -575,10 +641,10 @@
   /* ---------- sign in ---------- */
   auth.onAuthStateChanged(async function(u){
     $("out").hidden = !u; if (!u) $("me-chip").hidden = true;
-    if (!u || u.isAnonymous){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); return; }
+    if (!u || u.isAnonymous){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = $("mtabs").hidden = true; document.body.classList.remove("signed"); return; }
     var ok = false; try { ok = (await db.doc("admins/" + u.uid).get()).exists; } catch(e){}
-    if (!ok){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true; document.body.classList.remove("signed"); msg("lmsg", "This account is not the developer yet. In Firebase › Firestore, add a collection named admins with a document whose ID is: " + u.uid); return; }
-    setTimeout(replySyncA, 5000); $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false; document.body.classList.add("signed"); loadAll(); alertsOn(false);
+    if (!ok){ $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = $("mtabs").hidden = true; document.body.classList.remove("signed"); msg("lmsg", "This account is not the developer yet. In Firebase › Firestore, add a collection named admins with a document whose ID is: " + u.uid); return; }
+    setTimeout(replySyncA, 5000); $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = $("mtabs").hidden = false; document.body.classList.add("signed"); loadAll(); alertsOn(false);
   });
   $("lf").addEventListener("submit", async function(ev){ ev.preventDefault(); msg("lmsg", "Signing in…", true);
     try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }
@@ -594,7 +660,7 @@
   $("fpw").addEventListener("click", async function(){ var em = $("em").value.trim(); if (!em){ msg("lmsg", "Type your email first, then tap Forgot password."); return; }
     try { await auth.sendPasswordResetEmail(em); msg("lmsg", "We sent a link to " + em + " to make a new password. Open your email.", true); } catch(e){ msg("lmsg", "Could not send the link" + (e && e.code ? " (" + e.code + ")" : "") + "."); } });
   $("out").addEventListener("click", function(){ auth.signOut(); });
-  $("me-chip").addEventListener("click", function(){ go("set"); setTimeout(function(){ var e = $("c-name"); if (e){ e.scrollIntoView({block:"center", behavior:"smooth"}); } }, 120); });
+  $("me-chip").addEventListener("click", function(){ go("set"); openSec("prof-card"); });
 
   /* ---------- app update for shop owners ---------- */
   var UPD_APK = "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza.apk", UPD_EXE = "https://github.com/piusjd8493/Tanza/releases/latest/download/Tanza-Setup.exe";
@@ -619,28 +685,33 @@
   $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Owners no longer see the update notice.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
 
   /* ---------- tabs ---------- */
-  var TAB = "home";
-  function go(t, f){ TAB = t; document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t); }); document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x.id === "t-" + t); });
+  var TAB = "home", TTL = {home:"Welcome back!", shops:"Shops", owners:"Owners", map:"Map", pays:"Payments", codes:"Codes", msgs:"Messages", set:"Settings", more:"More"}, SUBT = ["owners", "map", "codes", "set"];
+  function ic(n){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICN[n] + '</svg>'; }
+  var ICN = {'cdown':'<path d="M6 9l6 6 6-6"/>','okc':'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>','warnt':'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/>','x':'<path d="M6 6l12 12M18 6L6 18"/>'};
+  function go(t, f){ TAB = t; document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t); }); document.querySelectorAll("#mtabs [data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === t || (b.dataset.tab === "more" && SUBT.indexOf(t) >= 0)); });
+    $("ttl").textContent = TTL[t] || "Tanza Admin"; document.body.classList.toggle("sub", SUBT.indexOf(t) >= 0); if (t !== "msgs") document.body.classList.remove("conv-on"); document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x.id === "t-" + t); });
     if (f){ FILTER = f; paintChips(); drawShops(); } if (t === "msgs") drawConvs(); if (t === "map") drawMap(); if (t === "set") updLoad(); window.scrollTo(0, 0); }
   $("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   $("t-home").addEventListener("click", function(ev){ var d = ev.target.closest("[data-go]"); if (d) go(d.dataset.go, d.dataset.f || (d.dataset.go === "shops" ? "all" : null)); });
 
   /* ---------- new dashboard ---------- */
-  go = (function(o){ return function(t, f){ o(t, f); document.body.classList.remove("sd-open"); if (t === "home") setTimeout(drawHome, 30); }; })(go);
-  $("sd-tog").addEventListener("click", function(){ document.body.classList.toggle("sd-open"); });
-  $("sd-bg").addEventListener("click", function(){ document.body.classList.remove("sd-open"); });
+  go = (function(o){ return function(t, f){ o(t, f); if (t === "home") setTimeout(drawHome, 30); }; })(go);
+  function openSec(id){ var c = $(id); if (c){ c.open = true; setTimeout(function(){ c.scrollIntoView({block:"start"}); window.scrollBy(0, -90); }, 60); } }
+  function quick(k){ if (k === "upd"){ go("set"); openSec("upd-card"); } else if (k === "bc"){ go("msgs"); var c = document.querySelector(".bc-card"); if (c) c.open = true; } else go(k); }
+  $("mtabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+  $("t-more").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; if (b.dataset.out){ if (confirm("Log out of Tanza Admin?")) $("out").click(); } else if (b.dataset.qa) quick(b.dataset.qa); else { go(b.dataset.tab); if (b.dataset.sec) openSec("prof-card"); } });
+  $("hbk").addEventListener("click", function(){ go("more"); });
+  $("hsr").addEventListener("click", function(){ go("shops", "all"); $("q").focus(); });
+  $("h-att").addEventListener("click", function(){ $("hbell").click(); });
+  $("f-map").addEventListener("toggle", function(){ if (this.open) drawHome(); });
+  $("sel-tog").addEventListener("click", function(){ var on = document.body.classList.toggle("selon"); this.textContent = on ? "Done" : "Select"; if (!on) $("bulk-x").click(); });
   $("sd-out").addEventListener("click", function(){ $("out").click(); });
   $("hbell").addEventListener("click", function(){ var p = SHOPS.filter(pendingPay).length; go(p ? "pays" : "msgs"); });
-  $("hq").addEventListener("keydown", function(e){ if (e.key !== "Enter") return; go("shops", "all"); $("q").value = this.value; $("q").dispatchEvent(new Event("input", {bubbles:true})); });
   function onl(){ var o = navigator.onLine !== false, h = $("hon"); h.classList.toggle("off", !o); h.lastChild.textContent = o ? "Online" : "Offline"; }
   window.addEventListener("online", onl); window.addEventListener("offline", onl); onl();
   var HPER = 30, HMAP = null, HMAPL = null, HFIT = false;
   $("h-per").addEventListener("click", function(e){ var b = e.target.closest("[data-per]"); if (!b) return; HPER = +b.dataset.per; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); drawHome(); });
   $("t-home").addEventListener("click", function(e){
-    var q = e.target.closest("[data-qa]"); if (q){ var k = q.dataset.qa;
-      if (k === "upd"){ go("set"); setTimeout(function(){ var c = $("upd-card"); if (c) c.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); }
-      else if (k === "bc"){ go("msgs"); setTimeout(function(){ var c = document.querySelector(".bc-card"); if (c) c.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); }
-      else go(k); return; }
     var c = e.target.closest("[data-hconv]"); if (c){ openConv(c.dataset.hconv); return; }
   });
   function ago(t){ var d = Math.max(0, Date.now() - t), m = Math.floor(d / 60000); if (m < 1) return "now"; if (m < 60) return m + "m ago"; var h = Math.floor(m / 60); if (h < 24) return h + "h ago"; var dd = Math.floor(h / 24); return dd < 30 ? dd + "d ago" : day(t); }
@@ -649,17 +720,17 @@
     var d = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
     el.innerHTML = '<path d="' + d + ' L91 34 L1 34Z" fill="' + col + '" opacity=".12"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cum(times, days){ var t0 = Date.now() - days * DAY, base = times.filter(function(t){ return t && t < t0; }).length, out = []; for (var i = 1; i <= days; i++){ var e = t0 + i * DAY; out.push(base + times.filter(function(t){ return t >= t0 && t < e; }).length); } return out; }
-  function pct(a, b){ if (!b) return a ? "↑ new" : ""; var p = Math.round((a - b) / b * 100); return (p >= 0 ? "↑ +" : "↓ ") + p + "%"; }
+  function pct(a, b){ if (!b) return ""; var p = Math.round((a - b) / b * 100); return (p >= 0 ? "↑ +" : "↓ ") + p + "%"; }
   function drawHome(){
     if (!$("t-home")) return; var now = Date.now(), cur = SELLER.cur || "TSh";
-    var nm = (($("c-name") && $("c-name").value) || "").trim().split(/\s+/)[0]; $("h-hi").textContent = "Welcome back" + (nm ? ", " + nm : "") + "! 👋";
+    var nm = (($("c-name") && $("c-name").value) || "").trim().split(/\s+/)[0]; TTL.home = (innerWidth < 900 ? "Hello" : "Welcome back") + (nm ? ", " + nm : "") + "!"; if (TAB === "home") $("ttl").textContent = TTL.home;
     $("sd-nm").textContent = (($("c-name") && $("c-name").value) || "").trim() || "Tanza"; $("sd-av").innerHTML = PIC ? '<img src="' + esc(PIC) + '" alt="">' : esc(($("sd-nm").textContent || "T").charAt(0).toUpperCase());
     var own = SHOPS.map(function(r){ return r.created; }), n30 = own.filter(function(t){ return t > now - 30 * DAY; }).length;
-    $("k-own-d").textContent = n30 ? "↑ " + n30 + " new in 30 days" : "No new owners in 30 days"; $("k-own-d").className = n30 ? "" : "nt"; spark("sp-own", cum(own, 30), "#2D6BE4");
+    $("k-own-d").textContent = n30 ? n30 + " new in 30 days" : "None new in 30 days"; $("k-own-d").className = n30 ? "" : "nt"; spark("sp-own", cum(own, 30), "#2D6BE4");
     var shopT = []; SHOPS.forEach(function(r){ for (var i = 0; i < Math.max(1, r.n || 1); i++) shopT.push(r.created); });
     var on = SHOPS.filter(function(r){ return r.st && r.st.on; }).length; $("k-shop-d").textContent = on + " with time left"; spark("sp-shop", cum(shopT, 30), "#1f9d55");
     var act = SHOPS.filter(function(r){ return !isDorm(r); }).length, dorm = SHOPS.length - act; $("s-used2").textContent = act; $("s-all2").textContent = $("s-shops").textContent;
-    $("k-act-d").textContent = SHOPS.length ? Math.round(act / SHOPS.length * 100) + "% of owners · " + dorm + " dormant" : ""; 
+    $("k-act-d").textContent = SHOPS.length ? Math.round(act / SHOPS.length * 100) + "% of owners" : ""; 
     var seen = []; for (var i = 13; i >= 0; i--){ var e0 = now - i * DAY; seen.push(SHOPS.filter(function(r){ var u = lastUse(r); return u && u > e0 - DORM * DAY && u <= e0; }).length); } spark("sp-act", seen, "#7C4DFF");
     var ok = PAYS.filter(function(p){ return p.status === "ok"; }), amt = function(a, b){ return ok.filter(function(p){ var t = ms(p.at); return t > now - a * DAY && t <= now - b * DAY; }).reduce(function(s, p){ return s + (+p.amount || 0); }, 0); };
     var e30 = amt(30, 0), e60 = amt(60, 30); $("k-earn").textContent = money(e30, cur); var pe = pct(e30, e60); $("k-earn-d").textContent = pe ? pe + " vs last 30 days" : "From approved payments"; $("k-earn-d").className = /↓/.test(pe) ? "dn" : pe ? "" : "nt";
@@ -681,13 +752,13 @@
     pts.forEach(function(p, i){ if (i % Math.max(1, Math.ceil(nb / 8)) === 0 || i === nb - 1) g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#2D6BE4" stroke="#fff" stroke-width="1.5"><title>' + esc(labs[i]) + ': ' + bars[i] + ' businesses</title></circle>'; });
     $("h-chart").innerHTML = g;
     /* recent payments */
-    $("h-pays").innerHTML = PAYS.length ? PAYS.slice(0, 5).map(function(p){ var r = rowOf(p.T) || {}, st = p.status === "pending" ? ["⏳", "#FFF4E5", "Waiting"] : p.status === "ok" ? ["✅", "#E6F4EA", "Approved"] : ["❌", "#FDECEC", "Not received"];
-      return '<div data-go="pays"><span class="hi" style="background:' + st[1] + '">' + st[0] + '</span><span class="hx"><b>' + esc(r.name || pretty(p.T)) + '</b><small>' + esc(p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months")) + ' · ' + st[2] + '</small></span><span class="hr"><b>' + (p.amount ? money(p.amount, cur) : "–") + '</b>' + ago(ms(p.at)) + '</span></div>'; }).join("") : '<div class="empty">No payments yet.</div>';
+    $("h-pays").innerHTML = PAYS.length ? PAYS.slice(0, 5).map(function(p){ var r = rowOf(p.T) || {}, st = p.status === "pending" ? ["warnt", "w", "Waiting"] : p.status === "ok" ? ["okc", "y", "Approved"] : ["x", "n", "Not received"];
+      return '<div data-go="pays"><span class="hi ' + st[1] + '">' + ic(st[0]) + '</span><span class="hx"><b>' + esc(r.name || pretty(p.T)) + '</b><small>' + esc(p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months")) + ' · ' + st[2] + '</small></span><span class="hr"><b>' + (p.amount ? money(p.amount, cur) : "–") + '</b>' + ago(ms(p.at)) + '</span></div>'; }).join("") : '<div class="empty">No payments yet.</div>';
     /* messages */
     var cv = SHOPS.filter(function(r){ return r.sup; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); }).slice(0, 4);
     $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + esc(r.owner || r.name || pretty(r.id)) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
     /* mini map */
-    if (TAB === "home" && window.L){ try {
+    if (TAB === "home" && window.L && $("f-map").open){ try {
       if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:22, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:22, maxNativeZoom:20, subdomains:"abcd"}).addTo(HMAP); HMAPL = L.layerGroup().addTo(HMAP); }
       HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
       mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).bindPopup(mpHTML(x), {maxWidth:280}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
@@ -865,12 +936,12 @@
   function isDorm(r){ return idleDays(r) >= DORM; }
   function useHTML(r){ var d = idleDays(r), u = lastUse(r);
     var when = !u ? "never used" : d <= 0 ? "used today" : d === 1 ? "used yesterday" : "last used " + d + " days ago";
-    return '<span class="pill ' + (isDorm(r) ? "bad" : "good") + '">' + (isDorm(r) ? "💤 Dormant" : "🟢 Active") + '</span> <span class="muted">' + when + '</span>'; }
+    return '<span class="pill ' + (isDorm(r) ? "bad" : "good") + '">' + (isDorm(r) ? "Not used" : "Active") + '</span> <span class="muted">' + when + '</span>'; }
   /* the sizes of one product (vg) count as one product */
   function prodN(docs){ var g = {}, n = 0; docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted) return; if (!x.vg) n++; else if (!g[x.vg]){ g[x.vg] = 1; n++; } }); return n; }
   function cntOf(r, sid){ return (r.cnt && r.cnt[sid]) || null; }
   function cntSum(r){ var w = 0, p = 0, v = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; v += +c.v || +c.p || 0; } }); return k ? {w:w, p:p, v:v} : null; }
-  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' counting every size' : "") + '</span>' : ""; }
+  function cntTxt(c){ return c ? '<span class="cnt">' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' counting every size' : "") + '</span>' : ""; }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
@@ -921,18 +992,20 @@
     var n = r.n || (r.list ? r.list.length : 0);
     var shopsL = (r.list || []).map(function(x){ var m = mapLink(x); return '<div class="muted">' + bizAv(r.id, x.logo, x.name, "xs") + ' ' + esc(x.name) + (x.place ? " · " + esc(x.place) : "") + (m ? ' · <a href="' + m + '" target="_blank" rel="noopener">Map</a>' : "") + '<div class="cnts">' + cntTxt(cntOf(r, x.sid)) + '</div></div>'; }).join("");
     var ph = r.phone;
-    return '<div class="shop' + (SEL[r.id] ? " sel" : "") + '" id="sh-' + r.id + '"><div class="shop-h"><div><label class="pick"><input type="checkbox" data-sel="' + r.id + '"' + (SEL[r.id] ? " checked" : "") + ' aria-label="Select"></label>' + bizAv(r.id, r.logo, r.name) + '<b>' + esc(r.name || "Shop not set up yet") + '</b> ' + (n > 1 ? '<span class="pill">' + n + ' businesses</span>' : "") + (pendingPay(r) ? ' <span class="pill warn">Payment waiting</span>' : "") +
-      '<div class="owner-l">👤 <b>' + esc(r.owner || "Owner name not added yet") + '</b>' + (ph ? ' · 📞 <a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : ' · <span class="muted">no phone yet</span>') + '</div>' +
-      '<div class="muted"><span class="code">' + pretty(r.id) + '</span></div><div class="use-l">' + useHTML(r) + '</div>' + shopsL + '</div>' +
-      '<div style="text-align:right">' + pill + '<div class="muted">' + kind + (s.on ? " · until " + day(s.end) : "") + '</div></div></div>' +
-      '<div class="shop-a"><input type="number" min="1" value="1" data-n="' + r.id + '" aria-label="How many"><select data-u="' + r.id + '"><option value="1">Days</option><option value="30" selected>Months</option><option value="365">Years</option></select>' +
-      '<label style="display:flex;gap:4px;align-items:center;margin:0;font-weight:600"><input type="checkbox" data-free="' + r.id + '" style="width:auto"> Free</label>' +
-      '<button class="sm" data-act="add" data-id="' + r.id + '">Add</button><button class="sm sec" data-act="sub" data-id="' + r.id + '">Remove</button><button class="sm sec" data-act="set" data-id="' + r.id + '">Set</button>' +
-      '<button class="sm sec" data-act="code" data-id="' + r.id + '">Code</button><button class="sm sec" data-act="chat" data-id="' + r.id + '">Message</button>' +
-      (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a><a class="btnl" href="sms:' + esc(ph) + '">SMS</a><a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") +
-      '<button class="sm danger" data-act="stop" data-id="' + r.id + '">Stop</button><button class="sm danger" data-act="more" data-id="' + r.id + '">Delete…</button></div>' +
-      '<div class="shop-x" id="sx-' + r.id + '"></div></div>';
+    var id = r.id, op = !!OPENSH[id];
+    return '<div class="shop' + (SEL[id] ? " sel" : "") + (op ? " open" : "") + '" id="sh-' + id + '"><div class="sh-r"><label class="pick"><input type="checkbox" data-sel="' + id + '"' + (SEL[id] ? " checked" : "") + ' aria-label="Select"></label>' +
+      '<button type="button" class="sh-t" data-shopen="' + id + '" aria-expanded="' + op + '">' + bizAv(id, r.logo, r.name) + '<span class="sh-n"><b>' + esc(r.name || "Shop not set up yet") + '</b><small>' + esc(r.owner || "Owner name not added yet") + (n > 1 ? ' · ' + n + ' businesses' : "") + '</small></span>' + (pendingPay(r) ? '<span class="pill warn">To approve</span>' : pill) + ic("cdown") + '</button></div>' +
+      '<div class="sh-b"><div class="sh-i"><div><small>Plan</small><b>' + kind + '</b><div class="muted">' + (s.on ? "until " : "ended ") + day(s.end) + '</div></div><div><small>Use</small>' + useHTML(r) + '</div><div><small>Business code</small><b class="code">' + pretty(id) + '</b></div>' + (ph ? '<div><small>Phone</small><b>' + esc(ph) + '</b></div>' : "") + '</div>' + shopsL +
+      '<div class="shop-a"><button class="sm sec" data-act="chat" data-id="' + id + '">Message</button>' + (ph ? '<a class="btnl" href="tel:' + esc(ph) + '">Call</a><a class="btnl" href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btnl" href="sms:' + esc(ph) + '">SMS</a>' : "") + '</div>' +
+      '<div class="tm-b"><b>Change the time</b><div class="shop-a"><input type="number" min="1" value="1" data-n="' + id + '" aria-label="How many"><select data-u="' + id + '" aria-label="Unit"><option value="1">Days</option><option value="30" selected>Months</option><option value="365">Years</option></select><label style="display:flex;gap:7px;align-items:center;margin:0;font-weight:600"><input type="checkbox" data-free="' + id + '" style="width:20px;height:20px"> Free</label></div>' +
+      '<div class="shop-a"><button data-act="add" data-id="' + id + '">Add</button><button class="sec" data-act="sub" data-id="' + id + '">Remove</button><button class="sec" data-act="set" data-id="' + id + '">Set</button></div></div>' +
+      '<div class="shop-a"><button class="sm sec" data-act="code" data-id="' + id + '">Make a code</button><button class="sm danger" data-act="stop" data-id="' + id + '">Stop now</button><button class="sm danger" data-act="more" data-id="' + id + '">Delete…</button></div>' +
+      '<div class="shop-x" id="sx-' + id + '"></div></div></div>';
   }
+  /* which shops are open in the list, so a new message or payment does not close them */
+  var OPENSH = {};
+  function openShop(id, on){ if (on) OPENSH[id] = 1; else delete OPENSH[id]; var el = $("sh-" + id); if (el){ el.classList.toggle("open", !!on); var b = el.querySelector(".sh-t"); if (b) b.setAttribute("aria-expanded", !!on); } }
+  $("shops").addEventListener("click", function(ev){ if (ev.target.closest("[data-zoom]")) return; var b = ev.target.closest("[data-shopen]"); if (b) openShop(b.dataset.shopen, !OPENSH[b.dataset.shopen]); });
   function amountOf(id){ var n = Math.max(1, Math.floor(+document.querySelector('[data-n="' + id + '"]').value || 1)), u = +document.querySelector('[data-u="' + id + '"]').value; return {days:n * u, label:label(n, u), free:document.querySelector('[data-free="' + id + '"]').checked}; }
   function rowOf(id){ return SHOPS.find(function(x){ return x.id === id; }); }
   function nameOf(id){ var r = rowOf(id); return r && r.name ? r.name : "business " + pretty(id); }
@@ -1027,7 +1100,8 @@
   function badges(){
     var pays = SHOPS.filter(pendingPay).length, un = SHOPS.filter(function(r){ return r.sup && r.sup.unread; }).length; iconBadge(pays + un);
     $("s-pays").textContent = pays; $("s-msgs").textContent = un;
-    $("d-pays").hidden = !pays; $("d-pays").textContent = pays; $("d-msgs").hidden = !un; $("d-msgs").textContent = un; $("d-bell").hidden = !(pays + un); $("d-bell").textContent = pays + un;
+    $("d-pays").hidden = !pays; $("d-pays").textContent = pays; $("d-msgs").hidden = !un; $("d-msgs").textContent = un; $("d-bell").hidden = !(pays + un); $("d-bell").textContent = pays + un; $("d-pays2").hidden = !pays; $("d-pays2").textContent = pays; $("d-msgs2").hidden = !un; $("d-msgs2").textContent = un;
+    var w = []; if (pays) w.push(pays + (pays === 1 ? " payment" : " payments")); if (un) w.push(un + (un === 1 ? " message" : " messages")); $("h-att").hidden = !w.length; $("h-att").innerHTML = ic("warnt") + "<span>" + w.join(" and ") + (pays + un === 1 ? " waits" : " wait") + " for you</span>";
   }
 
   /* ---------- owners: contacts ---------- */
@@ -1049,7 +1123,7 @@
       '<div class="mp-use">' + useHTML(r) + '</div><div class="cnts mp-c">' + cntTxt(cntOf(r, x.sh.sid)) + '</div><div class="mp-geo muted">🌐 ' + (+g.lat).toFixed(5) + ', ' + (+g.lng).toFixed(5) + '</div>' +
       '<div class="mp-a">' + (ph ? '<a href="tel:' + esc(ph) + '">Call</a><a href="sms:' + esc(ph) + '">SMS</a><a href="https://wa.me/' + waNum(ph) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '" target="_blank" rel="noopener">Directions</a><button class="sm sec" data-act="chat" data-id="' + r.id + '">In app</button><button class="sm" data-shopgo="' + r.id + '">All details</button></div></div>'; }
   document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-shopgo]"); if (!t) return; var id = t.getAttribute("data-shopgo"); document.body.classList.remove("map-big"); $("q").value = ""; go("shops", "all");
-    setTimeout(function(){ var el = $("sh-" + id); if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 2200); } }, 120); });
+    setTimeout(function(){ openShop(id, true); var el = $("sh-" + id); if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 2200); } }, 120); });
   document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-mgo]"); if (!t || !MAP) return; var m = PINS[t.getAttribute("data-mgo")]; if (!m) return; MAP.setView(m.getLatLng(), 16); m.openPopup(); $("smap").scrollIntoView({behavior:"smooth", block:"center"}); });
   function mapPins(){ var out = []; SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (sh.geo && isFinite(sh.geo.lat) && isFinite(sh.geo.lng)) out.push({r:r, sh:sh}); }); }); return out; }
   function drawMap(){
@@ -1553,10 +1627,10 @@
   function drawConvs(){
     var q = String(CVQ || "").trim().toLowerCase();
     var list = SHOPS.filter(function(r){ return r.sup; }).filter(function(r){ if (CVF === "unread" && !r.sup.unread) return false; if (CVF === "pay" && !r.sup.pay) return false; if (q && String((r.name || "") + " " + (r.phone || "") + " " + r.id).toLowerCase().indexOf(q) < 0) return false; return true; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); });
-    $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + (r.pic ? '<img class="conv-pic" src="' + esc(r.pic) + '" alt="">' : "") + '<b>' + esc(r.name || pretty(r.id)) + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
+    $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + avOf(r) + '<span><b>' + esc(r.name || pretty(r.id)) + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></span></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
   }
   function openConv(id){
-    OPEN = id; go("msgs"); $("conv").classList.add("open"); drawConvs();
+    OPEN = id; go("msgs"); $("conv").classList.add("open"); document.body.classList.add("conv-on"); drawConvs();
     var r = rowOf(id) || {id:id};
     $("conv-r").innerHTML = '<div class="conv-h"><button class="sm sec back" data-act="back">‹</button>' + avOf(r) + '<div class="cv-n"><b>' + esc(r.name || pretty(id)) + '</b>' + ((r.list && r.list[0] && r.list[0].owner) ? '<small>👤 ' + esc(r.list[0].owner) + (r.phone ? ' · ' + esc(r.phone) : '') + '</small>' : (r.phone ? '<small>' + esc(r.phone) + '</small>' : "")) + '</div><button class="cv-i" data-vcall="' + id + '" title="Video call inside the app" aria-label="Video call">🎥</button><button class="cv-i" data-acall="' + id + '" title="Voice call inside the app" aria-label="Call">📞</button>' + '<button class="cv-i" data-cvx="1" title="More" aria-label="More">⋮</button></div><div class="cv-x" hidden><button class="sm sec" data-mute="' + id + '" title="Turn sound and alerts for this business on or off">' + (MUTE[id] ? "🔔 Unmute" : "🔕 Mute") + '</button>' + (r.phone ? '<a class="btnl" href="tel:' + esc(r.phone) + '">📱 Phone</a><a class="btnl" href="https://wa.me/' + waNum(r.phone) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btnl" href="sms:' + esc(r.phone) + '">SMS</a>' : "") + '</div><div class="msgs" id="msgs"></div><div class="conv-ty" id="conv-ty" hidden></div><div class="ar" id="ar"></div><div class="send wa"><div class="wa-pill"><button class="wa-ib" type="button" data-tzemoji="#rep" title="Emoji" aria-label="Emoji">😊</button><textarea id="rep" rows="1" placeholder="Message"></textarea><button class="wa-ib att" data-att="1" title="Send a picture or file" aria-label="Attach">📎</button></div><input type="file" id="att-f" hidden><button class="wa-go wa-mic" data-avn="1" title="Record a voice note" aria-label="Voice note">🎤</button><button class="wa-go wa-send" data-act="reply" data-id="' + id + '" aria-label="Send">➤</button></div>';
     ADMRP = null; $("conv-r").setAttribute("data-tzr", "adm");
@@ -1702,7 +1776,7 @@
     try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; } catch(e){}
     SHOPS.forEach(function(r){ r.st = statusOf(r); });
   }
-  function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC; $("hello").textContent = $("c-name").value ? "Hello, " + $("c-name").value : "Subscriptions, payments and messages"; }
+  function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC;  }
   function curPick(){ var v = $("c-cur").value || "TSh", has = Array.prototype.some.call($("c-curp").options, function(o){ return o.value === v; }); $("c-curp").value = has ? v : "other"; $("c-cur").hidden = has; }
   $("c-curp").addEventListener("change", function(){ if (this.value === "other"){ $("c-cur").hidden = false; $("c-cur").value = ""; $("c-cur").focus(); } else { $("c-cur").value = this.value; $("c-cur").hidden = true; } priceEg(); });
   $("c-curpos").addEventListener("change", function(){ SELLER.curPos = this.value; priceEg(); });
@@ -1765,7 +1839,7 @@
     if (b.dataset.sendcode){ b.disabled = true; try { await supAdd(b.dataset.sendcode, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", text:b.dataset.text + ". Open Help and payments › Pay › I have an activation code."}); await db.doc("tenants/" + b.dataset.sendcode).set({sup:{at:FV.serverTimestamp(), last:"You sent a code", unread:false}}, {merge:true}); b.textContent = "Sent"; } catch(e){ b.disabled = false; alert("Not sent"); } }
     if (b.dataset.copytext){ navigator.clipboard.writeText(b.dataset.copytext).then(function(){ b.textContent = "Copied"; }); }
     if (a === "chat") openConv(id);
-    if (a === "back"){ $("conv").classList.remove("open"); OPEN = null; drawConvs(); }
+    if (a === "back"){ $("conv").classList.remove("open"); document.body.classList.remove("conv-on"); OPEN = null; drawConvs(); }
     if (a === "reply") reply(id);
     if (a === "stop" && confirm("Stop " + nameOf(id) + " now? It is locked until it gets new time.")){
       var lr = await db.doc("licenses/" + id).get(); await db.doc("licenses/" + id).set(lr.exists ? {until:TS.fromMillis(Date.now() - 1000)} : {until:TS.fromMillis(Date.now() - 1000), plan:"Stopped", by:"developer"}, {merge:true}); loadShops(); }
