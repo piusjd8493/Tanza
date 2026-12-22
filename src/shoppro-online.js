@@ -312,10 +312,10 @@
           var args = { path: path, data: x.data, directory: "DOCUMENTS", recursive: true };
           if (x.enc) args.encoding = x.enc;
           var ask = FSP.requestPermissions ? FSP.requestPermissions().catch(function () {}) : Promise.resolve();
-          return ask.then(function () { return FSP.writeFile(args); }).then(function (r) { phoneToast("Saved on this phone: Documents › Tanza › " + name); return r; })
+          return ask.then(function () { return FSP.writeFile(args); }).then(function (r) { phoneToast(tr("Saved on this phone") + ": Documents › Tanza › " + name); return r; })
             .catch(function () { var a2 = { path: name, data: x.data, directory: "CACHE", recursive: true }; if (x.enc) a2.encoding = x.enc; return FSP.writeFile(a2); });
         }).then(function (r) {
-          if (Cap.Plugins.Share && r && r.uri) return Cap.Plugins.Share.share({ title: name, url: r.uri, dialogTitle: "Open or send " + name }).catch(function () {});
+          if (Cap.Plugins.Share && r && r.uri) return Cap.Plugins.Share.share({ title: name, url: r.uri, dialogTitle: tr("Open or send") + " " + name }).catch(function () {});
         });
       }
       var blob = data instanceof Blob ? data : new Blob([data], { type: "text/plain;charset=utf-8" });
@@ -354,7 +354,7 @@
 
   function isWeb() { return /^https?:/.test(location.protocol) && !window.Capacitor && !/Electron/i.test(navigator.userAgent); }
   var LANG_LIST = [["en", "English"], ["sw", "Kiswahili"], ["fr", "Français"], ["pt", "Português"], ["es", "Español"], ["ar", "العربية"], ["zh", "中文"], ["hi", "हिन्दी"], ["de", "Deutsch"], ["rw", "Kinyarwanda"]];
-  function curLang() { try { return (JSON.parse(localStorage.getItem("duka-prefs") || "{}") || {}).lang || "en"; } catch (e) { return "en"; } }
+  function curLang() { try { if (window.__spLang) return window.__spLang(); return (JSON.parse(localStorage.getItem("duka-prefs") || "{}") || {}).lang || "en"; } catch (e) { return "en"; } }
   function langSel() { var c = curLang(); return '<div class="sp-lang"><span aria-hidden="true">🌐</span><select data-lang aria-label="Language">' + LANG_LIST.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === c ? " selected" : "") + '>' + l[1] + '</option>'; }).join("") + '</select></div>'; }
   function pickLang(l, again) { try { if (window.__spSetLang) window.__spSetLang(l); else { var p = JSON.parse(localStorage.getItem("duka-prefs") || "{}") || {}; p.lang = l; localStorage.setItem("duka-prefs", JSON.stringify(p)); } } catch (e) {} setTimeout(again, 60); setTimeout(again, 900); }
   function showSetup(fromLink, done) {
@@ -508,7 +508,8 @@
   window.__spShowCode = function () { if (T) showCode(); };
   /* ---------- subscription: free trial, activation codes, lock when it ends ---------- */
   var DAY = 86400000, lic = null, licBusy = false;
-  function fmtDay(ms) { try { return new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return new Date(ms).toDateString(); } }
+  function loc() { try { return window.__spLoc ? window.__spLoc() : undefined; } catch (e) { return undefined; } }
+  function fmtDay(ms) { try { return new Date(ms).toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return new Date(ms).toDateString(); } }
   async function serverNow() {
     try {
       var ref = fs.doc("tenants/" + T);
@@ -731,11 +732,11 @@
         var p = await LN.checkPermissions();
         if (p.display !== "granted" && ask !== false) p = await LN.requestPermissions();
         if (p.display !== "granted") return false;
-        try { await LN.createChannel({ id: "tanza-sound", name: "Tanza alerts with sound", description: "Sales, chat, calls and subscription", importance: 5, visibility: 1, vibration: true, lights: true }); } catch (e) {}
+        try { await LN.createChannel({ id: "tanza-sound", name: tr("Tanza alerts with sound"), description: tr("Sales, chat, calls and subscription"), importance: 5, visibility: 1, vibration: true, lights: true }); } catch (e) {}
         var FS = plug("ForegroundService");
         if (FS) {
           /* quiet notice: lowest level, no sound, no icon at the top of the screen, and on newer phones it can be swiped away */
-          try { await FS.createNotificationChannel({ id: "tanza-quiet", name: "Tanza running (quiet)", description: "Keeps Tanza ready to alert you", importance: 1 }); } catch (e) {}
+          try { await FS.createNotificationChannel({ id: "tanza-quiet", name: tr("Tanza running (quiet)"), description: tr("Keeps Tanza ready to alert you"), importance: 1 }); } catch (e) {}
           try { await FS.deleteNotificationChannel({ id: "tanza-run" }); } catch (e) {}
           try { await FS.startForegroundService({ id: 4242, title: "Tanza", body: tr("Tanza is on. You get alerts for sales, chat and calls."), smallIcon: "ic_stat_tanza", silent: true, notificationChannelId: "tanza-quiet" }); } catch (e) {}
           fsHideWhenPush(FS);
@@ -767,7 +768,7 @@
     PUSH.on = fetch("push.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(async function (cfg) {
       if (!cfg || !cfg.on) return false;
       try {
-        try { await PN.createChannel({ id: "tanza-sound", name: "Tanza alerts with sound", description: "Sales, chat, calls and subscription", importance: 5, visibility: 1, vibration: true, lights: true }); } catch (e) {}
+        try { await PN.createChannel({ id: "tanza-sound", name: tr("Tanza alerts with sound"), description: tr("Sales, chat, calls and subscription"), importance: 5, visibility: 1, vibration: true, lights: true }); } catch (e) {}
         var p = await PN.checkPermissions(); if (p.receive !== "granted") p = await PN.requestPermissions(); if (p.receive !== "granted") return false;
         await PN.addListener("registration", function (t) { if (!t || !t.value) return; PUSH.tok = t.value; lsSet("sp-push-tok", t.value); pushSave(); PUSH.cbs.forEach(function (f) { try { f(t.value); } catch (e) {} }); });
         await PN.addListener("registrationError", function () {});
@@ -1168,7 +1169,7 @@
         var keep = body.querySelector("#sp-sup-in"), val = keep ? keep.value : "";
         body.innerHTML = '<div class="sp-msgs" id="sp-msgs">' + (SUP.list.length ? SUP.list.map(function (m) {
           var mine = m.from !== "dev", tx = m.kind === "pay" ? "💳 " + (m.text || "") + '<br><small>' + (m.status === "ok" ? "✅ " + tr("Approved") : m.status === "no" ? "❌ " + tr("Not accepted") : "⏳ " + tr("Waiting for Tanza to confirm")) + '</small>' : ((m.img || m.file || m.vn) && /^(📷|📄|🎤) /.test(m.text || "") ? "" : esc(m.text || ""));
-          return (mine ? "" : '<div class="sp-mr"><span class="tz-av">' + (sl.photo ? '<img src="' + esc(sl.photo) + '" alt="">' : "T") + '</span>') + '<div class="sp-m ' + (mine ? "me" : "dev") + '"' + TzReply.attrs(m.id, mine ? (m.name || SUP.shopName || tr("You")) : (sl.name || "Tanza"), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn(tr("Reply")) + '<div>' + TzReply.quote(m.rp) + tzAttHTML(m, esc, tr) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, tr, m.id) : "") + (m.kind === "pay" ? tx : tx.replace(/\n/g, "<br>")) + '</div><small>' + new Date(supAt(m)).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + '</small></div>' + (mine ? "" : '</div>');
+          return (mine ? "" : '<div class="sp-mr"><span class="tz-av">' + (sl.photo ? '<img src="' + esc(sl.photo) + '" alt="">' : "T") + '</span>') + '<div class="sp-m ' + (mine ? "me" : "dev") + '"' + TzReply.attrs(m.id, mine ? (m.name || SUP.shopName || tr("You")) : (sl.name || "Tanza"), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn(tr("Reply")) + '<div>' + TzReply.quote(m.rp) + tzAttHTML(m, esc, tr) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, tr, m.id) : "") + (m.kind === "pay" ? tx : tx.replace(/\n/g, "<br>")) + '</div><small>' + new Date(supAt(m)).toLocaleString(loc(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + '</small></div>' + (mine ? "" : '</div>');
         }).join("") : '<p class="sp-empty">' + tr("Write to Tanza about your subscription or any problem. You get the answer here.") + '</p>') + '</div>' +
           '<div class="sp-typing" hidden></div>' + TzReply.bar(SUP.rp, tr("Cancel")) + (window.TzVoice && TzVoice.busy() ? TzVoice.barHTML(tr) : "") + '<div class="sp-send wa-f"><div class="wa-pill"><button class="wa-ib" type="button" data-tzemoji="#sp-sup-in" aria-label="' + esc(tr("Emoji")) + '">😊</button><textarea id="sp-sup-in" rows="1" placeholder="' + esc(tr("Message")) + '"></textarea><button class="wa-ib" data-s="attach" title="' + esc(tr("Send a picture or file")) + '">📎</button></div><input type="file" id="sp-file" hidden><button class="wa-go wa-mic" data-s="vrec" title="' + esc(tr("Voice note")) + '">🎤</button><button class="wa-go wa-send" data-s="send" aria-label="' + esc(tr("Send")) + '">➤</button></div>';
         var inp = body.querySelector("#sp-sup-in"); inp.value = val; var wf0 = inp.closest(".wa-f"); if (wf0) wf0.classList.toggle("has-t", !!String(val || "").trim());
@@ -1227,7 +1228,7 @@
         if (ref.length < 4) { er.textContent = tr("Type the payment code from the SMS."); return; }
         b.disabled = true; er.textContent = "";
         var lbl = months === 12 ? "1 year" : months + (months === 1 ? " month" : " months");
-        var text = lbl + (amt ? " · " + money(amt, sl.cur) : "") + " · " + n + (n === 1 ? " shop" : " shops") + " · code " + ref + (ph ? " · " + ph : "");
+        var text = lbl + (amt ? " · " + money(amt, sl.cur) : "") + " · " + n + " " + tr(n === 1 ? "business" : "businesses") + " · " + tr("code") + " " + ref + (ph ? " · " + ph : "");
         again = false;
         try { await supSend({ kind: "pay", text: text, months: months, days: months === 12 ? 365 : months * 30, amount: amt, ref: ref, phone: ph, n: n, status: "pending" }); paint(); phoneToast(tr("Sent. Tanza will confirm your payment.")); }
         catch (e) { er.textContent = tr("Not sent. Check the internet and try again."); }
