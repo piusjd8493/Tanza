@@ -303,10 +303,11 @@
 </style>
 </head>
 <body>
-<header><div class="tl"><button class="hbell hbk" id="hbk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="ttl">Tanza Admin</h1></div><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hsr" title="Search businesses" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="hbell" id="hrf" title="Refresh: load the newest data" aria-label="Refresh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg></button><button class="hbell" id="hbell" title="Payments and messages waiting" aria-label="Payments and messages waiting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm">Tanza</b><small>Admin</small></span></button><button id="out" hidden style="display:none">Sign out</button></header>
+<header><div class="tl"><button class="hbell hbk" id="hbk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="ttl">Tanza Admin</h1></div><span class="hon" id="hon"><i></i>Online</span><button class="hbell" id="hsr" title="Search businesses" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="hbell" id="hrf" title="Refresh: load the newest data" aria-label="Refresh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg></button><button class="hbell" id="hbell" title="Payments and messages waiting" aria-label="Payments and messages waiting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="dot" id="d-bell" hidden></span></button><button class="me-chip" id="me-chip" hidden title="My profile"><img class="me-pic" id="me-pic" alt=""><span class="me-in" id="me-in">T</span><span class="me-nm"><b id="me-nm" data-nt>Tanza</b><small>Admin</small></span></button><button id="out" hidden style="display:none">Sign out</button></header>
 
 <div id="login" class="card login" hidden>
   <h2>Developer sign in</h2>
+  <label for="l-lang">Language</label><select id="l-lang" class="adm-lang" aria-label="Language"><option value="en" data-nt>English</option><option value="sw" data-nt>Kiswahili</option></select>
   <p class="muted">Only the app's developer can open this page. Use the email and password of the account you made in Firebase › Authentication.</p>
   <form id="lf"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
   <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
@@ -360,7 +361,7 @@
 
   <!-- MORE (phone) -->
   <div class="tab" id="t-more">
-    <button type="button" class="meb" data-tab="set" data-sec="prof"><span class="sd-av" id="sd-av">T</span><span><b id="sd-nm">Tanza</b><small>My profile and picture</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="meb" data-tab="set" data-sec="prof"><span class="sd-av" id="sd-av">T</span><span><b id="sd-nm" data-nt>Tanza</b><small>My profile and picture</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <section class="card rows"><button type="button" class="rowb" data-tab="owners"><span class="bi p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.8"/></svg></span><b>Owners</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="map"><span class="bi g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><b>Map</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="codes"><span class="bi o"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg></span><b>Activation codes</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-qa="bc"><span class="bi "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l9 5V5L7 10z"/><path d="M19 9.500a4 4 0 0 1 0 5"/></svg></span><b>Message all owners</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-qa="upd"><span class="bi g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span><b>Publish an update</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-tab="set"><span class="bi "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.6 2.600 1.900 1.100 2.600-.800 1.700 3-2 1.800v2.600l2 1.800-1.700 3-2.600-.800-1.900 1.100-.600 2.600h-3.400l-.600-2.600-1.900-1.100-2.600.800-1.700-3 2-1.800v-2.600l-2-1.800 1.700-3 2.600.800 1.900-1.100z"/></svg></span><b>Settings</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="rowb" data-out="1"><span class="bi o"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></span><b>Log out</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></section>
   </div>
 
@@ -513,6 +514,7 @@
       <div class="msg" id="u-msg"></div>
       <p class="muted" id="u-now"></p>
 </details>
+    <section class="card" id="lang-card"><h2>Language</h2><p class="muted">Stays the same on every page and when you sign in again.</p><select id="c-lang" class="adm-lang" aria-label="Language"><option value="en" data-nt>English</option><option value="sw" data-nt>Kiswahili</option></select></section>
     <details class="card fold" id="disp-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Appearance</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <p class="muted">Only on this device.</p>
       <h3 style="margin:10px 0 6px;font-size:15px">Theme</h3>
@@ -541,6 +543,7 @@
   </div>
 </main>
 
+<script src="admin-lang.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
@@ -561,8 +564,9 @@
   function clean(s){ return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function pretty(c){ return String(c).replace(/(.{4})(?=.)/g, "$1-"); }
   function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function day(ms){ return new Date(ms).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}); }
-  function when(ms){ return new Date(ms).toLocaleString(undefined, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
+  /* dates follow the chosen language; messages to customers pass "en-GB" because they are written in English */
+  function day(ms, loc){ return new Date(ms).toLocaleDateString(loc || AdmLang.loc(), {day:"numeric", month:"short", year:"numeric"}); }
+  function when(ms){ return new Date(ms).toLocaleString(AdmLang.loc(), {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
   function newCode(){ var a = new Uint32Array(12), s = ""; crypto.getRandomValues(a); for (var i = 0; i < 12; i++) s += ALPHA[a[i] % ALPHA.length]; return s; }
   function label(n, unit){ n = +n; return unit == 30 ? n + (n === 1 ? " month" : " months") : unit == 365 ? n + (n === 1 ? " year" : " years") : n + (n === 1 ? " day" : " days"); }
   function msg(id, t, ok){ var m = $(id); if (!m) return; m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); }
@@ -601,7 +605,7 @@
   var bgSentA = "";
   function bgSyncA(){ var BR = plug("BackgroundRunner"), u = auth.currentUser; if (!BR || !u || u.isAnonymous || !u.refreshToken) return;
     var nm = {}; SHOPS.forEach(function(r){ nm[r.id] = (r.name || r.owner || pretty(r.id)).slice(0, 40); });
-    var c = JSON.stringify({k:CFG.apiKey, p:CFG.projectId, rt:u.refreshToken, adm:1, nm:nm, L:{subT:"Subscriptions ending soon", days:"days left", today:"ends today"}}); if (c === bgSentA) return; bgSentA = c;
+    var c = JSON.stringify({k:CFG.apiKey, p:CFG.projectId, rt:u.refreshToken, adm:1, nm:nm, L:{subT:AdmLang.t("Subscriptions ending soon"), days:AdmLang.t("days left"), today:AdmLang.t("ends today")}}); if (c === bgSentA) return; bgSentA = c;
     BR.dispatchEvent({label:"com.tanza.check", event:"sync", details:{c:c, t:Date.now()}}).catch(function(){ bgSentA = ""; }); }
   setInterval(bgSyncA, 120000);
   /* in the app: every day, tell me about each business whose time ends within 5 days */
@@ -620,7 +624,7 @@
     try {
       try { await PN.createChannel({id:"tanza-sound", name:"Tanza Admin alerts", importance:5, visibility:1, vibration:true}); } catch(e){}
       var p = await PN.checkPermissions(); if (p.receive !== "granted") p = await PN.requestPermissions(); if (p.receive !== "granted") return;
-      await PN.addListener("registration", function(t){ if (!t || !t.value) return; PUSHA.tok = t.value; var id = String(t.value).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_"), o = {}; o[id] = t.value; var oR = {}; oR[id] = t.value; db.doc("config/private").set({pushTok:o, pushR:oR}, {merge:true}).catch(function(){}); });
+      await PN.addListener("registration", function(t){ if (!t || !t.value) return; PUSHA.tok = t.value; var id = String(t.value).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_"), o = {}; o[id] = t.value; var oR = {}; oR[id] = t.value; db.doc("config/private").set({pushTok:o, pushR:oR, pushL:(function(){ var x = {}; x[id] = AdmLang.get(); return x; })()}, {merge:true}).catch(function(){}); });
       await PN.addListener("pushNotificationActionPerformed", function(a){ var d = (a && a.notification && a.notification.data) || {}; try { if (d.T && typeof openConv === "function") openConv(d.T); } catch(e){} });
       await PN.register();
       pushUrlA();
@@ -630,7 +634,7 @@
   var actx = null;
   function ding(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended" && actx.resume) actx.resume(); [0, .18].forEach(function(t, i){ var o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = i ? 1180 : 880; g.gain.setValueAtTime(.0001, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(.25, actx.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + t + .25); o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .3); }); } catch(e){} }
   (function(){ var un = function(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch(e){} }; ["pointerdown","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev, un, {passive:true}); }); })();
-  function alertMe(title, body){
+  function alertMe(title, body){ title = AdmLang.t(title); body = AdmLang.t(body);
     ding();
     var LN = plug("LocalNotifications");
     if (LN){ if (nativeOk && document.hidden && !(PUSHA.live && PUSHA.tok)) LN.schedule({notifications:[{id:(alertNo++ % 100000) + 1, title:title, body:body, channelId:"tanza-sound", smallIcon:"ic_stat_tanza", iconColor:"#F26B1D", autoCancel:true}]}).catch(function(){}); return; }
@@ -660,6 +664,11 @@
   $("fpw").addEventListener("click", async function(){ var em = $("em").value.trim(); if (!em){ msg("lmsg", "Type your email first, then tap Forgot password."); return; }
     try { await auth.sendPasswordResetEmail(em); msg("lmsg", "We sent a link to " + em + " to make a new password. Open your email.", true); } catch(e){ msg("lmsg", "Could not send the link" + (e && e.code ? " (" + e.code + ")" : "") + "."); } });
   $("out").addEventListener("click", function(){ auth.signOut(); });
+  /* language: kept on this device and with the account, so it is the same after signing in on another device */
+  document.addEventListener("change", function(ev){ var e = ev.target; if (!e || !e.classList || !e.classList.contains("adm-lang")) return; AdmLang.set(e.value); langPaint(); langSave(); try { if (SHOPS.length) drawAll(); } catch(err){} });
+  function langPaint(){ document.querySelectorAll(".adm-lang").forEach(function(x){ x.value = AdmLang.get(); }); }
+  function langSave(){ var u = auth.currentUser; if (!u || u.isAnonymous || $("app").hidden) return; var o = {lang:AdmLang.get()}; if (PUSHA.tok){ o.pushL = {}; o.pushL[String(PUSHA.tok).slice(-60).replace(/[^A-Za-z0-9_-]/g, "_")] = o.lang; } db.doc("config/private").set(o, {merge:true}).catch(function(){}); }
+  langPaint();
   $("me-chip").addEventListener("click", function(){ go("set"); openSec("prof-card"); });
 
   /* ---------- app update for shop owners ---------- */
@@ -737,7 +746,7 @@
     var ed = []; for (var j = 29; j >= 0; j--) ed.push(amt(j + 1, j)); var run = 0; spark("sp-earn", ed.map(function(v){ return run += v; }), "#F26B1D");
     /* growth chart */
     var P = HPER, nb = P <= 30 ? P : P === 90 ? 13 : 12, step = P * DAY / nb, t0 = now - P * DAY, bars = [], labs = [];
-    for (var k = 0; k < nb; k++){ var a0 = t0 + k * step, a1 = a0 + step; bars.push(own.filter(function(t){ return t >= a0 && t < a1; }).length); var dt = new Date(a1 - 1); labs.push(P === 365 ? dt.toLocaleDateString(undefined, {month:"short"}) : dt.toLocaleDateString(undefined, {day:"numeric", month:"short"})); }
+    for (var k = 0; k < nb; k++){ var a0 = t0 + k * step, a1 = a0 + step; bars.push(own.filter(function(t){ return t >= a0 && t < a1; }).length); var dt = new Date(a1 - 1); labs.push(P === 365 ? dt.toLocaleDateString(AdmLang.loc(), {month:"short"}) : dt.toLocaleDateString(AdmLang.loc(), {day:"numeric", month:"short"})); }
     $("h-new").textContent = bars.reduce(function(a, b){ return a + b; }, 0);
     /* the line shows the total number of businesses growing over the period */
     var base0 = own.filter(function(t){ return t && t < t0; }).length, acc = base0; bars = bars.map(function(v){ return acc += v; });
@@ -1021,7 +1030,7 @@
   }
   /* tell the shop owner (message in the app + phone notification) that their subscription was added */
   function subNotify(T, plan, amount, until){
-    var text = "🎉 Your Tanza subscription was added. Plan: " + plan + (amount ? ". Amount: " + amount : "") + ". Active until " + day(until) + ". Thank you!";
+    var text = "🎉 Your Tanza subscription was added. Plan: " + plan + (amount ? ". Amount: " + amount : "") + ". Active until " + day(until, "en-GB") + ". Thank you!";
     return supAdd(T, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", kind:"ok", text:text}).then(function(){ return db.doc("tenants/" + T).set({sup:{at:FV.serverTimestamp(), last:text, unread:false}}, {merge:true}); }).catch(function(){});
   }
   var addTime = function(shop, days, lbl){ return changeTime(shop, days, lbl, "add", false); };
@@ -1209,7 +1218,7 @@
         '<div class="shop-a"><button class="good" data-pay="ok" data-t="' + p.T + '" data-id="' + p.id + '">✓ Approve and add ' + esc(p.months === 12 ? "1 year" : p.months + (p.months === 1 ? " month" : " months")) + '</button><button class="sm danger" data-pay="no" data-t="' + p.T + '" data-id="' + p.id + '">Not received</button><button class="sm sec" data-act="chat" data-id="' + p.T + '">Message</button>' + (p.phone ? '<a class="btnl" href="tel:' + esc(p.phone) + '">Call</a>' : "") + '</div></div>';
     }).join("") : '<p class="muted">No payments waiting.</p>';
     var done = PAYS.filter(function(p){ return p.status !== "pending"; }).slice(0, 50);
-    $("pays-h").innerHTML = done.length ? done.map(function(p){ var r = rowOf(p.T) || {}; return '<tr><td>' + esc(r.name || pretty(p.T)) + '</td><td>' + esc(p.text || "") + '</td><td class="code">' + esc(p.ref || "") + '</td><td>' + when(ms(p.at)) + '</td><td>' + (p.status === "ok" ? '<span class="pill good">Approved</span>' : '<span class="pill bad">Not received</span>') + '</td></tr>'; }).join("") : '<tr><td colspan="5" class="muted">None yet.</td></tr>';
+    $("pays-h").innerHTML = done.length ? done.map(function(p){ var r = rowOf(p.T) || {}; return '<tr><td>' + esc(r.name || pretty(p.T)) + '</td><td data-nt>' + esc(p.text || "") + '</td><td class="code">' + esc(p.ref || "") + '</td><td>' + when(ms(p.at)) + '</td><td>' + (p.status === "ok" ? '<span class="pill good">Approved</span>' : '<span class="pill bad">Not received</span>') + '</td></tr>'; }).join("") : '<tr><td colspan="5" class="muted">None yet.</td></tr>';
     drawHome();
   }
   /* forgot password: a business owner asked for help. Make a temporary password, save it the same way the shop app does
@@ -1252,7 +1261,7 @@
       var text;
       if (ok){ var until = await changeTime(T, p.days || (p.months || 1) * 30, p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months"), "add", false);
         var plbl = p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months");
-        text = "✅ Payment received. Thank you! Plan: " + plbl + (p.amount ? ". Amount: " + (+p.amount).toLocaleString("en-US") : "") + ". Tanza is active until " + day(until) + "."; }
+        text = "✅ Payment received. Thank you! Plan: " + plbl + (p.amount ? ". Amount: " + (+p.amount).toLocaleString("en-US") : "") + ". Tanza is active until " + day(until, "en-GB") + "."; }
       else text = "❌ We could not find your payment with code " + (p.ref || "") + ". Check the code and send it again, or call us.";
       await db.doc("tenants/" + T + "/support/" + id).update({status:ok ? "ok" : "no", doneAt:FV.serverTimestamp()});
       await supAdd(T, {at:FV.serverTimestamp(), t:Date.now(), from:"dev", kind:ok ? "ok" : "no", text:text});
@@ -1316,7 +1325,7 @@
     if (!lastText){ box.innerHTML = ""; return; }
     var sg = arSuggest(lastText, kind);
     box.classList.toggle("min", localStorage.getItem("tz-ar-min") !== "0");
-    box.innerHTML = '<button type="button" class="ar-h" data-armin="1">🤖 <b>Suggested replies</b> <span class="muted">' + AR_LN[sg.lang] + '</span><span class="ar-tg">' + (box.classList.contains("min") ? "Show ▴" : "Hide ▾") + '</span></button><div class="ar-l">' + sg.list.map(function(x, i){ return '<button type="button" class="ar-s" data-ar="' + i + '"><small>' + AR_LBL[x.i] + '</small>' + esc(x.t) + '</button>'; }).join("") + '</div>';
+    box.innerHTML = '<button type="button" class="ar-h" data-armin="1">🤖 <b>Suggested replies</b> <span class="muted">' + AR_LN[sg.lang] + '</span><span class="ar-tg">' + (box.classList.contains("min") ? "Show ▴" : "Hide ▾") + '</span></button><div class="ar-l">' + sg.list.map(function(x, i){ return '<button type="button" class="ar-s" data-ar="' + i + '"><small>' + AR_LBL[x.i] + '</small><span data-nt>' + esc(x.t) + '</span></button>'; }).join("") + '</div>';
     box._list = sg.list;
   }
   /* the suggestions fold down to one small line, so they never cover the chat */
@@ -1561,14 +1570,14 @@
   function bcList(){
     var q = ($("bc-q").value || "").toLowerCase();
     $("bc-list").innerHTML = SHOPS.filter(function(r){ return !/^LOGIN-/.test(r.id) && (!q || [r.name, r.owner, r.phone, r.id].join(" ").toLowerCase().includes(q)); }).sort(function(a, b){ return (a.name || "").localeCompare(b.name || ""); })
-      .map(function(r){ return '<label><input type="checkbox" data-bcp="' + r.id + '"' + (BC.pick[r.id] ? " checked" : "") + '><span><b>' + esc(r.name || pretty(r.id)) + '</b> <small>' + esc([r.owner, r.phone].filter(Boolean).join(" · ")) + '</small></span></label>'; }).join("") || '<p class="muted">No business found.</p>';
+      .map(function(r){ return '<label><input type="checkbox" data-bcp="' + r.id + '"' + (BC.pick[r.id] ? " checked" : "") + '><span><b>' + esc(r.name || pretty(r.id)) + '</b> <small data-nt>' + esc([r.owner, r.phone].filter(Boolean).join(" · ")) + '</small></span></label>'; }).join("") || '<p class="muted">No business found.</p>';
   }
   async function bcLoad(){ try { var d = await db.doc("config/private").get(), x = d.exists ? d.data() : {}; BC.sched = x.sched || []; BC.auto = x.auto || {}; BC.sent = x.autoSent || {}; } catch(e){} bcPaintSched(); bcPaintAuto(); }
   function bcSave(extra){ var o = Object.assign({sched:BC.sched}, extra || {}); return db.doc("config/private").set(o, {merge:true}); }
   function bcLabel(k){ return ({all:"All businesses", active:"Businesses with time left", soon:"Time ends in 7 days or less", ended:"Time has ended", trial:"On free trial", used:"Active shops", dorm:"Dormant shops", pick:"Chosen businesses"})[k] || k; }
   function bcPaintSched(){
     var l = BC.sched.slice().sort(function(a, b){ return a.at - b.at; });
-    $("bc-sched").innerHTML = l.length ? '<h3 style="margin:12px 0 4px">⏰ Waiting to send (' + l.length + ')</h3>' + l.map(function(x){ return '<div class="bc-s"><span><b>' + when(x.at) + '</b> · ' + esc(x.to === "pick" ? (x.ids || []).length + " chosen businesses" : bcLabel(x.to)) + '<br><small class="muted">' + esc(x.text.slice(0, 140)) + (x.pic ? " · 📷" : "") + '</small></span><button class="sm danger" data-bcdel="' + x.id + '">Cancel</button></div>'; }).join("") + '<p class="muted" style="margin:4px 0 0">Planned messages go out when this app is open at that time (or the next time you open it).</p>' : "";
+    $("bc-sched").innerHTML = l.length ? '<h3 style="margin:12px 0 4px">⏰ Waiting to send (' + l.length + ')</h3>' + l.map(function(x){ return '<div class="bc-s"><span><b>' + when(x.at) + '</b> · ' + esc(x.to === "pick" ? (x.ids || []).length + " chosen businesses" : bcLabel(x.to)) + '<br><small class="muted" data-nt>' + esc(x.text.slice(0, 140)) + (x.pic ? " · 📷" : "") + '</small></span><button class="sm danger" data-bcdel="' + x.id + '">Cancel</button></div>'; }).join("") + '<p class="muted" style="margin:4px 0 0">Planned messages go out when this app is open at that time (or the next time you open it).</p>' : "";
   }
   function bcPaintAuto(){
     $("bc-auto").innerHTML = Object.keys(AUTO_DEF).map(function(k){ var d = AUTO_DEF[k], a = BC.auto[k] || {}; return '<div class="bc-a"><label><input type="checkbox" data-bca="' + k + '"' + (a.on ? " checked" : "") + '> ' + d.t + '</label><textarea rows="2" data-bcat="' + k + '">' + esc(a.text || d.text) + '</textarea></div>'; }).join("");
@@ -1627,7 +1636,7 @@
   function drawConvs(){
     var q = String(CVQ || "").trim().toLowerCase();
     var list = SHOPS.filter(function(r){ return r.sup; }).filter(function(r){ if (CVF === "unread" && !r.sup.unread) return false; if (CVF === "pay" && !r.sup.pay) return false; if (q && String((r.name || "") + " " + (r.phone || "") + " " + r.id).toLowerCase().indexOf(q) < 0) return false; return true; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); });
-    $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + avOf(r) + '<span><b>' + esc(r.name || pretty(r.id)) + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></span></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
+    $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + avOf(r) + '<span><b>' + esc(r.name || pretty(r.id)) + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small data-nt>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></span></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
   }
   function openConv(id){
     OPEN = id; go("msgs"); $("conv").classList.add("open"); document.body.classList.add("conv-on"); drawConvs();
@@ -1638,7 +1647,7 @@
     convUnsub = db.collection("tenants/" + id + "/support").orderBy("at").limitToLast(100).onSnapshot(function(s){
       var box = $("msgs"); if (!box || OPEN !== id) return;
       box.innerHTML = s.docs.map(function(d){ var m = d.data(), mine = m.from === "dev";
-        return (mine ? "" : '<div class="mr">' + avOf(r)) + '<div class="m' + (mine ? " me" : "") + (m.kind === "pay" ? " pay" : "") + '"' + TzReply.attrs(d.id, mine ? (SELLER.name || "Tanza") : (m.name || r.name || pretty(id)), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn("Reply") + TzReply.quote(m.rp) + tzAttHTML(m, esc, function(x){ return x; }) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, null, d.id) : "") + (m.kind === "pay" ? "💳 " : "") + ((m.img || m.file || m.vn) && /^(📷|📄|🎤) /.test(m.text || "") ? "" : esc(m.text || "").replace(/\n/g, "<br>")) + (m.kind === "pay" ? '<br><small>' + (m.status === "ok" ? "Approved" : m.status === "no" ? "Not received" : "Waiting: see Payments") + '</small>' : "") + (m.kind === "pwreset" ? '<br>' + (m.status === "ok" ? '<small>✅ Temporary password sent</small>' : '<button class="sm good pwr-b" data-pwr="' + id + '" data-id="' + d.id + '">🔑 Set temporary password</button>') : "") + '<small>' + when(ms(m.at) || m.t) + (m.who ? " · " + esc(m.who) : "") + '</small></div>' + (mine ? "" : '</div>'); }).join("") || '<p class="muted" style="margin:auto">No messages yet. Write first.</p>';
+        return (mine ? "" : '<div class="mr">' + avOf(r)) + '<div class="m' + (mine ? " me" : "") + (m.kind === "pay" ? " pay" : "") + '"' + TzReply.attrs(d.id, mine ? (SELLER.name || "Tanza") : (m.name || r.name || pretty(id)), m.text || (m.img ? "📷" : "")) + '>' + TzReply.btn("Reply") + TzReply.quote(m.rp) + tzAttHTML(m, esc, function(x){ return x; }) + (m.vn && window.TzVoice ? TzVoice.html(m.vn, null, d.id) : "") + (m.kind === "pay" ? "💳 " : "") + ((m.img || m.file || m.vn) && /^(📷|📄|🎤) /.test(m.text || "") ? "" : '<span data-nt>' + esc(m.text || "").replace(/\n/g, "<br>") + '</span>') + (m.kind === "pay" ? '<br><small>' + (m.status === "ok" ? "Approved" : m.status === "no" ? "Not received" : "Waiting: see Payments") + '</small>' : "") + (m.kind === "pwreset" ? '<br>' + (m.status === "ok" ? '<small>✅ Temporary password sent</small>' : '<button class="sm good pwr-b" data-pwr="' + id + '" data-id="' + d.id + '">🔑 Set temporary password</button>') : "") + '<small>' + when(ms(m.at) || m.t) + (m.who ? " · " + esc(m.who) : "") + '</small></div>' + (mine ? "" : '</div>'); }).join("") || '<p class="muted" style="margin:auto">No messages yet. Write first.</p>';
       box.scrollTop = box.scrollHeight;
       var lastShop = null; s.docs.forEach(function(d){ var m = d.data(); if (m.from === "shop") lastShop = m; else if (m.from === "dev") lastShop = lastShop && (ms(m.at) || m.t) < (ms(lastShop.at) || lastShop.t) ? lastShop : null; });
       arPaint(lastShop ? lastShop.text || "" : "", lastShop && lastShop.kind);
@@ -1734,7 +1743,7 @@
     var snap = await db.collection("codes").get(), unused = 0;
     var rows = snap.docs.map(function(d){ return {id:d.id, d:d.data()}; }).sort(function(a, b){ return ms(b.d.at) - ms(a.d.at); });
     $("codes").innerHTML = rows.length ? rows.map(function(r){ if (!r.d.used) unused++;
-      return '<tr><td class="code">' + pretty(r.id) + '</td><td>' + esc(r.d.label || (r.d.days + " days")) + '</td><td>' + esc(r.d.note || "") + '</td><td>' + (r.d.at ? day(ms(r.d.at)) : "") + '</td><td>' + (r.d.used ? '<span class="pill good">Used</span><div class="muted">business ' + pretty(r.d.used) + (r.d.usedAt ? ", " + day(ms(r.d.usedAt)) : "") + '</div>' : '<span class="pill">Not used</span>') + '</td><td style="white-space:nowrap">' + (r.d.used ? "" : '<button class="sm sec" data-copy="' + r.id + '">Copy</button> <button class="sm danger" data-del="' + r.id + '">Delete</button>') + '</td></tr>';
+      return '<tr><td class="code">' + pretty(r.id) + '</td><td>' + esc(r.d.label || (r.d.days + " days")) + '</td><td data-nt>' + esc(r.d.note || "") + '</td><td>' + (r.d.at ? day(ms(r.d.at)) : "") + '</td><td>' + (r.d.used ? '<span class="pill good">Used</span><div class="muted">business ' + pretty(r.d.used) + (r.d.usedAt ? ", " + day(ms(r.d.usedAt)) : "") + '</div>' : '<span class="pill">Not used</span>') + '</td><td style="white-space:nowrap">' + (r.d.used ? "" : '<button class="sm sec" data-copy="' + r.id + '">Copy</button> <button class="sm danger" data-del="' + r.id + '">Delete</button>') + '</td></tr>';
     }).join("") : '<tr><td colspan="6" class="muted">No codes yet.</td></tr>';
     $("s-codes").textContent = unused;
   }
@@ -1773,7 +1782,7 @@
     $("c-cur").value = c.cur || "TSh"; curPick(); $("c-curpos").value = c.curPos || ""; $("c-p1").value = c.price1 || ""; $("c-px").value = c.priceX == null ? "" : c.priceX; $("c-d6").value = c.disc6 || ""; $("c-d12").value = c.disc12 || ""; $("c-pay").value = c.pay || ""; $("c-pnet").value = c.payNet || ""; $("c-pno").value = c.payNo || ""; $("c-pname").value = c.payName || "";
     TRIAL = typeof c.trialDays === "number" ? c.trialDays : 7; $("c-trial").value = TRIAL;
     PIC = c.photo || ""; paintPic(); priceEg();
-    try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; } catch(e){}
+    try { var p = await db.doc("config/private").get(); $("c-priv").value = p.exists ? (p.data().notes || "") : ""; if (AdmLang.chosen()) langSave(); else if (p.exists && p.data().lang === "sw"){ AdmLang.set("sw"); langPaint(); drawAll(); } } catch(e){}
     SHOPS.forEach(function(r){ r.st = statusOf(r); });
   }
   function paintPic(){ setTimeout(function(){ try { drawHome(); } catch(e){} }, 0); $("p-img").src = PIC || "icon-192.png"; var nm = $("c-name").value.trim() || "Tanza"; $("me-chip").hidden = false; $("me-pic").hidden = !PIC; $("me-in").hidden = !!PIC; $("me-in").textContent = nm.charAt(0).toUpperCase(); $("me-nm").textContent = nm; if (PIC) $("me-pic").src = PIC;  }
