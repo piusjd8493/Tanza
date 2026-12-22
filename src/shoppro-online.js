@@ -637,8 +637,11 @@
         var one = async function (kind) { var path = "tenants/" + T + "/shops/" + d.id + "/" + kind, q = null;
           try { q = await fs.collection(path).get({ source: "cache" }); } catch (e) {}
           if (!q || q.empty) q = await fs.collection(path).get();
-          return q.docs.filter(function (z) { var v = z.data() || {}; return !v.deleted && (kind !== "staff" || v.active !== false); }).length; };
-        var w = await one("staff"), p = await one("products"); cnt[d.id] = { w: w, p: p }; W += w; Pn += p;
+          var L = q.docs.map(function (z) { return z.data() || {}; }).filter(function (v) { return !v.deleted && (kind !== "staff" || v.active !== false); });
+          if (kind !== "products") return L.length;
+          /* the sizes of one product count as one product; v is every size */
+          var g = {}, n = 0; L.forEach(function (v) { if (!v.vg) n++; else if (!g[v.vg]) { g[v.vg] = 1; n++; } }); return { p: n, v: L.length }; };
+        var w = await one("staff"), p = await one("products"); cnt[d.id] = { w: w, p: p.p, v: p.v }; W += w; Pn += p.p;
       }
       var key = JSON.stringify(cnt);
       if (key !== lsGet("sp-cnt")) await fs.doc("tenants/" + T).set({ cnt: cnt, cw: W, cp: Pn, cat: Date.now() }, { merge: true });
