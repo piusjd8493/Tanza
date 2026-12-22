@@ -363,9 +363,11 @@
   function ico(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
   /* a picture for a category: the owner writes the category in their own words */
   var CATI = [[/drink|bever|water|soda|juice|vinywaji/, "🥤"], [/fruit|veg|matunda|mboga/, "🥬"], [/grain|cereal|bean|pulse|rice|nafaka/, "🌾"], [/snack|bak|bread/, "🍪"], [/spice/, "🌶️"], [/meat|butch|fish|nyama|samaki/, "🥩"], [/food|grocer|chakula/, "🛒"], [/bed|mattress|furnit|godoro|samani/, "🛏️"], [/shoe|viatu/, "👟"], [/cloth|fashion|wear|shirt|nguo/, "👕"], [/phone|simu/, "📱"], [/electr|comput|laptop/, "🔌"], [/cosmet|makeup|perfume|hair|beauty|personal/, "💄"], [/pharm|medic|dawa/, "💊"], [/baby|toy|child/, "🧸"], [/build|hardware|iron|steel|paint|plumb|tool|tile|cement/, "🔨"], [/station|book|school|office/, "📚"], [/house|home|kitchen|clean|nyumba/, "🧼"], [/car|motor|spare|tyre/, "🚗"], [/farm|agri|seed|animal/, "🌱"], [/gas|charcoal/, "🔥"], [/service|huduma/, "✂️"], [/rent|hire/, "🔁"]];
-  function catIcon(c) { var n = norm(c); for (var i = 0; i < CATI.length; i++) if (CATI[i][0].test(n)) return CATI[i][1]; return "🛍️"; }
+  /* the ready-made categories have a picture of their own */
+  var CATE = {"Groceries": "🛒", "Dairy & eggs": "🥛", "Meat & fish": "🥩", "Bakery": "🍞", "Snacks": "🍪", "Frozen": "🧊", "Spices & herbs": "🌶️", "Cooked food": "🍲", "Alcohol & spirits": "🍷", "Animal feed": "🐄", "Animal medicines": "💉", "Livestock & poultry": "🐔", "Farm tools": "⛏️", "Irrigation & water": "🚿", "Cash crops": "☕", "Phone accessories": "🎧", "Computers & laptops": "💻", "TV & audio": "📺", "Home appliances": "🔌", "Solar & power": "☀️", "Lights & electrical": "💡", "Cameras & security": "📹", "Women's clothes": "👗", "Children's clothes": "👶", "Bags & wallets": "👜", "Fabrics & kitenge": "🧵", "Jewellery & watches": "💍", "Uniforms": "🥼", "Hair & wigs": "💇", "Perfume": "🌸", "Medical supplies": "🩺", "Baby": "🍼", "Kitchenware": "🍳", "Cleaning supplies": "🧹", "Home decor": "🖼️", "Building materials": "🧱", "Iron & steel": "🔩", "Timber": "🪵", "Paint": "🎨", "Plumbing": "🚰", "Tools": "🔧", "Spare parts": "⚙️", "Tyres": "🛞", "Oils & lubricants": "🛢️", "Mobile money": "💸", "Printing & photocopy": "🖨️", "Repairs": "🛠️", "Gifts": "🎁", "Toys & sports": "⚽", "Seafood": "🦐", "Nuts & dried fruits": "🥜", "Ice cream & desserts": "🍨", "Hot drinks": "☕", "Fresh juice & smoothies": "🧃", "Fishing gear": "🎣", "Beekeeping": "🐝", "Flowers & plants": "🌷", "Farm machines": "🚜", "Tablets & smart watches": "⌚", "Gaming": "🎮", "Printers & internet": "🖨️", "Musical instruments": "🎸", "Sportswear": "🏃", "Underwear & socks": "🧦", "Wedding & formal wear": "👰", "Religious wear": "🧕", "Caps, belts & glasses": "🧢", "Skin care": "🧴", "Nails": "💅", "Salon & barber tools": "💈", "Vitamins & supplements": "💪", "Traditional medicine": "🌿", "Eye & dental care": "👓", "Gym & fitness": "🏋️", "Plastic goods": "🪣", "Carpets & mats": "🧶", "Garden": "🪴", "Party supplies": "🎈", "Tiles & flooring": "🔲", "Roofing": "🏠", "Doors, windows & glass": "🚪", "Safety gear": "🦺", "Cars & trucks": "🚘", "Motorbikes & bicycles": "🏍️", "Car batteries": "🔋", "Car care & accessories": "🧽", "Art & crafts": "🎨", "Handmade & souvenirs": "🪆", "Packaging": "📦", "Sewing & tailoring": "🧵", "Beauty services": "💇", "Transport & delivery": "🚚", "Rooms & lodging": "🛏️", "Health services": "🩺", "Laundry & cleaning services": "🧺", "Courses & training": "🎓", "Photo & video": "📷", "Events & tickets": "🎟️", "Digital products": "💾", "Land & houses": "🏡"};
+  function catIcon(c, name) { if (Object.prototype.hasOwnProperty.call(CATE, c)) return CATE[c]; if (name) c += " " + name; var n = norm(c); for (var i = 0; i < CATI.length; i++) if (CATI[i][0].test(n)) return CATI[i][1]; return "🛍️"; }
   /* a product with no photo of its own gets an example photo that fits its name, or the picture of its category */
-  function exPic(cat, name) { var u = window.TzPic ? TzPic.url(name) : ""; return u ? '<img class="ex" src="' + u + '" alt="" loading="lazy">' : catIcon(cat + " " + name); }
+  function exPic(cat, name) { var u = window.TzPic ? TzPic.url(name) : ""; return u ? '<img class="ex" src="' + u + '" alt="" loading="lazy">' : catIcon(cat, name); }
   /* sizes of one product are shown as one product: [{ it: the size to show, l: [every size] }] */
   function grpItems(L) {
     var by = {}, out = [];
@@ -440,7 +442,7 @@
     });
     B.ap = out; B.apL = B.listed; B.apAt = here; return out;
   }
-  function prodCats() { var m = {}; allProds().forEach(function (x) { if (x.c) m[x.c] = (m[x.c] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 30); }
+  function prodCats() { var m = {}; allProds().forEach(function (x) { if (x.c) m[x.c] = (m[x.c] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 80); }
   function prodHit(x) {
     var d = x.d, ph = x.f ? '<img data-mimg="' + d.id + '/' + esc(x.f) + '" alt="">' : exPic(x.c, x.gn || x.n), nm = x.many ? x.gn : x.n;
     return '<button class="tzm-pc' + (x.s === "out" ? " no" : "") + '" data-b="open" data-v="' + d.id + '" data-q="' + esc(nm) + '"' + (x.i ? ' data-i="' + esc(x.i) + '"' : "") + '><span class="im">' + ph + '</span><b>' + esc(nm) + '</b>' +
@@ -454,7 +456,7 @@
     out.forEach(function (o) { if (o.cnt > 1) o.many = o.cnt; }); return out;
   }
   function findProds(q, cat) {
-    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c).indexOf(q) >= 0); });
+    var L = allProds().filter(function (x) { return (!cat || x.c === cat) && (!q || norm(x.n + " " + x.c + " " + (q && x.c ? tr(x.c) : "")).indexOf(q) >= 0); });
     L.sort(function (a, b) { var ka = a.k == null ? 1e9 : a.k, kb = b.k == null ? 1e9 : b.k; if (ka !== kb) return ka - kb; return (a.p == null ? 1e15 : a.p) - (b.p == null ? 1e15 : b.p); });
     return groupHits(L);
   }
@@ -472,7 +474,7 @@
       return h + '</div>' + nav();
     }
     var cats = prodCats();
-    if (cats.length) h += '<div class="tzm-sh"><h2>' + tr("Categories") + '</h2>' + (cats.length > 8 ? '<button class="tzm-lk" data-b="allcats">' + tr(B.allCats ? "See less" : "See all") + '</button>' : "") + '</div><div class="tzm-cats">' + cats.slice(0, B.allCats ? 30 : 8).map(function (k) { return '<button class="tzm-cat" data-b="tocat" data-v="' + esc(k) + '"><span>' + catIcon(k) + '</span><em>' + esc(tr(k)) + '</em></button>'; }).join("") + '</div>';
+    if (cats.length) h += '<div class="tzm-sh"><h2>' + tr("Categories") + '</h2>' + (cats.length > 8 ? '<button class="tzm-lk" data-b="allcats">' + tr(B.allCats ? "See less" : "See all") + '</button>' : "") + '</div><div class="tzm-cats">' + cats.slice(0, B.allCats ? 80 : 8).map(function (k) { return '<button class="tzm-cat" data-b="tocat" data-v="' + esc(k) + '"><span>' + catIcon(k) + '</span><em>' + esc(tr(k)) + '</em></button>'; }).join("") + '</div>';
     h += '<div class="tzm-sh"><h2>' + tr(here ? "Shops near you" : "Shops") + '</h2>' + (B.listed.length ? '<button class="tzm-lk" data-b="go" data-v="shops">' + tr("See all") + '</button>' : "") + '</div>';
     if (!here) h += '<button class="tzm-loc" data-b="near" style="margin-bottom:10px">' + ico("pin") + tr(B.nearBusy ? "Finding you…" : "Show shops near me") + '</button>' + nearErr();
     h += B.listed.length ? '<div class="tzm-near">' + byNear(B.listed).slice(0, 12).map(function (d) { var pic = (d.photos && d.photos[0]) || d.logo; return '<button data-b="open" data-v="' + d.id + '"><span class="ph">' + (pic ? '<img data-mimg="' + d.id + '/' + esc(pic) + '" alt="">' : bizEmoji(d)) + '</span><b>' + esc(d.name || "") + '</b><small>' + esc([d.city, tr(d.bizName || "")].filter(Boolean).join(" · ")) + '</small>' + distLine(d) + '</button>'; }).join("") + '</div>' : waitHTML();
