@@ -870,7 +870,7 @@
   function prodN(docs){ var g = {}, n = 0; docs.forEach(function(d){ var x = d.data() || {}; if (x.deleted) return; if (!x.vg) n++; else if (!g[x.vg]){ g[x.vg] = 1; n++; } }); return n; }
   function cntOf(r, sid){ return (r.cnt && r.cnt[sid]) || null; }
   function cntSum(r){ var w = 0, p = 0, v = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; v += +c.v || +c.p || 0; } }); return k ? {w:w, p:p, v:v} : null; }
-  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' with sizes' : "") + '</span>' : ""; }
+  function cntTxt(c){ return c ? '<span class="cnt">👥 ' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">📦 ' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' counting every size' : "") + '</span>' : ""; }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
