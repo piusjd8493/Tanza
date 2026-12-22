@@ -1309,6 +1309,13 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .nl .prod.in{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:none}.nl .prod-w .pq{display:none}
 .nl .incart{top:-11px;right:-9px;transform:none;min-width:32px;height:32px;border-radius:16px;font-size:15px;box-shadow:0 0 0 2.5px var(--bg);background:var(--accent);color:var(--accent-ink)}
 .nl-hid{display:none!important}
+/* drawn product pictures */
+.nl-pp{display:block;width:100%;height:100%;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(23,32,28,.18))}
+.nl .prod .nl-pp{width:88%;height:clamp(76px,16vh,150px);margin:0 0 10px;flex:none}
+.thumb:has(>.nl-pp),.d2-th:has(>.nl-pp){background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-color:transparent;padding:4px}
+.nl .prod .pps small{display:none}.nl-moret:not(:focus-visible){outline:0}
+#cart:not(.opt) .chg-k:not(.on),.cart:has(#cart:not(.opt)) .nl-ph-h .btn{display:none}
+.nl-dr .avatar:not(.pic){background:#7A42E0;color:#fff}.nl-dr.a1 .avatar:not(.pic){background:#138A3F}.nl-dr.a2 .avatar:not(.pic){background:#A85F00}.nl-dr.a3 .avatar:not(.pic){background:#1F49B6}.nl-dr.a4 .avatar:not(.pic){background:#B0326F}
 .nl :is(.nl-br,.nl-dr,.nl-row,.nl-me,.nl-ln)>.grow{flex:1 1 auto;min-width:0}
 .nl-moret{grid-column:1/-1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:2px 14px}.nl-moret b{font-weight:600}.nl-moret small{color:var(--muted)}
 .nl .cart{position:sticky;top:16px;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;min-height:clamp(440px,calc(100vh - 112px),900px);max-height:calc(100vh - 32px);overflow-y:auto}
@@ -1333,6 +1340,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .as-fab,.as-note{display:none!important}
 @media (min-width:1500px){.nl .prod-grid:not(.few){grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:821px){
+  .nl-home>.nl-hi,.nl-home>.nl-rec,.nl-moret b,.nl-moret small,.nl-tt>.nl-well:not(.warn,.bad){display:none}.nl-tt>.nl-well{margin:0;font-size:14px;white-space:nowrap}
   .nl .nav .nl-n:hover{background:rgba(255,255,255,.08)}.nl .nav .nl-n.on-d{background:#2857D8;color:#fff;font-weight:600}.nl .nav .badge{position:static;margin-inline-start:auto}
   .nl .chat{height:calc(100vh - 130px)}
   .nl-r-sell .nl-tabs.nl-two{max-width:420px}
@@ -1378,6 +1386,12 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl .pos{display:block}.nl .pos>.cart{display:none}
   .nl .cart-bar:not([hidden]){left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}.nl .cart-bar button{border-radius:18px;padding:8px 8px 8px 18px;background:linear-gradient(135deg,#2059FB,#0C3CCB)}.nl .cart-bar button>b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.nl .cart-bar .go{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0C3CCB;border-radius:13px;padding:11px 16px;font-size:16px;font-weight:600}.nl .cart-bar .go svg{width:18px;height:18px}
   .nl-sell:has(.cart-bar:not([hidden])){padding-bottom:78px}
+  .nl .prod .nl-pp{height:clamp(54px,9.5dvh,92px);margin:0 0 6px}
+  .nl-cta,.nl .nl-cta.btn.primary{background:linear-gradient(135deg,#2059FB,#0C3CCB);border-color:transparent;color:#fff}
+  .nl-stock .nl-ci svg:last-child:not(:first-child){display:none}
+  .nl-stock>.nl-cta{order:2;margin-top:auto}.nl-stock>.nl-rec{order:1}
+  .nl-home .nl-2>.nl-trend{margin-bottom:max(0px,calc(100dvh - 800px))}
+  #cart:not(.opt):not(.lns) .nl-lines{display:none}
   /* get paid */
   .nl:has(.nl-sell.paying) .rail,.nl:has(.nl-sell.paying) .nl-top,.nl:has(.nl-sell.paying) .main>.nl-tabs,.nl:has(.nl-sell.paying) .duty-bar,.nl-sell.paying>:not(.pos),.nl-sell.paying .nl-prods{display:none!important}
   .nl .nl-sell.paying .pos>.cart{display:flex;position:static;border:0;background:none;padding:0;min-height:calc(100dvh - 30px);max-height:none;overflow:visible}
@@ -1385,10 +1399,10 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl-ph-h{margin-bottom:12px}.nl-ph-h h2{font-family:var(--font-display);font-size:23px;font-weight:700}.nl-ph-h .back-btn{border-radius:50%}
   .nl #cart{gap:16px}.nl-pay-top{order:1;flex-direction:column;align-items:flex-start;border:0;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#2059FB,#0C3CCB);color:#fff;box-shadow:0 12px 24px -14px rgba(32,89,251,.8)}.nl-pay-top span{font-weight:600}.nl-pay-top b{font-size:34px;line-height:1.15}.nl-pay-top small{color:#DCE6FF;text-align:start}
   .nl-pay{order:2;gap:12px}.nl-l{display:block;font-weight:600;font-size:16px;margin-bottom:-2px}.nl-pm{padding:15px 6px}.nl-amts button{min-height:50px}.nl-lines{order:3;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2px 14px}.nl-opts{order:4}
-  .nl-fin{order:5;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}.nl .nl-fin .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}
+  .nl-fin{order:5;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}.nl .nl-fin .btn{background:linear-gradient(135deg,#2059FB,#0C3CCB);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}
   /* stock list: picture, name, price, what is left; tap for the rest */
   .nl #stock-table table,.nl #stock-table tbody{display:block}.nl #stock-table thead{display:none}
-  .nl #stock-table tr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}.nl #stock-table tr:last-child{border-bottom:0}
+  .nl #stock-table tr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}.nl #stock-table tr:last-child{border-bottom:0}
   .nl #stock-table td{display:none;border:0!important;padding:0!important}.nl #stock-table td:nth-child(1),.nl #stock-table .pcell{display:contents}
   .nl #stock-table .thumb{grid-column:1;grid-row:1/3;width:46px;height:46px;border-radius:13px}.nl #stock-table .pcell>div{grid-column:2;grid-row:1;min-width:0}.nl #stock-table .pcell b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
   .nl #stock-table td:nth-child(3){display:block;grid-column:3;grid-row:1/3;text-align:end;font-weight:600;max-width:42vw}.nl #stock-table:not(.w) td:nth-child(5),.nl #stock-table.w td:nth-child(4){display:block;grid-column:2;grid-row:2;text-align:start;color:var(--muted);font-size:14.5px}
@@ -1399,7 +1413,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl .chat:not(.has-c){height:calc(100dvh - 178px)}
 }
 @media (max-width:370px){.nl-ta{gap:5px}.nl-ib,.nl-ib.nl-chat{min-width:36px;width:36px;height:36px}.nl .me-btn .avatar{width:34px;height:34px}.nl h1{font-size:21px}.nl-card b{font-size:18px}.nl-card b.sm,.nl-card b.xs{font-size:15px}}
-[dir=rtl] .nl :is(.nl-card,.nl-row,.nl-hero,.nl-link) svg[data-f],[dir=rtl] .nl .nl-ci svg:last-child,[dir=rtl] .nl .nl-row>svg:last-child,[dir=rtl] .nl .nl-me>svg,[dir=rtl] .nl .cart-bar .go svg{transform:scaleX(-1)}
+[dir=rtl] .nl :is(.nl-card,.nl-row,.nl-hero,.nl-link) svg[data-f],[dir=rtl] .nl .nl-ci svg:last-child,[dir=rtl] .nl .nl-row>svg:last-child,[dir=rtl] .nl .nl-me>svg,[dir=rtl] .nl .cart-bar .go svg,[dir=rtl] .nl-ph-h .back-btn svg{transform:scaleX(-1)}
 [dir=rtl] .nl-per svg{right:auto;left:14px}[dir=rtl] .nl-per select{padding:0 18px 0 40px!important}[dir=rtl] .nl .cart-bar .go{margin-left:0;margin-right:auto}
 @media print{.nl-ta,.nl-tabs,.nl-arr,.nl-cta{display:none!important}}
 
@@ -1588,7 +1602,7 @@ var ICON = {
   cdown:'<path d="M6 9l6 6 6-6"/>', cup:'<path d="M6 15l6-6 6 6"/>', cright:'<path d="M9 6l6 6-6 6"/>',
   warnt:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/>',
   okc:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
-  receipt:'<path d="M5 3l1.8 1.3L8.5 3l1.8 1.3L12 3l1.8 1.3L15.500 3l1.7 1.300L19 3v18l-1.800-1.300L15.500 21l-1.700-1.300L12 21l-1.700-1.300L8.500 21l-1.700-1.300L5 21z"/><path d="M9 9h6M9 13h6"/>',
+  receipt:'<path d="M5 3l1.8 1.3L8.5 3l1.8 1.3L12 3l1.8 1.3L15.500 3l1.7 1.300L19 3v18l-1.800-1.300L15.500 21l-1.700-1.300L12 21l-1.700-1.300L8.500 21l-1.700-1.300L5 21z"/><path d="M14.800 8.500h-4a1.750 1.750 0 0 0 0 3.500h2.400a1.750 1.750 0 0 1 0 3.500h-4M12 7v10"/>',
   shield:'<path d="M12 3l7.500 2.500V11c0 5-3.200 8.300-7.500 10-4.300-1.700-7.500-5-7.500-10V5.500z"/><path d="M9 11.800l2.200 2.200 4-4.200"/>',
   star:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z"/>',
   bag:'<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -1597,7 +1611,7 @@ var ICON = {
   stock:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
   staff:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.8"/>',
   exp:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>',
-  debt:'<path d="M12 3v18"/><path d="M16.5 7.5c-.8-1.5-2.5-2.2-4.5-2.2-2.6 0-4.3 1.3-4.3 3.2 0 4.6 9 2.4 9 7 0 2-1.9 3.4-4.7 3.4-2.1 0-3.9-.8-4.8-2.4"/>',
+  debt:'<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="M7 21l1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9M2 16l6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/>',
   rep:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/>',
   set:'<circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.6 2.600 1.900 1.100 2.600-.800 1.700 3-2 1.800v2.600l2 1.800-1.700 3-2.600-.800-1.900 1.100-.600 2.600h-3.400l-.600-2.600-1.900-1.100-2.600.800-1.700-3 2-1.800v-2.600l-2-1.800 1.700-3 2.600.800 1.900-1.100z"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -1636,7 +1650,7 @@ var ICON = {
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-  back:'<path d="M15 18l-6-6 6-6"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>', aleft:'<path d="M12 19l-7-7 7-7M19 12H5"/>', aright:'<path d="M5 12h14M12 5l7 7-7 7"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>'
 };
 function ic(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
@@ -4237,9 +4251,9 @@ function pkBy(p, u){ return pkAll(p).filter(function(o){ return o.u === u; })[0]
 function pkCost(p, o){ o = o || pkAll(p)[0]; if (!o) return Math.round(unitCost(p) * 100) / 100; return o.cost > 0 ? o.cost : Math.round(unitCost(p) * o.n * 100) / 100; }
 function pkFmt(p, q){
   q = q == null ? p.qty : q; var u = esc(p.unit || ""), big = pkAll(p).filter(function(o){ return o.n > 1 && o.n === Math.round(o.n); }).sort(function(a, b){ return b.n - a.n; })[0];
-  if (!big || q < big.n || isWeighed(p)) return fmtN(q, q % 1 ? 2 : 0) + (u ? " " + u : "");
+  if (!big || q < big.n || isWeighed(p)) return fmtN(q, q % 1 ? 2 : 0) + (u ? " " + esc(unitN(p.unit, q)) : "");
   var n = big.n, packs = Math.floor(q / n), rest = roundQ(q - packs * n);
-  return fmtN(packs, 0) + " " + esc(big.u) + (rest ? " + " + fmtN(rest, rest % 1 ? 2 : 0) + (u ? " " + u : "") : "");
+  return fmtN(packs, 0) + " " + esc(unitN(big.u, packs)) + (rest ? " + " + fmtN(rest, rest % 1 ? 2 : 0) + (u ? " " + esc(unitN(p.unit, rest)) : "") : "");
 }
 /* cooking gas: full cylinders are the stock count, empties are counted too. A refill swaps an empty for a full one; a new cylinder leaves with the customer. */
 function pkRowHTML(k, n){ k = k || {};
@@ -4773,7 +4787,7 @@ function vSell(){
     '<div class="nl-find' + (fOn ? " on" : "") + '"><div class="toolbar sell-find"><span class="sf-wrap"><span class="sf-ic" aria-hidden="true">🔍</span><input class="input" id="sell-q" type="search" enterkeyhint="search" data-input="sellQ" placeholder="Search or scan a barcode" title="F2" value="' + esc(ui.sellQ) + '" autocomplete="off"><button class="sf-x" data-act="sell-qx" title="Clear" aria-label="Clear">✕</button></span><button class="btn" data-act="sell-scan" title="Scan a barcode with the camera">' + ic("scan") + 'Scan</button></div>' +
       '<div class="chips">' + ["All"].concat(cats()).map(function(c){ return '<button class="chip' + (ui.sellCat === c ? " on" : "") + '" data-act="sell-cat" data-v="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + '</div></div>' +
     '<div class="pos"><section class="nl-prods"><div class="prod-grid" id="prod-grid"></div></section>' +
-    '<section class="card cart"><div class="nl-ph-h"><button type="button" class="back-btn nl-phone" data-act="nl-unpay" aria-label="' + esc(T("Back")) + '">' + ic("back") + '</button><h2 class="nl-phone">' + T("Get paid") + '</h2><h2 class="nl-pc">' + T("This sale") + '</h2><button class="btn sm" data-act="cart-clear">' + T("Clear") + '</button></div><div id="cart"></div></section>' +
+    '<section class="card cart"><div class="nl-ph-h"><button type="button" class="back-btn nl-phone" data-act="nl-unpay" aria-label="' + esc(T("Back")) + '">' + ic("aleft") + '</button><h2 class="nl-phone">' + T("Get paid") + '</h2><h2 class="nl-pc">' + T("This sale") + '</h2><button class="btn sm" data-act="cart-clear">' + T("Clear") + '</button></div><div id="cart"></div></section>' +
   '</div><div class="cart-bar" id="cart-bar" hidden></div>' +
   '<section class="card nl-rec' + (recOpen ? " open" : "") + '"><button type="button" class="nl-fh" data-act="nl-fold" data-v="rec" data-on="' + (recOpen ? 1 : 0) + '" aria-expanded="' + recOpen + '">' + ic("file") + '<b>' + T("Sales record") + '</b><small>' + (listAll.length ? tf("{0} sales · {1}", fmtN(listAll.length, 0), money(sum(listAll, function(x){ return x.total; }))) : T("No sales in this period.")) + '</small>' + ic(recOpen ? "cup" : "cdown") + '</button>' + (recOpen ? '<div class="card-h"><div class="seg sale-seg">' + SD.map(function(k){ return '<button class="' + (ui.saleDay === k ? "on" : "") + '" data-act="sale-day" data-v="' + k + '">' + T(SDN[k]) + '</button>'; }).join("") + '</div>' + (isBoss() ? selBtn("sales") + '<a class="link-btn" href="#reports">' + T("Reports") + ' →</a>' : "") + '</div>' + (isBoss() ? selBar("sales", list.map(function(x){ return x.id; })) : "") +
     '<div class="card-b flush tbl-wrap">' + (list.length ? '<table class="tbl-card"><thead><tr><th>Time</th><th>Items</th><th>Paid by</th><th class="n">Total</th>' + (isWorker() ? '<th>Sold by</th>' : '<th class="n">Profit</th><th>Sold by</th>') + '</tr></thead><tbody>' +
@@ -4863,7 +4877,7 @@ function drawProducts(){
     var cls = prodOut(p) ? " out" : isLow(p) ? " low" : "";
     var inCart = 0; cart.forEach(function(l){ if (l.pid === p.id) inCart += cartBase(l); });
     var lastL = null; cart.forEach(function(l){ if (l.pid === p.id) lastL = l; });
-    return '<div class="prod-w' + (inCart ? " in" : "") + '"><button class="prod' + cls + (inCart ? " in" : "") + '" data-act="cart-add" data-id="' + p.id + '">' + (p.photo ? imgTag(p.photo, "pimg", "") : "") + '<b data-nt>' + esc(p.name) + '</b><span class="q">' + stockLine(p) + '</span><span class="pps"><span class="p">' + money(p.price) + (isWeighed(p) || hasPk(p) ? '<small> / ' + esc(p.unit || T("piece")) + '</small>' : "") + '</span>' + (hasPk(p) ? '<span class="p pk-p">' + money(pkAll(p)[0].price) + '<small> / ' + esc(pkAll(p)[0].u) + (pkAll(p).length > 1 ? ' · +' + (pkAll(p).length - 1) : "") + '</small></span>' : "") + (hasCyl(p) && cylNew(p) ? '<span class="p pk-p">' + money(cylNew(p)) + '<small> ' + T("new cylinder") + '</small></span>' : "") + '</span>' + (inCart ? '<span class="incart" data-nt>' + fmtN(roundQ(inCart), inCart % 1 ? 2 : 0) + '</span>' : "") + '</button>' +
+    return '<div class="prod-w' + (inCart ? " in" : "") + '"><button class="prod' + cls + (inCart ? " in" : "") + '" data-act="cart-add" data-id="' + p.id + '">' + (p.photo ? imgTag(p.photo, "pimg", "") : prodDraw(p)) + '<b data-nt>' + esc(p.name) + '</b><span class="q">' + stockLine(p) + '</span><span class="pps"><span class="p">' + money(p.price) + (isWeighed(p) || hasPk(p) ? '<small> / ' + esc(p.unit || T("piece")) + '</small>' : "") + '</span>' + (hasPk(p) ? '<span class="p pk-p">' + money(pkAll(p)[0].price) + '<small> / ' + esc(pkAll(p)[0].u) + (pkAll(p).length > 1 ? ' · +' + (pkAll(p).length - 1) : "") + '</small></span>' : "") + (hasCyl(p) && cylNew(p) ? '<span class="p pk-p">' + money(cylNew(p)) + '<small> ' + T("new cylinder") + '</small></span>' : "") + '</span>' + (inCart ? '<span class="incart" data-nt>' + fmtN(roundQ(inCart), inCart % 1 ? 2 : 0) + '</span>' : "") + '</button>' +
       (lastL ? '<div class="pq"><button type="button" class="pq-b" data-act="tp-dec" data-id="' + p.id + '" aria-label="' + esc(T("One less")) + '">−</button><span class="pq-t" data-nt>' + fmtN(roundQ(lastL.qty), lastL.qty % 1 ? 2 : 0) + ' × ' + esc(lastL.pu || p.unit || T("piece")) + '</span><button type="button" class="pq-b" data-act="tp-inc" data-id="' + p.id + '" aria-label="' + esc(T("One more")) + '">+</button><button type="button" class="pq-b pq-x" data-act="tp-del" data-id="' + p.id + '" aria-label="' + esc(T("Remove")) + '">✕</button></div>' : "") + '</div>';
   }).join("") : '<div class="empty" style="grid-column:1/-1">No products match.' + (isWorker() ? ' Ask the owner to add products.' : ' <a href="#stock">Add products in Stock</a>.') + '</div>';
 }
@@ -4896,12 +4910,12 @@ function drawCart(){
   var html = cart.length ? cart.map(function(l, i){
     var p = prod(l.pid), mk = p && isMade(p) ? canMake(p) : 0, inC = 0; cart.forEach(function(x){ if (x.pid === l.pid) inC += cartBase(x); }); var warn = p && !noStock(p) && inC > p.qty ? '<span class="pill warn">' + T("Only") + ' ' + pkFmt(p) + ' ' + T("in stock") + '</span>' : p && isMade(p) && isFinite(mk) && l.qty > mk ? '<span class="pill warn">' + tf("Ingredients for only {0}", fmtN(mk, 0)) + '</span>' : "";
     var ed = ui.lineEd === i || !(num(l.price) > 0);
-    return '<div class="cart-line' + (ed ? " ed" : "") + '"><button type="button" class="nl-ln" data-act="nl-line" data-i="' + i + '" title="' + esc(T("Change the price or remove")) + '"><span class="thumb">' + (p && p.photo ? imgTag(p.photo, "", "") : ic("stock")) + '</span><span class="grow"><span class="name" data-nt>' + esc(l.name) + '</span><small data-nt>' + money(l.qty * l.price) + '</small></span></button><span class="step"><button type="button" data-act="q-dec" data-i="' + i + '" aria-label="One less">−</button><input id="cq-' + i + '" data-input="cart-qty" data-i="' + i + '" inputmode="decimal" value="' + l.qty + '" aria-label="Quantity"><button type="button" data-act="q-inc" data-i="' + i + '" aria-label="One more">+</button></span>' + (p && hasCyl(p) && cylNew(p) ? '<span class="seg pk-seg"><button type="button" class="' + (l.gx === "new" ? "" : "on") + '" data-act="cyl-unit" data-i="' + i + '" data-v="ref">' + T("Refill") + '</button><button type="button" class="' + (l.gx === "new" ? "on" : "") + '" data-act="cyl-unit" data-i="' + i + '" data-v="new">' + T("New") + '</button></span>' : "") + (p && hasPk(p) && pkAll(p).length > 1 ? '<select class="input pk-sel" data-pk-i="' + i + '" aria-label="' + esc(T("Size")) + '"><option value="one">' + esc(p.unit || T("piece")) + '</option>' + pkAll(p).map(function(o, n){ return '<option value="' + n + '"' + (l.pu === o.u ? " selected" : "") + '>' + esc(o.u) + '</option>'; }).join("") + '</select>' : p && hasPk(p) ? '<span class="seg pk-seg"><button type="button" class="' + (l.pk ? "" : "on") + '" data-act="pk-unit" data-i="' + i + '" data-v="one" data-nt>' + esc(p.unit || T("piece")) + '</button>' + pkAll(p).map(function(o, n){ return '<button type="button" class="' + (l.pu === o.u ? "on" : "") + '" data-act="pk-unit" data-i="' + i + '" data-v="' + n + '" data-nt>' + esc(o.u) + '</button>'; }).join("") + '</span>' : "") + (ed || warn || l.keep ? '<div class="ctl">' + (ed ? '<label class="small" for="cp-' + i + '">' + T("Price for one") + '</label><input class="input price-in" id="cp-' + i + '" data-input="cart-price" data-i="' + i + '" inputmode="decimal" value="' + l.price + '" aria-label="Unit price">' +
+    return '<div class="cart-line' + (ed ? " ed" : "") + '"><button type="button" class="nl-ln" data-act="nl-line" data-i="' + i + '" title="' + esc(T("Change the price or remove")) + '"><span class="thumb">' + prodThumb(p) + '</span><span class="grow"><span class="name" data-nt>' + esc(l.name) + '</span><small data-nt>' + money(l.qty * l.price) + '</small></span></button><span class="step"><button type="button" data-act="q-dec" data-i="' + i + '" aria-label="One less">−</button><input id="cq-' + i + '" data-input="cart-qty" data-i="' + i + '" inputmode="decimal" value="' + l.qty + '" aria-label="Quantity"><button type="button" data-act="q-inc" data-i="' + i + '" aria-label="One more">+</button></span>' + (p && hasCyl(p) && cylNew(p) ? '<span class="seg pk-seg"><button type="button" class="' + (l.gx === "new" ? "" : "on") + '" data-act="cyl-unit" data-i="' + i + '" data-v="ref">' + T("Refill") + '</button><button type="button" class="' + (l.gx === "new" ? "on" : "") + '" data-act="cyl-unit" data-i="' + i + '" data-v="new">' + T("New") + '</button></span>' : "") + (p && hasPk(p) && pkAll(p).length > 1 ? '<select class="input pk-sel" data-pk-i="' + i + '" aria-label="' + esc(T("Size")) + '"><option value="one">' + esc(p.unit || T("piece")) + '</option>' + pkAll(p).map(function(o, n){ return '<option value="' + n + '"' + (l.pu === o.u ? " selected" : "") + '>' + esc(o.u) + '</option>'; }).join("") + '</select>' : p && hasPk(p) ? '<span class="seg pk-seg"><button type="button" class="' + (l.pk ? "" : "on") + '" data-act="pk-unit" data-i="' + i + '" data-v="one" data-nt>' + esc(p.unit || T("piece")) + '</button>' + pkAll(p).map(function(o, n){ return '<button type="button" class="' + (l.pu === o.u ? "on" : "") + '" data-act="pk-unit" data-i="' + i + '" data-v="' + n + '" data-nt>' + esc(o.u) + '</button>'; }).join("") + '</span>' : "") + (ed || warn || l.keep ? '<div class="ctl">' + (ed ? '<label class="small" for="cp-' + i + '">' + T("Price for one") + '</label><input class="input price-in" id="cp-' + i + '" data-input="cart-price" data-i="' + i + '" inputmode="decimal" value="' + l.price + '" aria-label="Unit price">' +
       '<button type="button" class="icon-btn" data-act="q-del" data-i="' + i + '" aria-label="Remove">' + ic("trash") + '</button>' : "") + warn +
       (p && !l.pk && !l.gx && num(l.price) > 0 && num(l.price) !== num(p.price) && (!isWorker() || wPerm("canStock")) ? '<label class="keep-price"><input type="checkbox" data-act="cart-keep" data-i="' + i + '"' + (l.keep ? " checked" : "") + '> ' + tf("Save {0} as the new sell price of {1}", money(num(l.price)), esc(p.name)) + ' <span class="small">(' + tf("now {0}", money(p.price)) + ')</span></label>' : "") + '</div>' : "") + '</div>';
   }).join("") : '<div class="empty">' + T("Tap a product to start a sale.") + '</div>';
   html = '<div class="nl-lines">' + html + '</div>';
-  html += '<div class="nl-pay-top"><span>' + T("Customer pays") + '</span><b data-nt>' + money(total) + '</b>' + (cc.disc || cc.tax ? '<small>' + [cc.disc ? T("Discount") + ' −' + money(cc.disc) : "", cc.tax ? esc(taxLabel()) + ' ' + money(cc.tax) : ""].filter(Boolean).join(" · ") + '</small>' : "") + '</div>';
+  html += '<div class="nl-pay-top"><span class="nl-phone">' + T("Customer pays") + '</span><span class="nl-pc">' + T("To pay") + '</span><b data-nt>' + money(total) + '</b>' + (cc.disc || cc.tax ? '<small>' + [cc.disc ? T("Discount") + ' −' + money(cc.disc) : "", cc.tax ? esc(taxLabel()) + ' ' + money(cc.tax) : ""].filter(Boolean).join(" · ") + '</small>' : "") + '</div>';
   var other = ui.method !== "cash" && ui.method !== "mobile", payM = ui.payMore || other, pt = function(v, icon, label, tone, on, act){ return '<button type="button" class="nl-pm' + (on ? " on" : "") + '" data-act="' + (act || "method") + '" data-v="' + v + '"><span class="nl-ic t-' + tone + '">' + ic(icon) + '</span><b>' + T(label) + '</b></button>'; };
   html += '<div class="nl-pay"><div class="nl-l">' + T("How do they pay?") + '</div><div class="nl-pms">' + pt("cash", "cash", "Cash", "g", ui.method === "cash") + pt("mobile", "mobile", "Mobile money", "o", ui.method === "mobile") + pt("", payM ? "cup" : "cdown", "More", "b", other, "nl-pay-more") + '</div>' +
     (payM ? '<div class="nl-pmo">' + METHODS.slice(2).concat([["inst", "Pay in parts"]]).map(function(m){ return '<button type="button" class="chip' + (ui.method === m[0] ? " on" : "") + '" data-act="method" data-v="' + m[0] + '">' + T(m[1]) + '</button>'; }).join("") + '</div>' : "");
@@ -4918,15 +4932,17 @@ function drawCart(){
     var notes = nlNotes(total), typed = ui.recvEdit || (rec > 0 && rec !== total && notes.indexOf(rec) < 0);
     html += '<div class="nl-l">' + T("Money they gave you") + '</div><div class="nl-amts">' + [total].concat(notes).map(function(v){ return '<button type="button" class="' + (!typed && rec === v ? "on" : "") + '" data-act="nl-amt" data-v="' + v + '" data-nt>' + fmtN(v) + '</button>'; }).join("") + '<button type="button" class="' + (typed ? "on" : "") + '" data-act="nl-amt-edit" aria-label="' + esc(T("Type the amount")) + '" title="' + esc(T("Type the amount")) + '">' + ic("pencil") + '</button></div>' +
       (typed ? '<input class="input nl-recv" id="recv" data-input="received" inputmode="decimal" value="' + esc(ui.received) + '" placeholder="' + fmtN(total) + '" aria-label="' + esc(T("Money they gave you")) + '">' : "") +
-      (rec > 0 ? '<div id="change">' + (rec < total ? '<div class="nl-chg short"><span>' + T("Still missing") + '</span><b data-nt>' + money(total - rec) + '</b></div>' : '<div class="nl-chg"><span>' + T(ui.keepChange && rec > total ? "Change added to the sale" : "Change") + '</span><b data-nt>' + money(rec - total) + '</b></div>' + (rec > total ? '<label class="chg-k"><input type="checkbox" data-act="keep-change"' + (ui.keepChange ? " checked" : "") + '> ' + T("Customer leaves the change: add it to the sale") + '</label>' : "")) + '</div>' : "");
+      (rec > 0 ? '<div id="change">' + (rec < total ? '<div class="nl-chg short"><span>' + T("Still missing") + '</span><b data-nt>' + money(total - rec) + '</b></div>' : '<div class="nl-chg"><span>' + T(ui.keepChange && rec > total ? "Change added to the sale" : "Change") + '</span><b data-nt>' + money(rec - total) + '</b></div>' + (rec > total ? '<label class="chg-k' + (ui.keepChange ? " on" : "") + '"><input type="checkbox" data-act="keep-change"' + (ui.keepChange ? " checked" : "") + '> ' + T("Customer leaves the change: add it to the sale") + '</label>' : "")) + '</div>' : "");
   }
   html += '</div>';
   /* the things a sale rarely needs stay behind one line */
   var cw = state.staff.filter(function(x){ return x.active && x.comm > 0; }), optOpen = ui.cartOpt || num(ui.disc) > 0 || !!ui.agent || ui.agentOpen || !!ui.servedBy || (!credit && !!ui.customer);
-  if (cart.length) html += '<div class="nl-opts"><button type="button" class="nl-fh" data-act="nl-opt" aria-expanded="' + optOpen + '"><b>' + T(credit ? "Discount and more" : "Discount, customer name and more") + '</b>' + ic(optOpen ? "cup" : "cdown") + '</button>' + (optOpen ? '<div class="nl-optb">' + discHTML() + (credit ? "" : custH) +
+  if (cart.length) html += '<div class="nl-opts"><button type="button" class="nl-fh" data-act="nl-opt" aria-expanded="' + optOpen + '"><b>' + (credit ? T("Discount and more") : '<span class="nl-phone">' + T("Products, discount and more") + '</span><span class="nl-pc">' + T("Discount, customer name and more") + '</span>') + '</b>' + ic(optOpen ? "cup" : "cdown") + '</button>' + (optOpen ? '<div class="nl-optb">' + discHTML() + (credit ? "" : custH) +
     (cw.length && !isWorker() ? '<div class="field"><label for="servedby">' + T("Served by") + '</label><select class="input" id="servedby" data-input="servedby"><option value="">' + T("Me / nobody on commission") + '</option>' + cw.map(function(x){ return '<option value="' + x.id + '"' + (ui.servedBy === x.id ? " selected" : "") + '>' + esc(x.name) + ' · ' + fmtN(x.comm, x.comm % 1 ? 1 : 0) + '%</option>'; }).join("") + '</select></div>' : "") + agentHTML(total) + '</div>' : "") + '</div>';
+  /* phone: the products of the sale are behind the same line, unless one of them needs a look */
+  el.classList.toggle("opt", !!optOpen); el.classList.toggle("lns", !cart.length || /class="(cart-line ed|pill warn)"/.test(html));
   var bar = $("#cart-bar");
-  if (bar){ bar.hidden = !cart.length; bar.innerHTML = cart.length ? '<button type="button" data-act="to-cart"><b data-nt>' + money(total) + '</b><span class="go">' + T("Get paid") + ic("cright") + '</span></button>' : ""; }
+  if (bar){ bar.hidden = !cart.length; bar.innerHTML = cart.length ? '<button type="button" data-act="to-cart"><b data-nt>' + money(total) + '</b><span class="go">' + T("Get paid") + ic("aright") + '</span></button>' : ""; }
   if (!cart.length && ui.pay) nlPay(false);
   html += '<div class="nl-fin"><div id="sell-err" class="err-text"></div><button class="btn primary lg" data-act="complete-sale" title="F9"' + (cart.length ? "" : " disabled") + '>' + ic("check") + T("Finish sale") + '</button></div>';
   el.innerHTML = html;
@@ -5026,14 +5042,14 @@ function vStock0(){
   var list = state.products.filter(function(p){ return (ui.stockCat === "All" || p.category === ui.stockCat) && (!q || (p.name + " " + p.supplier).toLowerCase().indexOf(q) >= 0) && (!ui.stockLow || isLow(p)); })
     .sort(function(a,b){ return a.name.localeCompare(b.name); });
   var moves = state.restocks.slice().reverse().slice(0, 12);
-  var lowN = lowList().length, plain = !q && ui.stockCat === "All" && !ui.stockLow, few = plain && list.length > 12, all = !few || nlOpen("stock"), fOn = nlOpen("find-stock") || !plain, mvOpen = nlOpen("moves"), can = !isWorker() || wPerm("canStock");
+  var lowN = lowList().length, plain = !q && ui.stockCat === "All" && !ui.stockLow, cap = innerWidth <= 820 ? 5 : 12, few = plain && list.length > cap, all = !few || nlOpen("stock"), fOn = nlOpen("find-stock") || !plain, mvOpen = nlOpen("moves"), can = !isWorker() || wPerm("canStock");
   return '<div class="nl-stock"><div class="nl-cards two">' +
       '<' + (isWorker() ? "div" : 'button type="button" data-act="d2-card" data-v="c2"') + ' class="nl-card c2"><span class="nl-ci">' + ic("box") + (isWorker() ? "" : ic("cright")) + '</span><small>' + T("Total products") + '</small><b data-nt>' + fmtN(state.products.length, 0) + '</b></' + (isWorker() ? "div" : "button") + '>' +
       '<button type="button" data-act="stock-low" class="nl-card c4' + (ui.stockLow ? " on" : "") + '"><span class="nl-ci">' + ic("warnt") + ic(ui.stockLow ? "x" : "cright") + '</span><small>' + T("Almost finished") + '</small><b data-nt>' + fmtN(lowN, 0) + '</b></button></div>' +
     '<div class="nl-find' + (fOn ? " on" : "") + '"><div class="toolbar"><input class="input" id="stock-q" type="search" data-input="stockQ" placeholder="Search name or supplier" value="' + esc(ui.stockQ) + '">' +
       '<select class="input" id="stock-cat" data-input="stockCat">' + ["All"].concat(cats()).map(function(c){ return '<option' + (c === ui.stockCat ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select>' +
       (sampleImg && can ? '<button class="btn" data-act="ai-scan" title="Photograph shelves or a delivery and ShopPro lists the products and counts for you to check.">' + ic("spark") + 'Scan from photo</button>' : "") + '</div></div>' +
-    '<section class="card nl-list"><div class="tbl-wrap' + (isWorker() ? " w" : "") + '" id="stock-table">' + stockTable(all ? list : list.slice(0, 12)) + '</div>' + (few ? nlArrow("stock", all) : "") + '</section>' +
+    '<section class="card nl-list"><div class="tbl-wrap' + (isWorker() ? " w" : "") + '" id="stock-table">' + stockTable(all ? list : nlTop(list, cap)) + '</div>' + (few ? nlArrow("stock", all) : "") + '</section>' +
     (can ? '<button type="button" class="btn primary nl-cta nl-phone" data-act="nl-add-stock">' + ic("plus") + T("Add stock") + '</button>' : "") +
     '<section class="card nl-rec"><button type="button" class="nl-fh" data-act="nl-fold" data-v="moves" data-on="' + (mvOpen ? 1 : 0) + '" aria-expanded="' + mvOpen + '">' + ic("file") + '<b>' + T("Recent stock movements") + '</b>' + ic(mvOpen ? "cup" : "cdown") + '</button>' + (mvOpen ? '<div class="card-b flush tbl-wrap">' +
     (moves.length ? '<table><thead><tr><th>Date</th><th>Product</th><th>Type</th><th class="n">Qty</th><th class="n">Cost</th><th>Supplier / reason</th><th>By</th></tr></thead><tbody>' + moves.map(function(m){
@@ -5046,7 +5062,7 @@ function stockTable(list){
   return '<table><thead><tr><th>Product</th><th>Category</th><th class="n">In stock</th>' + (W ? "" : '<th class="n">Buy price</th>') + '<th class="n">Sell price</th>' + (W ? "" : '<th class="n">Margin</th>') + '<th></th></tr></thead><tbody>' + list.map(function(p){
     var uc = unitCost(p), margin = p.price ? Math.round((p.price - uc) / p.price * 100) : 0;
     var st = isService(p) ? '<span class="pill">' + T("Service") + '</span>' : isMade(p) ? '<span class="pill' + (prodOut(p) ? " bad" : "") + '">' + T("Made from stock") + '</span>' : p.qty <= 0 ? '<span class="pill bad">Out</span>' : isLow(p) ? '<span class="pill warn">Low</span>' : "";
-    return '<tr><td><div class="pcell"><span class="thumb">' + (p.photo ? imgTag(p.photo, "", "") : ic("stock")) + '</span><div><b data-nt>' + esc(p.name) + '</b>' + ((p.photos || []).length ? ' <span class="pill bz-pc">📷 ' + (1 + p.photos.length) + '</span>' : "") + '<div class="small">' + esc(p.supplier || "") + '</div>' + expPill(p) + '</div></div></td><td>' + esc(p.category) + '</td><td class="n">' + (noStock(p) ? (isMade(p) && isFinite(canMake(p)) ? '<span class="small">' + tf("Can make {0}", fmtN(canMake(p), 0)) + '</span> ' : "") : (hasCyl(p) ? cylLine(p) + ' ' : pkFmt(p)) + (hasPk(p) && pkFmt(p) !== fmtN(p.qty, p.qty % 1 ? 2 : 0) + (p.unit ? " " + esc(p.unit) : "") ? ' <span class="small pk-tot">(' + fmtN(p.qty, p.qty % 1 ? 2 : 0) + ' ' + esc(p.unit || "") + ')</span>' : "") + ' ') + st + (hasCyl(p) ? (cylNew(p) ? '<div class="small pk-note">🔥 ' + T("New cylinder") + ' ' + money(cylNew(p)) + '</div>' : "") : "") + (hasPk(p) ? pkAll(p).map(function(o){ return '<div class="small pk-note">📦 ' + esc(tf("1 {0} = {1} {2}", o.u, fmtN(o.n, o.n % 1 ? 2 : 0), p.unit || "")) + ' · ' + money(o.price) + '</div>'; }).join("") : "") + '</td>' + (W ? "" : '<td class="n">' + money(uc) + '</td>') + '<td class="n">' + money(p.price) + '</td>' + (W ? "" : '<td class="n">' + margin + '%</td>') +
+    return '<tr><td><div class="pcell"><span class="thumb">' + prodThumb(p) + '</span><div><b data-nt>' + esc(p.name) + '</b>' + ((p.photos || []).length ? ' <span class="pill bz-pc">📷 ' + (1 + p.photos.length) + '</span>' : "") + '<div class="small">' + esc(p.supplier || "") + '</div>' + expPill(p) + '</div></div></td><td>' + esc(p.category) + '</td><td class="n">' + (noStock(p) ? (isMade(p) && isFinite(canMake(p)) ? '<span class="small">' + tf("Can make {0}", fmtN(canMake(p), 0)) + '</span> ' : "") : (hasCyl(p) ? cylLine(p) + ' ' : pkFmt(p)) + (hasPk(p) && pkFmt(p) !== fmtN(p.qty, p.qty % 1 ? 2 : 0) + (p.unit ? " " + esc(unitN(p.unit, p.qty)) : "") ? ' <span class="small pk-tot">(' + fmtN(p.qty, p.qty % 1 ? 2 : 0) + ' ' + esc(p.unit || "") + ')</span>' : "") + ' ') + st + (hasCyl(p) ? (cylNew(p) ? '<div class="small pk-note">🔥 ' + T("New cylinder") + ' ' + money(cylNew(p)) + '</div>' : "") : "") + (hasPk(p) ? pkAll(p).map(function(o){ return '<div class="small pk-note">📦 ' + esc(tf("1 {0} = {1} {2}", o.u, fmtN(o.n, o.n % 1 ? 2 : 0), p.unit || "")) + ' · ' + money(o.price) + '</div>'; }).join("") : "") + '</td>' + (W ? "" : '<td class="n">' + money(uc) + '</td>') + '<td class="n">' + money(p.price) + '</td>' + (W ? "" : '<td class="n">' + margin + '%</td>') +
       '<td><div class="row-actions">' + (noStock(p) ? "" : '<button class="btn sm primary" data-act="restock" data-id="' + p.id + '">Restock</button>') + (W && !wPerm("canStock") ? "" : (noStock(p) ? "" : '<button class="btn sm" data-act="adjust" data-id="' + p.id + '">Fix count</button><button class="btn sm" data-act="bz-loss" data-id="' + p.id + '">' + T("Damaged") + '</button>') + '<button class="btn sm" data-act="product-edit" data-id="' + p.id + '">Edit</button>') + '</div></td></tr>';
   }).join("") + '</tbody></table>';
 }
@@ -7105,15 +7121,18 @@ function d2Trend(ser){
     '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="' + d + ' L' + pts[pts.length - 1][0] + ' 100 L' + pts[0][0] + ' 100 Z"/><path class="l" d="' + d + '" vector-effect="non-scaling-stroke"/></svg>' + dots + '</div>' +
     '<div class="d2-x">' + ser.map(function(x, i){ return '<span style="left:' + X(i) + '%">' + (i % every === 0 || i === n - 1 ? esc(x.l) : "") + '</span>'; }).join("") + '</div></div>';
 }
+function nlWell(cls){
+  var al = bzOwner() ? bzAlerts() : [], bad = al.some(function(x){ return x[0] === "bad"; });
+  return '<a class="nl-well' + (al.length ? (bad ? " bad" : " warn") : "") + (cls ? " " + cls : "") + '" href="#control">' + ic(al.length ? "warnt" : "okc") + '<span>' + (al.length ? tf("{0} things need your attention", al.length) : T("All good today")) + '</span></a>';
+}
 function vDash2(){
   var per = ui.dPer || "month", r = range(per), q = range(ui.d2Q || "today"), pl = "";
   D2_PER.forEach(function(x){ if (x[0] === per) pl = x[1]; });
-  var al = bzOwner() ? bzAlerts() : [], bad = al.some(function(x){ return x[0] === "bad"; });
-  var well = '<a class="nl-well' + (al.length ? (bad ? " bad" : " warn") : "") + '" href="#control">' + ic(al.length ? "warnt" : "okc") + '<span>' + (al.length ? tf("{0} things need your attention", al.length) : T("All good today")) + '</span></a>';
+  var well = nlWell();
   var cards = '<div class="nl-cards">' + d2Card("c1", "sell", "Total sales", d2Money(d2Rev(q))) + d2Card("c2", "box", "Total products", fmtN(state.products.length, 0)) + d2Card("c3", "staff", "Customers served", fmtN(d2Cnt(q), 0)) + d2Card("c4", "exp", "Gross profit", d2Money(d2Gross(q))) + '</div>';
   var tOpen = nlOpen("trend", true), trend = '<section class="card nl-box nl-trend' + (tOpen ? "" : " shut") + '"><div class="nl-bh">' + ic("rep") + '<h3>' + T("Sales trend") + '</h3><small>' + T(pl) + '</small></div>' + (tOpen ? d2Trend(d2Series(per, d2Rev)) + '<a class="nl-link" href="#reports">' + T("View report") + ' →</a>' : "") + nlArrow("trend", tOpen) + '</section>';
   var sold = asSoldBy(r), items = Object.keys(sold).map(function(k){ return sold[k]; }), bOpen = nlOpen("best"), top = items.slice().sort(function(a, b){ return b.qty - a.qty; }).slice(0, bOpen ? 10 : 5);
-  var topH = top.length ? top.map(function(x){ var p = x.pid && prod(x.pid), u = p && p.photo && imgUrl(p.photo); return '<div class="nl-br"><span class="d2-th">' + (u ? '<img src="' + esc(u) + '" alt="">' : esc((x.name || "?").charAt(0).toUpperCase())) + '</span><b class="grow" data-nt>' + esc(x.name) + '</b><span data-nt>' + fmtN(x.qty, x.qty % 1 ? 1 : 0) + (p && p.unit ? " " + esc(p.unit) : "") + '</span></div>'; }).join("") : '<div class="empty">' + T("No sales in this period yet.") + '</div>';
+  var topH = top.length ? top.map(function(x){ var p = x.pid && prod(x.pid), u = p && p.photo && imgUrl(p.photo); return '<div class="nl-br"><span class="d2-th">' + (u ? '<img src="' + esc(u) + '" alt="">' : prodDraw(p || {name:x.name}) || esc((x.name || "?").charAt(0).toUpperCase())) + '</span><b class="grow" data-nt>' + esc(x.name) + '</b><span data-nt>' + fmtN(x.qty, x.qty % 1 ? 1 : 0) + (p && p.unit ? " " + esc(unitN(p.unit, x.qty)) : "") + '</span></div>'; }).join("") : '<div class="empty">' + T("No sales in this period yet.") + '</div>';
   var byRev = items.slice().sort(function(a, b){ return b.rev - a.rev; }), tot = sum(byRev, function(x){ return x.rev; }) || 0;
   var DCOL = ["#2F6BFF","#16A34A","#F59E0B","#EC4899","#8B5CF6","#06B6D4","#94A3B8"], dist = byRev.slice(0, 6), oth = tot - sum(dist, function(x){ return x.rev; });
   if (oth > 0.5) dist = dist.concat([{name:T("Others"), rev:oth}]);
@@ -8566,7 +8585,7 @@ function nlRoute(k){ for (var i = 0; i < ROUTES.length; i++) if (ROUTES[i][0] ==
 function nlLink(k, r, cls, label, icon){
   var x = nlRoute(k), s = isWorker() ? [r, r] : (NL_SEC[r] || [r, r]);
   var badge = k === "orders" || (k === "sell" && cls === "nl-phone") ? '<span class="badge ord-n" hidden></span>' : k === "chat" ? '<span class="badge chat-n" hidden></span>' : "";
-  return '<a href="#' + k + '" class="nl-n n-' + k + (cls ? " " + cls : "") + (s[0] === k ? " on-d" : "") + (s[1] === k ? " on-m" : "") + '"' + (r === k ? ' aria-current="page"' : "") + '>' + ic(icon || x[2]) + '<span>' + T(label || x[1]) + '</span>' + badge + '</a>';
+  return '<a href="#' + k + '" class="nl-n n-' + k + (cls ? " " + cls : "") + (s[0] === k ? " on-d" : "") + (s[1] === k ? " on-m" : "") + '"' + (r === k ? ' aria-current="page"' : "") + '>' + ic(icon || x[2]) + '<span>' + nlT(label || x[1]) + '</span>' + badge + '</a>';
 }
 function nlNav(r){
   var end = '<span class="nl-gap" aria-hidden="true"></span><a href="#" class="nl-n nl-pc" data-act="assistant">' + ic("spark") + '<span>' + T("Assistant") + '</span></a>';
@@ -8593,7 +8612,7 @@ function nlPeriod(cls){ var q = ui.d2Q || "today"; return '<label class="nl-per 
 function nlTopBar(r, title, canOut){
   var boss = isBoss() && !isWorker(), home = r === "overview";
   var btn = function(act, icon, label, cls, inner){ return '<button type="button" class="nl-ib ' + (cls || "") + '" data-act="' + act + '" title="' + esc(T(label)) + '" aria-label="' + esc(T(label)) + '">' + ic(icon) + (inner || "") + '</button>'; };
-  var ttl = home ? nlShopPick("nl-phone") + '<h1 class="nl-pc">' + nlHello() + '</h1>' : '<h1>' + T(title) + '</h1>';
+  var ttl = home ? nlShopPick("nl-phone") + '<h1 class="nl-pc">' + nlHello() + '</h1>' + nlWell("nl-pc") : '<h1>' + nlT(title) + '</h1>';
   return '<div class="top nl-top' + (NL_TOP[r] || isWorker() ? "" : " sub") + '"><div class="nl-tl">' + (NL_TOP[r] || (isWorker() && r === "calendar") ? "" : '<button class="back-btn nl-phone" data-act="go-back" aria-label="' + esc(T("Back")) + '" title="' + esc(T("Back")) + '">' + ic("back") + '</button>') + '<div class="nl-tt">' + ttl + '<span id="save-status" class="status" role="status"></span></div></div>' +
     '<div class="nl-ta">' + (home ? nlPeriod("nl-pc") : "") + (r === "money" ? '<button type="button" class="btn primary nl-pc" data-act="expense-new">' + ic("plus") + T("Add expense") + '</button>' : "") + (r === "stock" ? '<button type="button" class="btn primary nl-pc" data-act="nl-add-stock">' + ic("plus") + T("Add stock") + '</button>' : "") +
     btn("nl-find", "search", "Search", "nl-main") + btn("app-refresh", "refresh", "Refresh", "nl-rf") +
@@ -8603,8 +8622,53 @@ function nlTopBar(r, title, canOut){
 function nlHello(){ return tf("Welcome back, {0}!", '<span data-nt>' + esc((state.settings.owner || "").trim().split(/\s+/)[0] || T("Owner")) + '</span>'); }
 /* the small round arrow: show less or more of a box, remembered on this device */
 function nlOpen(k, def){ var v = (prefs.nl || {})[k]; return v == null ? !!def : !!v; }
+/* a drawn picture for a product that has no photo yet, chosen from its name or unit. null = use the letter */
+var PP_KIND = [["sugar",/\b(sugar|sukari|sucre|azucar|azúcar|açúcar|isukari)\b/i],["washp",/\b(washing powder|detergent|omo|sabuni ya unga|ariel|sunlight)\b/i],["soap",/\b(soaps?|sabuni|savon|jabon|jabón|sabão|isabune)\b/i],["milk",/\b(milk|maziwa|lait|leche|leite|amata)\b/i],["bread",/\b(bread|mkate|mikate|pain|pan|pão|umugati)\b/i],["rice",/\b(rice|mchele|riz|arroz|umuceri)\b/i],["flour",/\b(flour|unga|sembe|farine|harina|farinha|ifu)\b/i],["salt",/\b(salt|chumvi|sel|sal|umunyu)\b/i],["tea",/\b(tea|chai|majani|the|thé|chá|icyayi)\b/i],["coffee",/\b(coffee|kahawa|café|ikawa|nescafe)\b/i],["water",/\b(water|maji|eau|agua|água|amazi)\b/i],["juice",/\b(juice|juisi|jus|jugo|suco|azam)\b/i],["soda",/\b(sodas?|coca|coke|fanta|sprite|pepsi|mirinda)\b/i],["beer",/\b(beer|bia|bière|cerveza|cerveja|inzoga)\b/i],["oil",/\b(oil|mafuta|huile|aceite|óleo|amavuta)\b/i],["eggs",/\b(eggs?|mayai|yai|oeufs?|huevos?|ovos?|amagi)\b/i]];
+var PP_UNIT = [["tin",/^(tins?|cans?|kopo|makopo|boite|lata)$/i],["sack",/^(kgs?|kilos?|kilograms?|kilo|bags?|sacks?|mfuko|mifuko|gunia|sac|saco)$/i],["bottle",/^(bottles?|chupa|litres?|liters?|lita|l|bouteille|botella|garrafa)$/i],["pbox",/^(box|boxes|packs?|packets?|pakiti|cartons?|katoni|boksi|paquet|paquete|pacote)$/i]];
+var PP_TONE = [["#1f55f0","#5b86ff","#1238b0"],["#138a3f","#35b566","#0c5f2a"],["#c4261d","#ea5147","#8f150e"],["#7c3aed","#a274f5","#5420ad"],["#c76a00","#f0a02c","#8f4a00"],["#0e7f92","#2bb3c9","#085764"]], ppMem = {};
+function ppSvg(kind, w, h){
+  var c = PP_TONE[h], G = function(a, b, d){ return '<defs><linearGradient id="g"><stop offset="0" stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset="1" stop-color="' + (d || b) + '"/></linearGradient></defs>'; };
+  var L = function(y, f, max, wide, x){ return '<text x="' + (x || 32) + '" y="' + y + '" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="800" font-size="' + Math.min(max, wide / (Math.max(3, w.length) * 0.76)).toFixed(1) + '" fill="' + f + '">' + esc(w) + '</text>'; };
+  var sack = function(a, b, d, top, band, lab){ return G(a, b, d) + '<path d="M17 14q-6 22-2 41q17 6 34 0q4-19-2-41q-15 5-30 0z" fill="url(#g)"/><path d="M17 14q2-5-1-9q16 5 32 0q-3 4-1 9q-15 5-30 0z" fill="' + top + '"/><path d="M17 14q15 5 30 0" stroke="' + band + '" stroke-width="2.600" fill="none"/><ellipse cx="32" cy="36" rx="14" ry="11" fill="' + lab + '"/>' + L(39, "#fff", 9, 25); };
+  var bot = function(cap, a, b, d, lf, lt){ return '<rect x="27" y="2" width="10" height="6" rx="1.500" fill="' + cap + '"/>' + G(a, b, d) + '<path d="M28 8h8v7q7 6 7 14v26a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5V29q0-8 7-14z" fill="url(#g)"/><path d="M21 30h22v13H21z" fill="' + lf + '"/>' + L(39.3, lt, 8, 21) + '<path d="M26.500 21q-2 3-2 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7" fill="none"/>'; };
+  var pbox = function(k){ return G(k[0], k[1]) + '<path d="M13 14l7-7h32l-7 7z" fill="' + k[1] + '"/><path d="M13 14l7-7h32l-7 7z" fill="#fff" opacity=".4"/><path d="M45 14l7-7v43l-7 8z" fill="' + k[2] + '"/><rect x="13" y="14" width="32" height="44" fill="url(#g)"/>'; };
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + (
+    kind === "sugar" || kind === "salt" ? G("#e3eaf5", "#fff", "#cbd5e6") + '<path d="M16 12l3-6h26l3 6 2 44q-18 5-36 0z" fill="url(#g)"/><path d="M16 12h32" stroke="#b7c3da" stroke-width="1.500"/><path d="M14.800 26h34.500l1 19H14z" fill="' + (kind === "salt" ? "#0e7f92" : "#1f55f0") + '"/>' + L(38.500, "#fff", 9.500, 33) :
+    kind === "rice" ? sack("#e2c48c", "#f8e6bf", "#d2ae6c", "#c79b52", "#a8322a", "#138a3f") :
+    kind === "flour" ? sack("#e6e8ee", "#fff", "#cfd4df", "#c3cad8", "#1f55f0", "#c76a00") :
+    kind === "sack" ? sack("#e2c48c", "#f8e6bf", "#d2ae6c", "#c79b52", c[2], c[0]) :
+    kind === "oil" ? G("#e79a00", "#ffd34d", "#d98a00") + '<rect x="26" y="3" width="12" height="7" rx="2" fill="#c4261d"/><path d="M27 10h10v6q9 4 9 13v26a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V29q0-9 9-13z" fill="url(#g)"/><rect x="18" y="32" width="28" height="17" fill="#fff"/>' + L(44, "#c4261d", 11, 26) + '<path d="M23 25v4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>' :
+    kind === "soda" ? bot("#f2f2f2", "#8d1010", "#e2382e", "#7a0c0c", "#fff", "#b3170f") :
+    kind === "water" ? bot("#1f55f0", "#9fd3f5", "#d9f0ff", "#86c2ea", "#1f7fd6", "#fff") :
+    kind === "beer" ? bot("#e8b93a", "#5b2e0c", "#96551f", "#4a2408", "#ffe9ad", "#6b360d") :
+    kind === "bottle" ? bot("#f2f2f2", c[2], c[1], c[2], "#fff", c[2]) :
+    kind === "soap" ? G("#7fd8a4", "#3fb673") + '<path d="M7 28l9-9h43l-9 9z" fill="#b7f0cf"/><path d="M50 28l9-9v18l-9 10z" fill="#1f8a4f"/><rect x="7" y="28" width="43" height="19" rx="2" fill="url(#g)"/>' + L(41, "#0c5a30", 10, 38, 28.5) :
+    kind === "tea" || kind === "coffee" ? pbox(kind === "tea" ? ["#c4261d", "#e8493f", "#8f150e"] : ["#6b3d17", "#96602f", "#46260c"]) + '<circle cx="29" cy="31" r="11" fill="#ffe08a"/>' + (kind === "tea" ? '<path d="M22 34q2-12 14-10q0 12-14 10z" fill="#138a3f"/>' : '<ellipse cx="29" cy="31" rx="5" ry="7.500" transform="rotate(30 29 31)" fill="#6b3d17"/><path d="M32 25q-6 6-6 12" stroke="#ffe08a" stroke-width="1.500" fill="none"/>') + L(53, "#fff", 9.500, 29, 29) :
+    kind === "washp" || kind === "pbox" ? pbox(kind === "washp" ? PP_TONE[0] : c) + '<circle cx="29" cy="33" r="13" fill="#fff"/>' + L(36.500, kind === "washp" ? "#1238b0" : c[2], 9, 23, 29) :
+    kind === "bread" ? G("#d98b3a", "#f0b566", "#c97827") + '<path d="M6 30q-2-14 12-14h28q14 0 12 14q-1 4-4 5v15q0 3-3 3H13q-3 0-3-3V35q-3-1-4-5z" fill="url(#g)"/><path d="M20 22l5 8M31 22l5 8M42 22l5 8" stroke="#8f4f12" stroke-width="3" stroke-linecap="round"/>' :
+    kind === "milk" || kind === "juice" ? G("#fff", "#dfe9fb") + '<path d="M16 22l8-12h20l4 12v36H16z" fill="url(#g)"/><path d="M24 4h20v6H24z" fill="' + (kind === "milk" ? "#1f49b6" : "#138a3f") + '"/><path d="M40 22l4-12 4 12v36h-8z" fill="' + (kind === "milk" ? "#b9caee" : "#e9a23c") + '"/><path d="M16 36q12-7 24 0v22H16z" fill="' + (kind === "milk" ? "#2f7df0" : "#f08a12") + '"/>' + L(50, "#fff", 8.500, 22, 28) :
+    kind === "eggs" ? G("#e9c9a0", "#fbe6c8", "#dcb283") + '<ellipse cx="20" cy="31" rx="9" ry="12" fill="url(#g)"/><ellipse cx="44" cy="31" rx="9" ry="12" fill="url(#g)"/><ellipse cx="32" cy="28" rx="9.500" ry="13" fill="url(#g)"/><path d="M6 36q6 5 13 0t13 0 13 0 13 0l-4 15q-1 3-4 3H14q-3 0-4-3z" fill="#8a7a6a"/>' :
+    /* tin */ G(c[0], c[1], c[2]) + '<path d="M15 13v38q0 7 17 7t17-7V13z" fill="#c9d0db"/><path d="M15 19v27q0 7 17 7t17-7V19q0 6-17 6t-17-6z" fill="url(#g)"/><ellipse cx="32" cy="13" rx="17" ry="6" fill="#eef1f6"/><ellipse cx="32" cy="13" rx="13" ry="4" fill="#c4ccd8"/>' + L(42, "#fff", 9, 31)) + '</svg>';
+}
+function prodDraw(p){
+  if (!p || !p.name || (p.id && (isService(p) || isRent(p)))) return "";
+  var nm = String(p.name).trim(), u = String(p.unit || "").trim(), key = nm + "|" + u; if (key in ppMem) return ppMem[key];
+  var kind = "", w = "", m, i; for (i = 0; i < PP_KIND.length && !kind; i++) if ((m = PP_KIND[i][1].exec(nm))){ kind = PP_KIND[i][0]; w = m[1]; }
+  if (kind === "washp") w = nm.split(/\s+/)[0];
+  if (!kind){ for (i = 0; i < PP_UNIT.length && !kind; i++) if (PP_UNIT[i][1].test(u)) kind = PP_UNIT[i][0]; w = nm.split(/[\s,./(-]+/)[0] || ""; if (w.length > 9) w = w.slice(0, 8) + "."; }
+  var h = 0; for (i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) % 6;
+  return ppMem[key] = kind && w ? '<i class="nl-pp" aria-hidden="true" style="background-image:url(&quot;data:image/svg+xml,' + encodeURIComponent(ppSvg(kind, w.toUpperCase(), h)).replace(/'/g, "%27").replace(/\(/g, "%28").replace(/\)/g, "%29") + '&quot;)"></i>' : "";
+}
+function prodThumb(p){ return p && p.photo ? imgTag(p.photo, "", "") : prodDraw(p) || ic("stock"); }
+/* "18 bottles" instead of "18 bottle" */
+var UNIT_PL = {bottle:"bottles", piece:"pieces", packet:"packets", pack:"packs", loaf:"loaves", tin:"tins", can:"cans", bag:"bags", box:"boxes", carton:"cartons", crate:"crates", tray:"trays", roll:"rolls", sachet:"sachets", sack:"sacks", bar:"bars", bucket:"buckets", pair:"pairs", litre:"litres"};
+function unitN(u, n){ return lang() === "en" && n !== 1 && Object.prototype.hasOwnProperty.call(UNIT_PL, u) ? UNIT_PL[u] : u || ""; }
+/* a shop reads "My shop" and "Shop setup"; other kinds of business keep the word business */
+function nlT(s){ var en = lang() === "en"; if (en && s === "Staff & time") return "Staff and time"; return en && /\b[Ss]hop\b/.test(s) && (!bizOf() || /^(shop|supermarket|wholesale|kiosk)$/.test(bizOf())) ? '<span data-nt>' + s + '</span>' : T(s); }
+/* PC: the arrow under a short list opens its full page */
+function nlGo(href, label){ return '<a class="nl-arr" href="' + href + '" aria-label="' + esc(T(label)) + '" title="' + esc(T(label)) + '">' + ic("cdown") + '</a>'; }
 function nlArrow(k, open){ return '<button type="button" class="nl-arr" data-act="nl-fold" data-v="' + k + '" data-on="' + (open ? 1 : 0) + '" aria-expanded="' + open + '" aria-label="' + esc(T(open ? "Show less" : "Show more")) + '" title="' + esc(T(open ? "Show less" : "Show more")) + '">' + ic(open ? "cup" : "cdown") + '</button>'; }
-function nlRow(href, tone, icon, label, val, act){ return '<a class="nl-row" href="' + (href || "#") + '"' + (act ? ' data-act="' + act + '"' : "") + '><span class="nl-ic t-' + tone + '">' + ic(icon) + '</span><b>' + T(label) + '</b>' + (val ? '<span class="nl-rv" data-nt>' + val + '</span>' : "") + ic("cright") + '</a>'; }
+function nlRow(href, tone, icon, label, val, act){ return '<a class="nl-row" href="' + (href || "#") + '"' + (act ? ' data-act="' + act + '"' : "") + '><span class="nl-ic t-' + tone + '">' + ic(icon) + '</span><b>' + nlT(label) + '</b>' + (val ? '<span class="nl-rv" data-nt>' + val + '</span>' : "") + ic("cright") + '</a>'; }
 
 /* Money: what is left this month, and every money page in one place */
 function vMoney(){
@@ -8614,12 +8678,12 @@ function vMoney(){
   var card = function(href, cls, icon, label, val){ return '<a class="nl-card ' + cls + '" href="' + href + '"><span class="nl-ci">' + ic(icon) + ic("cright") + '</span><small>' + T(label) + '</small><b>' + val + '</b></a>'; };
   var ds = d.slice().sort(function(a, b){ return b.owed - a.owed; });
   return '<div class="nl-money"><section class="nl-hero"><small>' + T("Money left this month") + '</small><b data-nt>' + d2Money(S.net) + '</b></section>' +
-    '<section class="card nl-rows nl-phone">' + nlRow("#reports", "g", "rep", "Reports") + nlRow("#expenses", "o", "receipt", "Expenses", d2Money(S.opex)) + nlRow("#debts", "p", "debt", "Debts", d2Money(owed)) + nlRow("#control", "b", "shield", "Business control") + '</section>' +
+    '<section class="card nl-rows nl-phone">' + nlRow("#reports", "g", "rep", "Reports") + nlRow("#expenses", "o", "receipt", "Expenses", fmtN(S.opex, 0)) + nlRow("#debts", "p", "debt", "Debts", fmtN(owed, 0)) + nlRow("#control", "b", "shield", "Business control") + '</section>' +
     '<div class="nl-mc nl-pc">' + card("#reports", "c2", "rep", "Reports", T("See sales")) + card("#expenses", "c4", "receipt", "Expenses", '<span data-nt>' + d2Money(S.opex) + '</span>') + card("#debts", "c3", "debt", "Debts", '<span data-nt>' + d2Money(owed) + '</span>') + '</div>' +
     '<div class="nl-2 nl-pc"><section class="card nl-box"><div class="nl-bh">' + ic("receipt") + '<h3>' + T("Expenses") + '</h3><small>' + new Date().toLocaleDateString(LOC(), {month:"long"}) + '</small></div>' +
-      (catsL.length ? catsL.slice(0, oe ? 99 : 5).map(function(c, i){ return '<div class="nl-bar b' + (i % 4) + '"><span>' + esc(T(c)) + '</span><b data-nt>' + d2Money(byCat[c]) + '</b><i><em style="width:' + Math.max(2, byCat[c] / mx * 100).toFixed(1) + '%"></em></i></div>'; }).join("") : '<div class="empty">' + T("No expenses in this period.") + '</div>') + (catsL.length > 5 ? nlArrow("mexp", oe) : "") + '</section>' +
+      (catsL.length ? catsL.slice(0, oe ? 99 : 5).map(function(c, i){ return '<div class="nl-bar b' + (i % 4) + '"><span>' + esc(T(c)) + '</span><b data-nt>' + d2Money(byCat[c]) + '</b><i><em style="width:' + Math.max(2, byCat[c] / mx * 100).toFixed(1) + '%"></em></i></div>'; }).join("") : '<div class="empty">' + T("No expenses in this period.") + '</div>') + (catsL.length > 5 ? nlArrow("mexp", oe) : nlGo("#expenses", "Expenses")) + '</section>' +
     '<section class="card nl-box"><div class="nl-bh">' + ic("debt") + '<h3>' + T("Debts") + '</h3></div>' +
-      (ds.length ? ds.slice(0, od ? 99 : 5).map(function(x){ return '<div class="nl-dr">' + avHTML(x.name) + '<b class="grow" data-nt>' + esc(x.name) + '</b><b data-nt>' + d2Money(x.owed) + '</b><button type="button" class="btn sm" data-act="nl-remind" data-v="' + esc(x.name) + '">' + T("Remind") + '</button></div>'; }).join("") : '<div class="empty">' + T("Nobody owes you money right now.") + '</div>') + (ds.length > 5 ? nlArrow("mdebt", od) : "") + '</section></div>' +
+      (ds.length ? ds.slice(0, od ? 99 : 5).map(function(x, i){ return '<div class="nl-dr a' + (i % 5) + '">' + avHTML(x.name) + '<b class="grow" data-nt>' + esc(x.name) + '</b><b data-nt>' + d2Money(x.owed) + '</b><button type="button" class="btn sm" data-act="nl-remind" data-v="' + esc(x.name) + '">' + T("Remind") + '</button></div>'; }).join("") : '<div class="empty">' + T("Nobody owes you money right now.") + '</div>') + (ds.length > 5 ? nlArrow("mdebt", od) : nlGo("#debts", "Debts")) + '</section></div>' +
     '<button type="button" class="btn primary nl-cta nl-phone" data-act="expense-new">' + ic("plus") + T("Add expense") + '</button></div>';
 }
 /* More: every other page, one simple list */
@@ -8627,22 +8691,23 @@ function vMore(){
   var help = nlOpen("help"), sub = function(act, icon, label, extra){ return '<a class="nl-row nl-sub" href="#" data-act="' + act + '"><span class="nl-ic t-b">' + ic(icon) + '</span><b>' + T(label) + '</b>' + (extra || "") + ic("cright") + '</a>'; };
   return '<div class="nl-more"><button type="button" class="nl-hero nl-me" data-act="nl-me">' + avHTML(meName(), myPhoto(), "lg") + '<span class="grow"><b data-nt>' + esc(meName()) + '</b><small>' + T("My profile and picture") + '</small></span>' + ic("cright") + '</button>' +
     '<section class="card nl-rows">' + nlRow("#staff", "p", "staff", "Staff & time") + nlRow("#send", "g", "send", "Send messages") + nlRow("#activity", "o", "bell", "Activity and photos") + nlRow("#shop-setup", "b", "shops", "Shop setup") + nlRow("#calendar", "p", "cal", "Calendar") + nlRow("#shop-settings", "b", "set", "Settings") +
-      '<button type="button" class="nl-row" data-act="nl-fold" data-v="help" data-on="' + (help ? 1 : 0) + '" aria-expanded="' + help + '"><span class="nl-ic t-g">' + ic("help") + '</span><b>' + T("Help and guide") + '</b>' + (window.__spSupport ? supBadge() : "") + ic(help ? "cup" : "cdown") + '</button>' +
+      '<button type="button" class="nl-row" data-act="nl-fold" data-v="help" data-on="' + (help ? 1 : 0) + '" aria-expanded="' + help + '"><span class="nl-ic t-g">' + ic("help") + '</span><b>' + T("Help and guide") + '</b>' + (window.__spSupport ? supBadge() : "") + ic(help ? "cup" : "cright") + '</button>' +
       (help ? (window.__spSupport ? sub("support", "chat", "Help and payments", supBadge()) : "") + sub("assistant", "spark", "Assistant") + sub("guide", "file", "App guide") + (window.__spSubscription ? sub("subscription", "bolt", "Subscription") : "") + (window.__spShowCode ? sub("shop-code", "key", "Shop code") : "") : "") + '</section></div>';
 }
 /* the products on the Sell page: the ones sold most come first, the rest are one tap away */
 /* phone: 8 products and "More"; PC: as many rows of 4 as the screen has room for */
-function nlFew(){ var r = innerWidth <= 820 ? 2 : Math.min(4, Math.max(2, Math.floor((innerHeight - 210) / 195))); return {r:r, n:r * 4}; }
+function nlFew(){ var r = innerWidth <= 820 ? 2 : Math.min(4, Math.max(2, Math.floor((innerHeight - 210) / 195))); return {r:r, n:r * (innerWidth > 820 && innerWidth <= 1180 ? 3 : 4)}; }
 var nlSoldAt = "", nlSoldBy = {};
 function nlSold(){
   var k = state.id + ":" + state.sales.length; if (k === nlSoldAt) return nlSoldBy; nlSoldAt = k; nlSoldBy = {};
   var from = addDays(sod(new Date()), -60).toISOString();
   state.sales.forEach(function(s){ if (s.at >= from) s.items.forEach(function(i){ if (i.pid) nlSoldBy[i.pid] = (nlSoldBy[i.pid] || 0) + 1; }); }); return nlSoldBy;
 }
+function nlTop(list, n){ var s = nlSold(); return list.slice().sort(function(a, b){ return (s[b.id] || 0) - (s[a.id] || 0); }).slice(0, n); }
 function nlTiles(){
   var g = $("#prod-grid"); if (!g) return;
   var w = Array.prototype.slice.call(g.querySelectorAll(".prod-w")), F = nlFew(); g.style.setProperty("--r", F.r);
-  w.forEach(function(x){ var b = x.querySelector(".prod"), n = b && b.querySelector("b"); if (b && !b.querySelector(".pimg")){ var t = (n ? n.textContent : "?").trim(), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 6; b.insertAdjacentHTML("afterbegin", '<span class="nl-ph h' + h + '" aria-hidden="true" data-nt>' + esc(t.charAt(0).toUpperCase()) + '</span>'); } });
+  w.forEach(function(x){ var b = x.querySelector(".prod"), n = b && b.querySelector("b"); if (b && !b.querySelector(".pimg,.nl-pp")){ var t = (n ? n.textContent : "?").trim(), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 6; b.insertAdjacentHTML("afterbegin", '<span class="nl-ph h' + h + '" aria-hidden="true" data-nt>' + esc(t.charAt(0).toUpperCase()) + '</span>'); } });
   var few = w.length > F.n + 1 && !ui.sellQ.trim() && ui.sellCat === "All", all = !few || nlOpen("prods");
   g.classList.toggle("few", !all); if (!few) return;
   if (!all){ var s = nlSold(), id = function(x){ var b = x.querySelector("[data-id]"); return b ? s[b.getAttribute("data-id")] || 0 : 0; };
@@ -8672,7 +8737,7 @@ function nlAddStock(){
   if (!ps.length){ productForm(); return; }
   modal(T("Add stock"), '<button type="button" class="btn primary nl-newp" data-act="product-new">' + ic("plus") + T("New product") + '</button><div class="nl-or">' + T("Or tap the product that arrived") + '</div>' +
     '<label class="chat-q nl-asq">' + ic("search") + '<input id="nl-asq" autocomplete="off" placeholder="' + esc(T("Search products…")) + '" aria-label="' + esc(T("Search products…")) + '"></label><div class="nl-asl">' +
-    ps.map(function(p){ return '<button type="button" class="nl-asp" data-act="restock" data-id="' + p.id + '"><span class="thumb">' + (p.photo ? imgTag(p.photo, "", "") : ic("stock")) + '</span><b data-nt>' + esc(p.name) + '</b><span data-nt>' + pkFmt(p) + '</span></button>'; }).join("") + '</div>', T("Close"), function(){ return true; });
+    ps.map(function(p){ return '<button type="button" class="nl-asp" data-act="restock" data-id="' + p.id + '"><span class="thumb">' + prodThumb(p) + '</span><b data-nt>' + esc(p.name) + '</b><span data-nt>' + pkFmt(p) + '</span></button>'; }).join("") + '</div>', T("Close"), function(){ return true; });
   modalNoCancel();
   var q = $("#nl-asq"); if (q) q.addEventListener("input", function(){ var k = q.value.trim().toLowerCase(); document.querySelectorAll(".nl-asp").forEach(function(b){ b.hidden = !!k && b.textContent.toLowerCase().indexOf(k) < 0; }); });
 }
@@ -8774,7 +8839,7 @@ function bzCustMsg(c){
 function bzBudgets(){
   var b = budgets(), r = range("month"), cats = expCats().filter(function(c){ return +b[c] > 0 || spentBy(c, r) > 0; });
   var rows = cats.map(function(c){ var bb = +b[c] || 0, s = spentBy(c, r), pc = bb ? Math.min(100, s / bb * 100) : 0, over = bb && s > bb;
-    return '<div class="li bz-bud"><div class="grow"><b>' + esc(T(c)) + '</b><div class="small">' + tf("Spent {0}", money(s)) + (bb ? ' / ' + money(bb) + (over ? ' · <b class="bz-neg">' + tf("{0} over", money(s - bb)) + '</b>' : ' · ' + tf("{0} left", money(bb - s))) : ' · ' + T("No budget")) + '</div>' + (bb ? '<div class="bz-bar"><i class="' + (over ? "bad" : pc > 80 ? "warn" : "") + '" style="width:' + pc.toFixed(0) + '%"></i></div>' : "") + '</div><button type="button" class="btn sm" data-act="bz-bud" data-v="' + esc(c) + '">' + T(bb ? "Change" : "Set budget") + '</button></div>'; }).join("");
+    return '<div class="li bz-bud"><div class="grow"><b>' + esc(T(c)) + '</b><div class="small">' + tf("Spent {0}", money(s)) + (bb ? ' / ' + money(bb) + (over ? ' · <b class="bz-neg">' + tf("{0} over", money(s - bb)) + '</b>' : ' · ' + tf("{0} left", money(bb - s))) : ' · ' + T("No budget")) + '</div>' + (bb ? '<div class="bz-bar"><i class="' + (over ? "bad" : pc > 80 ? "warn" : "") + '" style="width:' + pc.toFixed(0) + '%"></i></div>' : "") + '</div><button type="button" class="btn sm" data-act="bz-bud" data-v="' + esc(c) + '">' + T(bb ? "Edit" : "Set budget") + '</button></div>'; }).join("");
   var rc = recurs();
   return '<section class="card"><div class="card-h"><h2>💸 ' + T("Monthly budgets") + '</h2><span class="hint">' + T("Tanza warns you when a category spends more than its budget") + '</span><button type="button" class="btn sm primary" data-act="bz-bud" data-v="">' + ic("plus") + T("Set budget") + '</button></div><div class="list">' + (rows || '<div class="empty">' + T("No budgets yet. Set one for rent, electricity, transport and more.") + '</div>') + '</div></section>' +
     '<section class="card"><div class="card-h"><h2>🔁 ' + T("Expenses that repeat every month") + '</h2><span class="hint">' + T("Tanza adds them by itself on the day you choose") + '</span><button type="button" class="btn sm primary" data-act="bz-rec">' + ic("plus") + T("Add") + '</button></div><div class="list">' +
@@ -8962,6 +9027,7 @@ BIZ_ACT["bz-rec-del"] = function(t){ if (bzNeedOwner()) return; recurs().splice(
 setTimeout(function(){ try { recurTick(); } catch(e){} }, 8000);
 
 Object.assign(SW, {
+"To pay":"Ya kulipa","Products, discount and more":"Bidhaa, punguzo na zaidi",
 "Activity and photos":"Shughuli na picha","Add stock":"Ongeza bidhaa","All good today":"Leo kila kitu kiko sawa","Almost finished":"Zinakaribia kuisha","Calendar":"Kalenda","Change added to the sale":"Chenji imeongezwa kwenye mauzo","Change the price or remove":"Badilisha bei au ondoa","Customer pays":"Mteja analipa","Discount and more":"Punguzo na zaidi","Discount, customer name and more":"Punguzo, jina la mteja na zaidi","Finish sale":"Maliza mauzo","Get paid":"Pokea malipo","Help":"Msaada","Help and guide":"Msaada na mwongozo","Home":"Nyumbani","How do they pay?":"Analipa kwa njia gani?","Live":"Mtandaoni","Money left this month":"Pesa iliyobaki mwezi huu","Money they gave you":"Pesa aliyokupa","My shop":"Duka langu","Or tap the product that arrived":"Au gusa bidhaa iliyofika","Price for one":"Bei ya moja","Remind":"Kumbusha","Search":"Tafuta","See sales":"Tazama mauzo","Still missing":"Bado inapungua","Tap a product to start a sale.":"Gusa bidhaa kuanza mauzo.","This sale":"Mauzo haya","Type the amount":"Andika kiasi",
 "Team and duty plan":"Timu na ratiba ya zamu","working now":"wanafanya kazi sasa","planned today":"wamepangwa leo","Set working hours":"Weka saa za kazi",
 "Tap a day to switch it on or off. Workers can start duty only on their blue days, and sell only during working hours.":"Gusa siku kuiwasha au kuizima. Wafanyakazi wanaweza kuanza zamu siku zao za bluu tu, na kuuza wakati wa saa za kazi tu.",
