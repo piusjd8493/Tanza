@@ -69,6 +69,7 @@ patch(
     '<script src="tz-emoji.js"></script>\n' +
     '<script src="tz-refresh.js"></script>\n' +
     '<script src="tz-pics.js"></script>\n' +
+    '<script src="tz-ai.js"></script>\n' +
     '<script src="shoppro-online.js"></script>\n' +
     '<script src="tanza-market.js"></script>\n' +
     '<script>if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) navigator.serviceWorker.register("sw.js").catch(function(){});</script>\n' +
@@ -89,7 +90,7 @@ html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
 }
 writeFileSync(join(out, "index.html"), html);
 
-for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-pics.js", "logo.svg", "manifest.webmanifest", "sw.js", "download.html", "admin.html"]) {
+for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-pics.js", "tz-ai.js", "logo.svg", "manifest.webmanifest", "sw.js", "download.html", "admin.html"]) {
   copyFileSync(join(src, f), join(out, f));
 }
 for (const f of ["icon-192.png", "icon-512.png"]) {
