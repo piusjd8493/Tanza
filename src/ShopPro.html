@@ -2418,7 +2418,7 @@ function paintStatus(el){
 function formDirty(){
   var els = document.querySelectorAll("#app input, #app textarea, #app select");
   for (var i = 0; i < els.length; i++){
-    var e = els[i]; if (e.hasAttribute("data-input") || e.type === "checkbox") continue;
+    var e = els[i]; if (e.hasAttribute("data-input") || e.type === "checkbox" || e.type === "radio" || e.closest(".leaflet-container")) continue;
     if (e.tagName === "SELECT"){ for (var j = 0; j < e.options.length; j++) if (e.options[j].selected !== e.options[j].defaultSelected) return true; }
     else if (e.value !== e.defaultValue) return true;
   }
@@ -5430,7 +5430,7 @@ function vSell(){
     '<div class="pos"><section class="nl-prods"><div class="prod-grid" id="prod-grid"></div></section>' +
     '<section class="card cart"><div class="nl-ph-h"><button type="button" class="back-btn nl-phone" data-act="nl-unpay" aria-label="' + esc(T("Back")) + '">' + ic("aleft") + '</button><h2 class="nl-phone">' + T("Get paid") + '</h2><h2 class="nl-pc">' + T("This sale") + '</h2><button class="btn sm" data-act="cart-clear">' + T("Clear") + '</button></div><div id="cart"></div></section>' +
   '</div><div class="cart-bar" id="cart-bar" hidden></div>' +
-  '<section class="card nl-rec' + (recOpen ? " open" : "") + '"><button type="button" class="nl-fh" data-act="nl-fold" data-v="rec" data-on="' + (recOpen ? 1 : 0) + '" aria-expanded="' + recOpen + '">' + ic("file") + '<b>' + T("Sales record") + '</b><small>' + (listAll.length ? tf("{0} sales · {1}", fmtN(listAll.length, 0), money(sum(listAll, function(x){ return x.total; }))) : T("No sales in this period.")) + '</small>' + ic(recOpen ? "cup" : "cdown") + '</button>' + (recOpen ? '<div class="card-h"><div class="seg sale-seg">' + SD.map(function(k){ return '<button class="' + (ui.saleDay === k ? "on" : "") + '" data-act="sale-day" data-v="' + k + '">' + T(SDN[k]) + '</button>'; }).join("") + '</div>' + (isBoss() ? (canDo("remove") ? selBtn("sales") : "") + '<a class="link-btn" href="#reports">' + T("Reports") + ' →</a>' : "") + '</div>' + (isBoss() ? selBar("sales", list.map(function(x){ return x.id; })) : "") +
+  '<section class="card nl-rec' + (recOpen ? " open" : "") + '"><button type="button" class="nl-fh" data-act="nl-fold" data-v="rec" data-on="' + (recOpen ? 1 : 0) + '" aria-expanded="' + recOpen + '">' + ic("file") + '<b>' + T("Sales record") + '</b><small>' + (listAll.length ? tf("{0} sales · {1}", fmtN(saleN(listAll), 0), money(sum(listAll, function(x){ return x.total; }))) : T("No sales in this period.")) + '</small>' + ic(recOpen ? "cup" : "cdown") + '</button>' + (recOpen ? '<div class="card-h"><div class="seg sale-seg">' + SD.map(function(k){ return '<button class="' + (ui.saleDay === k ? "on" : "") + '" data-act="sale-day" data-v="' + k + '">' + T(SDN[k]) + '</button>'; }).join("") + '</div>' + (isBoss() ? (canDo("remove") ? selBtn("sales") : "") + '<a class="link-btn" href="#reports">' + T("Reports") + ' →</a>' : "") + '</div>' + (isBoss() ? selBar("sales", list.map(function(x){ return x.id; })) : "") +
     '<div class="card-b flush tbl-wrap">' + (list.length ? '<table class="tbl-card"><thead><tr><th>Time</th><th>Items</th><th>Paid by</th><th class="n">Total</th>' + (PF ? '<th class="n">Profit</th>' : "") + '<th>Sold by</th>' + '</tr></thead><tbody>' +
       list.map(function(s){ var o = owedOf(s);
         return '<tr><td class="num">' + selBox("sales", s.id) + fmtTime(s.at) + '</td><td>' + s.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, 0); }).join(", ") + (s.customer ? '<div class="small">' + esc(s.customer) + '</div>' : "") + (s.ret ? ' <span class="pill bad">↩ ' + T("Return") + '</span>' : s.retQ && Object.keys(s.retQ).some(function(k){ return s.retQ[k] > 0; }) ? ' <span class="pill warn">' + T("Some items returned") + '</span>' : "") + '</td><td>' + (o > 0 ? '<span class="pill warn">Owes ' + money(o) + '</span>' : '<span class="pill">' + methodName(s.method) + '</span>') + '</td><td class="n">' + money(s.total) + '</td>' + (isWorker() ? '<td>' + esc(sellerName(s)) + '<div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button></div></td>' : !PF ? "" : '<td class="n" data-l="' + esc(T("Profit")) + '">' + money(netOf(s) - costOf(s)) + '</td>') + (isWorker() ? "" : '<td><div class="small">' + esc(sellerName(s)) + '</div><div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button>' + (s.ret ? "" : '<button class="btn sm" data-act="sale-ret" data-id="' + s.id + '">↩ ' + T("Return") + '</button>') + '<button class="btn sm danger" data-act="sale-void" data-id="' + s.id + '">' + ic("trash") + T("Delete") + '</button></div></td>') + '</tr>';
@@ -5946,7 +5946,7 @@ function workerOpts(cur, key){
 }
 function repWorkersHTML(r, s){
   var m = {};
-  s.sales.forEach(function(x){ var k = x.st || "owner"; var o = m[k] || (m[k] = {n:0, rev:0, gross:0}); o.n++; o.rev += netOf(x); o.gross += netOf(x) - sum(x.items, function(i){ return (i.cost || 0) * i.qty; }); });
+  s.sales.forEach(function(x){ var k = x.st || "owner"; var o = m[k] || (m[k] = {n:0, rev:0, gross:0}); if (!x.ret) o.n++; o.rev += netOf(x); o.gross += netOf(x) - sum(x.items, function(i){ return (i.cost || 0) * i.qty; }); });
   state.staff.forEach(function(w){ var h = sum(state.shifts.filter(function(x){ return x.sid === w.id; }), function(x){ return shiftHours(x, r); }); if (h > 0){ (m[w.id] || (m[w.id] = {n:0, rev:0, gross:0})).h = h; } });
   var keys = Object.keys(m).sort(function(a, b){ return m[b].rev - m[a].rev; });
   if (!keys.length) return "";
@@ -6901,7 +6901,7 @@ function adjustForm(p){
     function(v){
       p = prodNow(p);
       if (String(v.qty).trim() === "") return modalErr("Enter the quantity you counted."), false;
-      var q = num(v.qty), d = q - p.qty;
+      var q = num(v.qty), d = roundQ(q - p.qty);
       if (d === 0) return true;
       state.restocks.push({id:uid(), at:new Date().toISOString(), pid:p.id, name:p.name, qty:d, cost:p.cost, reason:v.reason, type:"adjust"});
       p.qty = q; toast("Stock count updated"); logIt("Corrected the count of " + p.name + " to " + fmtN(q, 0) + " (" + v.reason + ")"); return true;
@@ -7444,7 +7444,7 @@ function reportData(r){
     if (d > new Date()) break;
     var ds = state.sales.filter(function(x){ return dayKey(x.at) === k; });
     if (!ds.length) continue;
-    daily.push({d:d, n:ds.length, rev:sum(ds, netOf), profit:sum(ds, function(x){ return netOf(x) - costOf(x); })});
+    daily.push({d:d, n:saleN(ds), rev:sum(ds, netOf), profit:sum(ds, function(x){ return netOf(x) - costOf(x); })});
   }
   var byM = {}; s.sales.forEach(function(x){ realPays(x).forEach(function(p){ byM[p.method] = (byM[p.method] || 0) + p.amount; }); var o = owedOf(x); if (o) byM.credit = (byM.credit || 0) + o; });
   var byCat = {}; s.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; });

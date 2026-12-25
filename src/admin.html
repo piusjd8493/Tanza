@@ -87,6 +87,9 @@
   .bc-grid{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.bc-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1 1 180px}
   .bc-card textarea{width:100%;box-sizing:border-box;margin:6px 0}.bc-pick input{width:100%;box-sizing:border-box;margin-bottom:6px}.bc-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px}.bc-list label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.bc-list label:last-child{border:0}.bc-list small{color:var(--muted)}
   .bc-s{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-top:6px;font-size:14px}.bc-s span{flex:1}.bc-auto{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.bc-auto summary{cursor:pointer}.bc-a{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.bc-a label{display:flex;gap:8px;align-items:center;font-weight:600}.bc-a textarea{width:100%;box-sizing:border-box;margin-top:6px}
+  /* narrow phones: a list row stays inside its card, and the words under the buttons stay on one line */
+  .shops,.shop{grid-template-columns:minmax(0,1fr)}.mt button span{white-space:nowrap;overflow-wrap:normal}
+  @media (max-width:360px){.mt button{padding-inline:0}.mt button span{font-size:11px}}
 </style>
 <style id="adm2">
   /* ===== new look: side menu, welcome banner, stat cards ===== */
