@@ -61,3 +61,7 @@ Without a signing key, each build is signed with a new test key, so to update th
 
 - `ANDROID_KEYSTORE_B64` – your keystore file in base64 (alias `shoppro`)
 - `ANDROID_KEYSTORE_PASSWORD` – its password
+
+### What is new in a version
+
+Every build puts `version.json` on the website, and the apps tell people about it by themselves. Before a release, add one short line for each change people will notice at the top of `src/whats-new.json`, with the next number `n` and the words in every language. Add `"buyer": true` when buyers see the change too. Item 0 shows when nothing was added.

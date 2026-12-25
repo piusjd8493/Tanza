@@ -528,7 +528,7 @@
       <div class="row"><div style="flex:0 1 200px"><label for="c-trial">Free days</label><input id="c-trial" type="number" min="0" max="365" value="14"></div></div>
 </details>
     <details class="card fold" id="upd-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>App update for everyone</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-      <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
+      <p class="muted">Everyone is told by itself when a new version is ready. Publish here only to add your own words. People see <b>New version ready</b> in their profile, with a button to download it.</p>
       <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
       <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
       <details style="margin:8px 0"><summary class="muted" style="cursor:pointer">Download links (already filled in)</summary>
@@ -718,7 +718,7 @@
       msg("u-msg", "Published. Owners, workers and buyers on an older version get an alert and see New version ready in their profile.", true); updLoad(); }
     catch(e){ msg("u-msg", "Not published. Check the internet and try again."); }
   });
-  $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Owners no longer see the update notice.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
+  $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Stopped for the versions made until now. The next version is shown again.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
 
   /* ---------- tabs ---------- */
   var TAB = "home", TTL = {home:"Welcome back!", shops:"Shops", owners:"Owners", map:"Map", pays:"Payments", codes:"Codes", msgs:"Messages", set:"Settings", more:"More"}, SUBT = ["owners", "map", "codes", "set"];
