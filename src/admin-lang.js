@@ -339,6 +339,8 @@
     "No businesses match.": "Hakuna biashara inayolingana.",
     "Free until 1 Feb 2027": "Bure hadi 1 Feb 2027",
     "Shop not set up yet": "Biashara bado haijaandaliwa",
+    "No name yet": "Bado hana jina",
+    "deleted shop": "biashara iliyofutwa",
     "Owner name not added yet": "Jina la mmiliki bado halijawekwa",
     "{0} business": "biashara {0}",
     "{0} businesses": "biashara {0}",
