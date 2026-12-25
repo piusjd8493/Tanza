@@ -701,31 +701,88 @@
     if (due) { st.l = today; st.n++; }
     lsSet("tz-upd-rem", [st.v, st.f, st.l, st.n].join("|")); return due;
   }
-  var updOn = false;
   function updNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
-  function updApply(u) {
-    var mine = verNum(TZ_VER), had = !!window.__tzUpdate;
-    window.__tzUpdate = mine && verNum(u.ver) > mine ? { ver: String(u.ver), notes: String(u.notes || ""), url: IS_PC ? (u.exe || UPD_DEF.exe) : (u.apk || UPD_DEF.apk), mine: TZ_VER } : null;
-    if (had || window.__tzUpdate) { if (window.__spRender) window.__spRender(); if (window.__tzmRender) window.__tzmRender(); }
-    /* tell once that a new version is ready (owner, worker and buyer) */
+  /* A new version is found by itself: every build puts version.json on the website. The phone and Windows apps offer it only
+     when its files are on the Releases page. Admin › Settings › App update can still add its own words, or stop the notice. */
+  var SITE = "https://piusjd8493.github.io/Tanza/", REL = "https://api.github.com/repos/piusjd8493/Tanza/releases/latest";
+  var UPDW = null, UPDA = null, updOn = false, updAt = 0;
+  function updWeb() { return !IS_PC && !updNative(); }
+  /* the news in this phone's language: what is newer than this version, or the last few when nothing is newer */
+  function newsList(all, newer) {
+    var L = curLang(), buyer = lsGet("tz-buyer") === "1", top = (window.TZ_NEWS || []).reduce(function (m, x) { return Math.max(m, +x.n || 0); }, 0);
+    var a = (all || []).filter(function (x) { return x && +x.n > 0 && (!buyer || x.buyer) && (!newer || +x.n > top); }).slice(0, 6);
+    if (!a.length) a = (all || []).filter(function (x) { return x && +x.n === 0; });
+    return a.map(function (x) { return String(x[L] || x.en || ""); }).filter(Boolean);
+  }
+  window.__tzNews = function () { return newsList(window.TZ_NEWS, false); };
+  function updApply() {
+    var mine = verNum(TZ_VER), had = (window.__tzUpdate || {}).ver, a = UPDA || {}, w = UPDW, u = null;
+    var stopAt = a.stopped ? (a.at && a.at.toMillis ? a.at.toMillis() : Date.now()) : 0;
+    if (w && stopAt && w.at <= stopAt) w = null;
+    if (mine && w && verNum(w.ver) > mine) u = { ver: String(w.ver), news: newsList(w.news, true), notes: "" };
+    if (mine && !updWeb() && verNum(a.ver) > mine && (!u || verNum(a.ver) >= verNum(u.ver))) u = { ver: String(a.ver), news: u ? u.news : [], notes: String(a.notes || "") };
+    if (u) { u.web = updWeb(); u.url = u.web ? "" : IS_PC ? (a.exe || UPD_DEF.exe) : (a.apk || UPD_DEF.apk); u.mine = TZ_VER; }
+    window.__tzUpdate = u;
+    if (had !== (u || {}).ver) { if (window.__spRender) window.__spRender(); if (window.__tzmRender) window.__tzmRender(); }
     /* remind about a new version: once a day, for the 3 days after it came out (the shop owner), once for workers and buyers; stops when installed */
-    if (window.__tzUpdate && updRemDue(window.__tzUpdate.ver, lsGet(K_ROLE) === "owner" && lsGet("tz-buyer") !== "1")) { lsSet("tz-upd-told", window.__tzUpdate.ver); setTimeout(function () { try { if (window.__spNotify) window.__spNotify("🎉 Tanza " + window.__tzUpdate.ver, tr("A new version is ready. Open your profile to update."), 2); } catch (e) {} }, 2500); }
+    if (u && updRemDue(u.ver, lsGet(K_ROLE) === "owner" && lsGet("tz-buyer") !== "1")) { lsSet("tz-upd-told", u.ver); setTimeout(updTell, 2500); }
     /* show the dot at once, even while the page waits to redraw (someone is typing) */
     var mb = document.querySelector(".me-btn"), dot = mb && mb.querySelector(".upd-dot");
-    if (mb && window.__tzUpdate && !dot) { var i = document.createElement("i"); i.className = "upd-dot me-dot"; mb.insertBefore(i, mb.children[1] || null); }
+    if (mb && u && !dot) { var i = document.createElement("i"); i.className = "upd-dot me-dot"; mb.insertBefore(i, mb.children[1] || null); }
+  }
+  /* one notice: a small bar while Tanza is open, a phone or Windows notification while it is in the background */
+  function updTell() {
+    var u = window.__tzUpdate; if (!u) return;
+    if (document.hidden && !u.web) { try { window.__spNotify("🎉 Tanza " + u.ver, tr("A new version is ready. Open your profile to update."), 2); } catch (e) {} return; }
+    updBar();
+  }
+  /* never in the middle of a sale, while typing, or over an open window */
+  function updBusy() {
+    var f = document.activeElement;
+    return document.hidden || (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) || document.querySelector(".overlay,.sp-ov,.sp-lic-ov,.as-ov,.call-ov,.cam-ov,.meet-ov,.wn-ov,.tzm-pay,.tzm-pick,.tzm-shade,dialog[open]") || (lsGet("tz-buyer") !== "1" && document.querySelector(".login,.setup")) || (window.__tzSelling && window.__tzSelling());
+  }
+  function updBar() {
+    if (!window.__tzUpdate || document.querySelector(".tz-updbar")) return;
+    if (updBusy()) { setTimeout(updBar, 15000); return; }
+    var u = window.__tzUpdate, b = document.createElement("div"); b.className = "tz-updbar"; b.setAttribute("role", "status");
+    if (!document.getElementById("tz-updbar-css")) { var st = document.createElement("style"); st.id = "tz-updbar-css";
+      st.textContent = ".tz-updbar{position:fixed;z-index:99995;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 16px;border-radius:16px;background:#14307F;color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.35);font-size:14px;animation:tzub .3s ease-out}[dir=rtl] .tz-updbar{padding:8px 16px 8px 8px}.tz-updbar span{min-width:0;line-height:1.3}.tz-updbar b,.tz-updbar small{display:block}.tz-updbar small{opacity:.85;font-size:12.5px}.tz-updbar button{flex:none;min-height:40px;border:0;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}.tz-updbar .go{padding:0 16px;background:#F26A0F;color:#fff}.tz-updbar .no{width:40px;background:rgba(255,255,255,.16);color:#fff}@keyframes tzub{from{opacity:0;transform:translate(-50%,-16px)}}@media (prefers-reduced-motion:reduce){.tz-updbar{animation:none}}@media print{.tz-updbar{display:none}}"; document.head.appendChild(st); }
+    b.innerHTML = '<span><b></b><small></small></span><button type="button" class="go"></button><button type="button" class="no">✕</button>';
+    b.querySelector("b").textContent = tr("New version ready"); b.querySelector("small").textContent = "Tanza " + u.ver;
+    b.querySelector(".go").textContent = tr("Update"); b.querySelector(".no").setAttribute("aria-label", tr("Close"));
+    b.querySelector(".no").onclick = function () { b.remove(); };
+    b.querySelector(".go").onclick = function () { b.remove(); var open = lsGet("tz-buyer") === "1" ? window.__tzmUpd : window.__tzUpdOpen; if (open) open(); };
+    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 20000);
+  }
+  /* are the files of this version ready to download? gives the version to offer, or "" */
+  function updFiles(w) {
+    if (updWeb() || lsGet("tz-upd-ok") === w.ver) return Promise.resolve(w.ver);
+    return fetch(REL, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var v = String(j.tag_name || "").replace(/^v/, ""); if (verNum(v) >= verNum(w.ver)) lsSet("tz-upd-ok", w.ver); return v;
+    }).catch(function () { return Date.now() - w.at > 45 * 60000 ? w.ver : ""; });
+  }
+  function updLook() {
+    if (!verNum(TZ_VER)) return Promise.resolve();
+    updAt = Date.now();
+    return fetch(updWeb() ? "version.json" : SITE + "version.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      if (!j || verNum(j.ver) <= verNum(TZ_VER)) { UPDW = null; return; }
+      return updFiles(j).then(function (v) { UPDW = verNum(v) > verNum(TZ_VER) ? { ver: v, at: +j.at || 0, news: j.news || [] } : null; });
+    }).then(updApply);
   }
   function updListen() {
     if (updOn) return; updOn = true;
-    if (!IS_PC && !updNative()) return; /* the website updates by itself */
-    fs.doc("config/update").onSnapshot(function (d) { updApply(d.exists ? d.data() || {} : {}); }, function () { updOn = false; });
+    var look = function () { if (Date.now() - updAt > 3600000) updLook().catch(function () { updAt = 0; }); };
+    /* the developer's own message first, so a stopped notice is known before anything shows */
+    if (updWeb()) setTimeout(look, 4000);
+    else { var first = true, go = function () { if (first) { first = false; look(); } }; setTimeout(go, 8000); fs.doc("config/update").onSnapshot(function (d) { UPDA = d.exists ? d.data() || {} : {}; updApply(); go(); }, go); }
+    setInterval(look, 30 * 60000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) look(); }); window.addEventListener("online", look);
   }
   window.__tzUpdListen = updListen;
   /* "Check for updates" in every profile: owner, worker and buyer */
   window.__tzCheckUpdate = function () {
-    if (!IS_PC && !updNative()) return Promise.resolve({ web: true });
-    return fs.doc("config/update").get({ source: "server" }).catch(function () { return fs.doc("config/update").get(); }).then(function (d) {
-      updApply(d.exists ? d.data() || {} : {}); updListen(); return { upd: window.__tzUpdate };
-    }).catch(function () { return { err: true }; });
+    var ok = false, adm = updWeb() ? Promise.resolve() : fs.doc("config/update").get().then(function (d) { UPDA = d.exists ? d.data() || {} : {}; }).catch(function () {});
+    return adm.then(updLook).then(function () { ok = true; }, function () {}).then(function () { updApply(); updListen(); return window.__tzUpdate ? { upd: window.__tzUpdate } : ok ? {} : { err: true }; });
   };
 
   function alertsSetup(ask) {
