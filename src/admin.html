@@ -87,6 +87,9 @@
   .bc-grid{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.bc-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1 1 180px}
   .bc-card textarea{width:100%;box-sizing:border-box;margin:6px 0}.bc-pick input{width:100%;box-sizing:border-box;margin-bottom:6px}.bc-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px}.bc-list label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.bc-list label:last-child{border:0}.bc-list small{color:var(--muted)}
   .bc-s{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-top:6px;font-size:14px}.bc-s span{flex:1}.bc-auto{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.bc-auto summary{cursor:pointer}.bc-a{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.bc-a label{display:flex;gap:8px;align-items:center;font-weight:600}.bc-a textarea{width:100%;box-sizing:border-box;margin-top:6px}
+  /* narrow phones: a list row stays inside its card, and the words under the buttons stay on one line */
+  .shops,.shop{grid-template-columns:minmax(0,1fr)}.mt button span{white-space:nowrap;overflow-wrap:normal}
+  @media (max-width:360px){.mt button{padding-inline:0}.mt button span{font-size:11px}}
 </style>
 <style id="adm2">
   /* ===== new look: side menu, welcome banner, stat cards ===== */
@@ -528,7 +531,7 @@
       <div class="row"><div style="flex:0 1 200px"><label for="c-trial">Free days</label><input id="c-trial" type="number" min="0" max="365" value="14"></div></div>
 </details>
     <details class="card fold" id="upd-card"><summary><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>App update for everyone</h2><span class="cd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-      <p class="muted">Each time you save changes to the app, new install files are made for you automatically. Publish the update here and every shop owner sees <b>New version ready</b> in their profile, next to Subscription, with a button to download it.</p>
+      <p class="muted">Everyone is told by itself when a new version is ready. Publish here only to add your own words. People see <b>New version ready</b> in their profile, with a button to download it.</p>
       <div class="row"><div><label for="u-ver">New version</label><input id="u-ver" placeholder="1.0.80"></div><div style="flex:0 0 auto;align-self:end"><button class="sec" id="u-latest">Use latest</button></div></div>
       <label for="u-notes">What is new (owners see this)</label><textarea id="u-notes" rows="3" placeholder="e.g. Group chats, faster search, small fixes"></textarea>
       <details style="margin:8px 0"><summary class="muted" style="cursor:pointer">Download links (already filled in)</summary>
@@ -718,7 +721,7 @@
       msg("u-msg", "Published. Owners, workers and buyers on an older version get an alert and see New version ready in their profile.", true); updLoad(); }
     catch(e){ msg("u-msg", "Not published. Check the internet and try again."); }
   });
-  $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Owners no longer see the update notice.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
+  $("u-stop").addEventListener("click", async function(){ try { await db.doc("config/update").set({ver:"0.0.0", stopped:true, at:FV.serverTimestamp()}, {merge:true}); msg("u-msg", "Stopped for the versions made until now. The next version is shown again.", true); updLoad(); } catch(e){ msg("u-msg", "Not saved. Check the internet and try again."); } });
 
   /* ---------- tabs ---------- */
   var TAB = "home", TTL = {home:"Welcome back!", shops:"Shops", owners:"Owners", map:"Map", pays:"Payments", codes:"Codes", msgs:"Messages", set:"Settings", more:"More"}, SUBT = ["owners", "map", "codes", "set"];
@@ -797,7 +800,7 @@
     $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + esc(r.owner || r.name || pretty(r.id)) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
     /* mini map */
     if (TAB === "home" && window.L && $("f-map").open){ try {
-      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:22, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
+      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:20, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
       HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
       mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).bindPopup(mpHTML(x), {maxWidth:280}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
       if (bb.length && !HFIT){ HFIT = true; HMAP.fitBounds(bb, {padding:[24, 24], maxZoom:12}); }
@@ -1225,7 +1228,7 @@
   function pinCol(r){ var st = r.st || {}; return !st.on ? "#d64545" : st.left <= 7 ? "#e8a33d" : "#1f9d55"; }
   function pinKey(x){ return x.r.id + "/" + x.sh.sid; }
   /* room is left above the box because Kiswahili words can make it taller */
-  function mapPop(x){ L.popup({autoPanPaddingTopLeft:[10, 30], maxWidth:290, minWidth:220, maxHeight:Math.max(200, MAP.getSize().y - 70), offset:[0, -6]}).setLatLng([x.sh.geo.lat, x.sh.geo.lng]).setContent(mpHTML(x)).openOn(MAP); }
+  function mapPop(x){ L.popup({autoPanPaddingTopLeft:[10, 30], maxWidth:Math.min(290, MAP.getSize().x - 72), minWidth:220, maxHeight:Math.max(200, MAP.getSize().y - 70), offset:[0, -6]}).setLatLng([x.sh.geo.lat, x.sh.geo.lng]).setContent(mpHTML(x)).openOn(MAP); }
   /* pins that would sit on top of each other become one numbered pin; each other pin shows the shop's name when there is room for it */
   function drawPins(quiet){
     if (!MAP) return; $("smap").classList.toggle("still", quiet === true); /* pins pop in when the map opens or zooms, not each time new numbers arrive */ MAPL.clearLayers(); var z = MAP.getZoom(), groups = [], used = [];
@@ -1252,7 +1255,7 @@
     $("map-leg").innerHTML = '<span><i style="background:#1f9d55"></i>Paid up · <b>' + lg.g + '</b></span><span><i style="background:#e8a33d"></i>Ending in 7 days · <b>' + lg.o + '</b></span><span><i style="background:#d64545"></i>Time ended · <b>' + lg.r + '</b></span><span class="muted">Tap a pin to see everything</span>';
     drawMapLists();
     if (!window.L){ $("smap").innerHTML = '<p class="muted" style="padding:16px">The map could not load. Check the internet and open this tab again.</p>'; return; }
-    if (!MAP){ MAP = L.map("smap", {zoomControl:true, maxZoom:22}).setView([-6.37, 34.89], 5);
+    if (!MAP){ MAP = L.map("smap", {zoomControl:true, maxZoom:20}).setView([-6.37, 34.89], 5);
       MAPL = L.layerGroup().addTo(MAP);
       MAPV = TzMap.add(L, MAP, {over:{"📍 Businesses": MAPL}, on:mvPaint}); MAP.on("zoomend", drawPins);
       L.control.scale({imperial:false}).addTo(MAP); }

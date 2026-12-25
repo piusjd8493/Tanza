@@ -81,6 +81,7 @@ patch(
     '<script src="tz-boxes.js"></script>\n' +
     '<script src="tz-themes.js"></script>\n' +
     '<script src="tz-bgs.js"></script>\n' +
+    '<script src="tz-news.js"></script>\n' +
     '<script src="shoppro-online.js"></script>\n' +
     '<script src="tanza-market.js"></script>\n' +
     '<script>if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) navigator.serviceWorker.register("sw.js").catch(function(){});</script>\n' +
@@ -162,6 +163,14 @@ writeFileSync(join(out, ".nojekyll"), "");
 const BRAND = "Tanza";
 // the version this build becomes (1.0.<CI run number>), so the app can tell when a newer one is out
 const VER = process.env.GITHUB_RUN_NUMBER ? "1.0." + process.env.GITHUB_RUN_NUMBER : (process.env.TZ_VER || "dev");
+// What is new (src/whats-new.json): inside the app for the version in use, and in version.json on the website for the newest one.
+{
+  const news = JSON.parse(readFileSync(join(src, "whats-new.json"), "utf8")).sort((a, b) => b.n - a.n);
+  for (const x of news) for (const L of ["en", "sw", ...Object.keys(bundle)]) if (!x[L]) throw new Error("whats-new.json: item " + x.n + " has no " + L + " words");
+  if (new Set(news.map((x) => x.n)).size !== news.length || !news.some((x) => x.n === 0)) throw new Error("whats-new.json: every item needs its own n, and n 0 (small fixes) must stay");
+  writeFileSync(join(out, "tz-news.js"), "window.TZ_NEWS = " + JSON.stringify(news) + ";\n");
+  writeFileSync(join(out, "version.json"), JSON.stringify({ ver: VER, at: Date.now(), news }) + "\n");
+}
 for (const f of readdirSync(out)) {
   if (!/\.(html|js|json|webmanifest)$/.test(f) || f === "firebase-config.js") continue;
   const fp = join(out, f), t = readFileSync(fp, "utf8");

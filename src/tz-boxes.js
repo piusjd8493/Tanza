@@ -73,17 +73,22 @@
     ["glow", "Soft glow", ["#3730A3", "#1E1B6B", "#1D4E89", "#102C5C", "#6D28A8", "#3B1269", "#9D2463", "#4E1145"]],
     ["cute", "Happy clouds", ["#5B8DEF", "#2F56A8", "#3FAE7A", "#1D6B47", "#A07BEA", "#5B3DA0", "#F0915A", "#9A4A1C"]],
     ["clean", "Clean white", ["#2563EB", "#1D4ED8", "#15803D", "#166534", "#7C3AED", "#6D28D9", "#C2570C", "#9A3412"]],
-    ["gold", "Black and gold", ["#23262E", "#0B0C10", "#23262E", "#0B0C10", "#23262E", "#0B0C10", "#23262E", "#0B0C10"]]
-  ];
+    ["gold", "Black and gold", ["#23262E", "#0B0C10", "#23262E", "#0B0C10", "#23262E", "#0B0C10", "#23262E", "#0B0C10"]],
+    /* simple ones without a drawing. An app theme gives them its own colours (--tb0 to --tb7) */
+    ["plain", "Plain", ["#2456C8", "#1B4096", "#1B7A4B", "#125736", "#6B45B8", "#4C2E8A", "#A9551E", "#7C3B10"]],
+    ["soft", "Soft colours", ["#6F9BF5", "#1F4FB5", "#5CC08F", "#12633A", "#AE8CF0", "#5B34A8", "#F2A46B", "#8A4412"]],
+    ["line", "Thin lines", ["#2456C8", "#1B4096", "#1B7A4B", "#125736", "#6B45B8", "#4C2E8A", "#A9551E", "#7C3B10"]]
+  ], SIMPLE = {plain: 1, soft: 1, line: 1};
 
   /* the same rules draw the boxes in the app: Home, Stock, Money and More (html.bxt-x), and the small pictures in Settings (.bxt-x.bxt-pv) */
   function both(k, end) { return "html.bxt-" + k + " .nl :is(.nl-card,.nl-hero)" + end + ",.bxt-" + k + ".bxt-pv .bxt-b" + end; }
   function icon(k) { return "html.bxt-" + k + " .nl .nl-card .nl-ci svg:first-child,.bxt-" + k + ".bxt-pv .bxt-b svg:first-child"; }
+  function own(k, i, c) { return SIMPLE[k] ? "var(--tb" + i + "," + c[i] + ")" : c[i]; }
   function css() {
     var s = LIST.map(function (x) {
       if (!x[0]) return "";
       var k = x[0], c = x[2], out = "";
-      for (var i = 0; i < 4; i++) out += "html.bxt-" + k + " .nl .nl-card.c" + (i + 1) + "" + (i ? "" : ",html.bxt-" + k + " .nl .nl-hero") + "{--g1:var(--bx-c" + (i + 1) + "a," + c[i * 2] + ");--g2:var(--bx-c" + (i + 1) + "b," + c[i * 2 + 1] + ")}";
+      for (var i = 0; i < 4; i++) out += "html.bxt-" + k + " .nl .nl-card.c" + (i + 1) + "" + (i ? "" : ",html.bxt-" + k + " .nl .nl-hero") + "{--g1:var(--bx-c" + (i + 1) + "a," + own(k, i * 2, c) + ");--g2:var(--bx-c" + (i + 1) + "b," + own(k, i * 2 + 1, c) + ")}";
       if (ART[k]) out += both(k, "::after") + "{background:" + url(k) + " right bottom/100% 100% no-repeat}";
       return out;
     }).join("");
@@ -105,9 +110,16 @@
       both("clean", "::after") + "{background:radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--g1) 13%,transparent) 0 27%,transparent 27.4%),radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--g1) 9%,transparent) 0 44%,transparent 44.4%)}",
       icon("clean") + "{background:var(--g1);color:#fff}",
       "html.bxt-clean .nl .nl-card .nl-ci svg:last-child{color:var(--muted)}",
+      /* simple boxes: one calm colour, a light tint, or only a thin line. The words of the last two follow the page, light or dark */
+      both("plain", "") + "{background:var(--g1);box-shadow:none;border-radius:20px}", both("plain", "::after") + "{display:none}",
+      both("soft", "") + "{background:color-mix(in srgb,var(--g1) 17%,var(--surface));color:var(--ink);box-shadow:none;border-radius:24px}", both("soft", "::after") + "{display:none}",
+      icon("soft") + "{border-radius:14px;background:var(--g2);color:var(--surface)}",
+      both("line", "") + "{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--g1) 70%,transparent);border-radius:18px}", both("line", "::after") + "{display:none}",
+      icon("line") + "{border-radius:50%;background:none;color:var(--g1);box-shadow:inset 0 0 0 1.5px var(--g1)}",
+      "html:is(.bxt-soft,.bxt-line) .nl .nl-card .nl-ci svg:last-child{color:var(--muted)}",
       /* the profile panel on More is low and wide, so its arrow can meet the snow or a sail: give it a dark circle */
-      "html.bxt:not(.bxt-cute,.bxt-clean) .nl .nl-me>svg{box-sizing:content-box;padding:4px;border-radius:50%;background:rgba(0,0,0,.34)}",
-      "html:is(.bxt-cute,.bxt-clean) .nl .nl-card::before{display:none}"].join("");
+      "html.bxt:not(.bxt-cute,.bxt-clean,.bxt-soft,.bxt-line) .nl .nl-me>svg{box-sizing:content-box;padding:4px;border-radius:50%;background:rgba(0,0,0,.34)}",
+      "html:is(.bxt-cute,.bxt-clean,.bxt-soft,.bxt-line) .nl .nl-card::before{display:none}"].join("");
     /* the picker */
     s += ".bxt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px 10px}" +
       ".bxt-pv{display:block;min-width:0;padding:4px;border:0;border-radius:20px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:start;cursor:pointer}" +

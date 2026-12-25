@@ -141,14 +141,22 @@ addEventListener("check", async function (resolve, reject) {
       }
     }
     /* a new Tanza version from Admin: tell once, even when the app is closed */
-    try { var mine = vnum(C.ver); if (mine) { var up = await get("config/update"); if (up && vnum(up.ver) > mine) {
+    try { var mine = vnum(C.ver); if (mine) { var up = await get("config/update"), web = null;
+      /* every build puts its version on the website by itself; Admin can stop the notice for versions made before that moment */
+      try { var wr = await fetch("https://piusjd8493.github.io/Tanza/version.json"); if (wr.ok) web = await wr.json(); } catch (e) {}
+      if (web && up && up.stopped && +web.at <= +up.at) web = null;
+      var auto = !!(web && vnum(web.ver) > mine && !(up && vnum(up.ver) >= vnum(web.ver))); if (auto) up = { ver: web.ver };
+      if (up && vnum(up.ver) > mine) {
       /* once a day for 3 days for the shop owner, once for others; the app and this check share the record */
       var dd = new Date(now), today = dd.getFullYear() + "-" + ("0" + (dd.getMonth() + 1)).slice(-2) + "-" + ("0" + dd.getDate()).slice(-2), V = String(up.ver);
       var pa = String(C.ur || "").split("|"), pb = String(kvGet("updRem") || "").split("|"), st = { v: V, f: today, l: "", n: 0 };
       [pa, pb].forEach(function (p) { if (p[0] === V){ if (p[1] && p[1] < st.f) st.f = p[1]; if ((p[2] || "") > st.l) st.l = p[2]; if ((+p[3] || 0) > st.n) st.n = +p[3]; } });
       if (!C.ur && String(C.ut || "") === V && !st.n) { st.n = 1; st.l = today; }
       var age = Math.round((new Date(today + "T00:00:00") - new Date(st.f + "T00:00:00")) / 864e5), owner = !C.buyer && (C.who || "owner") === "owner";
-      if (st.l !== today && st.n < (owner ? 3 : 1) && age < 3) { st.l = today; st.n++; add("🎉 Tanza " + up.ver, tr("upd", "A new version is ready. Open your profile to update.")); }
+      var due = st.l !== today && st.n < (owner ? 3 : 1) && age < 3;
+      /* tell only when the phone file is ready to download */
+      if (due && auto) { try { var rr = await fetch("https://api.github.com/repos/piusjd8493/Tanza/releases/latest"), rj = rr.ok ? await rr.json() : null; due = rj ? vnum(rj.tag_name) >= vnum(web.ver) : now - web.at > 45 * 60000; } catch (e) { due = false; } }
+      if (due) { st.l = today; st.n++; add("🎉 Tanza " + up.ver, tr("upd", "A new version is ready. Open your profile to update.")); }
       kvSet("updRem", [st.v, st.f, st.l, st.n].join("|")); } } } catch (e) {}
     kvSet("last", now);
     if (out.length) {
