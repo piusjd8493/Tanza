@@ -791,7 +791,7 @@
       d.innerHTML = '<a href="#" role="button" data-mt="fs" title="' + esc(tr("Full screen")) + '">⛶</a><a href="#" role="button" data-mt="close" title="' + esc(tr("Zoom in to the closest level")) + '">🔍</a>';
       L.DomEvent.disableClickPropagation(d);
       L.DomEvent.on(d, "click", function (e) { L.DomEvent.preventDefault(e); var t = e.target.closest("[data-mt]"); if (!t) return; var k = t.getAttribute("data-mt");
-        if (k === "close") { m.flyTo(pt || m.getCenter(), m.getMaxZoom(), { duration: 0.8 }); return; }
+        if (k === "close") { var to = pt || m.getCenter(); window.TzMap.best(L, to).then(function (z) { m.flyTo(to, z, { duration: 0.8 }); }); return; }
         var on = !el.classList.contains("tz-mfs"); el.classList.toggle("tz-mfs", on); document.documentElement.classList.toggle("tz-mfs-on", on); t.textContent = on ? "✕" : "⛶";
         if (on) m.scrollWheelZoom.enable(); setTimeout(function () { m.invalidateSize(); }, 80); });
       return d; } });
@@ -805,7 +805,7 @@
       document.querySelectorAll(".tz-lmap:not(.on)").forEach(function (el) {
         el.classList.add("on");
         var lat = +el.getAttribute("data-lat"), lng = +el.getAttribute("data-lng");
-        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([lat, lng], 17);
+        var m = L.map(el, { zoomControl: true, scrollWheelZoom: false, maxZoom: 20, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([lat, lng], 17);
         window.TzMap.add(L, m, { tr: tr });
         L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(m);
         mapTools(L, m, el, [lat, lng]);
@@ -842,7 +842,7 @@
     var map = null;
     leaflet().then(function (L) {
       var el = ov.querySelector(".tzm-pmap");
-      map = L.map(el, { zoomControl: true, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([start.lat, start.lng], myPlace() ? 18 : 14);
+      map = L.map(el, { zoomControl: true, maxZoom: 20, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([start.lat, start.lng], myPlace() ? 18 : 14);
       try { L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map); } catch (e) {}
       window.TzMap.add(L, map, { tr: tr });
       if (B.shop && B.shop.geo) L.circleMarker([B.shop.geo.lat, B.shop.geo.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#F26A0F", fillOpacity: 1 }).addTo(map).bindTooltip(B.shop.name || tr("The business"));

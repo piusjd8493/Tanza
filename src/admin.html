@@ -797,7 +797,7 @@
     $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + esc(r.owner || r.name || pretty(r.id)) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
     /* mini map */
     if (TAB === "home" && window.L && $("f-map").open){ try {
-      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:22, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
+      if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:20, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
       HMAP.invalidateSize(); HMAPL.clearLayers(); var bb = [];
       mapPins().forEach(function(x){ var gg = x.sh.geo, r = x.r, okk = r.st && r.st.on; L.circleMarker([gg.lat, gg.lng], {radius:7, weight:2, color:"#fff", fillColor:okk ? (r.st.left <= 7 ? "#e8a33d" : "#1f9d55") : "#d64545", fillOpacity:1}).bindTooltip(esc(x.sh.name), {direction:"top"}).bindPopup(mpHTML(x), {maxWidth:280}).addTo(HMAPL); bb.push([gg.lat, gg.lng]); });
       if (bb.length && !HFIT){ HFIT = true; HMAP.fitBounds(bb, {padding:[24, 24], maxZoom:12}); }
@@ -1225,7 +1225,7 @@
   function pinCol(r){ var st = r.st || {}; return !st.on ? "#d64545" : st.left <= 7 ? "#e8a33d" : "#1f9d55"; }
   function pinKey(x){ return x.r.id + "/" + x.sh.sid; }
   /* room is left above the box because Kiswahili words can make it taller */
-  function mapPop(x){ L.popup({autoPanPaddingTopLeft:[10, 30], maxWidth:290, minWidth:220, maxHeight:Math.max(200, MAP.getSize().y - 70), offset:[0, -6]}).setLatLng([x.sh.geo.lat, x.sh.geo.lng]).setContent(mpHTML(x)).openOn(MAP); }
+  function mapPop(x){ L.popup({autoPanPaddingTopLeft:[10, 30], maxWidth:Math.min(290, MAP.getSize().x - 72), minWidth:220, maxHeight:Math.max(200, MAP.getSize().y - 70), offset:[0, -6]}).setLatLng([x.sh.geo.lat, x.sh.geo.lng]).setContent(mpHTML(x)).openOn(MAP); }
   /* pins that would sit on top of each other become one numbered pin; each other pin shows the shop's name when there is room for it */
   function drawPins(quiet){
     if (!MAP) return; $("smap").classList.toggle("still", quiet === true); /* pins pop in when the map opens or zooms, not each time new numbers arrive */ MAPL.clearLayers(); var z = MAP.getZoom(), groups = [], used = [];
@@ -1252,7 +1252,7 @@
     $("map-leg").innerHTML = '<span><i style="background:#1f9d55"></i>Paid up · <b>' + lg.g + '</b></span><span><i style="background:#e8a33d"></i>Ending in 7 days · <b>' + lg.o + '</b></span><span><i style="background:#d64545"></i>Time ended · <b>' + lg.r + '</b></span><span class="muted">Tap a pin to see everything</span>';
     drawMapLists();
     if (!window.L){ $("smap").innerHTML = '<p class="muted" style="padding:16px">The map could not load. Check the internet and open this tab again.</p>'; return; }
-    if (!MAP){ MAP = L.map("smap", {zoomControl:true, maxZoom:22}).setView([-6.37, 34.89], 5);
+    if (!MAP){ MAP = L.map("smap", {zoomControl:true, maxZoom:20}).setView([-6.37, 34.89], 5);
       MAPL = L.layerGroup().addTo(MAP);
       MAPV = TzMap.add(L, MAP, {over:{"📍 Businesses": MAPL}, on:mvPaint}); MAP.on("zoomend", drawPins);
       L.control.scale({imperial:false}).addTo(MAP); }
