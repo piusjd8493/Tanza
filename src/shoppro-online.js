@@ -622,6 +622,8 @@
     b.addEventListener("click", function (ev) { var a = ev.target.getAttribute("data-a"); if (a === "renew") supDialog("pay"); if (a === "x") { lsSet("sp-lic-hide", String(lic.end) + "|" + lic.left); b.remove(); } });
     document.body.appendChild(b);
   }
+  /* the app calls this when the language changes, so the note is never in two languages */
+  window.__tzLicBar = function () { if (document.getElementById("sp-lic-bar")) paintBanner(); };
   var goneWatch = null;
   function watchGone() {
     if (goneWatch || !T) return;
