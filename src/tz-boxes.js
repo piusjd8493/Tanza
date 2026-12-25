@@ -105,6 +105,8 @@
       both("clean", "::after") + "{background:radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--g1) 13%,transparent) 0 27%,transparent 27.4%),radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--g1) 9%,transparent) 0 44%,transparent 44.4%)}",
       icon("clean") + "{background:var(--g1);color:#fff}",
       "html.bxt-clean .nl .nl-card .nl-ci svg:last-child{color:var(--muted)}",
+      /* the profile panel on More is low and wide, so its arrow can meet the snow or a sail: give it a dark circle */
+      "html.bxt:not(.bxt-cute,.bxt-clean) .nl .nl-me>svg{box-sizing:content-box;padding:4px;border-radius:50%;background:rgba(0,0,0,.34)}",
       "html:is(.bxt-cute,.bxt-clean) .nl .nl-card::before{display:none}"].join("");
     /* the picker */
     s += ".bxt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px 10px}" +
