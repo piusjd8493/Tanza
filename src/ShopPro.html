@@ -1005,7 +1005,7 @@ label.perm{background:none;color:inherit;font-weight:400}
 .pf .k-made,.pf .kind-help,.pf .k-lab{display:none}
 .pf[data-k="made"] .k-made,.pf[data-k="service"] .kind-help[data-for="service"],.pf[data-k="made"] .kind-help[data-for="made"],.pf[data-k="service"] .k-lab[data-for="service"],.pf:not([data-k="service"]) .k-lab[data-for="stock"]{display:block}
 .pf[data-k="made"] .k-nomade,.pf:not([data-k="stock"]) .k-stock{display:none}
-.pf .k-rent{display:none}.pf[data-k="rent"] .k-rent,.pf[data-k="rent"] .kind-help[data-for="rent"]{display:block}.pf[data-k="rent"] .k-lab[data-for="stock"]{display:none}.pf[data-k="rent"] .k-lab[data-for="rent"]{display:inline}
+.pf[data-k="service"] .vz-pr .k-lab[data-for="stock"]{display:block}.pf .k-rent{display:none}.pf[data-k="rent"] .k-rent,.pf[data-k="rent"] .kind-help[data-for="rent"]{display:block}.pf[data-k="rent"] .k-lab[data-for="stock"]{display:none}.pf[data-k="rent"] .k-lab[data-for="rent"]{display:inline}
 .rent-card .rent-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.rent-card .rent-row:first-child{border-top:0}.rent-card .rent-row .grow small{display:block;color:var(--muted)}.rent-late{color:var(--bad);font-weight:700}.rent-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .wk-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}@media (max-width:480px){.wk-row{grid-template-columns:92px 1fr 1fr;gap:4px}.wk-row .input{padding:5px 4px;font-size:13px}}.wk-row label{display:flex;gap:6px;align-items:center;font-weight:600}.hrs-form{display:flex;flex-direction:column;gap:6px}.hrs-form .wk-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0}.hrs-form .wk-row.off{opacity:.55}.hrs-head{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;padding:0 10px;font-weight:700;opacity:.75}@media (max-width:600px){.hrs-head{grid-template-columns:92px 1fr 1fr;gap:4px}}.hrs-shut{margin-top:4px}.hrs-link{background:var(--accent-soft);border-radius:12px;padding:8px 10px}.hrs-pill{border:0;cursor:pointer;font:inherit}.hrs-view{display:flex;flex-direction:column;gap:6px}.hrs-v{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}.hrs-v.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}.hrs-v.off span{color:var(--bad,#c0262d)}.wk-row .input{padding:6px 8px}.wk-row.off .input{opacity:.4}
 .sec-lite{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}.sec-lite summary{cursor:pointer}.ord-h .avatar{width:36px;height:36px;flex:none;margin-right:8px}
@@ -1228,6 +1228,10 @@ button.d2-card{font:inherit;color:inherit;text-align:left;width:100%;cursor:poin
 #app.tz-snapped{pointer-events:none}#app.tz-snapped .overlay,#app.tz-snapped .toast{display:none}.prod-w{display:flex;flex-direction:column;min-width:0}.prod-w>.prod{flex:1 1 auto}.prod-w.in>.prod{border-bottom-left-radius:0;border-bottom-right-radius:0}.pq{display:flex;align-items:center;gap:4px;padding:4px;background:var(--accent);border-radius:0 0 12px 12px;color:var(--accent-ink,#fff)}.pq-t{flex:1;text-align:center;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pq-b{width:38px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.2);color:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}.pq-b:active{transform:scale(.92)}.pq-x{font-size:15px;background:rgba(0,0,0,.18)}.chg-box{margin-top:6px;padding:10px 12px;border-radius:12px;background:rgba(26,127,90,.10);border:1px solid rgba(26,127,90,.25)}.chg-box.kept{background:rgba(30,90,200,.08);border-color:rgba(30,90,200,.25)}.chg-t{font-size:15px}.chg-t b{font-size:18px}.chg-k{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;cursor:pointer}.rep-extra{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(26,127,90,.08);border:1px solid rgba(26,127,90,.2);display:grid;gap:6px;font-size:13px}.rep-extra>div{display:flex;justify-content:space-between;gap:10px}.see-clamp{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}.see-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font:inherit;font-weight:700;font-size:14px;padding:12px;cursor:pointer;border-radius:0 0 14px 14px}.see-more:hover{background:rgba(30,90,200,.06)}.inst-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft,#f6f8fb)}.inst-sum{margin-top:8px;font-size:13px}.inst-l{display:inline-block;margin-left:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(30,90,200,.08)}.inst-l.late{background:rgba(200,40,40,.12);color:#b42318}.pk-row{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.pk-row:first-child{border-top:0;margin-top:6px}.pk-row-h{display:flex;justify-content:space-between;align-items:center}.pk-add-row{margin-top:10px}.pk-seg{flex-wrap:wrap}.pk-sel{width:auto;max-width:160px;padding:4px 8px;height:auto;font-size:13px;margin-left:6px}.pk-p{font-size:.92em;opacity:.85}.pk-note{margin-top:2px}.pk-seg{margin-left:6px;vertical-align:middle}.pk-seg button{padding:3px 10px;font-size:12.5px}
 .vz-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--surface)}.vz-f-s,.vz-ra{grid-column:1/-1}.vz-ra{display:flex;justify-content:flex-end;gap:16px}.vz-common{margin-bottom:10px}@media (min-width:640px){.vz-row{grid-template-columns:repeat(4,minmax(0,1fr))}.vz-f-s{grid-column:span 2}}
 .pf[data-s="sizes"] .vz-common,.pf[data-s="sizes"] .vz-f-k,.pf[data-s="one"] .vz-box,.pf[data-s="packs"] .vz-box,.pf[data-s="one"] .pk-box:not(.cyl-box),.pf[data-s="sizes"] .pk-box,.pf[data-s="both"] .pk-box,.pf[data-s="sizes"] .vz-solo,.pf[data-s="both"] .vz-solo{display:none!important}.pf.vz-lock .vz-kind{display:none}.vz-box .toolbar select{flex:1 1 180px;width:auto}
+.pf[data-new="1"]>:not(.ac-field){display:none!important}.pf[data-new="2"] .pf-1,.pf[data-new="2"] #pf-ex,.pf-known .cat-field,.pf-known .pf-unit,.pf-known .vz-kind{display:none!important}.pf-1{margin-top:6px}.pf[data-new] .pf-pic{background:var(--accent-soft);border-color:transparent}
+.pf:not([data-mix]) .vz-mix,.pf:not([data-s="mix"]) .vz-mixh{display:none!important}.pf .vz-mix{grid-column:1/-1}.vz-hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px}.vz-hint:empty{display:none}.vz-hint .chip{font-size:12.5px;padding:5px 10px;cursor:pointer;color:var(--accent);border-color:var(--accent)}
+.pf[data-s="mix"] .vz-common,.pf[data-s="mix"] .vz-f-k,.pf[data-s="mix"] .vz-f-b,.pf[data-s="mix"] .pk-box,.pf[data-s="mix"] #vz-have,.pf[data-s="mix"] #vz-ideas{display:none!important}.pf[data-s="mix"] .vz-box{order:1}.pf[data-s="mix"] .opt-more{order:2}.vz-mixh{display:block;margin-bottom:8px}
+.pf-pic .thumb{position:relative;overflow:visible}.pf-pic .small{overflow-wrap:anywhere;min-width:0}@media(max-width:350px){.pf[data-new] .pf-pic .small{flex-basis:140px}}@media(max-width:350px){.pf[data-new] .pf-pic{flex-wrap:wrap}.pf[data-new] .pf-pic .btn{margin-inline-start:68px}}.pf-cam{position:absolute;inset-inline-end:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.pf-cam svg{width:14px;height:14px}.pf-cam:before{content:"";position:absolute;inset:-9px}
 .vz-pg+.vz-pg{margin-top:14px}.vz-pgh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.pk-opt.vz-out{opacity:.55}.vz-rr{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.vz-rr>div:first-child{align-self:center}.vz-rr>div:first-child span{display:block}
 .vz-ph{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.vz-ph:last-child{border:0}
 .vz-tg{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;margin-top:4px;cursor:pointer}tr.vz-s>td{background:var(--sunk)}tr.vz-s .pcell{padding-left:22px}
@@ -2332,7 +2336,7 @@ function acOpen(input){
   if ((kind === "product" || kind === "list") && (!items.length || (items.length === 1 && norm(items[0].v) === norm(input.value) && kind === "list"))){ acClose(); return; }
   if (ac.box && ac.input !== input) acClose();
   var q = input.value.trim();
-  ac.input = input; ac.items = items; ac.idx = q && items.length && norm(items[0].show || items[0].v).indexOf(norm(q)) === 0 ? 0 : -1;
+  ac.input = input; ac.items = items; ac.idx = kind !== "product" && q && items.length && norm(items[0].show || items[0].v).indexOf(norm(q)) === 0 ? 0 : -1;
   if (!ac.box){ ac.box = document.createElement("div"); ac.box.className = "ac-list"; ac.box.setAttribute("role", "listbox"); input.parentNode.appendChild(ac.box); }
   if (!items.length){
     if (input.value.trim()) ac.box.innerHTML = '<div class="ac-empty">No match in the list. You can keep what you typed.</div>';
@@ -2753,11 +2757,12 @@ function productPicked(o, input){
     if (note) note.innerHTML = '<span class="pill warn">' + T("Already in stock") + '</span> <button type="button" class="link-btn" data-act="restock-from-form" data-id="' + o.pid + '">' + T("Restock it instead") + '</button>';
     return;
   }
-  var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit");
-  if (cat && (!cat.value || cat.getAttribute("data-auto") === "1")){ cat.value = o.cat; cat.setAttribute("data-auto", "1"); }
-  if (unit && (!unit.value || unit.getAttribute("data-auto") === "1")){ unit.value = o.unit; unit.setAttribute("data-auto", "1"); }
+  var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit"), d = detectProduct(o.v) || {}, auto = function(e){ return e && (!e.value || e.getAttribute("data-auto") === "1"); };
+  if (auto(cat)){ cat.value = o.cat; cat.setAttribute("data-auto", "1"); }
+  if (auto(unit)){ unit.value = o.unit; unit.setAttribute("data-auto", "1"); }
   pfKindAuto(f, kitKind(o.cat, o.v, o.unit));
-  if (note) note.innerHTML = '<span class="pill acc">' + T("Detected type") + '</span> <span>' + esc(T(o.cat)) + (o.unit ? " · " + esc(o.unit) : "") + '</span> <span class="small">' + T("You can change it") + '</span>';
+  if (note) note.innerHTML = "";
+  pfAuto(f, {cat:o.cat, unit:o.unit, src:"list", how:d.how, su:d.su}, o.v);
   var nx = f.querySelector("#m-cost"); if (nx) setTimeout(function(){ nx.focus(); }, 0);
 }
 
@@ -4692,7 +4697,9 @@ function vzThumb(l){ var ph = vzPhoto(l); return ph ? imgTag(ph, "", "") : vzDra
 /* the products that sell most, the sizes of one product together */
 function vzTop(gs, n){ var s = nlSold(), v = function(g){ return sum(g.l, function(p){ return s[p.id] || 0; }); }; return [].concat.apply([], gs.slice().sort(function(a, b){ return v(b) - v(a); }).slice(0, n).map(function(g){ return g.l; })); }
 function vzFrom(l){ var a = l.map(function(p){ return num(p.price); }).filter(function(n){ return n > 0; }), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return !a.length ? "" : lo === hi ? money(lo) : tf("from {0}", money(lo)); }
-function vzQty(l){ var q = roundQ(sum(l, function(p){ return Math.max(0, num(p.qty)); })), u = l[0].unit || "", same = l.every(function(p){ return (p.unit || "") === u; }); return fmtN(q, q % 1 ? 2 : 0) + (same && u ? " " + esc(unitN(u, q)) : ""); }
+function vzQty(l){ var by = {}, us = []; l.forEach(function(p){ var u = p.unit || ""; if (!(u in by)){ by[u] = 0; us.push(u); } by[u] += Math.max(0, num(p.qty)); });
+  if (us.length > 2 || us.indexOf("") >= 0 && us.length > 1){ var a = roundQ(sum(us, function(u){ return by[u]; })); return fmtN(a, a % 1 ? 2 : 0); }
+  return us.map(function(u){ var q = roundQ(by[u]); return fmtN(q, q % 1 ? 2 : 0) + (u ? " " + esc(unitN(u, q)) : ""); }).join(" + "); }
 /* a barcode can belong to a pack too (the carton has its own code) */
 function pkByCode(code){ code = String(code || "").trim(); if (!code) return null; for (var i = 0; i < state.products.length; i++){ var p = state.products[i], o = pkAll(p).filter(function(x){ return x.bc && String(x.bc) === code; })[0]; if (o) return {p:p, o:o}; } return null; }
 /* old prices of a product: kept each time the buy or sell price changes */
@@ -4743,10 +4750,10 @@ function vzRowHTML(x, n){ x = x || {}; var k = pkAll(x)[0] || {}, inp = function
     '<div class="vz-ra">' + (x.id && x.vg ? '<button type="button" class="link-btn" data-act="vz-one" data-id="' + x.id + '">' + T("More for this size") + '</button>' : "") + '<button type="button" class="link-btn" data-act="vz-row-del">' + T(x.id ? "Take out" : "Remove") + '</button></div></div>'; }
 function vzFormHTML(p, isNew, one){
   var m = vzMode(p, one), grp = p.vg && !one, l = grp ? vzOf(p) : p.id ? [p] : [{}, {}], k = {}; if (p.id && !grp) l.push({}); l.forEach(function(x){ if (!k.u && pkAll(x)[0]) k = pkAll(x)[0]; });
-  var opts = [["one", "📦", "Single price"], ["sizes", "📐", "By size"], ["packs", "🧃", "Single & bulk"], ["both", "🗃️", "Size & bulk"]].filter(function(o){ return grp ? o[0] === "sizes" || o[0] === "both" : p.vg ? o[0] === "one" || o[0] === "packs" : true; });
+  var opts = [["one", "📦", "Single price"], ["sizes", "📐", "By size"], ["packs", "🧃", "Single & bulk"], ["both", "🗃️", "Size & bulk"]].concat(isNew ? [["mix", "🛢️", "Loose & packed"]] : []).filter(function(o){ return grp ? o[0] === "sizes" || o[0] === "both" : p.vg ? o[0] === "one" || o[0] === "packs" : true; });
   var free = !isNew || !isWorker() ? state.products.filter(function(x){ return !noStock(x) && !x.vg && x.id !== p.id; }).sort(function(a, b){ return a.name.localeCompare(b.name); }) : [];
-  return '<div class="field full k-stock"><label>' + T("How do you sell this?") + '</label><div class="kind-seg vz-seg">' + opts.map(function(o){ return '<label class="kind-o"><input type="radio" name="soldm" value="' + o[0] + '"' + (o[0] === m ? " checked" : "") + '><span><i>' + o[1] + '</i>' + esc(T(o[2])) + '</span></label>'; }).join("") + '</div></div>' +
-    (p.vg && one ? '<div class="field full"><label for="m-vs">' + T("Size") + '</label><input class="input" id="m-vs" name="vs" maxlength="40" value="' + esc(p.vs || "") + '"></div>' : '<div class="full k-stock vz-box"><div class="vz-common form-grid">' +
+  return '<div class="field full k-stock"><label>' + T("How do you sell this?") + '</label><div class="kind-seg vz-seg">' + opts.map(function(o){ return '<label class="kind-o' + (o[0] === "mix" ? " vz-mix" : "") + '"><input type="radio" name="soldm" value="' + o[0] + '"' + (o[0] === m ? " checked" : "") + '><span><i>' + o[1] + '</i>' + esc(T(o[2])) + '</span></label>'; }).join("") + '</div>' + (isNew ? '<div class="small vz-hint"></div>' : "") + '</div>' +
+    (p.vg && one ? '<div class="field full"><label for="m-vs">' + T("Size") + '</label><input class="input" id="m-vs" name="vs" maxlength="40" value="' + esc(p.vs || "") + '"></div>' : '<div class="full k-stock vz-box">' + (isNew ? '<b class="vz-mixh">' + T("In packs or bottles") + '</b>' : "") + '<div class="vz-common form-grid">' +
       fld("m-vzu", T("Name of the pack"), k.u || "", 'list="pku-list" autocomplete="off" placeholder="' + esc(T("e.g. carton, crate, box")) + '"') + fld("m-vzn", T("How many are inside?"), k.n || "", 'inputmode="decimal" placeholder="12"') + '</div>' +
       '<div id="vz-ideas"></div><div id="vz-rows">' + l.map(vzRowHTML).join("") + '</div><div class="toolbar"><button type="button" class="btn sm" data-act="vz-row-add">＋ ' + T("Add another size") + '</button>' +
       (free.length ? '<select class="input" id="vz-have" aria-label="' + esc(T("Add a product you already have")) + '"><option value="">' + T("Add a product you already have") + '</option>' + free.map(function(x){ return '<option value="' + x.id + '" data-nt>' + esc(x.name) + '</option>'; }).join("") + '</select>' : "") + '</div></div>');
@@ -4754,7 +4761,12 @@ function vzFormHTML(p, isNew, one){
 function vzNext(){ var n = 0; document.querySelectorAll("#vz-rows .vz-row").forEach(function(r){ n = Math.max(n, +r.getAttribute("data-n") + 1); }); return n; }
 function vzPaint(){ var f = document.querySelector(".pf"); if (!f) return; var r = f.querySelector("input[name=soldm]:checked"), k = f.getAttribute("data-k"); f.setAttribute("data-s", k === "stock" && r ? r.value : "one");
   if (r && r.value === "packs"){ var b = f.querySelector(".pk-box"); if (b) b.open = true; }
-  var u = (($("#m-vzu") || {}).value || "").trim(); f.querySelectorAll(".vz-f-k label").forEach(function(x){ x.textContent = u ? tf("Price of 1 {0}", u) : T("Price of one pack"); }); vzIdeas(); }
+  var u = (($("#m-vzu") || {}).value || "").trim(); f.querySelectorAll(".vz-f-k label").forEach(function(x){ x.textContent = u ? tf("Price of 1 {0}", u) : T("Price of one pack"); });
+  if (f.hasAttribute("data-new")){ pfMixRows(); var hb = f.querySelector(".vz-hint"), a = String(pfD.how || "").split(":"), m = r ? r.value : "one"; if (hb) hb.innerHTML = m === "one" ? (a[0] === "packs" ? '<button type="button" class="chip" data-act="pf-also">＋ ' + tf("Also by the {0}", esc(T(a[1]))) + '</button>' : "") : T(VZ_HINT[m] || "");
+    var per = (($("#m-unit") || {}).value || "").trim(); f.querySelectorAll(".pf-per").forEach(function(x){ x.textContent = /^(l|kg|g|ml|m)$/i.test(per) ? " (1 " + T(per) + ")" : ""; }); }
+  vzIdeas(); }
+/* one short line under "How do you sell this?" for the way that is chosen */
+var VZ_HINT = {sizes:"Every size has its own price and stock.", packs:"One by one, and also by the pack.", both:"Every size, and also by the pack.", mix:"Loose by the litre or kilo, and also packed. Each has its own stock."};
 document.addEventListener("change", function(e){ var t = e.target; if (!t || !t.closest || !t.closest(".pf")) return;
   if (t.id === "vz-have" && t.value){ var p = prod(t.value), box = $("#vz-rows"); if (p && box && !box.querySelector('[data-id="' + p.id + '"]')){
       var nm = norm(($("#m-name") || {}).value).split(" ").filter(Boolean), s = p.name.split(/\s+/).filter(function(w){ return nm.indexOf(norm(w)) < 0; }).join(" ") || p.name;
@@ -4776,13 +4788,15 @@ function vzSave(p, isNew, v, mode){
   document.querySelectorAll("#vz-rows .vz-row").forEach(function(r){
     var g = function(k){ var e = r.querySelector('[data-vz="' + k + '"]'); return e ? String(e.value).trim() : ""; }, x = {id:r.getAttribute("data-id") || "", s:g("s"), c:g("c"), p:num(g("p")), q:num(g("q")), b:g("b"), k:num(g("k"))}, q0 = (r.querySelector("[data-q0]") || {getAttribute:function(){ return null; }}).getAttribute("data-q0");
     x.d = q0 == null || g("q") === "" ? 0 : x.q - num(q0);
-    if (!x.id && !x.s && !x.p && !x.c && !x.q) return;
+    if (!x.id && (!x.s || mode === "mix") && !x.p && !x.c && !x.q) return;
     if (!x.s) bad = bad || T("Write the name of every size.");
     else if (seen[norm(x.s)]) bad = bad || T("Two sizes have the same name. Give each size its own name.");
     else if (!(x.p > 0)) bad = bad || tf("Enter the sell price of {0}.", x.s);
     else if (!W && x.c === "") bad = bad || tf("Enter the buy price of {0}.", x.s);
     else if (x.q < 0 && (!x.id || x.d)) bad = bad || T("The quantity cannot be below zero.");
     seen[norm(x.s)] = 1; rows.push(x); });
+  /* loose and packed: the loose litres or kilos are the first size, with their own unit and stock */
+  if (mode === "mix"){ var lo = T("Loose"); if (seen[norm(lo)]) bad = bad || T("Two sizes have the same name. Give each size its own name."); rows.forEach(function(x){ x.u = pfD.su && !/^(l|kg)$/i.test(pfD.su) ? pfD.su : /^l$/i.test(v.unit.trim()) ? "btl" : "pkt"; }); rows.unshift({id:"", s:lo, c:String(v.cost || "").trim(), p:num(v.price), q:pfQty() || 0, b:String(v.barcode || "").trim(), k:0, d:0, u:v.unit.trim()}); }
   if (!bad && !rows.length) bad = T("Add at least one size.");
   if (!bad && both && (!u || !(un > 0))) bad = T("Write the name of the pack and how many are inside.");
   if (!bad && both && !rows.some(function(x){ return x.k > 0; })) bad = T("Enter the price of the pack for at least one size.");
@@ -4791,10 +4805,10 @@ function vzSave(p, isNew, v, mode){
   /* sizes that already exist only take what was changed in the form, so their own picture, supplier or low-stock level stays */
   var same = function(a, b){ return JSON.stringify(a == null ? "" : a) === JSON.stringify(b == null ? "" : b); }, was = {}, ch = {};
   Object.keys(base).forEach(function(k){ was[k] = p[k] == null ? (k === "photos" ? [] : "") : p[k]; if (!same(was[k], base[k])) ch[k] = base[k]; });
-  var before = p.vg ? vzOf(p) : [], keep = {};
+  var before = p.vg ? vzOf(p) : [], keep = {}, lu = before.length > 1 ? before[before.length - 1].unit : "";
   rows.forEach(function(x, i){
     var q = x.id ? prod(x.id) : null, oc = 0, op = 0, fresh = !q;
-    if (fresh){ q = Object.assign({id:uid(), qty:x.q}, clone(base)); if (W) q.needCost = 1; }
+    if (fresh){ q = Object.assign({id:uid(), qty:x.q}, clone(base)); if (x.u) q.unit = x.u; else if (lu && lu !== p.unit) q.unit = lu; if (W) q.needCost = 1; }
     else { oc = num(q.cost); op = num(q.price); Object.keys(ch).forEach(function(k){ if (k === "photo" && q.photo && !same(q.photo, was.photo)) return; q[k] = clone(ch[k]); }); }
     keep[q.id] = 1; q.name = vzName(q, vn, x.s, q === p && !nmSame(vn, (p.vg && p.vn) || p.name)); q.vg = vg; q.vn = vn; q.vs = x.s; q.vi = i; q.price = x.p; q.barcode = x.b; if (!W){ q.cost = num(x.c); if (q.cost > 0) delete q.needCost; } else if (fresh) q.cost = 0;
     var o0 = pkAll(q)[0], rest = q.pks || [];
@@ -6667,14 +6681,15 @@ function productForm(p, one){
   var isNew = !p; p = p || {name:"", category:"", unit:"", cost:"", price:"", qty:"", reorder:"", supplier:"", kind:bizCfg().k || "stock", ing:[]};
   var k0 = pKind(p), eg = bizCfg().e, grp = !!(p.vg && !one);
   modal(isNew ? "Add product" : p.vg && one ? T("Edit product") + ": " + p.name : "Edit product",
-    '<div class="form-grid pf' + (p.vg ? " vz-lock" : "") + '" data-k="' + k0 + '" data-s="' + vzMode(p, one) + '">' +
+    '<div class="form-grid pf' + (p.vg ? " vz-lock" : "") + '" data-k="' + k0 + '" data-s="' + vzMode(p, one) + '"' + (isNew ? ' data-new="1"' : "") + '>' +
+    '<div class="field full ac-field"><label for="m-name">Product name</label><input class="input" id="m-name" name="name" value="' + esc(p.vg ? p.vn : p.name) + '" required placeholder="' + esc(eg ? T(eg) : T("e.g. Sugar 1kg")) + '" autocomplete="off"' + (isNew ? ' data-ac="product"' : "") + '>' + (isNew ? '<div class="small pf-1">' + T("Write the name in any language. Tanza does the rest.") + '</div>' : "") + '<div class="small" id="m-name-note"></div><div class="pf-pic" id="pf-pic" hidden></div><div class="pf-ex" id="pf-ex"></div></div>' +
     '<div class="field full vz-kind"><label>' + T("What do you sell?") + '</label><div class="kind-seg">' + [["stock", "📦", "Products"], ["service", "✂️", "Services"], ["made", "🍲", "Things I make"], ["rent", "🔁", "Rentals"]].map(function(k){ return '<label class="kind-o"><input type="radio" name="kind" value="' + k[0] + '"' + (k0 === k[0] ? " checked" : "") + '><span><i>' + k[1] + '</i>' + T(k[2]) + '</span></label>'; }).join("") + '</div>' +
       '<div class="small kind-help" data-for="service">' + T("For haircuts, repairs, rides, lessons, rooms and other work. No stock count, it never runs out.") + '</div><div class="small kind-help" data-for="made">' + T("For food, juice, cakes and other things you make. Selling one takes its ingredients out of stock and counts their real cost.") + '</div><div class="small kind-help" data-for="rent">' + T("For outfits, gowns, tents, chairs, machines and tools you hire out and get back. The price is per day.") + '</div></div>' +
     '<div class="field k-rent"><label for="m-rqty">' + T("How many do you have to rent out?") + '</label><input class="input" id="m-rqty" name="rqty" value="' + esc(isRent(p) ? (p.qty || "") : "") + '" inputmode="numeric" placeholder="' + esc(T("e.g. 3")) + '"></div>' +
-    '<div class="field full ac-field"><label for="m-name">Product name</label><input class="input" id="m-name" name="name" value="' + esc(p.vg ? p.vn : p.name) + '" required placeholder="' + esc(eg ? T(eg) : T("e.g. Sugar 1kg")) + '" autocomplete="off"' + (isNew ? ' data-ac="product"' : "") + '><div class="small" id="m-name-note"></div><div class="pf-pic" id="pf-pic" hidden></div><div class="pf-ex" id="pf-ex"></div></div>' + vzFormHTML(p, isNew, one) +
+    vzFormHTML(p, isNew, one) +
     '<div class="field cat-field"><label for="m-category">' + T("Product group") + '</label><div class="cat-row"><input class="input" id="m-category" name="category" value="' + esc(p.category || "") + '" data-ac="list" data-src="cat" autocomplete="off" placeholder="' + esc(T("e.g. Groceries")) + '"><button type="button" class="btn cat-all" data-catbrowse title="' + esc(T("All categories")) + '">' + ic("box") + '<span>' + T("All") + '</span></button></div></div>' + '<datalist id="cat-list">' + allCats().map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
-    fld("m-unit", soldByLab(), p.unit, 'placeholder="pc, kg, L, pkt, btl" data-ac="list" data-src="unit" autocomplete="off"') + '<datalist id="unit-list">' + ["pc","kg","g","L","ml","pkt","btl","box","bag","bar","tin","tray","roll","can","jar","dozen","metre"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
-    (isWorker() ? '<div class="field k-nomade vz-solo small w-cost-note">🔒 ' + T("Only the owner sets the buy price. The owner gets a note to add it.") + '</div>' : '<div class="field k-nomade vz-solo"><label for="m-cost"><span class="k-lab" data-for="stock">' + T("Buying price") + '</span><span class="k-lab" data-for="service">' + T("Cost of materials per service (optional)") + '</span></label><input class="input" id="m-cost" name="cost" value="' + esc(p.cost == null ? "" : p.cost) + '" inputmode="decimal"></div>') + '<div class="vz-solo vz-pr">' + fld("m-price", '<span class="k-lab" data-for="stock">' + T("Selling price") + '</span><span class="k-lab" data-for="rent">' + T("Rent price per day") + '</span>', p.price, 'inputmode="decimal" required') + '</div>' +
+    fld("m-unit", soldByLab(), p.unit, 'placeholder="pc, kg, L, pkt, btl" data-ac="list" data-src="unit" autocomplete="off"').replace('class="field', 'class="field pf-unit') + '<datalist id="unit-list">' + ["pc","kg","g","L","ml","pkt","btl","box","bag","bar","tin","tray","roll","can","jar","dozen","metre"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
+    (isWorker() ? '<div class="field k-nomade vz-solo small w-cost-note">🔒 ' + T("Only the owner sets the buy price. The owner gets a note to add it.") + '</div>' : '<div class="field k-nomade vz-solo"><label for="m-cost"><span class="k-lab" data-for="stock">' + T("Buying price") + '<span class="pf-per" data-nt></span></span><span class="k-lab" data-for="service">' + T("Cost of materials per service (optional)") + '</span></label><input class="input" id="m-cost" name="cost" value="' + esc(p.cost == null ? "" : p.cost) + '" inputmode="decimal"></div>') + '<div class="vz-solo vz-pr">' + fld("m-price", '<span class="k-lab" data-for="stock">' + T("Selling price") + '<span class="pf-per" data-nt></span></span><span class="k-lab" data-for="rent">' + T("Rent price per day") + '</span>', p.price, 'inputmode="decimal" required') + '</div>' +
     '<div class="full k-stock vz-solo pf-q" id="pf-q" data-base="' + (isNew || isRent(p) ? "" : num(p.qty)) + '"><b>' + T("Stock available") + '</b><div class="pf-q-row"></div><div class="small pf-q-sum" data-nt></div>' + (isNew ? "" : '<div class="small">' + T("New delivery? Use Restock, so what you paid is counted too.") + '</div>') + '</div>' +
     (function(){ var list = [p.pk].concat(p.pks || []).filter(function(o){ return o && o.u; }), on = list.length > 0; if (!list.length) list = [{}];
       return '<details class="full pk-box k-stock"' + (on ? " open" : "") + '><summary>📦 <b>' + T("Packs") + '</b> <span class="small">' + T("e.g. 1 carton = 12 bottles, 1 tray = 30 eggs") + '</span></summary><div id="pk-rows">' +
@@ -6695,6 +6710,7 @@ function productForm(p, one){
       if (!isNew) p = prodNow(p);
       if (!v.name.trim()) return modalErr("Enter a product name."), false;
       var kr = document.querySelector(".pf input[name=kind]:checked"), kind = kr && (kr.value === "service" || kr.value === "made" || kr.value === "rent") ? kr.value : "stock", ing = [], smr = document.querySelector(".pf input[name=soldm]:checked"), sm = kind === "stock" && smr ? smr.value : "one";
+      if (sm === "mix" && ![].some.call(document.querySelectorAll('#vz-rows [data-vz]:not([data-vz="s"])'), function(i){ return i.value.trim(); })) sm = "one";
       if (sm === "sizes" || sm === "both") return vzSave(p, isNew, v, sm);
       if (num(v.price) <= 0) return modalErr("Enter a sell price above zero."), false;
       if (p.vg && !String(v.vs || "").trim()) return modalErr(T("Write the name of every size.")), false;
@@ -6703,6 +6719,7 @@ function productForm(p, one){
       if (kind === "rent" && !isNew && num(v.rqty) < rentOutN(p)) return modalErr(tf("{0} are rented out now. You cannot have fewer than that.", fmtN(rentOutN(p), 0))), false;
       if (kind === "made"){ document.querySelectorAll(".ing-row").forEach(function(r){ var pid = r.querySelector("select").value, q = num(r.querySelector("input").value); if (pid && q > 0 && pid !== p.id) ing.push({pid:pid, qty:q}); }); if (!ing.length) return modalErr(T("Add at least one ingredient, or choose another type.")), false; }
       if (kind === "stock" && !isWorker() && String(v.cost).trim() === "") return modalErr(T("Enter the buy price.")), false;
+      if (sm === "mix") return (pfQty() || 0) < 0 ? (modalErr(T("The quantity cannot be below zero.")), false) : vzSave(p, isNew, v, sm);
       var data = {name:v.name.trim(), category:v.category.trim() || guessCategory(v.name), unit:v.unit.trim(), cost:kind === "made" ? 0 : num(v.cost), price:num(v.price), reorder:(String(v.reorder).trim() === "" ? "" : num(v.reorder)), supplier:v.supplier.trim(), photo:v.photo || "", barcode:String(v.barcode || "").trim(), brand:String(v.brand || "").trim().slice(0, 40), kind:kind, ing:ing}; pfApply(data, v);
       if (p.vg){ data.vs = String(v.vs).trim(); data.vn = data.name; data.name = vzName(p, data.vn, data.vs); }
       else if (!isNew && nmSame(data.name, p.name)) data.name = p.name;
@@ -6767,9 +6784,13 @@ document.addEventListener("click", function(e){ if (e.target.closest && e.target
 /* the picture the product gets by itself; the shop's own photo always comes first */
 function pfPicPaint(){
   var b = $("#pf-pic"), n = $("#m-name"); if (!b || !n) return;
-  var h = $("#m-photo"), own = h ? h.value : "", k = document.querySelector(".pf input[name=kind]:checked"), ex = own || (k && (k.value === "service" || k.value === "rent")) ? "" : prodDraw({name:n.value, unit:($("#m-unit") || {}).value});
-  b.hidden = !own && !ex; if (b.hidden){ b.innerHTML = ""; return; }
-  b.innerHTML = '<span class="thumb">' + (own ? imgTag(own, "", "") : ex) + '</span><span class="small"><b>' + T(own ? "Your own photo" : "Automatic picture") + '</b>' + (own ? "" : T("Your own photo will replace it.")) + '</span>' + (assetsApi ? '<button type="button" class="btn sm" data-act="pick-photo" data-v="m-photo">' + ic("camera") + T(own ? "Change picture" : "Add picture") + '</button>' : "");
+  var f = b.closest(".pf"), nw = f && f.hasAttribute("data-new"), known = f && f.classList.contains("pf-known"), u = (($("#m-unit") || {}).value || "").trim(), g = (($("#m-category") || {}).value || "").trim();
+  var h = $("#m-photo"), own = h ? h.value : "", k = document.querySelector(".pf input[name=kind]:checked"), goods = !k || k.value === "stock" || k.value === "made", ex = own || !goods || !n.value.trim() ? "" : prodDraw({name:pfD.near && nw && !prodDraw({name:n.value}) ? pfD.near : n.value, unit:u});
+  b.hidden = !known && !own && !ex; if (b.hidden){ b.innerHTML = ""; return; }
+  var pic = assetsApi ? '<button type="button" class="pf-cam" data-act="pick-photo" data-v="m-photo" aria-label="' + esc(T(own ? "Change picture" : "Add picture")) + '" title="' + esc(T(own ? "Change picture" : "Add picture")) + '">' + ic("camera") + '</button>' : "";
+  b.innerHTML = '<span class="thumb">' + (own ? imgTag(own, "", "") : ex || ic("stock")) + pic + '</span>' + (known
+    ? '<span class="small"><b>' + (pfD.near ? tf("Looks like {0}.", '<span data-nt>' + esc(pfD.near) + '</span>') : esc(T(g))) + '</b>' + (pfD.near ? esc(T(g)) + (goods ? " · " : "") : "") + (goods ? soldByLab() + ' <span data-nt>' + esc(T(u)) + '</span>' : "") + '</span><button type="button" class="btn sm" data-act="pf-open">' + T("Change it") + '</button>'
+    : '<span class="small"><b>' + T(own ? "Your own photo" : "Automatic picture") + '</b>' + (own ? "" : T("Your own photo will replace it.")) + '</span>');
 }
 document.addEventListener("input", function(ev){ var t = ev.target; if (t && (t.id === "m-name" || t.id === "m-unit" || t.name === "kind") && $("#pf-pic")) setTimeout(pfPicPaint, 0); });
 function workerProductForm(p){
@@ -7879,27 +7900,43 @@ function sizeUnit(name){
   return "";
 }
 function nameWords(n){ return norm(n).split(" ").filter(function(w){ return w.length > 2 && !/^\d/.test(w) && !/^(the|and|for|with|ya|na|cha|la|za|wa|kwa|pcs|pkt|kg|ml|ltr)$/.test(w); }); }
-/* returns {cat, unit, src} */
+/* what the product is, whatever language its name is in (tz-know.js) */
+var knowMem = {};
+function knowProduct(name, exact){
+  if (!window.TzKnow) return null; if (!exact) return TzKnow.find(name, {lang:lang(), cats:bizKit().cats});
+  var key = lang() + "|" + bizOf() + "|" + name; return key in knowMem ? knowMem[key] : (knowMem[key] = TzKnow.find(name, {lang:lang(), cats:bizKit().cats, exact:true}));
+}
+/* returns {cat, unit, src, how, near}: src "you" = learned from this owner, "shop" = like a product already in stock, "list" = known, "biz" = only the kind of business.
+   how = the usual way it is sold (see tz-know.js), near = the name is spelled a little differently from this known word */
 function detectProduct(name){
-  var n = norm(name); if (!n || n.length < 2) return null;
-  var learn = state.settings.learn || {}, words = nameWords(name);
-  if (learn["=" + n]){ var e = learn["=" + n].split("|"); return {cat:e[0], unit:e[1] || "", src:"you"}; }
-  for (var i = 0; i < words.length; i++){ if (learn[words[i]]){ var l = learn[words[i]].split("|"); return {cat:l[0], unit:sizeUnit(name) || l[1] || "", src:"you"}; } }
+  var n = norm(name); if (!n || (n.length < 2 && !/[^\x00-\x7f]/.test(n))) return null;
+  var learn = state.settings.learn || {}, words = nameWords(name), k = knowProduct(name), ex = k && !k.near ? k : null, sized = window.TzKnow && TzKnow.size(name);
+  var is = function(w){ if (!ex) return true; var x = knowProduct(w, true); return !!x && x.id === ex.id; };
+  var give = function(cat, unit, src){ return {cat:cat, unit:unit, src:src, how:ex ? ex.how : "", su:ex ? ex.su : ""}; };
+  var kUnit = function(x){ return sized ? x.su : x.unit; };
+  if (learn["=" + n]){ var e = learn["=" + n].split("|"); return give(e[0], e[1] || "", "you"); }
+  for (var i = 0; i < words.length; i++){ if (learn[words[i]] && is(words[i])){ var l = learn[words[i]].split("|"); return give(l[0], ex && sized ? ex.su : sizeUnit(name) || l[1] || "", "you"); } }
   var best = null, bestScore = 0;
-  state.products.forEach(function(p){ if (!p.category) return; var pw = norm(p.name).split(" "), sc = 0; words.forEach(function(w){ if (pw.indexOf(w) >= 0) sc++; }); if (sc > bestScore){ bestScore = sc; best = p; } });
-  if (best) return {cat:best.category, unit:sizeUnit(name) || best.unit || "", src:"shop"};
-  var kit = bizKit(), kx = kit.items.filter(function(x){ return norm(x.n) === n; })[0]; if (kx) return {cat:kx.c, unit:sizeUnit(name) || kitUnit(kx), src:"list"};
-  for (var c0 = 0; c0 < CATALOG.length; c0++) if (norm(CATALOG[c0][0]) === n) return {cat:CATALOG[c0][1], unit:sizeUnit(name) || CATALOG[c0][2], src:"list"};
-  var idx = worldIndex(kit.cats), padded = " " + n + " ";
+  state.products.forEach(function(p){ if (!p.category) return; var sc = 0;
+    if (ex){ var pk = knowProduct(p.name, true); if (!pk || pk.id !== ex.id) return; sc = 1; }
+    var pw = norm(p.name).split(" "); words.forEach(function(w){ if (pw.indexOf(w) >= 0) sc++; }); if (sc > bestScore){ bestScore = sc; best = p; } });
+  if (best) return give(best.category, ex ? kUnit(ex) : sizeUnit(name) || best.unit || "", "shop");
+  var kit = bizKit(), kx = kit.items.filter(function(x){ return norm(x.n) === n; })[0]; if (kx) return give(kx.c, sizeUnit(name) || kitUnit(kx), "list");
+  for (var c0 = 0; c0 < CATALOG.length; c0++) if (norm(CATALOG[c0][0]) === n) return give(CATALOG[c0][1], ex && sized ? ex.su : sizeUnit(name) || CATALOG[c0][2], "list");
+  var idx = worldIndex(kit.cats), padded = " " + n + " ", inKit = function(c){ return kit.cats.indexOf(c) >= 0; };
   /* longest phrase first, so "toilet paper" beats "paper" */
   var keys = Object.keys(idx).sort(function(a, b){ return b.length - a.length; });
   /* two or more words that fit ("car battery") say more than one first word ("car") */
-  for (var m = 0; m < keys.length; m++) if (keys[m].indexOf(" ") > 0 && padded.indexOf(" " + keys[m] + " ") >= 0) return {cat:idx[keys[m]][0], unit:idx[keys[m]][2] ? idx[keys[m]][1] : (sizeUnit(name) || idx[keys[m]][1]), src:"list"};
-  kx = kit.items.filter(function(x){ return words[0] && nameWords(x.n)[0] === words[0] && kitKind(x.c, x.n, x.u) !== "made"; })[0]; if (kx) return {cat:kx.c, unit:sizeUnit(name) || kitUnit(kx), src:"list"};
-  for (var c = 0; c < CATALOG.length; c++) if (words[0] && norm(CATALOG[c][0]).split(" ")[0] === words[0]) return {cat:CATALOG[c][1], unit:sizeUnit(name) || CATALOG[c][2], src:"list"};
-  for (var k = 0; k < keys.length; k++){ var key = keys[k]; if (padded.indexOf(" " + key + " ") >= 0 || (key.length > 5 && padded.indexOf(" " + key) >= 0)) return {cat:idx[key][0], unit:idx[key][2] ? idx[key][1] : (sizeUnit(name) || idx[key][1]), src:"list"}; }
+  for (var m = 0; m < keys.length; m++) if (keys[m].indexOf(" ") > 0 && padded.indexOf(" " + keys[m] + " ") >= 0 && (!ex || keys[m].split(" ").length > ex.n || (inKit(idx[keys[m]][0]) && !inKit(ex.cat)))){ var wx = idx[keys[m]]; if (ex && wx[0] !== ex.cat) ex = null; return give(wx[0], wx[2] ? wx[1] : (sizeUnit(name) || wx[1]), "list"); }
+  if (ex && (!kit.cats.length || inKit(ex.cat) || !keys.some(function(x){ return inKit(idx[x][0]) && padded.indexOf(" " + x + " ") >= 0; }))) return give(ex.cat, kUnit(ex), "list");
+  kx = kit.items.filter(function(x){ return words[0] && nameWords(x.n)[0] === words[0] && kitKind(x.c, x.n, x.u) !== "made"; })[0]; if (kx) return give(kx.c, sizeUnit(name) || kitUnit(kx), "list");
+  if (!ex) for (var c = 0; c < CATALOG.length; c++) if (words[0] && norm(CATALOG[c][0]).split(" ")[0] === words[0]) return give(CATALOG[c][1], sizeUnit(name) || CATALOG[c][2], "list");
+  for (var q = 0; q < keys.length; q++){ var key = keys[q]; if (padded.indexOf(" " + key + " ") >= 0 || (key.length > 5 && padded.indexOf(" " + key) >= 0)) return give(idx[key][0], idx[key][2] ? idx[key][1] : (sizeUnit(name) || idx[key][1]), "list"); }
+  if (ex) return give(ex.cat, kUnit(ex), "list");
+  /* a small spelling mistake: "mchelle", "shugar" */
+  if (k && (!kit.main || inKit(k.cat))) return {cat:(state.products.filter(function(p){ var x = p.category && knowProduct(p.name, true); return !!x && x.id === k.id; })[0] || {category:k.cat}).category, unit:kUnit(k), src:"list", how:k.how, su:k.su, near:k.say};
   /* a name nobody knows, in a business that sells one kind of thing: a pharmacy's new medicine is still Pharmacy */
-  if (kit.main && n.length > 2) return {cat:kit.main, unit:sizeUnit(name), src:"biz"};
+  if (kit.main && n.length > 2) return give(kit.main, sizeUnit(name), "biz");
   return null;
 }
 function guessCategory(name){ var d = detectProduct(name); return d ? d.cat : ""; }
@@ -7921,13 +7958,39 @@ function pfKindAuto(f, kind){
 document.addEventListener("change", function(e){ if (e.isTrusted && e.target && e.target.name === "kind" && e.target.form) e.target.form.setAttribute("data-kt", "1"); });
 function autoDetectProduct(input){
   var f = input.form; if (!f) return;
-  var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit"), note = f.querySelector("#m-name-note");
-  var d = detectProduct(input.value);
-  if (cat && (!cat.value || cat.getAttribute("data-auto") === "1")){ var was = cat.value; cat.value = d ? d.cat : ""; cat.setAttribute("data-auto", d ? "1" : ""); if (d && was !== cat.value){ cat.classList.remove("auto-flash"); void cat.offsetWidth; cat.classList.add("auto-flash"); } }
+  var cat = f.querySelector("#m-category"), unit = f.querySelector("#m-unit"), note = f.querySelector("#m-name-note"), d = detectProduct(input.value);
+  if (cat && (!cat.value || cat.getAttribute("data-auto") === "1")){ cat.value = d ? d.cat : ""; cat.setAttribute("data-auto", d ? "1" : ""); }
   if (unit && d && d.unit && (!unit.value || unit.getAttribute("data-auto") === "1")){ unit.value = d.unit; unit.setAttribute("data-auto", "1"); }
   else if (unit && unit.getAttribute("data-auto") === "1") unit.value = "";
   pfKindAuto(f, d && d.src !== "biz" ? kitKind(d.cat, input.value, d.unit) : bizCfg().k || "stock");
-  if (note && !note.querySelector(".pill.warn")) note.innerHTML = d ? '<span class="pill acc">' + T(d.src === "you" ? "Your usual type" : "Detected type") + '</span> <span>' + esc(T(d.cat)) + (d.unit ? " · " + esc(d.unit) : "") + '</span> <span class="small">' + T("You can change it") + '</span>' : "";
+  if (note) note.innerHTML = "";
+  pfAuto(f, d, input.value);
+}
+/* the Add product form shows the name first. When the product is known, its group and unit are filled in and folded away behind "Change". */
+var pfD = {};
+function pfAuto(form, d, name){
+  var f = form.querySelector(".pf[data-new]") || document.querySelector(".pf[data-new]"); if (!f) return;
+  var typed = String(name || "").trim(), q = function(v){ return f.querySelector('input[name=soldm][value="' + v + '"]'); }; f.setAttribute("data-new", typed ? "2" : "1"); pfD = d || {};
+  f.classList.toggle("pf-known", !!d && d.src !== "biz" && !!d.unit && !f.hasAttribute("data-open"));
+  /* a size in the name ("Oil 5L", "Mattress 5 x 6") means this is one size with one price */
+  var one = !!(window.TzKnow && TzKnow.size(typed)) || /\d\s*[x×*]\s*\d/i.test(typed), how = one ? "" : pfD.how || "", x = q(how === "sizes" ? "sizes" : "one"), mx = q("mix");
+  f.toggleAttribute("data-mix", !one && (how === "mix" || /^(l|kg)$/i.test(($("#m-unit") || {value:""}).value.trim())));
+  if (x && (!f.hasAttribute("data-st") || (mx && mx.checked && !f.hasAttribute("data-mix")))) x.checked = true;
+  if (one && pfD.how === "mix") pfD.how = "";
+  vzPaint(); setTimeout(pfPicPaint, 0);
+}
+document.addEventListener("change", function(e){ var t = e.target; if (e.isTrusted && t && t.name === "soldm" && t.closest(".pf")) t.closest(".pf").setAttribute("data-st", "1"); });
+BIZ_VZ["pf-open"] = function(t){ var f = t.closest(".pf"); if (!f) return; f.setAttribute("data-open", "1"); f.classList.remove("pf-known"); pfPicPaint(); };
+/* one tap for the usual second way to sell it: a drink also by the crate, oil also in bottles */
+BIZ_VZ["pf-also"] = function(t){
+  var f = t.closest(".pf"), a = String(pfD.how || "").split(":"), r = f && f.querySelector('input[name=soldm][value="' + a[0] + '"]'); if (!r) return; f.setAttribute("data-st", "1"); r.checked = true;
+  if (a[0] === "packs"){ var u = $("#m-pku0"), n = $("#m-pkn0"); if (u && !u.value) u.value = T(a[1]); if (n && !n.value) n.value = a[2]; } vzPaint(); pfQPaint();
+};
+/* the sizes people usually buy packed, ready to get a price */
+function pfMixRows(){
+  var b = $("#vz-rows"), f = document.querySelector(".pf"); if (!b || !f) return; var mix = f.getAttribute("data-s") === "mix", any = [].some.call(b.querySelectorAll("[data-vz]"), function(i){ return i.value.trim(); });
+  if (mix && !any){ b.innerHTML = (/^l$/i.test(($("#m-unit") || {value:""}).value.trim()) ? ["1 L", "5 L", "10 L"] : ["1 kg", "5 kg", "25 kg"]).map(function(s, n){ return vzRowHTML({vs:s}, n); }).join(""); b.setAttribute("data-mixed", "1"); }
+  else if (!mix && b.hasAttribute("data-mixed") && ![].some.call(b.querySelectorAll('[data-vz]:not([data-vz="s"])'), function(i){ return i.value.trim(); })){ b.innerHTML = vzRowHTML({}, 0) + vzRowHTML({}, 1); b.removeAttribute("data-mixed"); }
 }
 
 function autoUsername(input){
@@ -9810,42 +9873,14 @@ function nlHello(){ return tf("Welcome back, {0}!", '<span data-nt>' + esc(((isS
 /* the small round arrow: show less or more of a box, remembered on this device */
 function nlOpen(k, def){ var v = (prefs.nl || {})[k]; return v == null ? !!def : !!v; }
 /* a drawn picture for a product that has no photo yet, chosen from its name or unit. null = use the letter */
-var PP_KIND = [["sugar",/\b(sugar|sukari|sucre|azucar|azúcar|açúcar|isukari)\b/i],["washp",/\b(washing powder|detergent|omo|sabuni ya unga|ariel|sunlight)\b/i],["soap",/\b(soaps?|sabuni|savon|jabon|jabón|sabão|isabune)\b/i],["milk",/\b(milk|maziwa|lait|leche|leite|amata)\b/i],["bread",/\b(bread|mkate|mikate|pain|pan|pão|umugati)\b/i],["rice",/\b(rice|mchele|riz|arroz|umuceri)\b/i],["flour",/\b(flour|unga|sembe|farine|harina|farinha|ifu)\b/i],["salt",/\b(salt|chumvi|sel|sal|umunyu)\b/i],["tea",/\b(tea|chai|majani|the|thé|chá|icyayi)\b/i],["coffee",/\b(coffee|kahawa|café|ikawa|nescafe)\b/i],["water",/\b(water|maji|eau|agua|água|amazi)\b/i],["juice",/\b(juice|juisi|jus|jugo|suco|azam)\b/i],["soda",/\b(sodas?|coca|coke|fanta|sprite|pepsi|mirinda)\b/i],["beer",/\b(beer|bia|bière|cerveza|cerveja|inzoga)\b/i],["oil",/\b(oil|mafuta|huile|aceite|óleo|amavuta)\b/i],["eggs",/\b(eggs?|mayai|yai|oeufs?|huevos?|ovos?|amagi)\b/i]];
 var PP_UNIT = [["tin",/^(tins?|cans?|kopo|makopo|boite|lata)$/i],["sack",/^(kgs?|kilos?|kilograms?|kilo|bags?|sacks?|mfuko|mifuko|gunia|sac|saco)$/i],["bottle",/^(bottles?|chupa|litres?|liters?|lita|l|bouteille|botella|garrafa)$/i],["pbox",/^(box|boxes|packs?|packets?|pakiti|cartons?|katoni|boksi|paquet|paquete|pacote)$/i]];
-var PP_TONE = [["#1f55f0","#5b86ff","#1238b0"],["#138a3f","#35b566","#0c5f2a"],["#c4261d","#ea5147","#8f150e"],["#7c3aed","#a274f5","#5420ad"],["#c76a00","#f0a02c","#8f4a00"],["#0e7f92","#2bb3c9","#085764"]], ppMem = {};
-function ppSvg(kind, w, h){
-  var c = PP_TONE[h], G = function(a, b, d){ return '<defs><linearGradient id="g"><stop offset="0" stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset="1" stop-color="' + (d || b) + '"/></linearGradient></defs>'; };
-  var L = function(y, f, max, wide, x){ return '<text x="' + (x || 32) + '" y="' + y + '" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="800" font-size="' + Math.min(max, wide / (Math.max(3, w.length) * 0.76)).toFixed(1) + '" fill="' + f + '">' + esc(w) + '</text>'; };
-  var sack = function(a, b, d, top, band, lab){ return G(a, b, d) + '<path d="M17 14q-6 22-2 41q17 6 34 0q4-19-2-41q-15 5-30 0z" fill="url(#g)"/><path d="M17 14q2-5-1-9q16 5 32 0q-3 4-1 9q-15 5-30 0z" fill="' + top + '"/><path d="M17 14q15 5 30 0" stroke="' + band + '" stroke-width="2.600" fill="none"/><ellipse cx="32" cy="36" rx="14" ry="11" fill="' + lab + '"/>' + L(39, "#fff", 9, 25); };
-  var bot = function(cap, a, b, d, lf, lt){ return '<rect x="27" y="2" width="10" height="6" rx="1.500" fill="' + cap + '"/>' + G(a, b, d) + '<path d="M28 8h8v7q7 6 7 14v26a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5V29q0-8 7-14z" fill="url(#g)"/><path d="M21 30h22v13H21z" fill="' + lf + '"/>' + L(39.3, lt, 8, 21) + '<path d="M26.500 21q-2 3-2 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7" fill="none"/>'; };
-  var pbox = function(k){ return G(k[0], k[1]) + '<path d="M13 14l7-7h32l-7 7z" fill="' + k[1] + '"/><path d="M13 14l7-7h32l-7 7z" fill="#fff" opacity=".4"/><path d="M45 14l7-7v43l-7 8z" fill="' + k[2] + '"/><rect x="13" y="14" width="32" height="44" fill="url(#g)"/>'; };
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + (
-    kind === "sugar" || kind === "salt" ? G("#e3eaf5", "#fff", "#cbd5e6") + '<path d="M16 12l3-6h26l3 6 2 44q-18 5-36 0z" fill="url(#g)"/><path d="M16 12h32" stroke="#b7c3da" stroke-width="1.500"/><path d="M14.800 26h34.500l1 19H14z" fill="' + (kind === "salt" ? "#0e7f92" : "#1f55f0") + '"/>' + L(38.500, "#fff", 9.500, 33) :
-    kind === "rice" ? sack("#e2c48c", "#f8e6bf", "#d2ae6c", "#c79b52", "#a8322a", "#138a3f") :
-    kind === "flour" ? sack("#e6e8ee", "#fff", "#cfd4df", "#c3cad8", "#1f55f0", "#c76a00") :
-    kind === "sack" ? sack("#e2c48c", "#f8e6bf", "#d2ae6c", "#c79b52", c[2], c[0]) :
-    kind === "oil" ? G("#e79a00", "#ffd34d", "#d98a00") + '<rect x="26" y="3" width="12" height="7" rx="2" fill="#c4261d"/><path d="M27 10h10v6q9 4 9 13v26a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V29q0-9 9-13z" fill="url(#g)"/><rect x="18" y="32" width="28" height="17" fill="#fff"/>' + L(44, "#c4261d", 11, 26) + '<path d="M23 25v4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>' :
-    kind === "soda" ? bot("#f2f2f2", "#8d1010", "#e2382e", "#7a0c0c", "#fff", "#b3170f") :
-    kind === "water" ? bot("#1f55f0", "#9fd3f5", "#d9f0ff", "#86c2ea", "#1f7fd6", "#fff") :
-    kind === "beer" ? bot("#e8b93a", "#5b2e0c", "#96551f", "#4a2408", "#ffe9ad", "#6b360d") :
-    kind === "bottle" ? bot("#f2f2f2", c[2], c[1], c[2], "#fff", c[2]) :
-    kind === "soap" ? G("#7fd8a4", "#3fb673") + '<path d="M7 28l9-9h43l-9 9z" fill="#b7f0cf"/><path d="M50 28l9-9v18l-9 10z" fill="#1f8a4f"/><rect x="7" y="28" width="43" height="19" rx="2" fill="url(#g)"/>' + L(41, "#0c5a30", 10, 38, 28.5) :
-    kind === "tea" || kind === "coffee" ? pbox(kind === "tea" ? ["#c4261d", "#e8493f", "#8f150e"] : ["#6b3d17", "#96602f", "#46260c"]) + '<circle cx="29" cy="31" r="11" fill="#ffe08a"/>' + (kind === "tea" ? '<path d="M22 34q2-12 14-10q0 12-14 10z" fill="#138a3f"/>' : '<ellipse cx="29" cy="31" rx="5" ry="7.500" transform="rotate(30 29 31)" fill="#6b3d17"/><path d="M32 25q-6 6-6 12" stroke="#ffe08a" stroke-width="1.500" fill="none"/>') + L(53, "#fff", 9.500, 29, 29) :
-    kind === "washp" || kind === "pbox" ? pbox(kind === "washp" ? PP_TONE[0] : c) + '<circle cx="29" cy="33" r="13" fill="#fff"/>' + L(36.500, kind === "washp" ? "#1238b0" : c[2], 9, 23, 29) :
-    kind === "bread" ? G("#d98b3a", "#f0b566", "#c97827") + '<path d="M6 30q-2-14 12-14h28q14 0 12 14q-1 4-4 5v15q0 3-3 3H13q-3 0-3-3V35q-3-1-4-5z" fill="url(#g)"/><path d="M20 22l5 8M31 22l5 8M42 22l5 8" stroke="#8f4f12" stroke-width="3" stroke-linecap="round"/>' :
-    kind === "milk" || kind === "juice" ? G("#fff", "#dfe9fb") + '<path d="M16 22l8-12h20l4 12v36H16z" fill="url(#g)"/><path d="M24 4h20v6H24z" fill="' + (kind === "milk" ? "#1f49b6" : "#138a3f") + '"/><path d="M40 22l4-12 4 12v36h-8z" fill="' + (kind === "milk" ? "#b9caee" : "#e9a23c") + '"/><path d="M16 36q12-7 24 0v22H16z" fill="' + (kind === "milk" ? "#2f7df0" : "#f08a12") + '"/>' + L(50, "#fff", 8.500, 22, 28) :
-    kind === "eggs" ? G("#e9c9a0", "#fbe6c8", "#dcb283") + '<ellipse cx="20" cy="31" rx="9" ry="12" fill="url(#g)"/><ellipse cx="44" cy="31" rx="9" ry="12" fill="url(#g)"/><ellipse cx="32" cy="28" rx="9.500" ry="13" fill="url(#g)"/><path d="M6 36q6 5 13 0t13 0 13 0 13 0l-4 15q-1 3-4 3H14q-3 0-4-3z" fill="#8a7a6a"/>' :
-    /* tin */ G(c[0], c[1], c[2]) + '<path d="M15 13v38q0 7 17 7t17-7V13z" fill="#c9d0db"/><path d="M15 19v27q0 7 17 7t17-7V19q0 6-17 6t-17-6z" fill="url(#g)"/><ellipse cx="32" cy="13" rx="17" ry="6" fill="#eef1f6"/><ellipse cx="32" cy="13" rx="13" ry="4" fill="#c4ccd8"/>' + L(42, "#fff", 9, 31)) + '</svg>';
-}
+var ppMem = {};
 function prodDraw(p){
   if (!p || !p.name || (p.id && (isService(p) || isRent(p)))) return "";
-  var nm = String(p.name).trim(), u = String(p.unit || "").trim(), key = nm + "|" + u; if (key in ppMem) return ppMem[key];
-  var pu = window.TzPic ? TzPic.url(nm) : ""; if (pu) return ppMem[key] = '<i class="nl-pp" aria-hidden="true" style="background-image:url(' + pu + ')"></i>';
-  var kind = "", w = "", m, i; for (i = 0; i < PP_KIND.length && !kind; i++) if ((m = PP_KIND[i][1].exec(nm))){ kind = PP_KIND[i][0]; w = m[1]; }
-  if (kind === "washp") w = nm.split(/\s+/)[0];
-  if (!kind){ for (i = 0; i < PP_UNIT.length && !kind; i++) if (PP_UNIT[i][1].test(u)) kind = PP_UNIT[i][0]; w = nm.split(/[\s,./(-]+/)[0] || ""; if (w.length > 9) w = w.slice(0, 8) + "."; }
-  var h = 0; for (i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) % 6;
-  return ppMem[key] = kind && w ? '<i class="nl-pp" aria-hidden="true" style="background-image:url(&quot;data:image/svg+xml,' + encodeURIComponent(ppSvg(kind, w.toUpperCase(), h)).replace(/'/g, "%27").replace(/\(/g, "%28").replace(/\)/g, "%29") + '&quot;)"></i>' : "";
+  var nm = String(p.name).trim(), u = String(p.unit || "").trim(), key = nm + "|" + u; if (key in ppMem) return ppMem[key]; if (!window.TzPic) return "";
+  var pu = TzPic.url(nm), kind = "", i; for (i = 0; i < PP_UNIT.length && !kind && !pu; i++) if (PP_UNIT[i][1].test(u)) kind = PP_UNIT[i][0];
+  if (kind) pu = TzPic.draw(kind, nm.split(/[\s,./(-]+/)[0] || "", nm);
+  return ppMem[key] = pu ? '<i class="nl-pp" aria-hidden="true" style="background-image:url(' + pu + ')"></i>' : "";
 }
 function prodThumb(p){ return p && p.photo ? imgTag(p.photo, "", "") : prodDraw(p) || ic("stock"); }
 /* "18 bottles" instead of "18 bottle" */
@@ -10361,7 +10396,7 @@ function kitHTML(){
 /* sizes people usually sell in this category, one tap each */
 function vzIdeas(){
   var b = $("#vz-ideas"); if (!b) return; var used = {}; document.querySelectorAll('#vz-rows [data-vz="s"]').forEach(function(i){ used[norm(i.value)] = 1; });
-  var l = window.TzBiz ? TzBiz.sizes((($("#m-category") || {}).value || "").trim()).filter(function(x){ return !used[norm(x)]; }) : [];
+  var kn = knowProduct((($("#m-name") || {}).value || ""), true), l = kn && kn.unit === "L" ? ["250 ml", "500 ml", "1 L", "3 L", "5 L", "10 L", "20 L"].filter(function(x){ return !used[norm(x)]; }) : window.TzBiz ? TzBiz.sizes((($("#m-category") || {}).value || "").trim()).filter(function(x){ return !used[norm(x)]; }) : [];
   b.innerHTML = l.length ? '<div class="small">' + T("Sizes people sell") + '</div><div class="pf-ex-chips">' + l.map(function(x){ return '<button type="button" class="chip" data-act="vz-idea" data-v="' + esc(x) + '">＋ ' + esc(T(x)) + '</button>'; }).join("") + '</div>' : "";
 }
 BIZ_ACT["vz-idea"] = function(t){
@@ -10928,6 +10963,16 @@ Object.assign(SW, {
 "How do you sell this?":"Unauzaje hii?",
 "Single price":"Bei moja",
 "By size":"Kwa saizi",
+"Write the name in any language. Tanza does the rest.":"Andika jina kwa lugha yoyote. Tanza itajaza mengine.",
+"Change it":"Badilisha",
+"Loose & packed":"Ya kupima na ya pakiti",
+"Loose":"Ya kupima",
+"In packs or bottles":"Kwenye pakiti au chupa",
+"Also by the {0}":"Pia kwa {0}",
+"Every size has its own price and stock.":"Kila saizi ina bei na stoku yake.",
+"One by one, and also by the pack.":"Moja moja, na pia kwa pakiti.",
+"Every size, and also by the pack.":"Kila saizi, na pia kwa pakiti.",
+"Loose by the litre or kilo, and also packed. Each has its own stock.":"Kwa lita au kilo, na pia kwenye pakiti. Kila moja ina stoku yake.",
 "Single & bulk":"Rejareja na jumla",
 "Size & bulk":"Saizi na jumla",
 "Buying price":"Bei ya kununua",
