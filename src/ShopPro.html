@@ -1325,6 +1325,7 @@ button.nl-card,a.nl-card{cursor:pointer}button.nl-card:hover,a.nl-card:hover{tra
 .nl .d2-dt{margin:14px 0 6px}
 .nl-hi{display:flex;align-items:center;justify-content:space-between;gap:12px}.nl-hi h2{margin:0;font-family:var(--font-display);font-size:21px;font-weight:700;line-height:1.2}
 .nl-well{display:inline-flex;align-items:center;gap:7px;color:var(--good);font-weight:600;font-size:15px;text-decoration:none;margin-top:3px}.nl-well svg{width:18px;height:18px;flex:none}.nl-well.warn{color:var(--warn)}.nl-well.bad{color:var(--bad)}
+a.bz-kpi{color:inherit;text-decoration:none}.as-ins{border:0;background:none;padding:2px 0;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .br-line{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;text-align:start;font:inherit;color:inherit;cursor:pointer;min-width:0}.br-line>span:first-child{font-size:20px}.br-line .grow{flex:1;min-width:0}.br-line b{display:block;font-size:15px;line-height:1.3}.br-line small{display:block;font-size:13px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}.br-line svg{width:18px;height:18px;flex:none;color:var(--muted)}.br-line.bad{border-inline-start:4px solid var(--bad)}.br-line.warn{border-inline-start:4px solid var(--warn)}
 .nl-fh{display:flex;align-items:center;gap:10px;width:100%;padding:15px 18px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.nl-fh b{font-weight:600;font-size:16px;flex:1;min-width:0}.nl-fh small{color:var(--muted);font-size:14px;text-align:end}.nl-fh svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .nl-rl{padding:0 18px 16px}.nl-rl .nl-link{margin-top:10px}
@@ -3484,7 +3485,7 @@ function vToday(){
   if (state.id !== sess.shop){ var hs = shopById(sess.shop); return '<section class="card"><div class="card-b"><div class="empty"><p>' + tf("Your duty, pay and schedule are kept in {0}.", '<b data-nt>' + esc(hs.settings.shopName) + '</b>') + '</p><button class="btn primary" data-act="shop-open" data-id="' + esc(hs.id) + '" data-to="today">' + tf("Open {0}", '<span data-nt>' + esc(hs.settings.shopName) + '</span>') + '</button></div></div></section>'; }
   var o = openShift(me.id), todayH = sum(state.shifts.filter(function(x){ return x.sid === me.id; }), function(x){ return shiftHours(x, r); });
   var mine = state.sales.filter(function(s){ return s.st === me.id && within(s.at, r); }).slice().reverse();
-  var total = sum(mine, function(s){ return s.total; }), low = lowList();
+  var total = sum(mine, netOf), low = lowList();
   return '<section class="card duty' + (o ? " on" : "") + '"><div class="card-b duty-b"><div class="duty-who">' + avHTML(me.name, me.photo, "lg") + '<div><h2 data-nt>' + esc(me.name) + '</h2><div class="small">' + esc(me.role || (me.mgr ? T("Manager") : "Worker")) + '</div></div></div>' +
     '<div class="duty-state">' + (o ? '<span class="pill good">On duty</span><div class="small">Clocked in at ' + fmtTime(o.in) + ' · Today: ' + hrs(todayH) + '</div>' : '<span class="pill">Off duty</span><div class="small">Today: ' + hrs(todayH) + '</div>') + (o && o.inLoc ? '<div class="small">' + locPill(o.inLoc) + '</div>' : "") + '<div class="small">' + ic("pin") + ' ' + T("Your location is recorded when you start and end duty.") + '</div></div>' +
     (o ? '<button class="btn lg" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '' + startDutyBtn(me, " lg") + '') + '</div></section>' +
@@ -3502,7 +3503,7 @@ function vToday(){
 /* Workers: who else is working today, and who sold what */
 function teamToday(r, me, noList){
   var sales = state.sales.filter(function(x){ return within(x.at, r); }).slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
-  var by = {}; sales.forEach(function(x){ var k = x.st || "owner"; var o = by[k] || (by[k] = {n:0, rev:0}); o.n++; o.rev += x.total; });
+  var by = {}; sales.forEach(function(x){ var k = x.st || "owner"; var o = by[k] || (by[k] = {n:0, rev:0}); if (!x.ret) o.n++; o.rev += netOf(x); });
   var people = state.staff.filter(function(w){ return openShift(w.id) || state.shifts.some(function(x){ return x.sid === w.id && shiftHours(x, r) > 0; }) || by[w.id]; });
   var rows = people.map(function(w){
     var sh = state.shifts.filter(function(x){ return x.sid === w.id && shiftHours(x, r) > 0; }).sort(function(a, b){ return a.in < b.in ? -1 : 1; }), o = openShift(w.id), b = by[w.id] || {n:0, rev:0};
@@ -3514,7 +3515,7 @@ function teamToday(r, me, noList){
   var team = '<section class="card"><div class="card-h"><h2>' + ic("staff") + 'Team today</h2></div><div class="list">' + (rows.length ? rows.join("") : '<div class="empty">Nobody</div>') + '</div></section>';
   if (noList) return team;
   return team +
-    '<section class="card"><div class="card-h"><h2>All sales today</h2><span class="hint" data-nt>' + sales.length + ' · ' + money(sum(sales, function(x){ return x.total; })) + '</span></div><div class="card-b flush tbl-wrap">' +
+    '<section class="card"><div class="card-h"><h2>All sales today</h2><span class="hint" data-nt>' + saleN(sales) + ' · ' + money(sum(sales, netOf)) + '</span></div><div class="card-b flush tbl-wrap">' +
     (list.length ? '<table class="sales-tbl team-sales"><thead><tr><th>Time</th><th>Items</th><th class="n">Total</th><th>Sold by</th></tr></thead><tbody>' + list.map(function(x){
       return '<tr><td class="num">' + fmtTime(x.at) + '</td><td>' + x.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, i.qty % 1 ? 2 : 0); }).join(", ") + '</td><td class="n">' + money(x.total) + '</td><td data-nt>' + esc(sellerName(x)) + '</td></tr>'; }).join("") + '</tbody></table>' +
       (sales.length > n ? '<div class="more-row"><button class="more-btn" data-act="team-more">Show more <span data-nt>(' + (sales.length - n) + ')</span></button></div>' : "") : '<div class="empty">No sales yet today.</div>') + '</div></section>';
@@ -4581,6 +4582,8 @@ function owedOf(s){ return s.dx ? 0 : Math.max(0, s.total - paidOf(s)); }
 function brain(){
   return TZBrain.run(state.id || "", {products:state.products, sales:state.sales, restocks:state.restocks, now:Date.now(), days:+state.settings.reorderDays >= 1 ? +state.settings.reorderDays : 14, lowDef:state.settings.lowStock, dec:+state.settings.decimals > 0, level:reorderOf, ucost:unitCost, packs:pkAll, net:netOf});
 }
+/* a return gives money back but it is not one more sale or one more customer */
+function saleN(l){ return l.filter(function(s){ return !s.ret; }).length; }
 function movesOf(i){ return TZBrain.moves(i, prod(i.pid)); }
 /* what each product line of a sale really brought: a discount, tax or change left is shared over the lines, so products add up to Sales */
 function lineRatio(s){ var t = sum(s.items || [], function(i){ return i.qty * i.price; }); return t ? netOf(s) / t : 1; }
@@ -4979,7 +4982,7 @@ function summary(r){
   state.sales.forEach(function(s){ realPays(s).forEach(function(p){ if (within(p.at, r)) cashIn += p.amount; }); });
   var stockBought = 0;
   return {sales:sales, exps:exps, rev:rev, cogs:cogs, gross:rev - cogs, opex:opex, net:rev - cogs - opex, cashIn:cashIn, cashOut:opex + stockBought, stockBought:stockBought, agentC:agentC,
-    count:sales.length, credit:sum(sales, owedOf)};
+    count:saleN(sales), credit:sum(sales, owedOf)};
 }
 
 /* ---------- routing ---------- */
@@ -5251,7 +5254,7 @@ function dailySeries(from, n){
   var out = [], tk = dayKey(new Date());
   for (var i = 0; i < n; i++){
     var d = addDays(from, i), k = dayKey(d);
-    var v = sum(state.sales.filter(function(s){ return dayKey(s.at) === k; }), function(s){ return s.total; });
+    var v = sum(state.sales.filter(function(s){ return dayKey(s.at) === k; }), netOf);
     out.push({v:v, label:fmtDateY(d), short:n > 10 ? String(d.getDate()) : d.toLocaleDateString(LOC(), {weekday:"short"}), today:k === tk});
   }
   return out;
@@ -6118,12 +6121,13 @@ function asInsights(){
   if (d.length) out.push(["🧾", tf("{0} customers owe you {1} in total.", d.length, money(sum(d, function(x){ return x.owed; }))), "debts"]);
   return out;
 }
+function asInsLi(x){ return x[2] ? '<button type="button" class="as-ins" data-asq="' + x[2] + '">' + x[0] + " " + x[1] + " ›</button>" : x[0] + " " + x[1]; }
 function asAnswer(id, q){
   var h = "", acts = "";
   if (id === "today" || id === "summary"){
     var td = summary(range("today")), sold = asSoldBy(range("today")), top = Object.keys(sold).map(function(k){ return sold[k]; }).sort(function(a, b){ return b.rev - a.rev; })[0];
     h = '<b>' + T("Today") + '</b>' + asList([tf("Sales: {0} ({1} sales)", money(td.rev), td.count), tf("Gross profit: {0}", money(td.gross)), tf("Expenses: {0}", money(td.opex)), top ? tf("Top product: {0}", esc(top.name)) : T("No sales yet today.")]);
-    var ins = asInsights().filter(function(x){ return x[2]; }); if (ins.length) h += '<b>' + T("Needs your attention") + '</b>' + asList(ins.map(function(x){ return x[0] + " " + x[1]; }));
+    var ins = asInsights().filter(function(x){ return x[2]; }); if (ins.length) h += '<b>' + T("Needs your attention") + '</b>' + asList(ins.map(asInsLi));
   } else if (id === "week" || id === "month"){
     var s = summary(range(id)), sold2 = asSoldBy(range(id)), byDay = {};
     s.sales.forEach(function(x){ var k = dayKey(x.at); byDay[k] = (byDay[k] || 0) + netOf(x); });
@@ -6411,7 +6415,7 @@ function openAssistant(first){
     (wk ? "" : '<label class="as-auto"><input type="checkbox" data-asauto' + (prefs.asAuto === false ? "" : " checked") + '> ' + T("Show me a short note each day") + '</label>') + '<form class="as-f" autocomplete="off"><input class="input" name="q" placeholder="' + esc(T("Ask me anything about your business…")) + '">' + (window.TZAI && TZAI.micOK() ? '<button type="button" class="btn as-mic" data-asmic aria-label="' + esc(T("Speak")) + '" title="' + esc(T("Speak")) + '">' + ic("mic") + '</button>' : "") + '<button class="btn primary" type="submit" aria-label="' + esc(T("Send")) + '">' + ic("send") + '</button></form></div>';
   document.body.appendChild(ov);
   if (!AS.msgs.length && wk) AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(meName())) + '</b> ' + T("Ask me about your sales, products in stock, prices, online orders, or how to use the app.")});
-  if (!AS.msgs.length){ var ins = asInsights(); AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(state.settings.owner || T("Owner"))) + '</b> ' + T("I look at your sales and stock and tell you what needs attention. Everything stays on your device and it is free.") + ' ' + T("Ask me in your own words, for example: How much sugar is left? Sales yesterday. How do I add a worker?") + (ins.length ? asList(ins.map(function(x){ return x[0] + " " + x[1]; })) : "")}); }
+  if (!AS.msgs.length){ var ins = asInsights(); AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(state.settings.owner || T("Owner"))) + '</b> ' + T("I look at your sales and stock and tell you what needs attention. Everything stays on your device and it is free.") + ' ' + T("Ask me in your own words, for example: How much sugar is left? Sales yesterday. How do I add a worker?") + (ins.length ? asList(ins.map(asInsLi)) : "")}); }
   if (first) AS.msgs.push({h:asAnswer(first)});
   asPaint(true);
   ov.addEventListener("click", function(e){
@@ -7307,7 +7311,7 @@ function reportData(r){
   }
   var byM = {}; s.sales.forEach(function(x){ realPays(x).forEach(function(p){ byM[p.method] = (byM[p.method] || 0) + p.amount; }); var o = owedOf(x); if (o) byM.credit = (byM.credit || 0) + o; });
   var byCat = {}; s.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
-  var byW = {}; s.sales.forEach(function(x){ var n = sellerName(x) || PL("Owner"); if (!byW[n]) byW[n] = {n:0, rev:0}; byW[n].n++; byW[n].rev += x.total; });
+  var byW = {}; s.sales.forEach(function(x){ var n = sellerName(x) || PL("Owner"); if (!byW[n]) byW[n] = {n:0, rev:0}; if (!x.ret) byW[n].n++; byW[n].rev += netOf(x); });
   var stockVal = stockValue();
   var tax = sum(s.sales, function(x){ return x.tax || 0; }), disc = sum(s.sales, function(x){ return x.disc || 0; });
   return {s:s, daily:daily, top:topProducts(r), byM:byM, byCat:byCat, byW:byW, stockVal:stockVal, low:lowList(), tax:tax, disc:disc};
@@ -7378,7 +7382,7 @@ function myDayPDF(){
   var shifts = state.shifts.filter(function(x){ return x.sid === me.id && within(x.in, r); });
   pdfHeader(doc, PL("My day") + " · " + me.name, fmtDateY(new Date()));
   pdfSection(doc, PL("Summary"));
-  pdfTiles(doc, [[PL("My sales today"), pm(sum(mine, function(s){ return s.total; }))], [PL("Number of sales"), fmtN(mine.length, 0)],
+  pdfTiles(doc, [[PL("My sales today"), pm(sum(mine, netOf))], [PL("Number of sales"), fmtN(saleN(mine), 0)],
     [PL("Still owed"), pm(sum(mine, owedOf))], [PL("Hours on duty"), hrs(sum(state.shifts.filter(function(x){ return x.sid === me.id; }), function(x){ return shiftHours(x, r); }))]]);
   pdfSection(doc, PL("Duty"));
   pdfTable(doc, [[PL("Started"), 260, "l"], [PL("Ended"), 255, "l"]], shifts.map(function(x){ return [fmtTime(x.in), x.out ? fmtTime(x.out) : PL("Still on duty")]; }));
@@ -7922,7 +7926,7 @@ function d2Series(per, f){
   return out;
 }
 function d2Rev(r){ return sum(state.sales.filter(function(s){ return within(s.at, r); }), netOf); }
-function d2Cnt(r){ return state.sales.filter(function(s){ return within(s.at, r); }).length; }
+function d2Cnt(r){ return saleN(state.sales.filter(function(s){ return within(s.at, r); })); }
 function d2Gross(r){ return summary(r).gross; }
 function d2Qty(r){ var q = 0; state.sales.forEach(function(s){ if (within(s.at, r)) s.items.forEach(function(i){ q += i.qty * (i.pk || 1); }); }); return q; }
 function d2Card(cls, icon, label, value){
@@ -7948,8 +7952,8 @@ function d2Detail(c){
     h += d2List("Most money from", items.sort(function(a, b){ return b.rev - a.rev; }).slice(0, 5).map(function(x){ return d2Row('<span data-nt>' + esc(x.name) + '</span>', money(x.rev)); }));
   } else if (c === "c2"){
     title = T("Total products");
-    var low = lowList(), out = state.products.filter(function(p){ return (p.qty || 0) <= 0; });
-    var val = sum(state.products, function(p){ return Math.max(0, p.qty || 0) * (p.cost || 0); }), valS = sum(state.products, function(p){ return Math.max(0, p.qty || 0) * (p.price || 0); });
+    var low = lowList(), out = state.products.filter(function(p){ return !noStock(p) && num(p.qty) <= 0; });
+    var val = stockValue(), valS = sum(state.products, function(p){ return noStock(p) ? 0 : Math.max(0, num(p.qty)) * (+p.price || 0); });
     var unsold = state.products.filter(function(p){ return !sold[p.id]; });
     h += '<div class="d2d-top">' + d2Row(T("Total products"), fmtN(vzCount(), 0), true) + d2Row(T("Low on stock"), fmtN(low.length, 0)) + d2Row(T("Out of stock"), fmtN(out.length, 0)) +
       d2Row(T("Stock value (cost)"), money(val)) + d2Row(T("Stock value (selling price)"), money(valS)) + d2Row(T("Items sold"), fmtN(d2Qty(r))) + '</div>';
@@ -7958,23 +7962,23 @@ function d2Detail(c){
     h += d2List("Not sold in this period", unsold.slice(0, 6).map(function(p){ return d2Row('<span data-nt>' + esc(p.name) + '</span>', fmtN(p.qty || 0)); }), "Everything sold at least once.");
   } else if (c === "c3"){
     title = T("Customers served");
-    var cu = {}, walk = 0; S.sales.forEach(function(x){ var n = (x.customer || "").trim(); if (!n){ walk++; return; } var k = n.toLowerCase(); if (!cu[k]) cu[k] = {n:n, c:0, v:0}; cu[k].c++; cu[k].v += netOf(x); });
+    var cu = {}, walk = 0; S.sales.forEach(function(x){ var n = (x.customer || "").trim(); if (!n){ if (!x.ret) walk++; return; } var k = n.toLowerCase(); if (!cu[k]) cu[k] = {n:n, c:0, v:0}; if (!x.ret) cu[k].c++; cu[k].v += netOf(x); });
     var named = Object.keys(cu).map(function(k){ return cu[k]; });
-    var hrs = {}; S.sales.forEach(function(x){ var hh = new Date(x.at).getHours(); hrs[hh] = (hrs[hh] || 0) + 1; });
+    var hrs = {}; S.sales.forEach(function(x){ if (x.ret) return; var hh = new Date(x.at).getHours(); hrs[hh] = (hrs[hh] || 0) + 1; });
     var bh = Object.keys(hrs).sort(function(a, b){ return hrs[b] - hrs[a]; })[0];
     h += '<div class="d2d-top">' + d2Row(T("Customers served"), fmtN(S.count, 0), true) + cmp(S.count, P.count) + d2Row(T("Named customers"), fmtN(named.length, 0)) + d2Row(T("Walk-in customers"), fmtN(walk, 0)) +
       (bh != null ? d2Row(T("Busiest hour"), ("0" + bh).slice(-2) + ":00–" + ("0" + ((+bh + 1) % 24)).slice(-2) + ":00") : "") + '</div>';
     h += d2List("Customers", named.sort(function(a, b){ return b.v - a.v; }).slice(0, 60).map(function(x){ return d2Row('<span data-nt>' + esc(x.n) + '</span> <span class="small">× ' + x.c + '</span>', money(x.v)); }), "Write the customer's name on a sale to see them here.");
-    var bySt = {}; S.sales.forEach(function(x){ var n = sellerName(x) || T("Owner"); bySt[n] = (bySt[n] || 0) + 1; });
+    var bySt = {}; S.sales.forEach(function(x){ if (x.ret) return; var n = sellerName(x) || T("Owner"); bySt[n] = (bySt[n] || 0) + 1; });
     h += d2List("Served by", Object.keys(bySt).sort(function(a, b){ return bySt[b] - bySt[a]; }).map(function(n){ return d2Row('<span data-nt>' + esc(n) + '</span>', fmtN(bySt[n], 0)); }));
-    var each = S.sales.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+    var each = S.sales.filter(function(x){ return !x.ret; }).sort(function(a, b){ return a.at < b.at ? 1 : -1; });
     h += '<details class="d2d-sec d2d-each"><summary><h4>' + tf("Every customer served ({0})", each.length) + '</h4><span class="sch-chev">▾</span></summary>' + (each.length ? each.slice(0, 200).map(function(x){ return d2Row('<span class="small">' + esc(per === "today" || per === "yesterday" ? fmtTime(x.at) : new Date(x.at).toLocaleDateString(LOC(), {day:"numeric", month:"short"}) + " " + fmtTime(x.at)) + '</span> <span data-nt>' + esc((x.customer || "").trim() || T("Walk-in")) + '</span> <span class="small">· ' + esc(sellerName(x) || T("Owner")) + '</span>', money(netOf(x))); }).join("") + (each.length > 200 ? '<p class="small">' + tf("+{0} more", each.length - 200) + '</p>' : "") : '<p class="small">' + T("Nothing yet.") + '</p>') + '</details>';
   } else {
     title = T("Profit");
     h += '<div class="d2d-top">' + d2Row(T("Sales"), money(S.rev)) + d2Row(T("Cost of goods sold"), money(-S.cogs)) + d2Row(T("Gross profit"), money(S.gross), true) + cmp(S.gross, P.gross, 1) +
       d2Row(T("Expenses"), money(-S.opex)) + d2Row(T("Net profit"), money(S.net), true) + d2Row(T("Profit margin"), (S.rev ? Math.round(S.gross / S.rev * 100) : 0) + "%") + '</div>';
     h += d2List("Most profit from", items.sort(function(a, b){ return b.profit - a.profit; }).slice(0, 5).map(function(x){ return d2Row('<span data-nt>' + esc(x.name) + '</span>', money(x.profit)); }));
-    var ec = {}; S.exps.forEach(function(e){ var k = e.cat || e.category || e.note || T("Other"); ec[k] = (ec[k] || 0) + e.amount; });
+    var ec = {}; S.exps.forEach(function(e){ var k = e.cat || e.category || e.note || T("Other"); ec[k] = (ec[k] || 0) + e.amount; }); if (S.agentC) ec["Agent commission"] = (ec["Agent commission"] || 0) + S.agentC;
     h += d2List("Expenses", Object.keys(ec).sort(function(a, b){ return ec[b] - ec[a]; }).slice(0, 6).map(function(k){ return d2Row('<span data-nt>' + esc(T(k)) + '</span>', money(ec[k])); }), "No expenses in this period.");
   }
   var go = {c1:"#reports", c2:"#stock", c3:"#sell", c4:"#reports"}[c];
@@ -8045,7 +8049,7 @@ function vDash2(){
   cards += dutyHome();
   var best = '<section class="card nl-box nl-best"><div class="nl-bh">' + ic("star") + '<h3>' + T("Best sellers") + '</h3><small>' + T(pl) + '</small></div>' + topH + distH + (items.length ? nlArrow("best", bOpen) : "") + '</section>';
   var today = dayKey(new Date()), rOpen = nlOpen("recent"), todayS = state.sales.filter(function(x){ return dayKey(x.at) === today; }), rec = rOpen ? state.sales.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; }).slice(0, 12) : [];
-  var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(todayS.length, 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
+  var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(saleN(todayS), 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
   var recent = '<section class="card nl-rec"><button type="button" class="nl-fh" data-act="nl-fold" data-v="recent" data-on="' + (rOpen ? 1 : 0) + '" aria-expanded="' + rOpen + '">' + ic("file") + '<b>' + T("Recent sales") + '</b><small>' + recSum + '</small>' + ic(rOpen ? "cup" : "cdown") + '</button>' +
     (rOpen ? '<div class="nl-rl">' + rec.map(function(s){ var ow = owedOf(s) > 0.5; return '<div class="d2-rs"><span class="d2-av">' + ic("staff") + '</span><b class="grow" data-nt>' + esc(s.customer || T("Walk-in customer")) + '</b><span class="d2-amt">' + money(netOf(s)) + '</span><small class="d2-when">' + (dayKey(s.at) === today ? T("Today") + ", " + fmtTime(s.at) : esc(fmtDT(s.at))) + '</small><span class="d2-badge ' + (ow ? "owe" : "paid") + '">' + T(ow ? "Owes" : "Paid") + '</span></div>'; }).join("") + (state.sales.length ? '<button type="button" class="nl-link" data-act="nl-sales">' + T("View all") + ' →</button>' : "") + '</div>' : "") + '</section>';
   return '<div class="d2 nl-home' + (nlGoing() ? ' nl-go" style="--go:-' + Math.round(performance.now() - ui.goAt) + 'ms' : "") + '"><div class="nl-hi"><div><h2 class="nl-phone">' + nlHello() + '</h2>' + well + '</div>' + nlPeriod("nl-phone") + '</div>' + brLine() + mktBanner("overview") + bizNudge() + needCostCard() + gsCompact() + cards + '<div class="nl-2 r1">' + trend + best + '</div>' + recent + '</div>';
@@ -9502,6 +9506,7 @@ function brGroups(){
 }
 /* the reason and the button for each product in one kind of advice */
 function brOpen(k){
+  if (k === "debts"){ location.hash = "#debts"; return; }
   var g = brGroups().filter(function(x){ return x.k === k; })[0]; if (!g) return;
   if (k === "drop"){ location.hash = "#reports"; return; }
   var can = canStk(), btn = function(act, id, lab, main){ return can ? '<button type="button" class="btn sm' + (main ? " primary" : "") + '" data-act="' + act + '" data-id="' + id + '">' + T(lab) + '</button>' : ""; };
@@ -9541,7 +9546,7 @@ function custList(){
   var map = {}, info = custInfo();
   state.sales.forEach(function(s){ var n = (s.customer || "").trim(); if (!n) return; var k = custKey(n); if (!k) return;
     var c = map[k] || (map[k] = {k:k, name:n, spent:0, visits:0, last:"", first:s.at, owed:0});
-    c.spent += s.total; if (!s.ret) c.visits++; if (!c.last || s.at > c.last) c.last = s.at; if (s.at < c.first) c.first = s.at; c.owed += owedOf(s); });
+    c.spent += netOf(s); if (!s.ret) c.visits++; if (!c.last || s.at > c.last) c.last = s.at; if (s.at < c.first) c.first = s.at; c.owed += owedOf(s); });
   Object.keys(info).forEach(function(k){ if (!map[k] && info[k] && info[k].n) map[k] = {k:k, name:info[k].n, spent:0, visits:0, last:"", first:"", owed:0}; });
   return Object.keys(map).map(function(k){ var c = map[k]; c.info = info[k] || {}; c.away = c.last ? Math.floor((Date.now() - new Date(c.last)) / 864e5) : null; return c; });
 }
@@ -9590,7 +9595,7 @@ function bzAlerts(){
   brGroups().forEach(function(g){ out.push([g.lvl, g.icon, g.title, g.sub, "", g.k]); });
   var ob = overBudget(); ob.forEach(function(x){ out.push(["bad", "💸", tf("{0} is over its budget", T(x.c)), tf("Spent {0} of {1} this month", money(x.s), money(x.b)), "budgets"]); });
   var od = debtors().filter(function(d){ return (Date.now() - new Date(d.oldest)) / 864e5 > 30; });
-  if (od.length) out.push(["warn", "🧾", tf("{0} customers owe for more than 30 days", od.length), tf("Total {0}", money(sum(od, function(d){ return d.owed; }))), "customers"]);
+  if (od.length) out.push(["warn", "🧾", tf("{0} customers owe for more than 30 days", od.length), tf("Total {0}", money(sum(od, function(d){ return d.owed; }))), "customers", allowed("debts") ? "debts" : ""]);
   var cl = custList(), away = cl.filter(function(c){ return c.away != null && c.away >= 30 && c.visits >= 2; });
   if (away.length) out.push(["info", "👋", tf("{0} regular customers have not bought for 30 days", away.length), T("Send them a message to bring them back."), "customers"]);
   cl.forEach(function(c){ var b = bdaySoon(c); if (b != null) out.push(["info", "🎂", b === 0 ? tf("{0} has a birthday today", c.name) : tf("{0} has a birthday in {1} days", c.name, b), T("Send a greeting or a small gift."), "customers"]); });
@@ -9736,7 +9741,7 @@ function nlRow(href, tone, icon, label, val, act){ return '<a class="nl-row" hre
 /* Money: the profit this month (sales - buy price of goods sold - expenses), and every money page in one place */
 function vMoney(){
   var S = summary(range("month")), d = debtors(), owed = sum(d, function(x){ return x.owed; }), byCat = {};
-  S.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
+  S.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; }); if (S.agentC) byCat["Agent commission"] = (byCat["Agent commission"] || 0) + S.agentC;
   var catsL = Object.keys(byCat).sort(function(a, b){ return byCat[b] - byCat[a]; }), mx = catsL.length ? byCat[catsL[0]] : 1, oe = nlOpen("mexp"), od = nlOpen("mdebt");
   var card = function(href, cls, icon, label, val){ return '<a class="nl-card ' + cls + '" href="' + href + '"><span class="nl-ci">' + ic(icon) + ic("cright") + '</span><small>' + T(label) + '</small><b>' + val + '</b></a>'; };
   var ds = d.slice().sort(function(a, b){ return b.owed - a.owed; });
@@ -10039,8 +10044,8 @@ function vControl(){
 }
 function bzAlertsView(a){
   var tiles = (function(){ var m = summary(range("month")), stockVal = stockValue();
-    return '<div class="bz-kpis">' + [["💰", "Sales this month", money(m.rev)], ["📈", "Gross profit", money(m.gross)], ["✅", "Net profit", money(m.net)], ["💸", "Expenses", money(m.opex)], ["📦", "Stock value", money(stockVal)], ["🧾", "Customers owe you", money(sum(debtors(), function(d){ return d.owed; }))]]
-      .map(function(k){ return '<div class="bz-kpi"><span>' + k[0] + '</span><small>' + T(k[1]) + '</small><b data-nt>' + k[2] + '</b></div>'; }).join("") + '</div>'; })();
+    return '<div class="bz-kpis">' + [["💰", "Sales this month", money(m.rev), "reports"], ["📈", "Gross profit", money(m.gross), "reports"], ["✅", "Net profit", money(m.net), "reports"], ["💸", "Expenses", money(m.opex), "expenses"], ["📦", "Stock value", money(stockVal), "stock"], ["🧾", "Customers owe you", money(sum(debtors(), function(d){ return d.owed; })), "debts"]]
+      .map(function(k){ var ok = allowed(k[3]); return '<' + (ok ? 'a href="#' + k[3] + '"' : 'div') + ' class="bz-kpi"><span>' + k[0] + '</span><small>' + T(k[1]) + '</small><b data-nt>' + k[2] + '</b></' + (ok ? 'a' : 'div') + '>'; }).join("") + '</div>'; })();
   var list = a.length ? '<div class="bz-alerts">' + a.map(function(x){ return '<button type="button" class="bz-al ' + x[0] + '" data-act="' + (x[5] ? "br-go" : "bz-tab") + '" data-v="' + (x[5] || x[4]) + '"><span class="bz-ai">' + x[1] + '</span><span class="grow"><b data-nt>' + esc(x[2]) + '</b><small data-nt>' + esc(x[3] || "") + '</small></span><span class="bz-arr">›</span></button>'; }).join("") + '</div>'
     : '<div class="empty">✅ ' + T("All good. Nothing needs your attention now.") + '</div>';
   var ex = expSoon();
