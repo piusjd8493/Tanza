@@ -35,7 +35,7 @@
     if (px < size) el.style.setProperty("--tz-ph", px + "px"); else el.style.removeProperty("--tz-ph");
     s.out = out; s.w = w;
   }
-  var TEXT = ".nl-tt h1,.nl-shop b,.nl .status,.nav a>span:not(.badge)";
+  var TEXT = ".nl-tt h1,.nl-shop b,.nav a>span:not(.badge)";
   function fitText(el) {
     var box = el.parentElement && el.parentElement.clientWidth, key = box + "|" + el.textContent; if (!box || seen.get(el) === key) return;
     seen.set(el, key); var st = el.style; ["fontSize", "whiteSpace", "display", "webkitLineClamp", "webkitBoxOrient", "lineHeight", "overflowWrap", "hyphens"].forEach(function (k) { st[k] = ""; });
