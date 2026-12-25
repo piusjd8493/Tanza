@@ -479,6 +479,14 @@ body.has-bg .top h1,body.has-bg .top .sub{text-shadow:0 1px 2px color-mix(in srg
 .bg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .bg-tile{display:flex;flex-direction:column;gap:5px;align-items:stretch;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px;font:inherit;font-size:12.5px;cursor:pointer}
 .bg-tile i{display:block;height:46px;border-radius:7px;border:1px solid rgba(0,0,0,.08)}
+.bg-tiles.art{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.bg-tiles.art .bg-tile i{height:78px}.bg-tile{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.bg-ctl{margin:12px 0 4px;max-width:560px}.bg-ctl input[type=range]{flex:1 1 140px;min-width:0;max-width:280px;accent-color:var(--accent)}.bg-dots{display:flex;flex-wrap:wrap;gap:2px}.bg-dot{width:32px;height:38px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:50%}.bg-dot i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line)}.bg-dot.on i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+/* grey words lie straight on the background in places, so they get a little stronger */
+body.bg-art{--muted-art:color-mix(in srgb,var(--ink) 75%,var(--muted))}body.bg-art .main{--muted:var(--muted-art)}
+/* a slow drift: only its place and size change, so it is light work for a simple phone */
+body.bg-mv::before{inset:-7%;filter:none;will-change:transform;animation:bgDrift 36s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate3d(-2.5%,-2%,0) scale(1)}50%{transform:translate3d(2%,1%,0) scale(1.05)}to{transform:translate3d(2.5%,-2%,0) scale(1.02)}}
+@media (prefers-reduced-motion:reduce){body.bg-mv::before{animation:none}}
 .bg-tile.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .bg-color{width:56px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface);cursor:pointer}
 .bg-sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}.bg-sliders label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.bg-sliders input{width:100%;accent-color:var(--accent)}
@@ -5171,7 +5179,7 @@ function applyTheme(){
   root.classList.add("forced"); root.classList.toggle("app-dark", dark); root.classList.toggle("app-light", !dark);
   if (window.TZThemes) TZThemes.apply(at.id, prefs.appStill); root.setAttribute("data-skin", at.id ? (dark ? "dark" : "light") : prefs.theme || state.settings.theme || "system"); root.setAttribute("data-ds", prefs.ds || "classic"); root.setAttribute("data-hero", prefs.hero || "navy"); root.setAttribute("data-herop", prefs.heroPat || "kitenge"); root.setAttribute("data-heroglow", prefs.heroGlow === false ? "off" : "on"); applySize(); applyBg(); applyBoxes();
   root.style.setProperty("--accent", v[0]); root.style.setProperty("--accent-soft", v[1]); root.style.setProperty("--accent-ink", v[2]);
-  try { applyDisplay(); } catch(e){}
+  try { applyDisplay(); applyBg(); } catch(e){}
 }
 if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
 try { new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]}); } catch(e){}
@@ -7624,25 +7632,31 @@ var BG_PATS = {
   kitenge:["Kitenge","conic-gradient(from 45deg at 50% 50%, var(--accent) 0 25%, var(--accent-soft) 0 50%, var(--accent) 0 75%, var(--accent-soft) 0) 0 0/36px 36px"],
   waves:["Waves","radial-gradient(circle at 50% 100%, transparent 14px, var(--accent-soft) 15px 18px, transparent 19px) 0 0/36px 20px, var(--bg)"]
 };
+/* the professional ones (src/tz-bgs.js): bgTone = a colour picked for it (else the app's own), bgMove = it drifts slowly */
+function bgArt(st){ return st.bgKind === "pattern" && !!window.TZBgs && TZBgs.has(st.bgVal || ""); }
+function bgTone(st){ var a = ACCENTS[st.bgTone], r = document.documentElement; return a ? (r.classList.contains("app-dark") ? a.d : a.l)[0] : r.style.getPropertyValue("--accent").trim(); }
 function bgCSS(st){
   var k = st.bgKind || "none", v = st.bgVal || "";
   if (k === "color" && /^#[0-9a-fA-F]{3,8}$/.test(v)) return v;
   if (k === "grad" && BG_GRADS[v]) return BG_GRADS[v][1];
   if (k === "pattern" && BG_PATS[v]) return BG_PATS[v][1];
+  if (bgArt(st)) return TZBgs.css(v, bgTone(st));
   if (k === "image" && v){ var u = imgUrl(v); if (u) return 'url("' + String(u).replace(/["\\\n]/g, "") + '") center/cover no-repeat'; }
   return "";
 }
 /* background: the shop's choice, or a worker's own choice on this device */
 function bgS(){ if (isStaff()){ var o = prefs.wbg && prefs.wbg[meWho()]; if (o) return o; } return state.settings; }
-function bgW(){ if (!isStaff()) return state.settings; prefs.wbg = prefs.wbg || {}; var o = prefs.wbg[meWho()]; if (!o){ var st = state.settings; o = prefs.wbg[meWho()] = {bgKind:st.bgKind || "none", bgVal:st.bgVal || "", bgDim:st.bgDim, bgBlur:st.bgBlur}; } return o; }
+function bgW(){ if (!isStaff()) return state.settings; prefs.wbg = prefs.wbg || {}; var o = prefs.wbg[meWho()]; if (!o){ var st = state.settings; o = prefs.wbg[meWho()] = {bgKind:st.bgKind || "none", bgVal:st.bgVal || "", bgDim:st.bgDim, bgBlur:st.bgBlur, bgTone:st.bgTone, bgMove:st.bgMove}; } return o; }
 function bgSave(){ if (isStaff()){ savePrefs(); applyBg(); } else { logIt("Changed the app background"); commit(); } }
+/* how much a background is faded until the person moves the slider */
+function bgDim0(st){ return st.bgKind === "image" ? 0.35 : bgArt(st) ? 0.15 : 0; }
 function applyBg(){
   var st = bgS(), css = appTheme().id && !appOwn("bg") ? "" : bgCSS(st), b = document.body; if (!b) return;
-  b.classList.toggle("has-bg", !!css);
+  b.classList.toggle("has-bg", !!css); b.classList.toggle("bg-art", !!css && bgArt(st)); b.classList.toggle("bg-mv", !!css && bgArt(st) && !!st.bgMove);
   var root = document.documentElement;
   if (!css){ root.style.removeProperty("--bgx"); return; }
   root.style.setProperty("--bgx", css);
-  var dim = st.bgDim == null ? (st.bgKind === "image" ? 0.35 : 0) : Math.max(0, Math.min(0.9, +st.bgDim || 0));
+  var dim = st.bgDim == null ? bgDim0(st) : Math.max(0, Math.min(0.9, +st.bgDim || 0));
   root.style.setProperty("--bgdim", String(dim));
   root.style.setProperty("--bgblur", Math.max(0, Math.min(20, +st.bgBlur || 0)) + "px");
 }
@@ -7650,16 +7664,25 @@ function bgTile(kind, val, label, css){
   var st = bgS(), on = !(appTheme().id && !appOwn("bg")) && (st.bgKind || "none") === kind && (kind === "none" || kind === "color" || kind === "image" || st.bgVal === val);
   return '<button type="button" class="bg-tile' + (on ? " on" : "") + '" data-act="pick-bg" data-k="' + kind + '" data-v="' + esc(val || "") + '" aria-pressed="' + on + '"><i style="background:' + esc(css) + '"></i><span>' + label + '</span></button>';
 }
+/* the controls of a professional background: how strong, which colour, moving or still */
+function bgCtl(st){
+  var dark = effectiveDark(), one = function(id, col, name){ var on = (st.bgTone || "") === id; return '<button type="button" role="radio" aria-checked="' + on + '" class="bg-dot' + (on ? " on" : "") + '" data-act="bg-tone" data-v="' + id + '" title="' + esc(T(name)) + '" aria-label="' + esc(T(name)) + '"><i style="background:' + col + '"></i></button>'; };
+  return '<div class="bg-ctl">' + dispRow(T("Strength"), '<input type="range" aria-label="' + esc(T("Strength")) + '" min="20" max="100" step="5" data-input="bg-str" value="' + Math.round((1 - (st.bgDim == null ? bgDim0(st) : st.bgDim)) * 100) + '">') +
+    dispRow(T("Colour"), '<span class="bg-dots" role="radiogroup" aria-label="' + esc(T("Colour")) + '">' + one("", "linear-gradient(135deg,var(--accent) 50%,var(--surface) 50%)", "Same as the app") + ["blue","teal","green","gold","maroon","purple","charcoal"].map(function(a){ return one(a, ACCENTS[a][dark ? "d" : "l"][0], ACCENTS[a].name); }).join("") + '</span>') +
+    dispRow(T("Gentle movement"), '<label class="sw"><input type="checkbox" data-input="bg-move" aria-label="' + esc(T("Gentle movement")) + '"' + (st.bgMove ? " checked" : "") + '><i></i></label>') +
+    (st.bgMove && calmMotion() ? '<p class="small" style="margin:6px 0 0">' + T("This device is set to less motion, so the background stands still.") + '</p>' : "") + '</div>';
+}
 function bgPicker(){
   var st = bgS(), k = st.bgKind || "none";
   var imgCss = k === "image" && st.bgVal && imgUrl(st.bgVal) ? 'url(' + imgUrl(st.bgVal) + ') center/cover' : "repeating-linear-gradient(45deg,var(--sunk) 0 6px,var(--line) 6px 12px)";
-  var h = '<div class="bg-tiles">' + bgTile("none", "", "Plain", "var(--bg)") + bgTile("color", "", "My colour", k === "color" && st.bgVal ? st.bgVal : "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)") +
+  var art = bgArt(st) && !(appTheme().id && !appOwn("bg")), tone = bgTone(st);
+  var h = (window.TZBgs ? '<h3 class="apt-t">' + T("Professional backgrounds") + '</h3><div class="bg-tiles art">' + TZBgs.list.map(function(x){ return bgTile("pattern", x[0], T(x[1]), TZBgs.css(x[0], tone, true)); }).join("") + '</div>' + (art ? bgCtl(st) : "") + '<h3 class="apt-t">' + T("Colours and patterns") + '</h3>' : "") + '<div class="bg-tiles">' + bgTile("none", "", "Plain", "var(--bg)") + bgTile("color", "", "My colour", k === "color" && st.bgVal ? st.bgVal : "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)") +
     Object.keys(BG_GRADS).map(function(g){ return bgTile("grad", g, BG_GRADS[g][0], BG_GRADS[g][1]); }).join("") +
     Object.keys(BG_PATS).map(function(p){ return bgTile("pattern", p, BG_PATS[p][0], BG_PATS[p][1]); }).join("") +
     (assetsApi ? bgTile("image", "", "My picture", imgCss) : "") + '</div>';
   if (k === "color") h += '<div class="toolbar"><label class="small" for="bg-color">Pick a colour</label><input type="color" id="bg-color" class="bg-color" data-input="bg-color" value="' + esc(/^#[0-9a-fA-F]{6}$/.test(st.bgVal || "") ? st.bgVal : "#DDE7F7") + '"></div>';
   if (k === "image") h += '<div class="toolbar"><button type="button" class="btn" data-act="bg-upload">' + ic("camera") + (st.bgVal ? "Change picture" : "Upload a picture") + '</button><span class="small">A photo of your shop, your products or your logo.</span></div>';
-  if (k !== "none") h += '<div class="bg-sliders"><label><span>Fade (keeps text easy to read)</span><input type="range" min="0" max="90" step="5" data-input="bg-dim" value="' + Math.round((st.bgDim == null ? (k === "image" ? 0.35 : 0) : st.bgDim) * 100) + '"></label>' +
+  if (k !== "none" && !art) h += '<div class="bg-sliders"><label><span>Fade (keeps text easy to read)</span><input type="range" min="0" max="90" step="5" data-input="bg-dim" value="' + Math.round((st.bgDim == null ? bgDim0(st) : st.bgDim) * 100) + '"></label>' +
     '<label><span>Blur</span><input type="range" min="0" max="20" step="1" data-input="bg-blur" value="' + (+st.bgBlur || 0) + '"></label></div>';
   return h;
 }
@@ -9175,12 +9198,13 @@ document.addEventListener("click", function(ev){
       var bs = bgW();
       if (bk === "image" && !(bs.bgKind === "image" && bs.bgVal)){ pickImage(1920, false).then(function(bid){ if (!bid) return; var b2 = bgW(); b2.bgKind = "image"; b2.bgVal = bid; if (b2.bgDim == null) b2.bgDim = 0.35; bgSave(); render(); }); return; }
       bs.bgKind = bk; bs.bgVal = bk === "color" ? (/^#/.test(bs.bgVal || "") ? bs.bgVal : "#DDE7F7") : bk === "image" ? bs.bgVal : v; bgSave(); render(); return;
+    case "bg-tone": { var bt = bgW(); if (v) bt.bgTone = v; else delete bt.bgTone; bgSave(); applyBg(); render(); return; }
     case "bg-upload": pickImage(1920, false).then(function(bid){ if (!bid) return; var b3 = bgW(); b3.bgKind = "image"; b3.bgVal = bid; bgSave(); render(); }); return;
     case "bg-shop": appKeep("bg"); if (prefs.wbg) delete prefs.wbg[meWho()]; savePrefs(); applyBg(); render(); return;
     case "look-reset": modal(T("Back to default look?"), '<p>' + T("Theme, colour, background, text, eyes and see-through go back to how they were at the start.") + '</p>' + (isStaff() ? "" : '<p class="small">' + T("This also resets the shop's colour and background for everyone.") + '</p>'), T("Back to default"), function(){
         delete prefs.theme; delete prefs.textSize; delete prefs.box; delete prefs.boxT; delete prefs.appT; delete prefs.appO; delete prefs.appStill; if (prefs.disp) delete prefs.disp[dispKey()];
         if (isStaff()){ if (prefs.accentBy) delete prefs.accentBy[meWho()]; if (prefs.wbg) delete prefs.wbg[meWho()]; }
-        else { var st0 = state.settings; st0.accent = "shoppro"; st0.theme = "system"; st0.bgKind = "none"; st0.bgVal = ""; delete st0.bgDim; delete st0.bgBlur; logIt("Put the app look back to default"); commit(); }
+        else { var st0 = state.settings; st0.accent = "shoppro"; st0.theme = "system"; st0.bgKind = "none"; st0.bgVal = ""; delete st0.bgDim; delete st0.bgBlur; delete st0.bgTone; delete st0.bgMove; logIt("Put the app look back to default"); commit(); }
         savePrefs(); applyTheme(); applyDisplay(); applyBg(); setTimeout(render, 0); toast(T("Back to the default look")); return true; }); return;
     case "hrs-view": modal(T("Opening hours"), hoursView(), T("Close"), function(){ return true; }); return;
     case "apt-pick": { var ax = TZThemes.get(v), sp0 = window.scrollY; if (v) prefs.appT = v; else delete prefs.appT; delete prefs.appO; delete prefs.box; if (ax.box) prefs.boxT = ax.box; else delete prefs.boxT; savePrefs(); applyTheme(); render(); window.scrollTo(0, sp0); toast(tf("Theme: {0}", T(ax.name))); return; }
@@ -9460,6 +9484,8 @@ document.addEventListener("input", function(ev){
   if (k === "instN"){ ui.instN = t.value; refreshCartTotals(); return; }
   if (k === "instM"){ ui.instM = t.value; return; }
   if (k === "disc"){ ui.disc = t.value; refreshCartTotals(); return; }
+  if (k === "bg-str"){ bgW().bgDim = 1 - (+t.value || 0) / 100; applyBg(); return; }
+  if (k === "bg-move"){ if (t.checked) bgW().bgMove = 1; else delete bgW().bgMove; bgSave(); applyBg(); return; }
   if (k === "bg-dim"){ bgW().bgDim = (+t.value || 0) / 100; applyBg(); return; }
   if (k === "bg-blur"){ bgW().bgBlur = +t.value || 0; applyBg(); return; }
   if (k === "bg-color"){ bgW().bgVal = t.value; applyBg(); return; }
@@ -9489,7 +9515,7 @@ document.addEventListener("change", function(ev){
   if (k === "shiftWho"){ ui.shiftWho = t.value; ui.shiftN = 0; render(); }
   if (k === "repFrom" || k === "repTo"){ ui[k] = t.value; if (ui.repFrom && ui.repTo) render(); }
   if (k === "cart-qty" || k === "cart-price" || k === "received" || k === "disc"){ drawCart(); }
-  if (k === "bg-dim" || k === "bg-blur" || k === "bg-color"){ if (isStaff()) savePrefs(); else commit(); }
+  if (k === "bg-dim" || k === "bg-str" || k === "bg-blur" || k === "bg-color"){ if (isStaff()) savePrefs(); else commit(); }
 });
 function refreshCartTotals(){
   /* keep focus while typing: update only totals text */
@@ -10902,7 +10928,7 @@ Object.assign(SW, {
 "Add a person":"Ongeza mtu",
 "On":"Imewashwa",
 "Public holidays":"Sikukuu za umma",
-"Boxes and buttons":"Visanduku na vitufe",
+"Professional backgrounds":"Mandhari ya kitaalamu","Colours and patterns":"Rangi na mapambo","Soft light":"Mwanga laini","Light beams":"Miale ya mwanga","Contour lines":"Mistari ya ramani","Paper layers":"Tabaka za karatasi","Facets":"Pembe za kito","Rings":"Pete","Dot wave":"Wimbi la nukta","Hexagons":"Pembe sita","Fine grid":"Gridi nyembamba","Linen":"Kitani","Strength":"Nguvu ya mandhari","Gentle movement":"Mwendo wa taratibu","Same as the app":"Sawa na app","Boxes and buttons":"Visanduku na vitufe",
 "White boxes on Home":"Visanduku vyeupe vya Mwanzo",
 "Menu bar":"Upau wa menyu",
 "Sell button":"Kitufe cha Uza",
