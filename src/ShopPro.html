@@ -1259,6 +1259,9 @@ html.pc-glass body .rail{background:color-mix(in srgb,var(--bx-mnb,#0B1D4A) var(
 .pf-th{position:relative;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--sunk);border:1px solid var(--line);display:grid;place-items:center}
 .pf-th img{width:100%;height:100%;object-fit:cover}.pf-th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;cursor:pointer;line-height:22px;padding:0}
 .pf-th.add{cursor:pointer;color:var(--accent);border-style:dashed;font:inherit;gap:2px;align-content:center}.pf-th.add svg{width:24px;height:24px}
+@media(max-width:520px){.pf,.pf .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.pf .cat-row{position:relative;display:block}.pf .cat-all span{display:none}.pf .cat-all{position:absolute;top:1px;bottom:1px;inset-inline-end:1px;min-height:0;height:auto;width:36px;padding:0;border:0;background:none;box-shadow:none;color:var(--accent)}.pf #m-category{padding-inline-end:38px}}.pf .field label,.pf-th.add{overflow-wrap:anywhere}.pf-th.add{font-size:11.5px;line-height:1.15;padding:4px}.pf .kind-o span{hyphens:auto}.pf .kind-seg{gap:6px}.pf .kind-o span{padding:9px 5px;gap:5px}
+.pf .kind-o span{flex-direction:row;justify-content:center;gap:7px;padding:9px 8px}.pf .kind-o span i{font-size:18px}.pf .kind-seg{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:620px){.pf .kind-seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:821px) and (max-width:1240px){.nl #stock-table th,.nl #stock-table td{padding-inline:8px}.nl #stock-table td{white-space:normal}.nl #stock-table .row-actions{gap:5px;flex-wrap:nowrap}.nl #stock-table .row-actions .btn{padding-inline:8px;white-space:nowrap}}@media (min-width:821px) and (max-width:1060px){.nl #stock-table th:nth-child(2),.nl #stock-table td:nth-child(2),.nl #stock-table:not(.w) th:nth-child(6),.nl #stock-table:not(.w) td:nth-child(6){display:none}}
 .pf-ex:empty{display:none}.pf-ex{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
 .pf-ex-h{font-size:14px}.pf-ex-r i{font-style:normal;color:var(--ink)}.pf-ex-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.pf-ex-chips .chip{font-size:12.5px;padding:5px 10px;cursor:pointer}
 
@@ -1459,6 +1462,8 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
   .nl #cart{gap:16px}.nl-pay-top{order:1;flex-direction:column;align-items:flex-start;border:0;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#2059FB,#0C3CCB);color:#fff;box-shadow:0 12px 24px -14px rgba(32,89,251,.8)}.nl-pay-top span{font-weight:600}.nl-pay-top b{font-size:34px;line-height:1.15}.nl-pay-top small{color:#DCE6FF;text-align:start}
   .ai-off{order:2}.nl-pay{order:2;gap:12px}.nl-l{display:block;font-weight:600;font-size:16px;margin-bottom:-2px}.nl-pm{padding:15px 6px}.nl-amts button{min-height:50px}.nl-lines{order:3;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2px 14px}.nl-opts{order:4}
   .nl-fin{order:5;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}.nl .nl-fin .btn{background:linear-gradient(135deg,#2059FB,#0C3CCB);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px rgba(20,50,140,.6)}
+  /* everything stays inside its box on small phones */
+  .mkt-top>.grow{min-width:0}.mkt-top>.btn{flex:none}.hrs-pill{white-space:normal;text-align:start;max-width:100%}.nl #stock-table td{white-space:normal}.nl-fh b{flex:1 1 auto;overflow-wrap:break-word}.skin,.nl b{hyphens:auto}.skin,.nl-moret b{overflow-wrap:anywhere}
   /* stock list: picture, name, price, what is left; tap for the rest */
   .nl #stock-table tr.vz-g>td,.nl #stock-table tr.vz-s>td{background:none}.nl #stock-table tr.vz-s{background:var(--sunk)}.nl #stock-table tr.vz-s .pcell{padding:0}
   .nl #stock-table .vz-tg{display:none}.nl #stock-table .vz-ph{display:inline}
@@ -1974,16 +1979,18 @@ var FORCE_EN = false;
 function inEn(fn){ var was = FORCE_EN; FORCE_EN = true; try { return fn(); } finally { FORCE_EN = was; } }
 /* texts put together from parts: "Today · 3 pc", "Expenses: TSh 5,000", "4 btl left" */
 var UNIT_RX = null;
+/* a product's name is shown as the owner wrote it, even when it is also a word the app can translate ("Drinks", "Milk") */
+function isProdName(t){ t = String(t).trim(); return !!t && typeof state !== "undefined" && !!state && ((state.products || []).some(function(p){ return p.name === t || p.vn === t; }) || (state.restocks || []).some(function(x){ return x.name === t; })); }
 function trParts(core, D){
-  var m, out;
-  if (core.indexOf(" · ") > 0){ out = core.split(" · ").map(trS).join(" · "); return out; }
+  var m, out, one = function(x){ return isProdName(x) ? x : trS(x); };
+  if (core.indexOf(" · ") > 0){ out = core.split(" · ").map(one).join(" · "); return out; }
   if ((m = /^(.+) ·$/.exec(core))) return trS(m[1]) + " ·";
   if ((m = /^· (.+)$/.exec(core))) return "· " + trS(m[1]);
   if (/^[+−-]?\d/.test(core)){
     if (!UNIT_RX) UNIT_RX = new RegExp("^([+−-]?\\d[\\d.,\\s]*) (" + UNITS.map(function(u){ return u[0]; }).concat(Object.keys(UNIT_PL)).join("|") + ")(?: (.+))?$");
     if ((m = UNIT_RX.exec(core)) && Object.prototype.hasOwnProperty.call(D, m[2])) return m[1] + " " + D[m[2]] + (m[3] ? " " + trS(m[3]) : "");
   }
-  if ((m = /^([^:·]{2,50}): (.+)$/.exec(core)) && Object.prototype.hasOwnProperty.call(D, m[1])) return D[m[1]] + ": " + trS(m[2]);
+  if ((m = /^([^:·]{2,50}): (.+)$/.exec(core)) && Object.prototype.hasOwnProperty.call(D, m[1])) return D[m[1]] + ": " + one(m[2]);
   return null;
 }
 /* sentences saved in English with names and numbers inside, such as "Asha changed their password": found by their pattern ("{0} changed their password") */
@@ -1999,14 +2006,14 @@ function txLine(t){
   var D = DICT[lang()], m, r; if (!D || !t.trim()) return t;
   if (Object.prototype.hasOwnProperty.call(D, t)) return D[t];
   if ((m = /^([^\p{L}\p{N}("'«]+\s)([\s\S]+)$/u.exec(t))) return m[1] + txLine(m[2]);
-  if ((r = tplOf(t)) && D[r.k]){ var a = []; r.ids.forEach(function(id, i){ a[id] = txLine(r.v[i]); }); return D[r.k].replace(/\{(\d)\}/g, function(x, i){ return a[+i] == null ? "" : a[+i]; }); }
-  if ((m = /^([^:·]{2,50}): (.+ \([^()]+\))$/.exec(t)) && Object.prototype.hasOwnProperty.call(D, m[1])) return D[m[1]] + ": " + txLine(m[2]);
+  if ((r = tplOf(t)) && D[r.k]){ var a = []; r.ids.forEach(function(id, i){ a[id] = isProdName(r.v[i]) ? r.v[i] : txLine(r.v[i]); }); return D[r.k].replace(/\{(\d)\}/g, function(x, i){ return a[+i] == null ? "" : a[+i]; }); }
+  if ((m = /^([^:·]{2,50}): (.+ \([^()]+\))$/.exec(t)) && Object.prototype.hasOwnProperty.call(D, m[1])) return D[m[1]] + ": " + (isProdName(m[2]) ? m[2] : txLine(m[2]));
   if ((r = trS(t)) !== t) return r;
-  if (t.indexOf(" · ") > 0) return t.split(" · ").map(txLine).join(" · ");
+  if (t.indexOf(" · ") > 0) return t.split(" · ").map(function(x){ return isProdName(x) ? x : txLine(x); }).join(" · ");
   if (t.indexOf(", ") > 0 && t.split(", ").every(function(x){ return Object.prototype.hasOwnProperty.call(D, x); })) return t.split(", ").map(function(x){ return D[x]; }).join(", ");
   if ((m = /^(.+):$/.exec(t)) && Object.prototype.hasOwnProperty.call(D, m[1])) return D[m[1]] + ":";
   if (/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d|Closed)/.test(t)) return t.replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat|Closed)\b/g, function(w){ return D[w] || w; });
-  if ((m = /^(.+) \(([^()]+)\)$/.exec(t))) return txLine(m[1]) + " (" + txLine(m[2]) + ")";
+  if ((m = /^(.+) \(([^()]+)\)$/.exec(t))) return (isProdName(m[1]) ? m[1] : txLine(m[1])) + " (" + txLine(m[2]) + ")";
   return t;
 }
 /* a caption the app wrote itself is translated; one a person typed stays as typed */
@@ -2049,7 +2056,7 @@ function rxTemplate(re){
 }
 /* the computer app's menu next to the clock follows the language too */
 function trayWords(){ try { if (window.tanzaPC && window.tanzaPC.words) window.tanzaPC.words({open:T("Open ShopPro"), quit:T("Quit ShopPro (no more alerts)"), still:T("ShopPro is still running here so you get alerts. Right-click this icon to quit.")}); } catch(e){} }
-function applyLangDir(){ var L = lang(); trayWords(); document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr"; }
+function applyLangDir(){ var L = lang(), was = document.documentElement.lang; trayWords(); if (was !== L && window.__tzLicBar) setTimeout(window.__tzLicBar, 0); document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr"; }
 function loadLang(L){
   if (L === "en" || L === "sw" || DICT[L]) return;
   /* each language is its own small file, loaded only when it is picked (faster start) */
@@ -3475,7 +3482,7 @@ function vToday(){
       var ow = owedOf(s);
       return '<tr><td class="num">' + fmtTime(s.at) + '</td><td>' + s.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, 0); }).join(", ") + (s.customer ? '<div class="small">' + esc(s.customer) + '</div>' : "") + '</td><td>' + (ow > 0 ? '<span class="pill warn">Owes ' + money(ow) + '</span>' : '<span class="pill">' + methodName(s.method) + '</span>') + '</td><td class="n">' + money(s.total) + '</td></tr>';
     }).join("") + '</tbody></table>' : '<div class="empty">No sales yet today.</div>') + '</div></section>' +
-    (low.length ? '<section class="card"><div class="card-h"><h2>Low stock</h2></div><div class="list">' + low.slice(0, 8).map(function(p){ return '<div class="li"><div class="grow"><b>' + esc(p.name) + '</b></div><span class="pill ' + (p.qty <= 0 ? "bad" : "warn") + '">' + (p.qty <= 0 ? "Out of stock" : fmtN(p.qty, 0) + " left") + '</span></div>'; }).join("") + '</div></section>' : "");
+    (low.length ? '<section class="card"><div class="card-h"><h2>Low stock</h2></div><div class="list">' + low.slice(0, 8).map(function(p){ return '<div class="li"><div class="grow"><b data-nt>' + esc(p.name) + '</b></div><span class="pill ' + (p.qty <= 0 ? "bad" : "warn") + '">' + (p.qty <= 0 ? "Out of stock" : fmtN(p.qty, 0) + " left") + '</span></div>'; }).join("") + '</div></section>' : "");
 }
 
 /* Workers: who else is working today, and who sold what */
@@ -4596,11 +4603,11 @@ function pkRowHTML(k, n){ k = k || {};
   return '<div class="pk-row form-grid" data-n="' + n + '"><div class="pk-row-h full"><b>' + T("Pack") + ' ' + (n + 1) + '</b><button type="button" class="link-btn" data-act="pk-row-del">' + T("Remove") + '</button></div>' +
     fld("m-pku" + n, T("Name of the pack"), k.u || "", 'placeholder="' + esc(T("e.g. carton, crate, box")) + '" list="pku-list" autocomplete="off"') +
     fld("m-pkn" + n, T("How many are inside?"), k.n || "", 'inputmode="decimal" placeholder="' + esc("12") + '"') +
-    fld("m-pkprice" + n, T("Sell price"), k.price || "", 'inputmode="decimal"') +
-    (isWorker() ? "" : fld("m-pkcost" + n, T("Buy price (optional)"), k.cost || "", 'inputmode="decimal"')) + fld("m-pkbc" + n, T("Barcode (optional)"), k.bc || "", 'inputmode="numeric" autocomplete="off"') + '</div>'; }
+    fld("m-pkprice" + n, T("Selling price"), k.price || "", 'inputmode="decimal"') +
+    (isWorker() ? "" : fld("m-pkcost" + n, T("Buying price (optional)"), k.cost || "", 'inputmode="decimal"')) + fld("m-pkbc" + n, T("Barcode (optional)"), k.bc || "", 'inputmode="numeric" autocomplete="off"') + '</div>'; }
 /* ---------- sizes: one product sold in several sizes (mattress 4 × 6 and 5 × 6, shoes 38 and 39).
    Every size stays its own product record, so it keeps its own stock, buy price, sell price, barcode, low-stock alert and history everywhere in the app.
-   vg = the group's id, vn = the product's name, vs = the size, vi = its place in the list. name is always "vn vs". ---------- */
+   vg = the group's id, vn = the product's name, vs = the size, vi = its place in the list. name is "vn vs" for a size added new; a product that was in stock before keeps its own name (vzName). ---------- */
 function vzOf(p){ return !p ? [] : p.vg ? state.products.filter(function(x){ return x.vg === p.vg; }).sort(vzSort) : [p]; }
 function vzSort(a, b){ return (num(a.vi) - num(b.vi)) || String(a.vs || "").localeCompare(String(b.vs || ""), undefined, {numeric:true}); }
 function vzMany(p){ return !!(p && p.vg) && state.products.filter(function(x){ return x.vg === p.vg; }).length > 1; }
@@ -4668,21 +4675,20 @@ function vzMode(p, one){ return p.vg && !one ? (vzOf(p).some(hasPk) ? "both" : "
 function vzRowHTML(x, n){ x = x || {}; var k = pkAll(x)[0] || {}, inp = function(key, lab, val, at){ return '<div class="field vz-f-' + key + '"><label for="vz-' + key + n + '">' + lab + '</label><input class="input" id="vz-' + key + n + '" data-vz="' + key + '" value="' + esc(val == null ? "" : val) + '" autocomplete="off" ' + (at || "") + '></div>'; };
   return '<div class="vz-row" data-n="' + n + '"' + (x.id ? ' data-id="' + x.id + '"' : "") + '>' +
     inp("s", T("Size"), x.vs, 'placeholder="' + esc(T("e.g. 5 × 6 ft, 2 kg, 40, XL")) + '" maxlength="40"') +
-    (isWorker() ? "" : inp("c", T("Buy price"), x.id ? x.cost : "", 'inputmode="decimal" data-money')) + inp("p", T("Sell price"), x.id ? x.price : "", 'inputmode="decimal" data-money') +
-    inp("q", T("In stock now"), x.id ? num(x.qty) : "", 'inputmode="decimal" placeholder="0"' + (x.id ? ' data-q0="' + num(x.qty) + '"' : "")) +
+    (isWorker() ? "" : inp("c", T("Buying price"), x.id ? x.cost : "", 'inputmode="decimal" data-money')) + inp("p", T("Selling price"), x.id ? x.price : "", 'inputmode="decimal" data-money') +
+    inp("q", T("Stock available"), x.id ? num(x.qty) : "", 'inputmode="decimal" placeholder="0"' + (x.id ? ' data-q0="' + num(x.qty) + '"' : "")) +
     '<div class="vz-f-k">' + inp("k", T("Price of one pack"), k.price || "", 'inputmode="decimal" data-money') + '</div>' +
     inp("b", T("Barcode (optional)"), x.barcode || "", 'inputmode="numeric"') +
     '<div class="vz-ra">' + (x.id && x.vg ? '<button type="button" class="link-btn" data-act="vz-one" data-id="' + x.id + '">' + T("More for this size") + '</button>' : "") + '<button type="button" class="link-btn" data-act="vz-row-del">' + T(x.id ? "Take out" : "Remove") + '</button></div></div>'; }
 function vzFormHTML(p, isNew, one){
   var m = vzMode(p, one), grp = p.vg && !one, l = grp ? vzOf(p) : p.id ? [p] : [{}, {}], k = {}; if (p.id && !grp) l.push({}); l.forEach(function(x){ if (!k.u && pkAll(x)[0]) k = pkAll(x)[0]; });
-  var opts = [["one", "📦", "One price"], ["sizes", "📐", "Different sizes"], ["packs", "🧃", "Bottle and carton"], ["both", "🗃️", "Sizes and cartons"]].filter(function(o){ return grp ? o[0] === "sizes" || o[0] === "both" : p.vg ? o[0] === "one" || o[0] === "packs" : true; });
+  var opts = [["one", "📦", "Single price"], ["sizes", "📐", "By size"], ["packs", "🧃", "Single & bulk"], ["both", "🗃️", "Size & bulk"]].filter(function(o){ return grp ? o[0] === "sizes" || o[0] === "both" : p.vg ? o[0] === "one" || o[0] === "packs" : true; });
   var free = !isNew || !isWorker() ? state.products.filter(function(x){ return !noStock(x) && !x.vg && x.id !== p.id; }).sort(function(a, b){ return a.name.localeCompare(b.name); }) : [];
-  return '<div class="field full k-stock"><label>' + T("How do you sell it?") + '</label><div class="kind-seg vz-seg">' + opts.map(function(o){ return '<label class="kind-o"><input type="radio" name="soldm" value="' + o[0] + '"' + (o[0] === m ? " checked" : "") + '><span><i>' + o[1] + '</i>' + T(o[2]) + '</span></label>'; }).join("") + '</div></div>' +
+  return '<div class="field full k-stock"><label>' + T("How do you sell this?") + '</label><div class="kind-seg vz-seg">' + opts.map(function(o){ return '<label class="kind-o"><input type="radio" name="soldm" value="' + o[0] + '"' + (o[0] === m ? " checked" : "") + '><span><i>' + o[1] + '</i>' + esc(T(o[2])) + '</span></label>'; }).join("") + '</div></div>' +
     (p.vg && one ? '<div class="field full"><label for="m-vs">' + T("Size") + '</label><input class="input" id="m-vs" name="vs" maxlength="40" value="' + esc(p.vs || "") + '"></div>' : '<div class="full k-stock vz-box"><div class="vz-common form-grid">' +
       fld("m-vzu", T("Name of the pack"), k.u || "", 'list="pku-list" autocomplete="off" placeholder="' + esc(T("e.g. carton, crate, box")) + '"') + fld("m-vzn", T("How many are inside?"), k.n || "", 'inputmode="decimal" placeholder="12"') + '</div>' +
       '<div id="vz-ideas"></div><div id="vz-rows">' + l.map(vzRowHTML).join("") + '</div><div class="toolbar"><button type="button" class="btn sm" data-act="vz-row-add">＋ ' + T("Add another size") + '</button>' +
-      (free.length ? '<select class="input" id="vz-have" aria-label="' + esc(T("Add a product you already have")) + '"><option value="">' + T("Add a product you already have") + '</option>' + free.map(function(x){ return '<option value="' + x.id + '" data-nt>' + esc(x.name) + '</option>'; }).join("") + '</select>' : "") + '</div>' +
-      '<div class="small" style="margin-top:6px">' + T("Each size has its own price and its own stock. Selling one size never changes the others.") + '</div></div>');
+      (free.length ? '<select class="input" id="vz-have" aria-label="' + esc(T("Add a product you already have")) + '"><option value="">' + T("Add a product you already have") + '</option>' + free.map(function(x){ return '<option value="' + x.id + '" data-nt>' + esc(x.name) + '</option>'; }).join("") + '</select>' : "") + '</div></div>');
 }
 function vzNext(){ var n = 0; document.querySelectorAll("#vz-rows .vz-row").forEach(function(r){ n = Math.max(n, +r.getAttribute("data-n") + 1); }); return n; }
 function vzPaint(){ var f = document.querySelector(".pf"); if (!f) return; var r = f.querySelector("input[name=soldm]:checked"), k = f.getAttribute("data-k"); f.setAttribute("data-s", k === "stock" && r ? r.value : "one");
@@ -4696,6 +4702,13 @@ document.addEventListener("change", function(e){ var t = e.target; if (!t || !t.
     t.value = ""; }
   setTimeout(vzPaint, 0); });
 document.addEventListener("input", function(e){ var t = e.target; if (!t) return; if (t.id === "m-vzu") vzPaint(); else if ($("#vz-ideas") && (t.id === "m-category" || t.id === "m-name" || (t.getAttribute && t.getAttribute("data-vz") === "s"))) setTimeout(vzIdeas, 0); });
+/* a name already in stock is the owner's. No restock, delivery scan, size, pack or update may change it:
+   it only changes when the owner types another name (typed), or changes the size of a product that already has sizes */
+function nmSame(a, b){ var c = function(x){ return String(x == null ? "" : x).replace(/\s+/g, " ").trim(); }; return c(a) === c(b); }
+function vzName(q, vn, vs, typed){
+  if (!q.name || typed) return vn + " " + vs;
+  return !q.vg || (nmSame(q.vn, vn) && nmSame(q.vs, vs)) ? q.name : vn + " " + vs;
+}
 /* save a product with sizes */
 function vzSave(p, isNew, v, mode){
   var W = isWorker(), rows = [], bad = "", seen = {}, u = String(v.vzu || "").trim().slice(0, 30), un = num(v.vzn), both = mode === "both";
@@ -4722,7 +4735,7 @@ function vzSave(p, isNew, v, mode){
     var q = x.id ? prod(x.id) : null, oc = 0, op = 0, fresh = !q;
     if (fresh){ q = Object.assign({id:uid(), qty:x.q}, clone(base)); if (W) q.needCost = 1; }
     else { oc = num(q.cost); op = num(q.price); Object.keys(ch).forEach(function(k){ if (k === "photo" && q.photo && !same(q.photo, was.photo)) return; q[k] = clone(ch[k]); }); }
-    keep[q.id] = 1; q.vg = vg; q.vn = vn; q.vs = x.s; q.vi = i; q.name = vn + " " + x.s; q.price = x.p; q.barcode = x.b; if (!W){ q.cost = num(x.c); if (q.cost > 0) delete q.needCost; } else if (fresh) q.cost = 0;
+    keep[q.id] = 1; q.name = vzName(q, vn, x.s, q === p && !nmSame(vn, p.name)); q.vg = vg; q.vn = vn; q.vs = x.s; q.vi = i; q.price = x.p; q.barcode = x.b; if (!W){ q.cost = num(x.c); if (q.cost > 0) delete q.needCost; } else if (fresh) q.cost = 0;
     var o0 = pkAll(q)[0], rest = q.pks || [];
     if (both && x.k > 0){ q.pk = {u:u, n:un, price:x.k, cost:o0 && o0.u === u && num(o0.n) === un ? (o0.cost || 0) : 0}; if (o0 && o0.bc) q.pk.bc = o0.bc; rest = rest.filter(function(o){ return o !== o0 && o.u !== u; }); if (rest.length) q.pks = rest; else delete q.pks; }
     else { delete q.pk; delete q.pks; }
@@ -5239,11 +5252,11 @@ function vOverview(){
     '</div>' +
     '<div class="cols">' +
       '<section class="card"><div class="card-h"><h2>Low stock</h2><a class="btn sm" href="#stock">Go to stock</a></div><div class="list">' +
-        (low.length ? low.slice(0, 7).map(function(p){ return '<div class="li"><div class="grow"><b>' + esc(p.name) + '</b><div class="small">Reorder at ' + fmtN(reorderOf(p), 0) + ' · ' + esc(p.supplier || "No supplier set") + '</div></div><span class="pill ' + (p.qty <= 0 ? "bad" : "warn") + '">' + (p.qty <= 0 ? "Out of stock" : fmtN(p.qty, 0) + " left") + '</span><button class="btn sm" data-act="restock" data-id="' + p.id + '">Restock</button></div>'; }).join("") : '<div class="empty">All products are above their reorder level.</div>') +
+        (low.length ? low.slice(0, 7).map(function(p){ return '<div class="li"><div class="grow"><b data-nt>' + esc(p.name) + '</b><div class="small">Reorder at ' + fmtN(reorderOf(p), 0) + ' · ' + esc(p.supplier || "No supplier set") + '</div></div><span class="pill ' + (p.qty <= 0 ? "bad" : "warn") + '">' + (p.qty <= 0 ? "Out of stock" : fmtN(p.qty, 0) + " left") + '</span><button class="btn sm" data-act="restock" data-id="' + p.id + '">Restock</button></div>'; }).join("") : '<div class="empty">All products are above their reorder level.</div>') +
       '</div></section>' +
       '<section class="card"><div class="card-h"><h2>Latest activity</h2><a class="btn sm" href="#activity">See all</a></div><div class="list upd">' + latestActivity() + '</div></section>' +
       '<section class="card"><div class="card-h"><h2>Best sellers today</h2></div><div class="list">' +
-        (top.length ? top.map(function(p){ return '<div class="li"><div class="grow"><b>' + esc(p.name) + '</b><div class="small">' + fmtN(p.qty, 0) + ' sold</div></div><span class="num">' + money(p.rev) + '</span></div>'; }).join("") : '<div class="empty">No sales yet today.</div>') +
+        (top.length ? top.map(function(p){ return '<div class="li"><div class="grow"><b data-nt>' + esc(p.name) + '</b><div class="small">' + fmtN(p.qty, 0) + ' sold</div></div><span class="num">' + money(p.rev) + '</span></div>'; }).join("") : '<div class="empty">No sales yet today.</div>') +
       '</div></section>' +
       '<section class="card"><div class="card-h"><h2>To-do</h2><span class="hint">' + tasks.filter(function(x){ return !x.done; }).length + ' open</span></div>' +
         '<form class="card-b toolbar" data-form="task" style="border-bottom:1px solid var(--line)"><input class="input" id="task-text" name="text" placeholder="Add a task, e.g. Pay supplier" required><input class="input" id="task-due" name="due" type="date" style="flex:0 1 150px"><button class="btn primary" type="submit">Add</button></form>' +
@@ -5777,7 +5790,7 @@ function vReports(){
     (series ? '<section class="card"><div class="card-h"><h2>Daily sales</h2></div><div class="card-b">' + barChart(series) + '</div></section>' : "") +
     repWorkersHTML(r, s) + repSalesHTML(r, s) +
     '<div class="cols">' +
-      '<section class="card"><div class="card-h"><h2>Top products</h2><span class="hint">By sales</span></div><div class="card-b flush tbl-wrap">' + (top.length ? '<table><thead><tr><th>Product</th><th class="n">Qty</th><th class="n">Sales</th><th class="n">Profit</th></tr></thead><tbody>' + top.map(function(p){ return '<tr><td>' + esc(p.name) + '</td><td class="n">' + fmtN(p.qty, 0) + '</td><td class="n">' + money(p.rev) + '</td><td class="n">' + money(p.profit) + '</td></tr>'; }).join("") + '</tbody></table>' : '<div class="empty">No sales in this period.</div>') + '</div></section>' +
+      '<section class="card"><div class="card-h"><h2>Top products</h2><span class="hint">By sales</span></div><div class="card-b flush tbl-wrap">' + (top.length ? '<table><thead><tr><th>Product</th><th class="n">Qty</th><th class="n">Sales</th><th class="n">Profit</th></tr></thead><tbody>' + top.map(function(p){ return '<tr><td data-nt>' + esc(p.name) + '</td><td class="n">' + fmtN(p.qty, 0) + '</td><td class="n">' + money(p.rev) + '</td><td class="n">' + money(p.profit) + '</td></tr>'; }).join("") + '</tbody></table>' : '<div class="empty">No sales in this period.</div>') + '</div></section>' +
       '<section class="card"><div class="card-h"><h2>How customers paid</h2></div><div class="card-b">' + (Object.keys(byM).length ? Object.keys(byM).sort(function(a,b){ return byM[b] - byM[a]; }).map(function(k){ return '<div class="hbar"><span>' + (k === "credit" ? "Still owed" : methodName(k)) + '</span><span class="track"><span class="fill" style="width:' + Math.max(2, byM[k] / mx * 100).toFixed(1) + '%"></span></span><span class="num">' + money(byM[k]) + '</span></div>'; }).join("") : '<div class="empty">No payments.</div>') +
         '</div></section>' +
     '</div>';
@@ -5927,7 +5940,7 @@ function modal(title, body, submitLabel, onSubmit, extraFoot, danger){
   modalAt = Date.now(); if (!modalPushed){ try { history.pushState({shoppro:"modal"}, ""); modalPushed = true; } catch(e){} }
   var o = document.createElement("div");
   o.className = "overlay";
-  o.innerHTML = '<form class="modal" role="dialog" aria-modal="true" aria-label="' + esc(title) + '" data-form="modal" novalidate><div class="modal-h"><h2>' + esc(title) + '</h2><button type="button" class="icon-btn" data-act="modal-close" aria-label="Close">' + ic("x") + '</button></div><div class="modal-b">' + body + '<div class="err-text" id="modal-err"></div></div><div class="modal-f">' + (extraFoot || "") + '<span style="flex:1"></span><button type="button" class="btn" data-act="modal-close">Cancel</button><button type="submit" class="btn ' + (danger ? "danger-fill" : "primary") + '">' + esc(submitLabel) + '</button></div></form>';
+  o.innerHTML = '<form class="modal" role="dialog" aria-modal="true" aria-label="' + esc(title) + '" data-form="modal" novalidate><div class="modal-h"><h2' + (isProdName(title) ? " data-nt" : "") + '>' + esc(title) + '</h2><button type="button" class="icon-btn" data-act="modal-close" aria-label="Close">' + ic("x") + '</button></div><div class="modal-b">' + body + '<div class="err-text" id="modal-err"></div></div><div class="modal-f">' + (extraFoot || "") + '<span style="flex:1"></span><button type="button" class="btn" data-act="modal-close">Cancel</button><button type="submit" class="btn ' + (danger ? "danger-fill" : "primary") + '">' + esc(submitLabel) + '</button></div></form>';
   document.body.appendChild(o); mgrTidy(o);
   modalSubmit = onSubmit;
   /* on a computer the first box gets the cursor; on a phone nothing pops up by itself */
@@ -6559,25 +6572,26 @@ function sel(id, label, val, opts, full){ return '<div class="field' + (full ? "
 function supList(){ var s = {}; state.products.forEach(function(p){ if (p.supplier) s[p.supplier] = 1; }); SUPPLIERS.forEach(function(x){ s[x] = 1; }); return '<datalist id="sup-list">' + Object.keys(s).map(function(x){ return '<option value="' + esc(x) + '">'; }).join("") + '</datalist>'; }
 /* the newest copy of a product. News from other phones replaces the records while a form is open, so a form takes this one when it saves. */
 function prodNow(p){ return (p && p.id && prod(p.id)) || p; }
+/* "Sold by" kg, piece, bottle: another word than "Sold by" a person in other languages */
+function soldByLab(){ return '<span data-nt>' + (lang() === "en" ? "Sold by" : T("Sold by (unit)")) + '</span>'; }
 function productForm(p, one){
   if (p && isWorker()) return workerProductForm(p);
   var isNew = !p; p = p || {name:"", category:"", unit:"", cost:"", price:"", qty:"", reorder:"", supplier:"", kind:bizCfg().k || "stock", ing:[]};
   var k0 = pKind(p), eg = bizCfg().e, grp = !!(p.vg && !one);
   modal(isNew ? "Add product" : p.vg && one ? T("Edit product") + ": " + p.name : "Edit product",
     '<div class="form-grid pf' + (p.vg ? " vz-lock" : "") + '" data-k="' + k0 + '" data-s="' + vzMode(p, one) + '">' +
-    '<div class="field full vz-kind"><label>' + T("What is it?") + '</label><div class="kind-seg">' + [["stock", "📦", "Goods I keep in stock"], ["service", "✂️", "Service (no stock)"], ["made", "🍲", "Made from my stock"], ["rent", "🔁", "For rent (hire out)"]].map(function(k){ return '<label class="kind-o"><input type="radio" name="kind" value="' + k[0] + '"' + (k0 === k[0] ? " checked" : "") + '><span><i>' + k[1] + '</i>' + T(k[2]) + '</span></label>'; }).join("") + '</div>' +
+    '<div class="field full vz-kind"><label>' + T("What do you sell?") + '</label><div class="kind-seg">' + [["stock", "📦", "Products"], ["service", "✂️", "Services"], ["made", "🍲", "Things I make"], ["rent", "🔁", "Rentals"]].map(function(k){ return '<label class="kind-o"><input type="radio" name="kind" value="' + k[0] + '"' + (k0 === k[0] ? " checked" : "") + '><span><i>' + k[1] + '</i>' + T(k[2]) + '</span></label>'; }).join("") + '</div>' +
       '<div class="small kind-help" data-for="service">' + T("For haircuts, repairs, rides, lessons, rooms and other work. No stock count, it never runs out.") + '</div><div class="small kind-help" data-for="made">' + T("For food, juice, cakes and other things you make. Selling one takes its ingredients out of stock and counts their real cost.") + '</div><div class="small kind-help" data-for="rent">' + T("For outfits, gowns, tents, chairs, machines and tools you hire out and get back. The price is per day.") + '</div></div>' +
     '<div class="field k-rent"><label for="m-rqty">' + T("How many do you have to rent out?") + '</label><input class="input" id="m-rqty" name="rqty" value="' + esc(isRent(p) ? (p.qty || "") : "") + '" inputmode="numeric" placeholder="' + esc(T("e.g. 3")) + '"></div>' +
     '<div class="field full ac-field"><label for="m-name">Product name</label><input class="input" id="m-name" name="name" value="' + esc(p.vg ? p.vn : p.name) + '" required placeholder="' + esc(eg ? T(eg) : T("e.g. Sugar 1kg")) + '" autocomplete="off"' + (isNew ? ' data-ac="product"' : "") + '><div class="small" id="m-name-note"></div><div class="pf-pic" id="pf-pic" hidden></div><div class="pf-ex" id="pf-ex"></div></div>' + vzFormHTML(p, isNew, one) +
-    '<div class="field cat-field"><label for="m-category">' + T("Category") + '</label><div class="cat-row"><input class="input" id="m-category" name="category" value="' + esc(p.category || "") + '" data-ac="list" data-src="cat" autocomplete="off" placeholder="' + esc(T("e.g. Groceries")) + '"><button type="button" class="btn cat-all" data-catbrowse title="' + esc(T("All categories")) + '">' + ic("box") + '<span>' + T("All") + '</span></button></div></div>' + '<datalist id="cat-list">' + allCats().map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
-    fld("m-unit", "Unit", p.unit, 'placeholder="pc, kg, L, pkt, btl" data-ac="list" data-src="unit" autocomplete="off"') + '<datalist id="unit-list">' + ["pc","kg","g","L","ml","pkt","btl","box","bag","bar","tin","tray","roll","can","jar","dozen","metre"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
-    (isWorker() ? '<div class="field k-nomade vz-solo small w-cost-note">🔒 ' + T("Only the owner sets the buy price. The owner gets a note to add it.") + '</div>' : '<div class="field k-nomade vz-solo"><label for="m-cost"><span class="k-lab" data-for="stock">' + T("Buy price (per unit)") + '</span><span class="k-lab" data-for="service">' + T("Cost of materials per service (optional)") + '</span></label><input class="input" id="m-cost" name="cost" value="' + esc(p.cost == null ? "" : p.cost) + '" inputmode="decimal"></div>') + '<div class="vz-solo vz-pr">' + fld("m-price", '<span class="k-lab" data-for="stock">' + T("Sell price (per unit)") + '</span><span class="k-lab" data-for="rent">' + T("Rent price per day") + '</span>', p.price, 'inputmode="decimal" required') + '</div>' +
-    '<div class="full k-stock vz-solo pf-q" id="pf-q" data-base="' + (isNew || isRent(p) ? "" : num(p.qty)) + '"><b>' + T("Quantity in stock now") + '</b><div class="pf-q-row"></div><div class="small pf-q-sum" data-nt></div>' + (isNew ? "" : '<div class="small">' + T("New delivery? Use Restock, so what you paid is counted too.") + '</div>') + '</div>' +
+    '<div class="field cat-field"><label for="m-category">' + T("Product group") + '</label><div class="cat-row"><input class="input" id="m-category" name="category" value="' + esc(p.category || "") + '" data-ac="list" data-src="cat" autocomplete="off" placeholder="' + esc(T("e.g. Groceries")) + '"><button type="button" class="btn cat-all" data-catbrowse title="' + esc(T("All categories")) + '">' + ic("box") + '<span>' + T("All") + '</span></button></div></div>' + '<datalist id="cat-list">' + allCats().map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
+    fld("m-unit", soldByLab(), p.unit, 'placeholder="pc, kg, L, pkt, btl" data-ac="list" data-src="unit" autocomplete="off"') + '<datalist id="unit-list">' + ["pc","kg","g","L","ml","pkt","btl","box","bag","bar","tin","tray","roll","can","jar","dozen","metre"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
+    (isWorker() ? '<div class="field k-nomade vz-solo small w-cost-note">🔒 ' + T("Only the owner sets the buy price. The owner gets a note to add it.") + '</div>' : '<div class="field k-nomade vz-solo"><label for="m-cost"><span class="k-lab" data-for="stock">' + T("Buying price") + '</span><span class="k-lab" data-for="service">' + T("Cost of materials per service (optional)") + '</span></label><input class="input" id="m-cost" name="cost" value="' + esc(p.cost == null ? "" : p.cost) + '" inputmode="decimal"></div>') + '<div class="vz-solo vz-pr">' + fld("m-price", '<span class="k-lab" data-for="stock">' + T("Selling price") + '</span><span class="k-lab" data-for="rent">' + T("Rent price per day") + '</span>', p.price, 'inputmode="decimal" required') + '</div>' +
+    '<div class="full k-stock vz-solo pf-q" id="pf-q" data-base="' + (isNew || isRent(p) ? "" : num(p.qty)) + '"><b>' + T("Stock available") + '</b><div class="pf-q-row"></div><div class="small pf-q-sum" data-nt></div>' + (isNew ? "" : '<div class="small">' + T("New delivery? Use Restock, so what you paid is counted too.") + '</div>') + '</div>' +
     (function(){ var list = [p.pk].concat(p.pks || []).filter(function(o){ return o && o.u; }), on = list.length > 0; if (!list.length) list = [{}];
       return '<details class="full pk-box k-stock"' + (on ? " open" : "") + '><summary>📦 <b>' + T("Packs") + '</b> <span class="small">' + T("e.g. 1 carton = 12 bottles, 1 tray = 30 eggs") + '</span></summary><div id="pk-rows">' +
       list.map(function(k, n){ return pkRowHTML(k, n); }).join("") + '</div><datalist id="pku-list">' + ["bag","bottle","bucket","jerrycan","tray","carton","crate","dozen","box","pkt","bale","sack","pack","case","tin"].map(function(u){ return '<option value="' + u + '">'; }).join("") + '</datalist>' +
-      '<button type="button" class="btn sm pk-add-row" data-act="pk-row-add">＋ ' + T("Add another pack") + '</button>' +
-      '<div class="small" style="margin-top:6px">' + T("Stock is counted in single units. Selling 1 carton of 12 takes 12 bottles out of stock by itself.") + '</div></details>'; })() +
+      '<button type="button" class="btn sm pk-add-row" data-act="pk-row-add">＋ ' + T("Add another pack") + '</button></details>'; })() +
     (bizCfg().gas || p.cyl ? (function(){ var c = p.cyl || {}, on = !!p.cyl || (isNew && bizCfg().gas); return '<details class="full pk-box cyl-box k-stock"' + (on ? " open" : "") + '><summary>🔥 <b>' + T("Gas cylinder") + '</b> <span class="small">' + T("Refills, new cylinders and empty cylinders") + '</span></summary><div class="form-grid" style="padding:10px 0 0">' +
       '<label class="field full" style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" name="cylon"' + (on ? " checked" : "") + '> <span>' + T("This is a gas cylinder. The sell price above is for a refill (customer brings an empty).") + '</span></label>' +
       fld("m-cylnew", T("Price for a new cylinder with gas"), c.newp || "", 'inputmode="decimal" placeholder="' + esc(T("Customer keeps the cylinder")) + '"') +
@@ -6585,9 +6599,9 @@ function productForm(p, one){
       fld("m-empty", T("Empty cylinders you have now"), p.empty || "", 'inputmode="numeric"') +
       '<div class="small full">' + T("Full cylinders are your stock count. A refill takes one full cylinder and adds one empty. A new cylinder leaves with the customer.") + '</div></div></details>'; })() : "") +
     '<div class="full ing-box k-made"><b>' + T("Ingredients for one") + '</b><div class="small">' + T("Choose items from your stock and how much one uses, e.g. 0.2 kg rice.") + '</div><div class="ing-rows">' + ((p.ing && p.ing.length ? p.ing : [{pid:"", qty:""}]).map(ingRow).join("")) + '</div><button type="button" class="btn sm" data-ingadd>' + ic("plus") + T("Add ingredient") + '</button><div class="small ing-cost" data-nt></div></div>' +
-    '<details class="more full opt-more"><summary>' + ic("plus") + '<span>More details (not required)</span><span class="small">' + T("Picture, barcode, supplier, reorder level") + '</span></summary><div class="form-grid" style="padding:0 14px 14px">' + (isNew && sampleImg ? '<div class="full ai-box"><button type="button" class="btn" data-act="ai-one">' + ic("spark") + 'Fill from a picture</button><span class="small">Take or choose a photo of the product and ShopPro fills in the name, category and unit.</span><div class="small full" id="m-ai-note" data-nt></div></div>' : "") + fld("m-reorder", "Reorder when at or below", p.reorder, 'inputmode="decimal"') +
+    '<details class="more full opt-more"><summary>' + ic("plus") + '<span>' + T("More details") + '</span></summary><div class="form-grid" style="padding:0 14px 14px"><div class="full pf-ex" id="pf-ex2"></div>' + (isNew && sampleImg ? '<div class="full ai-box"><button type="button" class="btn" data-act="ai-one">' + ic("spark") + 'Fill from a picture</button><span class="small">Take or choose a photo of the product and ShopPro fills in the name, category and unit.</span><div class="small full" id="m-ai-note" data-nt></div></div>' : "") + fld("m-reorder", "Reorder when at or below", p.reorder, 'inputmode="decimal"') +
     fld("m-supplier", "Supplier", p.supplier, 'placeholder="Who you buy from" data-ac="list" data-src="sup" autocomplete="off"', true) + supList() +
-    fld("m-brand", T("Brand (optional)"), p.brand || "", 'autocomplete="off" maxlength="40"', true) + '<div class="field full vz-solo"><label for="m-barcode">Barcode (optional)</label><div class="toolbar" style="flex-wrap:nowrap"><input class="input" id="m-barcode" name="barcode" value="' + esc(p.barcode || "") + '" inputmode="numeric" autocomplete="off" placeholder="Scan or type the number"><button type="button" class="btn" data-act="field-scan" data-v="m-barcode">' + ic("scan") + 'Scan</button></div></div>' + photoField("m-photo", "Product picture (optional)", p.photo || "") + pfExtraHTML(p) + '</div></details>' + phHTML(p) + '</div>',
+    fld("m-brand", T("Brand (optional)"), p.brand || "", 'autocomplete="off" maxlength="40"', true) + '<div class="field full vz-solo"><label for="m-barcode">Barcode (optional)</label><div class="toolbar" style="flex-wrap:nowrap"><input class="input" id="m-barcode" name="barcode" value="' + esc(p.barcode || "") + '" inputmode="numeric" autocomplete="off"><button type="button" class="btn" data-act="field-scan" data-v="m-barcode">' + ic("scan") + 'Scan</button></div></div>' + photoField("m-photo", "Product picture (optional)", p.photo || "") + pfExtraHTML(p) + '</div></details>' + phHTML(p) + '</div>',
     isNew ? "Add product" : "Save changes",
     function(v){
       if (!isNew) p = prodNow(p);
@@ -6602,7 +6616,8 @@ function productForm(p, one){
       if (kind === "made"){ document.querySelectorAll(".ing-row").forEach(function(r){ var pid = r.querySelector("select").value, q = num(r.querySelector("input").value); if (pid && q > 0 && pid !== p.id) ing.push({pid:pid, qty:q}); }); if (!ing.length) return modalErr(T("Add at least one ingredient, or choose another type.")), false; }
       if (kind === "stock" && !isWorker() && String(v.cost).trim() === "") return modalErr(T("Enter the buy price.")), false;
       var data = {name:v.name.trim(), category:v.category.trim() || guessCategory(v.name), unit:v.unit.trim(), cost:kind === "made" ? 0 : num(v.cost), price:num(v.price), reorder:(String(v.reorder).trim() === "" ? "" : num(v.reorder)), supplier:v.supplier.trim(), photo:v.photo || "", barcode:String(v.barcode || "").trim(), brand:String(v.brand || "").trim().slice(0, 40), kind:kind, ing:ing}; pfApply(data, v);
-      if (p.vg){ data.vs = String(v.vs).trim(); data.vn = data.name; data.name = data.vn + " " + data.vs; }
+      if (p.vg){ data.vs = String(v.vs).trim(); data.vn = data.name; data.name = vzName(p, data.vn, data.vs); }
+      else if (!isNew && nmSame(data.name, p.name)) data.name = p.name;
       if (kind === "stock"){ delete data.kind; delete data.ing; } else if (kind === "service" || kind === "rent") delete data.ing;
       if (kind === "rent") data.qty = Math.round(num(v.rqty));
       var pkl = [], pkBad = "", oldPk = isNew ? [] : [p.pk].concat(p.pks || []).filter(Boolean);
@@ -6687,7 +6702,7 @@ function needCostPing(){ if (isWorker() || !isBoss() || !canStk()) return; var i
 setInterval(function(){ try { if (state && state.products) needCostPing(); } catch(e){} }, 5000);
 function ingRow(g){
   var opts = state.products.filter(function(x){ return !noStock(x); }).sort(function(a, b){ return a.name.localeCompare(b.name); });
-  return '<div class="ing-row"><select class="input"><option value="">' + T("Choose item…") + '</option>' + opts.map(function(x){ return '<option value="' + x.id + '"' + (x.id === g.pid ? " selected" : "") + ' data-u="' + esc(x.unit || "") + '">' + esc(x.name) + '</option>'; }).join("") + '</select><input class="input" inputmode="decimal" value="' + esc(g.qty == null ? "" : g.qty) + '" placeholder="' + esc(T("Amount")) + '" aria-label="' + esc(T("Amount")) + '"><button type="button" class="icon-btn" data-ingdel aria-label="' + esc(T("Remove")) + '">' + ic("x") + '</button></div>';
+  return '<div class="ing-row"><select class="input"><option value="">' + T("Choose item…") + '</option>' + opts.map(function(x){ return '<option value="' + x.id + '"' + (x.id === g.pid ? " selected" : "") + ' data-u="' + esc(x.unit || "") + '" data-nt>' + esc(x.name) + '</option>'; }).join("") + '</select><input class="input" inputmode="decimal" value="' + esc(g.qty == null ? "" : g.qty) + '" placeholder="' + esc(T("Amount")) + '" aria-label="' + esc(T("Amount")) + '"><button type="button" class="icon-btn" data-ingdel aria-label="' + esc(T("Remove")) + '">' + ic("x") + '</button></div>';
 }
 function ingPaint(){
   var f = document.querySelector(".pf"); if (!f) return;
@@ -10140,8 +10155,8 @@ function exGuess(name){ var n = norm(name); if (n.length < 3) return null; var b
 function kitHTML(){
   var nm = $("#m-name"); if (!nm || nm.getAttribute("data-ac") !== "product") return "";
   var have = {}; state.products.forEach(function(p){ have[norm(p.name)] = 1; });
-  var l = bizKit().items.filter(function(x){ return !have[norm(x.n)]; }).slice(0, 12); if (!l.length) return "";
-  return '<div class="kit"><b>' + (bizInfo(bizOf()) || ["", ""])[1] + ' ' + T("Usual for your business") + '</b><div class="small">' + T("Tap one to fill the form, or type your own.") + '</div><div class="pf-ex-chips">' + l.map(function(x){ return '<button type="button" class="chip" data-act="pf-ex-name" data-v="' + esc(x.n) + '" data-c="' + esc(x.c) + '" data-u="' + esc(kitUnit(x)) + '" data-nt>' + esc(x.n) + '</button>'; }).join("") + '</div></div>';
+  var l = bizKit().items.filter(function(x){ return !have[norm(x.n)]; }).slice(0, 6); if (!l.length) return "";
+  return '<div class="kit"><b>' + (bizInfo(bizOf()) || ["", ""])[1] + ' ' + T("Quick suggestions") + '</b><div class="pf-ex-chips">' + l.map(function(x){ return '<button type="button" class="chip" data-act="pf-ex-name" data-v="' + esc(x.n) + '" data-c="' + esc(x.c) + '" data-u="' + esc(kitUnit(x)) + '" data-nt>' + esc(x.n) + '</button>'; }).join("") + '</div></div>';
 }
 /* sizes people usually sell in this category, one tap each */
 function vzIdeas(){
@@ -10156,7 +10171,8 @@ BIZ_ACT["vz-idea"] = function(t){
 function pfExPaint(){
   var box = $("#pf-ex"); if (!box) return;
   var name = (($("#m-name") || {}).value || "").trim(), catEl = $("#m-category"), cat = (catEl && catEl.value.trim()) || "", g = null;
-  if (!name && !cat){ box.innerHTML = kitHTML(); return; }
+  var ex2 = $("#pf-ex2"); if (!name && !cat){ box.innerHTML = kitHTML(); if (ex2) ex2.innerHTML = ""; return; }
+  box.innerHTML = ""; if (!ex2) return; box = ex2;
   if (!cat && name){ g = exGuess(name); if (g) cat = g[1]; }
   var e = exFor(cat), same = CATALOG.filter(function(c){ return c[1] === cat && norm(c[0]) !== norm(name); }).slice(0, 8), cost = num(($("#m-cost") || {}).value), d = tf(e.d.replace("{n}", "{0}"), name || T("This product"));
   var wasOpen = !!box.querySelector("details[open]"), h = '<details' + (wasOpen ? " open" : "") + '><summary class="pf-ex-h">💡 <b>' + T("Examples for you") + '</b>' + (cat ? ' · <span>' + esc(T(cat)) + '</span>' : "") + '</summary>';
@@ -10687,6 +10703,24 @@ Object.assign(SW, {
 "Seller":"Muuzaji"
 });
 SW_RX.push([/^Tanza added the monthly expense (.+?): (.+)$/, "Tanza imeongeza matumizi ya mwezi $1: $2"], [/^Returned (.+) and paid back (.+)$/, "Amerudisha $1 na kulipa $2"], [/^Stock count: (\d+) products counted, (\d+) changed$/, "Kuhesabu stoo: bidhaa $1 zimehesabiwa, $2 zimebadilika"], [/^Saved customer details for (.+)$/, "Amehifadhi taarifa za mteja $1"]);
+/* the product form in simple words */
+Object.assign(SW, {
+"What do you sell?":"Unauza nini?",
+"Things I make":"Ninatengeneza",
+"Quick suggestions":"Mapendekezo ya haraka",
+"How do you sell this?":"Unauzaje hii?",
+"Single price":"Bei moja",
+"By size":"Kwa saizi",
+"Single & bulk":"Rejareja na jumla",
+"Size & bulk":"Saizi na jumla",
+"Buying price":"Bei ya kununua",
+"Buying price (optional)":"Bei ya kununua (si lazima)",
+"Selling price":"Bei ya kuuza",
+"Stock available":"Idadi iliyopo",
+"Sold by (unit)":"Inauzwa kwa",
+"Product group":"Kundi la bidhaa",
+"More details":"Maelezo zaidi"
+});
 /* shop managers and general managers */
 Object.assign(SW, {
 "Brown":"Kahawia",
