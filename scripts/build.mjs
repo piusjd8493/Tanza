@@ -72,6 +72,7 @@ patch(
     '<script src="tz-map.js"></script>\n' +
     '<script src="tz-pop.js"></script>\n' +
     '<script src="tz-fit.js"></script>\n' +
+    '<script src="tz-know.js"></script>\n' +
     '<script src="tz-pics.js"></script>\n' +
     '<script src="tz-ai.js"></script>\n' +
     '<script src="tz-brain.js"></script>\n' +
@@ -100,7 +101,7 @@ html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
 }
 writeFileSync(join(out, "index.html"), html);
 
-for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-map.js", "tz-pop.js", "tz-fit.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-brain.js", "tz-find.js", "tz-boxes.js", "tz-themes.js", "tz-bgs.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
+for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-map.js", "tz-pop.js", "tz-fit.js", "tz-know.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-brain.js", "tz-find.js", "tz-boxes.js", "tz-themes.js", "tz-bgs.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
   copyFileSync(join(src, f), join(out, f));
 }
 for (const f of ["icon-192.png", "icon-512.png"]) {
