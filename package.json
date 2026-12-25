@@ -8,6 +8,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test:brain": "node scripts/test-brain.mjs",
     "words": "node scripts/push-words.mjs",
     "serve": "npm run build && npx --yes http-server www -p 8080 -c-1",
     "icons": "node scripts/icons.mjs",

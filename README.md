@@ -50,6 +50,7 @@ npm run android:sync  # after `npx cap add android`
 
 - `src/ShopPro.html` – the app itself (originally built to run inside Claude).
 - `src/shoppro-online.js` – gives the app the storage it expects (`window.claude.use("db" | "user" | "assets")`), backed by Firebase Firestore with offline cache and anonymous sign-in. Each shop's data is under `tenants/<shop code>/`.
+- `src/tz-brain.js` – the smart brain: selling speed, days left, how many to buy, prices below cost and other advice, worked out again after every change. Check its maths with `npm run test:brain`.
 - `scripts/build.mjs` – copies the app into `www/`, adds Firebase, and replaces texts that pointed to claude.ai.
 - `electron/` – the Windows app. `capacitor.config.json` – the Android app.
 - `.github/workflows/build.yml` – on every push to `main`: website to GitHub Pages, APK and .exe to Releases.

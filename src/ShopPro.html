@@ -1356,6 +1356,8 @@ button.nl-card,a.nl-card{cursor:pointer}button.nl-card:hover,a.nl-card:hover{tra
 .nl .d2-dt{margin:14px 0 6px}
 .nl-hi{display:flex;align-items:center;justify-content:space-between;gap:12px}.nl-hi h2{margin:0;font-family:var(--font-display);font-size:21px;font-weight:700;line-height:1.2}
 .nl-well{display:inline-flex;align-items:center;gap:7px;color:var(--good);font-weight:600;font-size:15px;text-decoration:none;margin-top:3px}.nl-well svg{width:18px;height:18px;flex:none}.nl-well.warn{color:var(--warn)}.nl-well.bad{color:var(--bad)}
+a.bz-kpi{color:inherit;text-decoration:none}.as-ins{vertical-align:top;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.br-line{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;text-align:start;font:inherit;color:inherit;cursor:pointer;min-width:0}.br-line>span:first-child{font-size:20px}.br-line .grow{flex:1;min-width:0}.br-line b{display:block;font-size:15px;line-height:1.3}.br-line small{display:block;font-size:13px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}.br-line svg{width:18px;height:18px;flex:none;color:var(--muted)}.br-line.bad{border-inline-start:4px solid var(--bad)}.br-line.warn{border-inline-start:4px solid var(--warn)}
 .nl-fh{display:flex;align-items:center;gap:10px;width:100%;padding:15px 18px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.nl-fh b{font-weight:600;font-size:16px;flex:1;min-width:0}.nl-fh small{color:var(--muted);font-size:14px;text-align:end}.nl-fh svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .nl-rl{padding:0 18px 16px}.nl-rl .nl-link{margin-top:10px}
 /* list rows */
@@ -3519,7 +3521,7 @@ function vToday(){
   if (state.id !== sess.shop){ var hs = shopById(sess.shop); return '<section class="card"><div class="card-b"><div class="empty"><p>' + tf("Your duty, pay and schedule are kept in {0}.", '<b data-nt>' + esc(hs.settings.shopName) + '</b>') + '</p><button class="btn primary" data-act="shop-open" data-id="' + esc(hs.id) + '" data-to="today">' + tf("Open {0}", '<span data-nt>' + esc(hs.settings.shopName) + '</span>') + '</button></div></div></section>'; }
   var o = openShift(me.id), todayH = sum(state.shifts.filter(function(x){ return x.sid === me.id; }), function(x){ return shiftHours(x, r); });
   var mine = state.sales.filter(function(s){ return s.st === me.id && within(s.at, r); }).slice().reverse();
-  var total = sum(mine, function(s){ return s.total; }), low = lowList();
+  var total = sum(mine, netOf), low = lowList();
   return '<section class="card duty' + (o ? " on" : "") + '"><div class="card-b duty-b"><div class="duty-who">' + avHTML(me.name, me.photo, "lg") + '<div><h2 data-nt>' + esc(me.name) + '</h2><div class="small">' + esc(me.role || (me.mgr ? T("Manager") : "Worker")) + '</div></div></div>' +
     '<div class="duty-state">' + (o ? '<span class="pill good">On duty</span><div class="small">Clocked in at ' + fmtTime(o.in) + ' · Today: ' + hrs(todayH) + '</div>' : '<span class="pill">Off duty</span><div class="small">Today: ' + hrs(todayH) + '</div>') + (o && o.inLoc ? '<div class="small">' + locPill(o.inLoc) + '</div>' : "") + '<div class="small">' + ic("pin") + ' ' + T("Your location is recorded when you start and end duty.") + '</div></div>' +
     (o ? '<button class="btn lg" data-act="clock-out" data-id="' + me.id + '">End duty</button>' : (dutyDoneToday(me.id) ? '<span class="pill">✅ ' + tf("Duty ended at {0}", fmtTime(new Date(dutyDoneToday(me.id).out))) + '</span>' : "") + '' + startDutyBtn(me, " lg") + '') + '</div></section>' +
@@ -3537,7 +3539,7 @@ function vToday(){
 /* Workers: who else is working today, and who sold what */
 function teamToday(r, me, noList){
   var sales = state.sales.filter(function(x){ return within(x.at, r); }).slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
-  var by = {}; sales.forEach(function(x){ var k = x.st || "owner"; var o = by[k] || (by[k] = {n:0, rev:0}); o.n++; o.rev += x.total; });
+  var by = {}; sales.forEach(function(x){ var k = x.st || "owner"; var o = by[k] || (by[k] = {n:0, rev:0}); if (!x.ret) o.n++; o.rev += netOf(x); });
   var people = state.staff.filter(function(w){ return openShift(w.id) || state.shifts.some(function(x){ return x.sid === w.id && shiftHours(x, r) > 0; }) || by[w.id]; });
   var rows = people.map(function(w){
     var sh = state.shifts.filter(function(x){ return x.sid === w.id && shiftHours(x, r) > 0; }).sort(function(a, b){ return a.in < b.in ? -1 : 1; }), o = openShift(w.id), b = by[w.id] || {n:0, rev:0};
@@ -3549,7 +3551,7 @@ function teamToday(r, me, noList){
   var team = '<section class="card"><div class="card-h"><h2>' + ic("staff") + 'Team today</h2></div><div class="list">' + (rows.length ? rows.join("") : '<div class="empty">Nobody</div>') + '</div></section>';
   if (noList) return team;
   return team +
-    '<section class="card"><div class="card-h"><h2>All sales today</h2><span class="hint" data-nt>' + sales.length + ' · ' + money(sum(sales, function(x){ return x.total; })) + '</span></div><div class="card-b flush tbl-wrap">' +
+    '<section class="card"><div class="card-h"><h2>All sales today</h2><span class="hint" data-nt>' + saleN(sales) + ' · ' + money(sum(sales, netOf)) + '</span></div><div class="card-b flush tbl-wrap">' +
     (list.length ? '<table class="sales-tbl team-sales"><thead><tr><th>Time</th><th>Items</th><th class="n">Total</th><th>Sold by</th></tr></thead><tbody>' + list.map(function(x){
       return '<tr><td class="num">' + fmtTime(x.at) + '</td><td>' + x.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, i.qty % 1 ? 2 : 0); }).join(", ") + '</td><td class="n">' + money(x.total) + '</td><td data-nt>' + esc(sellerName(x)) + '</td></tr>'; }).join("") + '</tbody></table>' +
       (sales.length > n ? '<div class="more-row"><button class="more-btn" data-act="team-more">Show more <span data-nt>(' + (sales.length - n) + ')</span></button></div>' : "") : '<div class="empty">No sales yet today.</div>') + '</div></section>';
@@ -4611,6 +4613,17 @@ function mgrName(w){ return T(w.mgr.gen ? "General manager" : "Shop manager"); }
 function realPays(s){ return (s.payments || []).filter(function(p){ return p && p.method !== "credit"; }); }
 function paidOf(s){ return sum(realPays(s), function(p){ return p.amount; }); }
 function owedOf(s){ return s.dx ? 0 : Math.max(0, s.total - paidOf(s)); }
+/* the smart brain (src/tz-brain.js): works out again by itself as soon as a sale, count, price or delivery changes */
+function brain(){
+  return TZBrain.run(state.id || "", {products:state.products, sales:state.sales, restocks:state.restocks, now:Date.now(), days:+state.settings.reorderDays >= 1 ? +state.settings.reorderDays : 14, lowDef:state.settings.lowStock, dec:+state.settings.decimals > 0, level:reorderOf, ucost:unitCost, packs:pkAll, net:netOf});
+}
+/* a return gives money back but it is not one more sale or one more customer */
+function saleN(l){ return l.filter(function(s){ return !s.ret; }).length; }
+function movesOf(i){ return TZBrain.moves(i, prod(i.pid)); }
+/* what each product line of a sale really brought: a discount, tax or change left is shared over the lines, so products add up to Sales */
+function lineRatio(s){ var t = sum(s.items || [], function(i){ return i.qty * i.price; }); return t ? netOf(s) / t : 1; }
+/* the value of the stock at buy price, the same on every page (things for hire and services are not stock to sell) */
+function stockValue(){ return sum(state.products, function(p){ return noStock(p) ? 0 : Math.max(0, num(p.qty)) * (+p.cost || 0); }); }
 function costOf(s){ return sum(s.items, function(i){ return i.qty * (i.cost || 0); }); }
 function reorderOf(p){ return p.reorder != null && p.reorder !== "" ? p.reorder : state.settings.lowStock; }
 function isLow(p){ return !noStock(p) && p.qty <= reorderOf(p); }
@@ -4970,7 +4983,7 @@ function stockRows(r){
     if (when >= r.to){ o.after += q; return; } if (when < r.from) return;
     if (x.type === "restock" || x.type === "new") o.rest += q - (DM.qty[x.id] || 0); else o.fix += q + (x.type !== "cost" ? (DM.adj[x.id] || 0) : 0); });
   state.sales.forEach(function(x){ var when = new Date(x.at); if (when < r.from) return;
-    (x.items || []).forEach(function(i){ (i.use ? i.use : i.svc ? [] : [{pid:i.pid, qty:i.qty}]).forEach(function(u){ var o = get(u.pid, u.pid === i.pid ? i.name : ""); if (when >= r.to) o.after -= num(u.qty); else o.sold += num(u.qty); }); }); });
+    (x.items || []).forEach(function(i){ if (i.nb) return; movesOf(i).forEach(function(u){ var o = get(u.pid, u.pid === i.pid ? i.name : ""); if (when >= r.to) o.after -= num(u.qty); else o.sold += num(u.qty); }); }); });
   var out = [];
   state.products.forEach(function(p){ if (noStock(p)) return; var o = get(p.id, p.name); o.name = p.name; o.unit = p.unit || ""; o.cost = +p.cost || 0; o.price = +p.price || 0;
     o.now = roundQ(num(p.qty) - o.after); o.had = roundQ(o.now - o.rest - o.fix + o.sold);
@@ -5004,7 +5017,7 @@ function summary(r){
   state.sales.forEach(function(s){ realPays(s).forEach(function(p){ if (within(p.at, r)) cashIn += p.amount; }); });
   var stockBought = 0;
   return {sales:sales, exps:exps, rev:rev, cogs:cogs, gross:rev - cogs, opex:opex, net:rev - cogs - opex, cashIn:cashIn, cashOut:opex + stockBought, stockBought:stockBought, agentC:agentC,
-    count:sales.length, credit:sum(sales, owedOf)};
+    count:saleN(sales), credit:sum(sales, owedOf)};
 }
 
 /* ---------- routing ---------- */
@@ -5211,7 +5224,7 @@ function saveSnap(){ try { var a = $("#app"); if (!a || !state || !state.id || !
   if (h.length < 400000) localStorage.setItem("tz-snap", h); } catch(e){} }
 document.addEventListener("visibilitychange", function(){ if (document.hidden) saveSnap(); });
 window.addEventListener("pagehide", saveSnap);
-function render(){ langCheck(); setTimeout(clampCards, 0); clearTimeout(snapT); snapT = setTimeout(saveSnap, 2500); var app0 = document.getElementById("app"); if (app0 && app0.className === "tz-snapped") app0.className = ""; try { if (window.__tzReplyMe && live && state && state.id){ window.__tzReplyMe("s:" + state.id, {f:chatMe(), fn:meName(), by:myId || ""}); window.__tzReplyMe("t", {f:chatMe(), fn:meName(), by:myId || "", sn:(state.settings && state.settings.shopName) || ""}); } } catch(e){} renderMain(); if ($(".dash-ov")) openDashSheet(); autoLogin(); autoGeo(); try { asFab(); } catch(e){} }
+function render(){ langCheck(); setTimeout(clampCards, 0); clearTimeout(snapT); snapT = setTimeout(saveSnap, 2500); var app0 = document.getElementById("app"); if (app0 && app0.className === "tz-snapped") app0.className = ""; try { if (window.__tzReplyMe && live && state && state.id){ window.__tzReplyMe("s:" + state.id, {f:chatMe(), fn:meName(), by:myId || ""}); window.__tzReplyMe("t", {f:chatMe(), fn:meName(), by:myId || "", sn:(state.settings && state.settings.shopName) || ""}); } } catch(e){} renderMain(); if ($(".dash-ov")) openDashSheet(); autoLogin(); autoGeo(); try { brWatch(); } catch(e){} try { asFab(); } catch(e){} }
 /* Put the shop on Tanza's map once: the owner's phone gives the spot (the owner can change it in Settings › Location). */
 var geoTried = {};
 function autoGeo(){
@@ -5289,7 +5302,7 @@ function dailySeries(from, n){
   var out = [], tk = dayKey(new Date());
   for (var i = 0; i < n; i++){
     var d = addDays(from, i), k = dayKey(d);
-    var v = sum(state.sales.filter(function(s){ return dayKey(s.at) === k; }), function(s){ return s.total; });
+    var v = sum(state.sales.filter(function(s){ return dayKey(s.at) === k; }), netOf);
     out.push({v:v, label:fmtDateY(d), short:n > 10 ? String(d.getDate()) : d.toLocaleDateString(LOC(), {weekday:"short"}), today:k === tk});
   }
   return out;
@@ -5298,7 +5311,7 @@ function dailySeries(from, n){
 /* Overview */
 function vOverview(){
   var t = summary(range("today")), y = summary(range("yesterday")), m = summary(range("month"));
-  var stockVal = sum(state.products, function(p){ return Math.max(0, p.qty) * p.cost; });
+  var stockVal = stockValue();
   var owed = sum(debtors(), function(d){ return d.owed; });
   var diff = y.rev ? Math.round((t.rev - y.rev) / y.rev * 100) : null;
   var onShift = state.staff.filter(function(s){ return s.active && openShift(s.id); });
@@ -5347,7 +5360,7 @@ function latestActivity(){
 }
 function topProducts(r){
   var map = {};
-  state.sales.forEach(function(s){ if (!within(s.at, r)) return; s.items.forEach(function(i){ var k = i.pid || i.name; if (!map[k]) map[k] = {name:i.name, qty:0, rev:0, profit:0}; map[k].qty += i.qty * (i.pk || 1); map[k].rev += i.qty * i.price; map[k].profit += i.qty * (i.price - (i.cost || 0)); }); });
+  state.sales.forEach(function(s){ if (!within(s.at, r)) return; var rt = lineRatio(s); s.items.forEach(function(i){ var k = i.pid || i.name; if (!map[k]) map[k] = {name:i.name, qty:0, rev:0, profit:0}; map[k].qty += i.qty * (i.pk || 1); map[k].rev += i.qty * i.price * rt; map[k].profit += i.qty * (i.price * rt - (i.cost || 0)); }); });
   return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){ return b.rev - a.rev; });
 }
 
@@ -5542,7 +5555,7 @@ function vShops(){
   var rows = shops.map(function(sh){ return withShop(sh, function(){
     var t = summary(today), m = summary(month);
     return {sh:sh, cur:sh.settings.currency + "|" + sh.settings.decimals, t:t.rev, tp:t.gross, n:t.count, mrev:m.rev, mnet:m.net,
-      stock:sum(state.products, function(p){ return Math.max(0, p.qty) * p.cost; }), owed:sum(debtors(), function(d){ return d.owed; }),
+      stock:stockValue(), owed:sum(debtors(), function(d){ return d.owed; }),
       low:lowList().length, working:state.staff.filter(function(s){ return s.active && openShift(s.id); }).length, staff:state.staff.filter(function(s){ return s.active; }).length,
       html:null};
   }); });
@@ -5741,10 +5754,10 @@ function repSmart(r){
   var soldIds = {}; n.s.sales.forEach(function(x){ (x.items || []).forEach(function(i){ if (i.pid) soldIds[i.pid] = 1; }); });
   m.slow = state.products.filter(function(p){ return !noStock(p) && num(p.qty) > 0 && !soldIds[p.id]; }).map(function(p){ return {name:p.name, qty:num(p.qty), unit:p.unit || "", val:num(p.qty) * (+p.cost || 0)}; }).sort(function(a, b){ return b.val - a.val; });
   m.slowVal = sum(m.slow, function(x){ return x.val; });
-  /* days of stock left, from what sold in the last 30 days */
-  var f30 = addDays(sod(new Date()), -29), per = {}; state.sales.forEach(function(x){ if (new Date(x.at) < f30) return; (x.items || []).forEach(function(i){ (i.use ? i.use : i.svc ? [] : [{pid:i.pid, qty:i.qty}]).forEach(function(u){ if (u.pid) per[u.pid] = (per[u.pid] || 0) + num(u.qty); }); }); });
-  m.restock = state.products.filter(function(p){ return !noStock(p) && per[p.id] > 0; }).map(function(p){ var daily = per[p.id] / 30, left = Math.max(0, num(p.qty)); return {name:p.name, qty:left, unit:p.unit || "", days:Math.floor(left / daily), order:Math.max(0, Math.ceil(daily * 14 - left))}; }).filter(function(x){ return x.days <= 7; }).sort(function(a, b){ return a.days - b.days; });
-  m.out = state.products.filter(function(p){ return !noStock(p) && num(p.qty) <= 0 && !per[p.id]; }).length;
+  /* days of stock left and how many to buy: from the smart brain, the same as in Business control and the Assistant */
+  var B = brain();
+  m.restock = B.list.filter(function(x){ return x.soon; }).map(function(x){ return {name:x.p.name, qty:Math.max(0, x.qty), unit:x.p.unit || "", days:Math.floor(x.left), order:x.want}; });
+  m.out = B.out.length;
   var d = debtors(); m.debt = sum(d, function(x){ return x.owed; }); m.debtN = d.length; m.debtOld = d.filter(function(x){ return (Date.now() - new Date(x.oldest)) / 864e5 > 30; }).length;
   /* the notes at the top, most important first */
   var L = [], cmp = repPrevName(), arrow = function(c){ return c == null ? "" : (c >= 0 ? "↑ " : "↓ ") + Math.abs(c) + "%"; };
@@ -6141,22 +6154,11 @@ function openGuide(){
 function tf(s){ var a = arguments; return T(s).replace(/\{(\d)\}/g, function(m, i){ var v = a[+i + 1]; return v == null ? "" : v; }); }
 var AS = {msgs:[], open:false};
 function asDays(n){ var t = sod(new Date()); return {from:addDays(t, -(n - 1)), to:addDays(t, 1)}; }
-function asSoldBy(r){ var m = {}; state.sales.forEach(function(s){ if (!within(s.at, r)) return; s.items.forEach(function(i){ var k = i.pid || i.name; if (!m[k]) m[k] = {pid:i.pid, name:i.name, qty:0, rev:0, profit:0}; m[k].qty += i.qty * (i.pk || 1); m[k].rev += i.qty * i.price; m[k].profit += i.qty * (i.price - (i.cost || 0)); }); }); return m; }
-function asMargin(){ var c = 0, p = 0; state.products.forEach(function(x){ if (x.cost > 0 && x.price > x.cost){ c += x.cost; p += x.price; } }); return c ? Math.min(1.5, Math.max(0.05, p / c - 1)) : 0.25; }
-function asNice(n){ var st = n >= 10000 ? 500 : n >= 1000 ? 50 : n >= 100 ? 10 : 1; return Math.ceil(n / st) * st; }
+function asSoldBy(r){ var m = {}; state.sales.forEach(function(s){ if (!within(s.at, r)) return; var rt = lineRatio(s); s.items.forEach(function(i){ var k = i.pid || i.name; if (!m[k]) m[k] = {pid:i.pid, name:i.name, qty:0, rev:0, profit:0}; m[k].qty += i.qty * (i.pk || 1); m[k].rev += i.qty * i.price * rt; m[k].profit += i.qty * (i.price * rt - (i.cost || 0)); }); }); return m; }
+function asMargin(){ return brain().margin; }
+function asNice(n){ return TZBrain.nice(n, +state.settings.decimals > 0); }
 function asList(rows){ return '<ul class="as-l">' + rows.map(function(r){ return '<li>' + r + '</li>'; }).join("") + '</ul>'; }
-function asUsedBy(r){ var m = {}; state.sales.forEach(function(s){ if (!within(s.at, r)) return; s.items.forEach(function(i){ (i.use || []).forEach(function(u){ m[u.pid] = (m[u.pid] || 0) + u.qty; }); }); }); return m; }
-function asReorder(){
-  var sold = asSoldBy(asDays(30)), out = [];
-  var used = asUsedBy(asDays(30));
-  state.products.forEach(function(p){
-    if (noStock(p)) return;
-    var s = sold[p.id] || {qty:0}, per = (s.qty + (used[p.id] || 0)) / 30, left = per > 0 ? p.qty / per : Infinity;
-    var need = Math.ceil(per * 14 - p.qty), low = isLow(p);
-    if (low || (per > 0 && left < 7)){ var q = Math.max(need, low ? Math.max(1, Math.ceil((reorderOf(p) || 5) * 2 - p.qty)) : 0); if (q > 0) out.push({p:p, per:per, left:left, q:q}); }
-  });
-  return out.sort(function(a, b){ return a.left - b.left; });
-}
+function asReorder(){ return brain().list.map(function(x){ return {p:x.p, per:x.rate, left:x.left == null ? Infinity : x.left, q:x.want}; }); }
 var AS_SEEN = {}; try { AS_SEEN = JSON.parse(localStorage.getItem("tanza-as-seen") || "{}") || {}; } catch(e){}
 function asKey(x){ return (x[2] || x[0]) + "|" + String(x[1]).replace(/<[^>]*>/g, ""); }
 function asSaveSeen(localOnly){ var ks = Object.keys(AS_SEEN); if (ks.length > 80){ ks.sort(function(a, b){ return AS_SEEN[a] - AS_SEEN[b]; }).slice(0, ks.length - 80).forEach(function(k){ delete AS_SEEN[k]; }); }
@@ -6164,21 +6166,19 @@ function asSaveSeen(localOnly){ var ks = Object.keys(AS_SEEN); if (ks.length > 8
   if (!localOnly && db && myId){ try { db.doc("data/users/" + myId + "/prefs").set({asSeen:AS_SEEN}, {merge:true}); } catch(e){} } }
 function asMarkSeen(list){ var ch = false; (list || asInsights()).forEach(function(x){ var k = asKey(x); if (!AS_SEEN[k]){ AS_SEEN[k] = Date.now(); ch = true; } }); if (ch){ asSaveSeen(); try { asFab(); } catch(e){} } }
 function asInsights(){
-  var out = [], r = asReorder(), below = state.products.filter(function(p){ return p.cost > 0 && p.price < p.cost; }), neg = state.products.filter(function(p){ return p.qty < 0; }), d = debtors();
-  var td = summary(range("today")), yd = summary(range("yesterday"));
+  var out = [], d = debtors(), td = summary(range("today")), yd = summary(range("yesterday"));
   if (td.count) out.push(["💰", tf("Today you sold {0} in {1} sales.", money(td.rev), td.count) + (yd.rev ? " " + (td.rev >= yd.rev ? tf("That is more than yesterday ({0}).", money(yd.rev)) : tf("Yesterday was {0}.", money(yd.rev))) : "")]);
-  if (r.length) out.push(["📦", tf("{0} products need ordering soon. The first is {1}.", r.length, esc(r[0].p.name)), "reorder"]);
-  if (below.length) out.push(["⚠️", tf("{0} products sell for less than they cost, for example {1}.", below.length, esc(below[0].name)), "price"]);
-  if (neg.length) out.push(["🔢", tf("{0} products show less than zero in stock. Count them and fix the number.", neg.length), "warn"]);
+  brGroups().forEach(function(g){ out.push([g.icon, esc(g.title) + (g.sub ? ' <span class="small" data-nt>' + esc(g.sub) + '</span>' : ""), {out:"reorder", soon:"reorder", low:"reorder", loss:"price", up:"price", slow:"slow", drop:"compare"}[g.k] || "warn"]); });
   if (d.length) out.push(["🧾", tf("{0} customers owe you {1} in total.", d.length, money(sum(d, function(x){ return x.owed; }))), "debts"]);
   return out;
 }
+function asInsLi(x){ return x[2] ? '<button type="button" class="as-ins" data-asq="' + x[2] + '">' + x[0] + " " + x[1] + " ›</button>" : x[0] + " " + x[1]; }
 function asAnswer(id, q){
   var h = "", acts = "";
   if (id === "today" || id === "summary"){
     var td = summary(range("today")), sold = asSoldBy(range("today")), top = Object.keys(sold).map(function(k){ return sold[k]; }).sort(function(a, b){ return b.rev - a.rev; })[0];
     h = '<b>' + T("Today") + '</b>' + asList([tf("Sales: {0} ({1} sales)", money(td.rev), td.count), tf("Gross profit: {0}", money(td.gross)), tf("Expenses: {0}", money(td.opex)), top ? tf("Top product: {0}", esc(top.name)) : T("No sales yet today.")]);
-    var ins = asInsights().filter(function(x){ return x[2]; }); if (ins.length) h += '<b>' + T("Needs your attention") + '</b>' + asList(ins.map(function(x){ return x[0] + " " + x[1]; }));
+    var ins = asInsights().filter(function(x){ return x[2]; }); if (ins.length) h += '<b>' + T("Needs your attention") + '</b>' + asList(ins.map(asInsLi));
   } else if (id === "week" || id === "month"){
     var s = summary(range(id)), sold2 = asSoldBy(range(id)), byDay = {};
     s.sales.forEach(function(x){ var k = dayKey(x.at); byDay[k] = (byDay[k] || 0) + netOf(x); });
@@ -6188,13 +6188,13 @@ function asAnswer(id, q){
     var b = asSoldBy(asDays(30)), arr = Object.keys(b).map(function(k){ return b[k]; }).sort(function(a, c){ return c.qty - a.qty; }).slice(0, 7);
     h = arr.length ? '<b>' + T("Best sellers, last 30 days") + '</b>' + asList(arr.map(function(x, i){ return (i + 1) + ". " + esc(x.name) + " · " + fmtN(x.qty, 0) + " · " + money(x.rev); })) + '<p>' + T("Keep these always in stock and put them where customers see them first.") + '</p>' : T("There are no sales in the last 30 days yet.");
   } else if (id === "slow"){
-    var b2 = asSoldBy(asDays(30)), u2 = asUsedBy(asDays(30)), slow = state.products.filter(function(p){ return p.qty > 0 && !noStock(p) && !u2[p.id] && !(b2[p.id] && b2[p.id].qty); }).sort(function(a, c){ return c.qty * (c.cost || c.price) - a.qty * (a.cost || a.price); }).slice(0, 8);
+    var slow = brain().slow.map(function(x){ return x.p; }).slice(0, 8);
     h = slow.length ? '<b>' + T("Not sold in 30 days") + '</b>' + asList(slow.map(function(p){ return esc(p.name) + " · " + tf("{0} in stock", fmtN(p.qty, 0)) + " · " + money(p.qty * (p.cost || p.price)); })) + '<p>' + T("Money is sitting on the shelf. Try a small discount, put them near the counter, or buy less next time.") + '</p>' : T("Good news: every product in stock sold in the last 30 days.");
   } else if (id === "reorder"){
     var r = asReorder();
     if (!r.length) h = T("Nothing needs ordering right now. I check again after every sale.");
     else { var txt = T("Order list") + " · " + state.settings.shopName + "\n" + r.map(function(x){ return "- " + x.p.name + ": " + fmtN(x.q, 0) + " " + (x.p.unit || ""); }).join("\n");
-      h = '<b>' + T("Order these soon") + '</b>' + asList(r.slice(0, 12).map(function(x){ return esc(x.p.name) + " · " + tf("{0} left", fmtN(x.p.qty, 0)) + (isFinite(x.left) ? " · " + tf("about {0} days", Math.max(0, Math.floor(x.left))) : "") + " · <b>" + tf("order {0}", fmtN(x.q, 0)) + "</b>"; })) + '<p class="small">' + T("Amounts cover about 2 weeks of your normal sales.") + '</p>';
+      h = '<b>' + T("Order these soon") + '</b>' + asList(r.slice(0, 12).map(function(x){ return esc(x.p.name) + " · " + tf("{0} left", fmtN(x.p.qty, 0)) + (isFinite(x.left) ? " · " + tf("about {0} days", Math.max(0, Math.floor(x.left))) : "") + " · <b>" + tf("order {0}", fmtN(x.q, 0)) + "</b>"; })) + '<p class="small">' + tf("Enough for about {0} days, with a little extra for busy days.", brain().cover) + '</p>';
       acts = asShare(txt); }
   } else if (id === "profit"){
     var m = summary(range("month")), b3 = asSoldBy(range("month")), tp = Object.keys(b3).map(function(k){ return b3[k]; }).sort(function(a, c){ return c.profit - a.profit; }).slice(0, 5);
@@ -6206,8 +6206,8 @@ function asAnswer(id, q){
     else { h = '<b>' + T("Customers who owe you") + '</b>' + asList(d.map(function(x){ return esc(x.name) + " · " + money(x.owed) + " · " + tf("{0} days", Math.max(0, Math.floor((Date.now() - new Date(x.oldest).getTime()) / 864e5))); }));
       var t1 = d[0]; acts = asShare(tf("Hello {0}, this is {1}. A friendly reminder that your balance is {2}. Thank you for shopping with us.", t1.name, state.settings.shopName, plainMoney(t1.owed)), T("Reminder for") + " " + esc(t1.name)); }
   } else if (id === "price"){
-    var mgn = asMargin(), bad = state.products.filter(function(p){ return p.cost > 0 && p.price < p.cost * 1.05; }).slice(0, 10), noCost = state.products.filter(function(p){ return !(p.cost > 0); }).length;
-    h = bad.length ? '<b>' + T("Prices to check") + '</b>' + asList(bad.map(function(p){ return esc(p.name) + " · " + tf("cost {0}, price {1}", money(p.cost), money(p.price)) + " · <b>" + tf("try {0}", money(asNice(p.cost * (1 + mgn)))) + "</b>"; })) + '<p class="small">' + tf("Suggested prices use your usual profit of about {0}%.", Math.round(mgn * 100)) + '</p>' : T("All prices are above cost. Well done.");
+    var B = brain(), bad = B.loss.concat(B.thin).slice(0, 10), noCost = state.products.filter(function(p){ return !(unitCost(p) > 0); }).length;
+    h = bad.length ? '<b>' + T("Prices to check") + '</b>' + asList(bad.map(function(x){ return brName(x) + " · " + tf("cost {0}, price {1}", money(x.cost), money(x.price)) + " · <b>" + tf("try {0}", money(x.tip)) + "</b>"; })) + '<p class="small">' + tf("Suggested prices use your usual profit of about {0}%.", Math.round(B.margin * 100)) + '</p>' : T("All prices are above cost. Well done.");
     if (noCost) h += '<p>' + tf("{0} products have no buy price, so their profit cannot be counted. Add the buy price in Stock.", noCost) + '</p>';
   } else if (id === "warn"){
     var w = [], today = range("today");
@@ -6303,13 +6303,13 @@ function asSalesChart(per){
 function asProdSeries(pid, n){
   var out = [], from = addDays(sod(new Date()), -(n - 1)), tk = dayKey(new Date());
   for (var i = 0; i < n; i++){ var d = addDays(from, i), k = dayKey(d), v = 0;
-    state.sales.forEach(function(s){ if (dayKey(s.at) !== k) return; s.items.forEach(function(it){ if (it.pid === pid) v += it.qty; (it.use || []).forEach(function(u){ if (u.pid === pid) v += u.qty; }); }); });
+    state.sales.forEach(function(s){ if (dayKey(s.at) !== k) return; s.items.forEach(function(it){ var l = movesOf(it); if (it.pid === pid && !l.some(function(u){ return u.pid === pid; })) v += it.qty; l.forEach(function(u){ if (u.pid === pid) v += u.qty; }); }); });
     out.push({v:v, label:fmtDateY(d), short:String(d.getDate()), today:k === tk, qty:1}); }
   return out;
 }
 function asProdAns(p, per){
   var r = per ? range(per) : asDays(30), lab = T(per ? AS_PNAME[per] : "Last 30 days");
-  var s = asSoldBy(r)[p.id] || {qty:0, rev:0, profit:0}, s30 = asSoldBy(asDays(30))[p.id] || {qty:0}, used = asUsedBy(asDays(30))[p.id] || 0, perDay = (s30.qty + used) / 30;
+  var s = asSoldBy(r)[p.id] || {qty:0, rev:0, profit:0}, perDay = (brain().by[p.id] || {rate:0}).rate;
   var rows = [noStock(p) ? T("Service: it never runs out") : tf("In stock: {0}", fmtN(p.qty, 0) + " " + T(p.unit || "")), tf("Selling price: {0}", money(p.price))];
   if (unitCost(p) > 0) rows.push(tf("Buy price: {0}", money(unitCost(p))));
   rows.push(tf("{0}: sold {1} for {2}", lab, fmtN(s.qty, 0), money(s.rev)), tf("Profit: {0}", money(s.profit)));
@@ -6365,7 +6365,7 @@ function asMyChart(){
   return '<b>' + T("My sales, last 14 days") + '</b><div class="as-line">' + d2Trend(out.map(function(d){ return {v:d.v, l:d.short}; })) + '</div>';
 }
 function asProdAnsW(p){
-  var s30 = asSoldBy(asDays(30))[p.id] || {qty:0}, used = asUsedBy(asDays(30))[p.id] || 0, perDay = (s30.qty + used) / 30;
+  var perDay = (brain().by[p.id] || {rate:0}).rate;
   var rows = [noStock(p) ? T("Service: it never runs out") : tf("In stock: {0}", fmtN(p.qty, 0) + " " + T(p.unit || "")), tf("Selling price: {0}", money(p.price))];
   if (!noStock(p) && perDay > 0) rows.push(tf("At this speed it lasts about {0} more days", Math.max(0, Math.floor(p.qty / perDay))));
   if (isLow(p)) rows.push("⚠️ " + T("Running low. Tell the owner."));
@@ -6466,7 +6466,7 @@ function openAssistant(first){
     (wk ? "" : '<label class="as-auto"><input type="checkbox" data-asauto' + (prefs.asAuto === false ? "" : " checked") + '> ' + T("Show me a short note each day") + '</label>') + '<form class="as-f" autocomplete="off"><input class="input" name="q" placeholder="' + esc(T("Ask me anything about your business…")) + '">' + (window.TZAI && TZAI.micOK() ? '<button type="button" class="btn as-mic" data-asmic aria-label="' + esc(T("Speak")) + '" title="' + esc(T("Speak")) + '">' + ic("mic") + '</button>' : "") + '<button class="btn primary" type="submit" aria-label="' + esc(T("Send")) + '">' + ic("send") + '</button></form></div>';
   document.body.appendChild(ov);
   if (!AS.msgs.length && wk) AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(meName())) + '</b> ' + T("Ask me about your sales, products in stock, prices, online orders, or how to use the app.")});
-  if (!AS.msgs.length){ var ins = asInsights(); AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(state.settings.owner || T("Owner"))) + '</b> ' + T("I look at your sales and stock and tell you what needs attention. Everything stays on your device and it is free.") + ' ' + T("Ask me in your own words, for example: How much sugar is left? Sales yesterday. How do I add a worker?") + (ins.length ? asList(ins.map(function(x){ return x[0] + " " + x[1]; })) : "")}); }
+  if (!AS.msgs.length){ var ins = asInsights(); AS.msgs.push({h:'<b>' + tf("Hello {0}!", esc(state.settings.owner || T("Owner"))) + '</b> ' + T("I look at your sales and stock and tell you what needs attention. Everything stays on your device and it is free.") + ' ' + T("Ask me in your own words, for example: How much sugar is left? Sales yesterday. How do I add a worker?") + (ins.length ? asList(ins.map(asInsLi)) : "")}); }
   if (first) AS.msgs.push({h:asAnswer(first)});
   asPaint(true);
   ov.addEventListener("click", function(e){
@@ -7362,8 +7362,8 @@ function reportData(r){
   }
   var byM = {}; s.sales.forEach(function(x){ realPays(x).forEach(function(p){ byM[p.method] = (byM[p.method] || 0) + p.amount; }); var o = owedOf(x); if (o) byM.credit = (byM.credit || 0) + o; });
   var byCat = {}; s.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
-  var byW = {}; s.sales.forEach(function(x){ var n = sellerName(x) || PL("Owner"); if (!byW[n]) byW[n] = {n:0, rev:0}; byW[n].n++; byW[n].rev += x.total; });
-  var stockVal = sum(state.products, function(p){ return Math.max(0, p.qty) * p.cost; });
+  var byW = {}; s.sales.forEach(function(x){ var n = sellerName(x) || PL("Owner"); if (!byW[n]) byW[n] = {n:0, rev:0}; if (!x.ret) byW[n].n++; byW[n].rev += netOf(x); });
+  var stockVal = stockValue();
   var tax = sum(s.sales, function(x){ return x.tax || 0; }), disc = sum(s.sales, function(x){ return x.disc || 0; });
   return {s:s, daily:daily, top:topProducts(r), byM:byM, byCat:byCat, byW:byW, stockVal:stockVal, low:lowList(), tax:tax, disc:disc};
 }
@@ -7433,7 +7433,7 @@ function myDayPDF(){
   var shifts = state.shifts.filter(function(x){ return x.sid === me.id && within(x.in, r); });
   pdfHeader(doc, PL("My day") + " · " + me.name, fmtDateY(new Date()));
   pdfSection(doc, PL("Summary"));
-  pdfTiles(doc, [[PL("My sales today"), pm(sum(mine, function(s){ return s.total; }))], [PL("Number of sales"), fmtN(mine.length, 0)],
+  pdfTiles(doc, [[PL("My sales today"), pm(sum(mine, netOf))], [PL("Number of sales"), fmtN(saleN(mine), 0)],
     [PL("Still owed"), pm(sum(mine, owedOf))], [PL("Hours on duty"), hrs(sum(state.shifts.filter(function(x){ return x.sid === me.id; }), function(x){ return shiftHours(x, r); }))]]);
   pdfSection(doc, PL("Duty"));
   pdfTable(doc, [[PL("Started"), 260, "l"], [PL("Ended"), 255, "l"]], shifts.map(function(x){ return [fmtTime(x.in), x.out ? fmtTime(x.out) : PL("Still on duty")]; }));
@@ -8043,7 +8043,7 @@ function d2Series(per, f){
   return out;
 }
 function d2Rev(r){ return sum(state.sales.filter(function(s){ return within(s.at, r); }), netOf); }
-function d2Cnt(r){ return state.sales.filter(function(s){ return within(s.at, r); }).length; }
+function d2Cnt(r){ return saleN(state.sales.filter(function(s){ return within(s.at, r); })); }
 function d2Gross(r){ return summary(r).gross; }
 function d2Qty(r){ var q = 0; state.sales.forEach(function(s){ if (within(s.at, r)) s.items.forEach(function(i){ q += i.qty * (i.pk || 1); }); }); return q; }
 function d2Card(cls, icon, label, value){
@@ -8069,8 +8069,8 @@ function d2Detail(c){
     h += d2List("Most money from", items.sort(function(a, b){ return b.rev - a.rev; }).slice(0, 5).map(function(x){ return d2Row('<span data-nt>' + esc(x.name) + '</span>', money(x.rev)); }));
   } else if (c === "c2"){
     title = T("Total products");
-    var low = lowList(), out = state.products.filter(function(p){ return (p.qty || 0) <= 0; });
-    var val = sum(state.products, function(p){ return Math.max(0, p.qty || 0) * (p.cost || 0); }), valS = sum(state.products, function(p){ return Math.max(0, p.qty || 0) * (p.price || 0); });
+    var low = lowList(), out = state.products.filter(function(p){ return !noStock(p) && num(p.qty) <= 0; });
+    var val = stockValue(), valS = sum(state.products, function(p){ return noStock(p) ? 0 : Math.max(0, num(p.qty)) * (+p.price || 0); });
     var unsold = state.products.filter(function(p){ return !sold[p.id]; });
     h += '<div class="d2d-top">' + d2Row(T("Total products"), fmtN(vzCount(), 0), true) + d2Row(T("Low on stock"), fmtN(low.length, 0)) + d2Row(T("Out of stock"), fmtN(out.length, 0)) +
       d2Row(T("Stock value (cost)"), money(val)) + d2Row(T("Stock value (selling price)"), money(valS)) + d2Row(T("Items sold"), fmtN(d2Qty(r))) + '</div>';
@@ -8079,23 +8079,23 @@ function d2Detail(c){
     h += d2List("Not sold in this period", unsold.slice(0, 6).map(function(p){ return d2Row('<span data-nt>' + esc(p.name) + '</span>', fmtN(p.qty || 0)); }), "Everything sold at least once.");
   } else if (c === "c3"){
     title = T("Customers served");
-    var cu = {}, walk = 0; S.sales.forEach(function(x){ var n = (x.customer || "").trim(); if (!n){ walk++; return; } var k = n.toLowerCase(); if (!cu[k]) cu[k] = {n:n, c:0, v:0}; cu[k].c++; cu[k].v += netOf(x); });
+    var cu = {}, walk = 0; S.sales.forEach(function(x){ var n = (x.customer || "").trim(); if (!n){ if (!x.ret) walk++; return; } var k = n.toLowerCase(); if (!cu[k]) cu[k] = {n:n, c:0, v:0}; if (!x.ret) cu[k].c++; cu[k].v += netOf(x); });
     var named = Object.keys(cu).map(function(k){ return cu[k]; });
-    var hrs = {}; S.sales.forEach(function(x){ var hh = new Date(x.at).getHours(); hrs[hh] = (hrs[hh] || 0) + 1; });
+    var hrs = {}; S.sales.forEach(function(x){ if (x.ret) return; var hh = new Date(x.at).getHours(); hrs[hh] = (hrs[hh] || 0) + 1; });
     var bh = Object.keys(hrs).sort(function(a, b){ return hrs[b] - hrs[a]; })[0];
     h += '<div class="d2d-top">' + d2Row(T("Customers served"), fmtN(S.count, 0), true) + cmp(S.count, P.count) + d2Row(T("Named customers"), fmtN(named.length, 0)) + d2Row(T("Walk-in customers"), fmtN(walk, 0)) +
       (bh != null ? d2Row(T("Busiest hour"), ("0" + bh).slice(-2) + ":00–" + ("0" + ((+bh + 1) % 24)).slice(-2) + ":00") : "") + '</div>';
     h += d2List("Customers", named.sort(function(a, b){ return b.v - a.v; }).slice(0, 60).map(function(x){ return d2Row('<span data-nt>' + esc(x.n) + '</span> <span class="small">× ' + x.c + '</span>', money(x.v)); }), "Write the customer's name on a sale to see them here.");
-    var bySt = {}; S.sales.forEach(function(x){ var n = sellerName(x) || T("Owner"); bySt[n] = (bySt[n] || 0) + 1; });
+    var bySt = {}; S.sales.forEach(function(x){ if (x.ret) return; var n = sellerName(x) || T("Owner"); bySt[n] = (bySt[n] || 0) + 1; });
     h += d2List("Served by", Object.keys(bySt).sort(function(a, b){ return bySt[b] - bySt[a]; }).map(function(n){ return d2Row('<span data-nt>' + esc(n) + '</span>', fmtN(bySt[n], 0)); }));
-    var each = S.sales.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+    var each = S.sales.filter(function(x){ return !x.ret; }).sort(function(a, b){ return a.at < b.at ? 1 : -1; });
     h += '<details class="d2d-sec d2d-each"><summary><h4>' + tf("Every customer served ({0})", each.length) + '</h4><span class="sch-chev">▾</span></summary>' + (each.length ? each.slice(0, 200).map(function(x){ return d2Row('<span class="small">' + esc(per === "today" || per === "yesterday" ? fmtTime(x.at) : new Date(x.at).toLocaleDateString(LOC(), {day:"numeric", month:"short"}) + " " + fmtTime(x.at)) + '</span> <span data-nt>' + esc((x.customer || "").trim() || T("Walk-in")) + '</span> <span class="small">· ' + esc(sellerName(x) || T("Owner")) + '</span>', money(netOf(x))); }).join("") + (each.length > 200 ? '<p class="small">' + tf("+{0} more", each.length - 200) + '</p>' : "") : '<p class="small">' + T("Nothing yet.") + '</p>') + '</details>';
   } else {
     title = T("Profit");
     h += '<div class="d2d-top">' + d2Row(T("Sales"), money(S.rev)) + d2Row(T("Cost of goods sold"), money(-S.cogs)) + d2Row(T("Gross profit"), money(S.gross), true) + cmp(S.gross, P.gross, 1) +
       d2Row(T("Expenses"), money(-S.opex)) + d2Row(T("Net profit"), money(S.net), true) + d2Row(T("Profit margin"), (S.rev ? Math.round(S.gross / S.rev * 100) : 0) + "%") + '</div>';
     h += d2List("Most profit from", items.sort(function(a, b){ return b.profit - a.profit; }).slice(0, 5).map(function(x){ return d2Row('<span data-nt>' + esc(x.name) + '</span>', money(x.profit)); }));
-    var ec = {}; S.exps.forEach(function(e){ var k = e.cat || e.category || e.note || T("Other"); ec[k] = (ec[k] || 0) + e.amount; });
+    var ec = {}; S.exps.forEach(function(e){ var k = e.cat || e.category || e.note || T("Other"); ec[k] = (ec[k] || 0) + e.amount; }); if (S.agentC) ec["Agent commission"] = (ec["Agent commission"] || 0) + S.agentC;
     h += d2List("Expenses", Object.keys(ec).sort(function(a, b){ return ec[b] - ec[a]; }).slice(0, 6).map(function(k){ return d2Row('<span data-nt>' + esc(T(k)) + '</span>', money(ec[k])); }), "No expenses in this period.");
   }
   var go = {c1:"#reports", c2:"#stock", c3:"#sell", c4:"#reports"}[c];
@@ -8166,10 +8166,10 @@ function vDash2(){
   cards += dutyHome();
   var best = '<section class="card nl-box nl-best"><div class="nl-bh">' + ic("star") + '<h3>' + T("Best sellers") + '</h3><small>' + T(pl) + '</small></div>' + topH + distH + (items.length ? nlArrow("best", bOpen) : "") + '</section>';
   var today = dayKey(new Date()), rOpen = nlOpen("recent"), todayS = state.sales.filter(function(x){ return dayKey(x.at) === today; }), rec = rOpen ? state.sales.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; }).slice(0, 12) : [];
-  var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(todayS.length, 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
+  var last = state.sales.reduce(function(m, x){ return !m || x.at > m ? x.at : m; }, ""), recSum = todayS.length ? tf("{0} sales today · {1}", fmtN(saleN(todayS), 0), money(sum(todayS, netOf))) : last ? tf("Last sale: {0}", esc(fmtDT(last))) : T("No sales yet.");
   var recent = '<section class="card nl-rec"><button type="button" class="nl-fh" data-act="nl-fold" data-v="recent" data-on="' + (rOpen ? 1 : 0) + '" aria-expanded="' + rOpen + '">' + ic("file") + '<b>' + T("Recent sales") + '</b><small>' + recSum + '</small>' + ic(rOpen ? "cup" : "cdown") + '</button>' +
     (rOpen ? '<div class="nl-rl">' + rec.map(function(s){ var ow = owedOf(s) > 0.5; return '<div class="d2-rs"><span class="d2-av">' + ic("staff") + '</span><b class="grow" data-nt>' + esc(s.customer || T("Walk-in customer")) + '</b><span class="d2-amt">' + money(netOf(s)) + '</span><small class="d2-when">' + (dayKey(s.at) === today ? T("Today") + ", " + fmtTime(s.at) : esc(fmtDT(s.at))) + '</small><span class="d2-badge ' + (ow ? "owe" : "paid") + '">' + T(ow ? "Owes" : "Paid") + '</span></div>'; }).join("") + (state.sales.length ? '<button type="button" class="nl-link" data-act="nl-sales">' + T("View all") + ' →</button>' : "") + '</div>' : "") + '</section>';
-  return '<div class="d2 nl-home' + (nlGoing() ? ' nl-go" style="--go:-' + Math.round(performance.now() - ui.goAt) + 'ms' : "") + '"><div class="nl-hi"><div><h2 class="nl-phone">' + nlHello() + '</h2>' + well + '</div>' + nlPeriod("nl-phone") + '</div>' + mktBanner("overview") + bizNudge() + needCostCard() + gsCompact() + cards + '<div class="nl-2 r1">' + trend + best + '</div>' + recent + '</div>';
+  return '<div class="d2 nl-home' + (nlGoing() ? ' nl-go" style="--go:-' + Math.round(performance.now() - ui.goAt) + 'ms' : "") + '"><div class="nl-hi"><div><h2 class="nl-phone">' + nlHello() + '</h2>' + well + '</div>' + nlPeriod("nl-phone") + '</div>' + brLine() + mktBanner("overview") + bizNudge() + needCostCard() + gsCompact() + cards + '<div class="nl-2 r1">' + trend + best + '</div>' + recent + '</div>';
 }
 /* ---------- calendar: public holidays for the business's country, the owner's own notes and daily sales ---------- */
 var HOL_CC = [["TZ","Tanzania"],["KE","Kenya"],["UG","Uganda"],["RW","Rwanda"],["BI","Burundi"],["CD","DR Congo"],["ET","Ethiopia"],["ZM","Zambia"],["MW","Malawi"],["MZ","Mozambique"],["SS","South Sudan"],["NG","Nigeria"],["GH","Ghana"],["ZA","South Africa"]];
@@ -9603,15 +9603,60 @@ function expPill(p){ if (!p.exp || noStock(p)) return ""; var d = bzDaysTo(p.exp
   return '<div class="small bz-exp ' + (d < 0 ? "bad" : "warn") + '">⚠️ ' + (d < 0 ? tf("Expired {0} days ago", -d) : d === 0 ? T("Expires today") : tf("Expires in {0} days", d)) + '</div>'; }
 
 /* ---------- sales speed, run-out and reorder ---------- */
-function bzRate(p){ var from = addDays(new Date(), -30).getTime(), q = 0;
-  state.sales.forEach(function(s){ if (new Date(s.at).getTime() < from) return; s.items.forEach(function(i){ if (i.pid === p.id) q += i.qty * (i.pk || 1); }); });
-  return Math.max(0, q) / 30; }
-function bzReorder(){
-  var days = +bzS().reorderDays >= 1 ? +bzS().reorderDays : 14;
-  return state.products.filter(function(p){ return !noStock(p); }).map(function(p){
-    var r = bzRate(p), left = r > 0 ? p.qty / r : null, want = r > 0 ? Math.ceil(r * days - p.qty) : (isLow(p) ? Math.max(1, Math.ceil(reorderOf(p) * 2 - p.qty)) : 0);
-    return {p:p, rate:r, left:left, want:Math.max(0, want)};
-  }).filter(function(x){ return x.want > 0 && (isLow(x.p) || (x.left != null && x.left <= 7)); }).sort(function(a, b){ return (a.left == null ? 999 : a.left) - (b.left == null ? 999 : b.left); });
+function bzReorder(){ return brain().list.map(function(x){ return {p:x.p, rate:x.rate, left:x.left, want:x.want}; }); }
+
+/* ---------- the smart brain's advice, one short line for each kind, most urgent first ---------- */
+function brName(x){ return esc(x.p.name) + (x.unit ? " (" + esc(T(x.unit)) + ")" : ""); }
+function brQ(v){ return fmtN(v, v % 1 ? 1 : 0); }
+function brDays(d){ return d < 1 ? T("runs out today") : tf("{0} days", Math.floor(d)); }
+function brGroups(){
+  var B = brain(), out = [], g = function(k, lvl, icon, l, one, many, item){ if (!l.length) return; out.push({k:k, lvl:lvl, icon:icon, l:l, title:l.length === 1 ? tf(one, l[0].p.name + (l[0].unit ? " (" + T(l[0].unit) + ")" : "")) : tf(many, fmtN(l.length, 0)), sub:l.slice(0, 3).map(function(x){ var s = item(x), nm = x.p.name + (x.unit ? " (" + T(x.unit) + ")" : ""); return l.length === 1 ? s : s ? nm + ": " + s : nm; }).filter(Boolean).join(" · ")}); };
+  var buy = function(x){ return tf("Buy {0}", brQ(x.want)); }, pm = function(v){ return plainMoney(v); };
+  g("loss", "bad", "🏷️", B.loss, "{0} sells for less than it costs", "{0} products sell for less than they cost", function(x){ return tf("try {0}", pm(x.tip)); });
+  g("out", "bad", "📦", B.out, "{0} is finished", "{0} products are out of stock", buy);
+  g("soon", B.soon.length && B.soon[0].left < 2 ? "bad" : "warn", "⏳", B.soon, "{0} will finish soon", "{0} products will finish this week", function(x){ return brDays(x.left) + ", " + buy(x).toLowerCase(); });
+  g("neg", "warn", "🔢", B.neg, "The count of {0} is wrong", "{0} products have a wrong count", function(x){ return tf("Tanza shows {0}. Count it again.", brQ(x.qty)); });
+  g("up", "warn", "📈", B.up, "{0} now costs you more to buy", "{0} products now cost you more to buy", function(x){ return tf("try {0}", pm(x.tip)); });
+  g("waste", "warn", "📅", B.waste.filter(function(x){ return x.days > expDays(); }), "{0} may expire before you sell it", "{0} products may expire before you sell them", function(x){ return tf("about {0} too many", brQ(x.over)); });
+  if (B.drop) out.push({k:"drop", lvl:"warn", icon:"📉", l:[], title:tf("Sales are {0}% lower than a usual week", B.drop.pct), sub:tf("Last 7 days {0}, usual {1}", pm(Math.round(B.drop.last)), pm(Math.round(B.drop.usual)))});
+  g("low", "warn", "📉", B.low, "{0} is running low", "{0} products are running low", buy);
+  g("nocost", "info", "🧮", B.nocost, "{0} has no buy price", "{0} products have no buy price", function(){ return B.nocost.length === 1 ? T("Add it so your profit is right.") : ""; });
+  g("slow", "info", "🐢", B.slow, "{0} has not sold for 30 days", "{0} products have not sold for 30 days", function(x){ return pm(Math.round(x.val)); });
+  return out;
+}
+/* the reason and the button for each product in one kind of advice */
+function brOpen(k){
+  if (k === "debts"){ location.hash = "#debts"; return; }
+  var g = brGroups().filter(function(x){ return x.k === k; })[0]; if (!g) return;
+  if (k === "drop"){ location.hash = "#reports"; return; }
+  var can = canStk(), btn = function(act, id, lab, main){ return can ? '<button type="button" class="btn sm' + (main ? " primary" : "") + '" data-act="' + act + '" data-id="' + id + '">' + T(lab) + '</button>' : ""; };
+  var row = function(x){ var it = x.it || x, why = "", b = "";
+    if (k === "loss" || k === "up"){ why = (k === "up" ? tf("Buy price was {0}, now {1}", money(x.old), money(x.cost)) + " · " + tf("you sell at {0}", money(x.price)) : tf("cost {0}, price {1}", money(x.cost), money(x.price))) + " · <b>" + tf("try {0}", money(x.tip)) + "</b>"; b = btn("product-edit", x.p.id, "Edit", true); }
+    else if (k === "neg"){ why = tf("Tanza shows {0}. Count it again.", brQ(x.qty)); b = btn("adjust", x.p.id, "Fix count", true); }
+    else if (k === "nocost"){ why = T("Add it so your profit is right."); b = btn("product-edit", x.p.id, "Edit", true); }
+    else if (k === "slow") why = tf("Have {0}", pkFmt(x.p)) + " · " + money(x.val);
+    else if (k === "waste") why = tf("Expires in {0} days", x.days) + " · " + tf("about {0} too many", brQ(x.over)) + " · " + money(x.val);
+    else { why = tf("Have {0}", pkFmt(x.p, Math.max(0, x.qty))) + (x.rate > 0 ? " · " + tf("sells about {0} a day", brQ(x.rate < 10 ? Math.round(x.rate * 10) / 10 : Math.round(x.rate))) : "") + (x.want ? " · <b>" + tf("Buy {0}", brQ(x.want)) + "</b>" : ""); b = btn("restock", x.p.id, "Restock", true); }
+    return '<div class="li"><div class="grow"><b data-nt>' + brName(x) + '</b><div class="small" data-nt>' + why + '</div></div>' + b + '</div>'; };
+  modal(g.title, '<div class="list br-l">' + g.l.slice(0, 40).map(row).join("") + '</div>', T("Close"), function(){ return true; }); modalNoCancel();
+}
+/* Home: the one thing to do first */
+function brLine(){
+  if (!bzOwner() || !allowed("control")) return ""; var g = brGroups().filter(function(x){ return x.lvl !== "info"; })[0]; if (!g) return "";
+  return '<button type="button" class="card br-line ' + g.lvl + '" data-act="br-go" data-v="' + g.k + '"><span aria-hidden="true">' + g.icon + '</span><span class="grow"><b data-nt>' + esc(g.title) + '</b>' + (g.sub ? '<small data-nt>' + esc(g.sub) + '</small>' : "") + '</span>' + ic("cright") + '</button>';
+}
+/* tells the owner at once when a change made something wrong: a price below cost, a dearer delivery, a count below zero */
+var brSeen = {};
+function brWatch(){
+  if (!isBoss() || isWorker() || !canStk() || !state || !state.settings.setupDone) return;
+  var B = brain(), o = brSeen[state.id]; if (o && o.k === B.k) return;
+  var now = {}, fresh = []; [["loss", B.loss], ["up", B.up], ["neg", B.neg]].forEach(function(g){ g[1].forEach(function(x){ var k = g[0] + "|" + x.p.id + "|" + (x.unit || ""); now[k] = 1; if (o && !o.now[k]) fresh.push([g[0], x]); }); });
+  var t = o ? o.t : Date.now(); brSeen[state.id] = {k:B.k, now:now, t:t};
+  /* while the shop is still loading, or after a big import, stay quiet: Alerts shows it all */
+  if (!fresh.length || fresh.length > 3 || Date.now() - t < 8000) return;
+  var k = fresh[0][0], x = fresh[0][1], nm = x.p.name + (x.unit ? " (" + T(x.unit) + ")" : "");
+  var msg = k === "neg" ? tf("The count of {0} is wrong", nm) : tf(k === "loss" ? "{0} sells for less than it costs" : "{0} now costs you more to buy", nm) + " · " + tf("try {0}", plainMoney(x.tip));
+  setTimeout(function(){ toast("✨ " + msg); var e = $(".toast"); if (e){ e.style.cursor = "pointer"; e.onclick = function(){ e.remove(); brOpen(k); }; } }, 1900);
 }
 
 /* ---------- customers ---------- */
@@ -9621,7 +9666,7 @@ function custList(){
   var map = {}, info = custInfo();
   state.sales.forEach(function(s){ var n = (s.customer || "").trim(); if (!n) return; var k = custKey(n); if (!k) return;
     var c = map[k] || (map[k] = {k:k, name:n, spent:0, visits:0, last:"", first:s.at, owed:0});
-    c.spent += s.total; if (!s.ret) c.visits++; if (!c.last || s.at > c.last) c.last = s.at; if (s.at < c.first) c.first = s.at; c.owed += owedOf(s); });
+    c.spent += netOf(s); if (!s.ret) c.visits++; if (!c.last || s.at > c.last) c.last = s.at; if (s.at < c.first) c.first = s.at; c.owed += owedOf(s); });
   Object.keys(info).forEach(function(k){ if (!map[k] && info[k] && info[k].n) map[k] = {k:k, name:info[k].n, spent:0, visits:0, last:"", first:"", owed:0}; });
   return Object.keys(map).map(function(k){ var c = map[k]; c.info = info[k] || {}; c.away = c.last ? Math.floor((Date.now() - new Date(c.last)) / 864e5) : null; return c; });
 }
@@ -9667,20 +9712,15 @@ function bzAlerts(){
   var ex = expSoon(), exd = ex.filter(function(p){ return bzDaysTo(p.exp) < 0; });
   if (exd.length) out.push(["bad", "⛔", tf("{0} products have expired", exd.length), exd.slice(0, 4).map(function(p){ return p.name; }).join(", "), "alerts"]);
   if (ex.length - exd.length) out.push(["warn", "📅", tf("{0} products expire within {1} days", ex.length - exd.length, expDays()), ex.filter(function(p){ return bzDaysTo(p.exp) >= 0; }).slice(0, 4).map(function(p){ return p.name + " (" + fmtDate(p.exp + "T12:00") + ")"; }).join(", "), "alerts"]);
-  var out0 = state.products.filter(function(p){ return !noStock(p) && p.qty <= 0; }), low = lowList().filter(function(p){ return p.qty > 0; });
-  if (out0.length) out.push(["bad", "📦", tf("{0} products are out of stock", out0.length), out0.slice(0, 4).map(function(p){ return p.name; }).join(", "), "reorder"]);
-  if (low.length) out.push(["warn", "📉", tf("{0} products are running low", low.length), low.slice(0, 4).map(function(p){ return p.name + " (" + fmtN(p.qty, 0) + ")"; }).join(", "), "reorder"]);
-  var ro = bzReorder().filter(function(x){ return x.left != null && x.left <= 3 && x.p.qty > 0; });
-  if (ro.length) out.push(["warn", "⏳", tf("{0} products will run out in 3 days or less", ro.length), ro.slice(0, 4).map(function(x){ return x.p.name; }).join(", "), "reorder"]);
+  brGroups().forEach(function(g){ out.push([g.lvl, g.icon, g.title, g.sub, "", g.k]); });
   var ob = overBudget(); ob.forEach(function(x){ out.push(["bad", "💸", tf("{0} is over its budget", T(x.c)), tf("Spent {0} of {1} this month", money(x.s), money(x.b)), "budgets"]); });
   var od = debtors().filter(function(d){ return (Date.now() - new Date(d.oldest)) / 864e5 > 30; });
-  if (od.length) out.push(["warn", "🧾", tf("{0} customers owe for more than 30 days", od.length), tf("Total {0}", money(sum(od, function(d){ return d.owed; }))), "customers"]);
+  if (od.length) out.push(["warn", "🧾", tf("{0} customers owe for more than 30 days", od.length), tf("Total {0}", money(sum(od, function(d){ return d.owed; }))), "customers", allowed("debts") ? "debts" : ""]);
   var cl = custList(), away = cl.filter(function(c){ return c.away != null && c.away >= 30 && c.visits >= 2; });
   if (away.length) out.push(["info", "👋", tf("{0} regular customers have not bought for 30 days", away.length), T("Send them a message to bring them back."), "customers"]);
   cl.forEach(function(c){ var b = bdaySoon(c); if (b != null) out.push(["info", "🎂", b === 0 ? tf("{0} has a birthday today", c.name) : tf("{0} has a birthday in {1} days", c.name, b), T("Send a greeting or a small gift."), "customers"]); });
   var lm = lossList(range("month")); if (lm.length) out.push(["info", "🗑️", tf("Losses this month: {0}", money(sum(lm, lossVal))), tf("{0} records of damaged, expired or lost goods", lm.length), "losses"]);
-  var bad = state.products.filter(function(p){ return !noStock(p) && p.price > 0 && unitCost(p) > p.price; });
-  if (bad.length) out.push(["warn", "🏷️", tf("{0} products sell for less than they cost", bad.length), bad.slice(0, 4).map(function(p){ return p.name; }).join(", "), "alerts"]);
+  var W = {bad:0, warn:1, info:2}; out = out.map(function(x, i){ return [x, i]; }).sort(function(a, b){ return W[a[0][0]] - W[b[0][0]] || a[1] - b[1]; }).map(function(x){ return x[0]; });
   return out;
 }
 
@@ -9821,7 +9861,7 @@ function nlRow(href, tone, icon, label, val, act){ return '<a class="nl-row" hre
 /* Money: the profit this month (sales - buy price of goods sold - expenses), and every money page in one place */
 function vMoney(){
   var S = summary(range("month")), d = debtors(), owed = sum(d, function(x){ return x.owed; }), byCat = {};
-  S.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
+  S.exps.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + e.amount; }); if (S.agentC) byCat["Agent commission"] = (byCat["Agent commission"] || 0) + S.agentC;
   var catsL = Object.keys(byCat).sort(function(a, b){ return byCat[b] - byCat[a]; }), mx = catsL.length ? byCat[catsL[0]] : 1, oe = nlOpen("mexp"), od = nlOpen("mdebt");
   var card = function(href, cls, icon, label, val){ return '<a class="nl-card ' + cls + '" href="' + href + '"><span class="nl-ci">' + ic(icon) + ic("cright") + '</span><small>' + T(label) + '</small><b>' + val + '</b></a>'; };
   var ds = d.slice().sort(function(a, b){ return b.owed - a.owed; });
@@ -9897,6 +9937,7 @@ document.addEventListener("click", function(ev){ var tr = ev.target.closest && e
 /* each person hides or shows the on-duty card for themselves; the switch to bring it back is in Text, eyes and display */
 BIZ_ACT["duty-hide"] = function(){ setDisp("duty", false); render(); toast(tf("Hidden. To see it again, open Settings, then {0}.", T("Text, eyes and display"))); };
 BIZ_ACT["duty-rem"] = function(t, id, v){ prefs.dutyRem = v; savePrefs(); dutyAlarmSync(); render(); };
+BIZ_ACT["br-go"] = function(t, id, v){ brOpen(v); };
 BIZ_ACT["nl-find"] = openFind;
 BIZ_ACT["nl-add-stock"] = nlAddStock;
 BIZ_ACT["nl-unpay"] = function(){ nlPay(false); };
@@ -10121,10 +10162,10 @@ function vControl(){
   return '<div class="bz">' + head + body + '</div>';
 }
 function bzAlertsView(a){
-  var tiles = (function(){ var m = summary(range("month")), stockVal = sum(state.products, function(p){ return Math.max(0, p.qty) * unitCost(p); });
-    return '<div class="bz-kpis">' + [["💰", "Sales this month", money(m.rev)], ["📈", "Gross profit", money(m.gross)], ["✅", "Net profit", money(m.net)], ["💸", "Expenses", money(m.opex)], ["📦", "Stock value", money(stockVal)], ["🧾", "Customers owe you", money(sum(debtors(), function(d){ return d.owed; }))]]
-      .map(function(k){ return '<div class="bz-kpi"><span>' + k[0] + '</span><small>' + T(k[1]) + '</small><b data-nt>' + k[2] + '</b></div>'; }).join("") + '</div>'; })();
-  var list = a.length ? '<div class="bz-alerts">' + a.map(function(x){ return '<button type="button" class="bz-al ' + x[0] + '" data-act="bz-tab" data-v="' + x[4] + '"><span class="bz-ai">' + x[1] + '</span><span class="grow"><b>' + esc(x[2]) + '</b><small data-nt>' + esc(x[3] || "") + '</small></span><span class="bz-arr">›</span></button>'; }).join("") + '</div>'
+  var tiles = (function(){ var m = summary(range("month")), stockVal = stockValue();
+    return '<div class="bz-kpis">' + [["💰", "Sales this month", money(m.rev), "reports"], ["📈", "Gross profit", money(m.gross), "reports"], ["✅", "Net profit", money(m.net), "reports"], ["💸", "Expenses", money(m.opex), "expenses"], ["📦", "Stock value", money(stockVal), "stock"], ["🧾", "Customers owe you", money(sum(debtors(), function(d){ return d.owed; })), "debts"]]
+      .map(function(k){ var ok = allowed(k[3]); return '<' + (ok ? 'a href="#' + k[3] + '"' : 'div') + ' class="bz-kpi"><span>' + k[0] + '</span><small>' + T(k[1]) + '</small><b data-nt>' + k[2] + '</b></' + (ok ? 'a' : 'div') + '>'; }).join("") + '</div>'; })();
+  var list = a.length ? '<div class="bz-alerts">' + a.map(function(x){ return '<button type="button" class="bz-al ' + x[0] + '" data-act="' + (x[5] ? "br-go" : "bz-tab") + '" data-v="' + (x[5] || x[4]) + '"><span class="bz-ai">' + x[1] + '</span><span class="grow"><b data-nt>' + esc(x[2]) + '</b><small data-nt>' + esc(x[3] || "") + '</small></span><span class="bz-arr">›</span></button>'; }).join("") + '</div>'
     : '<div class="empty">✅ ' + T("All good. Nothing needs your attention now.") + '</div>';
   var ex = expSoon();
   var exH = ex.length ? '<section class="card"><div class="card-h"><h2>📅 ' + T("Expiry dates") + '</h2><span class="hint">' + tf("Warn me {0} days before", expDays()) + ' <button type="button" class="btn sm" data-act="bz-expdays">' + T("Edit") + '</button></span></div><div class="list">' +
@@ -10150,8 +10191,8 @@ function bzReorderView(){
   l.forEach(function(x){ var s = (x.p.supplier || "").trim() || T("No supplier set"); (groups[s] = groups[s] || []).push(x); });
   var gH = Object.keys(groups).sort().map(function(s){ var g = groups[s], tot = sum(g, function(x){ return x.want * unitCost(x.p); });
     return '<section class="card"><div class="card-h"><h2>🚚 <span data-nt>' + esc(s) + '</span></h2><span class="hint">' + tf("About {0} to buy", money(tot)) + '</span><div class="toolbar"><button type="button" class="btn sm" data-act="bz-order-wa" data-v="' + esc(s) + '">🟢 ' + T("Send order on WhatsApp") + '</button><button type="button" class="btn sm" data-act="bz-order-copy" data-v="' + esc(s) + '">' + T("Copy list") + '</button></div></div><div class="list">' +
-      g.map(function(x){ return '<div class="li"><div class="grow"><b data-nt>' + esc(x.p.name) + '</b><div class="small">' + tf("Have {0}", fmtN(x.p.qty, 0) + " " + esc(T(x.p.unit || ""))) + ' · ' + (x.rate > 0 ? tf("sells about {0} a day", fmtN(x.rate, x.rate < 10 ? 1 : 0)) : T("no sales in 30 days")) + (x.left != null ? ' · <b>' + (x.left < 1 ? T("runs out today") : tf("runs out in about {0} days", Math.round(x.left))) + '</b>' : "") + '</div></div><span class="pill acc">' + tf("Buy {0}", fmtN(x.want, 0)) + '</span><button class="btn sm primary" data-act="restock" data-id="' + x.p.id + '">' + T("Restock") + '</button></div>'; }).join("") + '</div></section>'; }).join("");
-  return '<section class="card"><div class="card-b toolbar bz-one"><b class="grow">🛒 ' + tf("Enough for {0} days", days) + tip("Enough stock", tf("Tanza looks at what sold in the last 30 days and suggests how much to buy to last {0} days.", days)) + '</b><button type="button" class="btn sm" data-act="bz-rdays">' + T("Change days") + '</button></div></section>' +
+      g.map(function(x){ return '<div class="li"><div class="grow"><b data-nt>' + esc(x.p.name) + '</b><div class="small">' + tf("Have {0}", fmtN(x.p.qty, 0) + " " + esc(T(x.p.unit || ""))) + ' · ' + (x.rate > 0 ? tf("sells about {0} a day", brQ(x.rate < 10 ? Math.round(x.rate * 10) / 10 : Math.round(x.rate))) : T("no sales in 30 days")) + (x.left != null ? ' · <b>' + (x.p.qty <= 0 ? T("Finished") : x.left < 1 ? T("runs out today") : tf("runs out in about {0} days", Math.round(x.left))) + '</b>' : "") + '</div></div><span class="pill acc">' + tf("Buy {0}", fmtN(x.want, 0)) + '</span><button class="btn sm primary" data-act="restock" data-id="' + x.p.id + '">' + T("Restock") + '</button></div>'; }).join("") + '</div></section>'; }).join("");
+  return '<section class="card"><div class="card-b toolbar bz-one"><b class="grow">🛒 ' + tf("Enough for {0} days", days) + tip("Enough stock", tf("Tanza works out by itself how many to buy to last {0} days. The newest sales count most.", days)) + '</b><button type="button" class="btn sm" data-act="bz-rdays">' + T("Change days") + '</button></div></section>' +
     (gH || '<div class="empty card" style="padding:24px">✅ ' + T("Nothing to buy now. Stock will last.") + '</div>');
 }
 function bzOrderText(s){ var l = bzReorder().filter(function(x){ return ((x.p.supplier || "").trim() || T("No supplier set")) === s; });
@@ -10223,7 +10264,7 @@ function returnForm(s){
     T("Return and refund"), function(v){
       var items = [], amt = 0, back = v.back === "1", now = new Date().toISOString();
       s.items.forEach(function(i, n){ var q = num(v["r" + n]), left = roundQ(i.qty - (rq[n] || 0)); if (!(q > 0)) return; q = Math.min(q, left);
-        var it = Object.assign({}, i, {qty:-q}); delete it.use; items.push(it); amt += q * i.price * ratio; rq[n] = roundQ((rq[n] || 0) + q);
+        var it = Object.assign({}, i, {qty:-q}); delete it.use; if (!back){ it.nb = 1; it.cost = 0; } items.push(it); amt += q * i.price * ratio; rq[n] = roundQ((rq[n] || 0) + q);
         var p = prod(i.pid); if (back && p){ if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty + u.qty * q / i.qty); }); else if (!i.svc && !noStock(p)) p.qty = roundQ(p.qty + q); } });
       if (!items.length) return modalErr(T("Write how many come back.")), false;
       amt = Math.round(amt * 100) / 100;
