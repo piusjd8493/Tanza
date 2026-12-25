@@ -5788,7 +5788,7 @@ function repSmart(r){
   if (m.restock.length) L.push(["warn", "🚚", tf(m.restock.length === 1 ? "1 product will finish within a week: {1} ({2} days left)." : "{0} products will finish within a week. First: {1} ({2} days left).", m.restock.length, esc(m.restock[0].name), m.restock[0].days), "stock"]);
   if (m.slow.length) L.push(["warn", "🐢", tf(m.slow.length === 1 ? "1 product did not sell in this period. It holds {1} of your money." : "{0} products did not sell in this period. They hold {1} of your money.", m.slow.length, money(m.slowVal))]);
   if (n.count){
-    if (m.top) L.push(["", "🏆", tf("{0} brought the most profit: {1}.", esc(m.top.name), money(m.top.profit))]);
+    if (m.top && m.top.profit > 0) L.push(["", "🏆", tf("{0} brought the most profit: {1}.", esc(m.top.name), money(m.top.profit))]);
     if (n.count > 2) L.push(["", "📅", tf("Your best day is {0}, and the busiest time is around {1}.", T(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][m.bestWd]), (m.bestHr < 10 ? "0" : "") + m.bestHr + ":00")]);
   }
   m.notes = L.slice(0, 6); m.n = n; return m;
@@ -7246,6 +7246,7 @@ PdfDoc.prototype.draw = function(ops, footer, pg){
   g.scale(k, k); g.fillStyle = "#fff"; g.fillRect(0, 0, PDF_W, PDF_H);
   ops.concat([["l", PDF_M, 36, PDF_W - PDF_M, 36, "0.85 0.85 0.88"], ["t", PDF_M, 24, footer, 8, false, "0.45 0.45 0.45"], ["t", PDF_W - PDF_M, 24, pg, 8.5, true, "0.3 0.3 0.35", "r"]]).forEach(function(o){
     if (o[0] === "r"){ g.fillStyle = col(o[5]); g.fillRect(o[1], PDF_H - o[2] - o[4], o[3], o[4]); return; }
+    if (o[0] === "q"){ var X = o[1], Y = PDF_H - o[2] - o[4], W = o[3], H = o[4], q = o[5], b = o[7] ? 0 : q; g.fillStyle = col(o[6]); g.beginPath(); g.moveTo(X + q, Y); g.arcTo(X + W, Y, X + W, Y + H, q); g.arcTo(X + W, Y + H, X, Y + H, b); g.arcTo(X, Y + H, X, Y, b); g.arcTo(X, Y, X + W, Y, q); g.closePath(); g.fill(); return; }
     if (o[0] === "l"){ g.strokeStyle = col(o[5]); g.lineWidth = 0.6; g.beginPath(); g.moveTo(o[1], PDF_H - o[2]); g.lineTo(o[3], PDF_H - o[4]); g.stroke(); return; }
     g.fillStyle = col(o[6]); g.font = (o[5] ? "700 " : "400 ") + o[4] + "px Helvetica, Arial, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif"; g.textAlign = o[7] === "r" ? "right" : "left"; g.direction = /[\u0590-\u08FF]/.test(o[3]) ? "rtl" : "ltr"; g.fillText(o[3], o[1], PDF_H - o[2]);
   });
@@ -7257,6 +7258,12 @@ PdfDoc.prototype.text = function(x, y, str, size, bold, rgb, align){
   this.cur.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + (rgb || "0.1 0.1 0.1") + " rg " + x.toFixed(1) + " " + y.toFixed(1) + " Td (" + pdfSafe(s) + ") Tj ET");
 };
 PdfDoc.prototype.rect = function(x, y, w, h, rgb){ this.pic().push(["r", x, y, w, h, rgb]); this.cur.push(rgb + " rg " + x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1) + " re f"); };
+/* a box with round corners; top: only the two upper corners are round */
+PdfDoc.prototype.round = function(x, y, w, h, q, rgb, top){
+  var k = q * 0.4477, X = x + w, Y = y + h, b = top ? 0 : q, kb = top ? 0 : k, f = function(){ return Array.prototype.map.call(arguments, function(v){ return v.toFixed(2); }).join(" "); };
+  this.pic().push(["q", x, y, w, h, q, rgb, top]);
+  this.cur.push([rgb + " rg", f(x + b, y) + " m", f(X - b, y) + " l", f(X - kb, y, X, y + kb, X, y + b) + " c", f(X, Y - q) + " l", f(X, Y - k, X - k, Y, X - q, Y) + " c", f(x + q, Y) + " l", f(x + k, Y, x, Y - k, x, Y - q) + " c", f(x, y + b) + " l", f(x, y + kb, x + kb, y, x + b, y) + " c", "f"].join(" "));
+};
 PdfDoc.prototype.line = function(x1, y1, x2, y2, rgb){ this.pic().push(["l", x1, y1, x2, y2, rgb]); this.cur.push(rgb + " RG 0.6 w " + x1 + " " + y1.toFixed(1) + " m " + x2 + " " + y2.toFixed(1) + " l S"); };
 PdfDoc.prototype.need = function(h){ if (this.y - h < PDF_M + 20){ this.newPage(); } };
 PdfDoc.prototype.build = function(footer){
@@ -7294,66 +7301,50 @@ function pm(n){ return state.settings.currency + " " + fmtN(n); }
 function pdfAcc(){ return (ACCENTS[state.settings.accent] || ACCENTS.shoppro).l[0]; }
 /* a soft tint of the shop colour: mix with white */
 function pdfTint(a){ return hexRGB(pdfAcc()).split(" ").map(function(v){ return (1 - (1 - +v) * a).toFixed(3); }).join(" "); }
-/* letterhead on white paper (saves ink): who, what and when; the next pages get one small line */
+/* the shop colour, darker: mix with black */
+function pdfShade(a){ return hexRGB(pdfAcc()).split(" ").map(function(v){ return (+v * (1 - a)).toFixed(3); }).join(" "); }
 function pdfHeader(doc, title, sub){
-  var acc = hexRGB(pdfAcc()), nm = state.settings.shopName || "ShopPro", ink = "0.1 0.11 0.14", dim = "0.42 0.44 0.48", R = PDF_W - PDF_M;
-  doc.rect(0, PDF_H - 10, PDF_W, 10, acc);
-  doc.rect(PDF_M, PDF_H - 78, 42, 42, acc);
-  doc.text(PDF_M + 21 - textW(initials(nm), 17, true) / 2, PDF_H - 63, initials(nm), 17, true, "1 1 1");
-  doc.text(PDF_M + 54, PDF_H - 54, fitText(nm, 20, true, 270), 20, true, ink);
-  doc.text(PDF_M + 54, PDF_H - 71, fitText([state.settings.location, state.settings.city || state.settings.town, state.settings.phone].filter(Boolean).join(" · "), 9, false, 270), 9, false, dim);
-  doc.text(R, PDF_H - 54, fitText(title, 13, true, 200), 13, true, acc, "r");
-  doc.text(R, PDF_H - 71, fitText(sub, 9.5, false, 230), 9.5, false, ink, "r");
-  doc.line(PDF_M, PDF_H - 92, R, PDF_H - 92, "0.8 0.82 0.86");
-  doc.y = PDF_H - 118;
-  doc.top = function(){ doc.rect(0, PDF_H - 4, PDF_W, 4, acc); doc.text(PDF_M, PDF_H - 30, fitText(nm, 9, true, 240), 9, true, ink); doc.text(R, PDF_H - 30, fitText(title + " · " + sub, 9, false, 270), 9, false, dim, "r"); doc.line(PDF_M, PDF_H - 38, R, PDF_H - 38, "0.8 0.82 0.86"); doc.y = PDF_H - 62; };
+  var acc = hexRGB(pdfAcc()), nm = state.settings.shopName || "ShopPro", R = PDF_W - PDF_M, dim = "0.42 0.44 0.48", soft = pdfTint(0.2);
+  doc.rect(0, PDF_H - 108, PDF_W, 108, acc); doc.rect(0, PDF_H - 113, PDF_W, 5, pdfShade(0.4));
+  doc.round(PDF_M, PDF_H - 80, 50, 50, 11, "1 1 1");
+  doc.text(PDF_M + 25 - textW(initials(nm), 19, true) / 2, PDF_H - 61.5, initials(nm), 19, true, acc);
+  var pw = Math.min(230, textW(sub, 9.5, true) + 24);
+  doc.text(PDF_M + 64, PDF_H - 51, fitText(nm, 21, true, PDF_W - PDF_M * 2 - 84 - pw), 21, true, "1 1 1");
+  doc.text(PDF_M + 64, PDF_H - 71, fitText(title, 11.5, false, 240), 11.5, false, soft);
+  doc.round(R - pw, PDF_H - 57, pw, 22, 11, "1 1 1"); doc.text(R - 12, PDF_H - 49.5, fitText(sub, 9.5, true, pw - 22), 9.5, true, acc, "r");
+  doc.text(R, PDF_H - 74, fitText([state.settings.location, state.settings.city || state.settings.town, state.settings.phone].filter(Boolean).join(" · "), 9, false, 230), 9, false, soft, "r");
+  doc.y = PDF_H - 138;
+  doc.top = function(){ doc.rect(0, PDF_H - 5, PDF_W, 5, acc); doc.text(PDF_M, PDF_H - 28, fitText(nm, 9, true, 200), 9, true, "0.1 0.11 0.14"); doc.text(R, PDF_H - 28, fitText(title + " · " + sub, 8.5, false, 300), 8.5, false, dim, "r"); doc.line(PDF_M, PDF_H - 36, R, PDF_H - 36, "0.85 0.86 0.89"); doc.y = PDF_H - 58; };
 }
-function pdfSection(doc, title, h){ doc.need(Math.min(h || 110, PDF_H - 160)); doc.y -= 8; doc.text(PDF_M, doc.y, title, 12.5, true, "0.1 0.11 0.14"); doc.rect(PDF_M, doc.y - 8, 26, 2, hexRGB(pdfAcc())); doc.line(PDF_M + 26, doc.y - 7, PDF_W - PDF_M, doc.y - 7, "0.86 0.87 0.9"); doc.y -= 24; }
+function pdfSection(doc, title, h){ doc.need(Math.min(h || 110, PDF_H - 160)); doc.y -= 9; doc.round(PDF_M, doc.y - 3.5, 4, 16, 2, hexRGB(pdfAcc())); doc.text(PDF_M + 12, doc.y, title, 13.5, true, "0.1 0.11 0.14"); doc.y -= 21; }
 /* long words go on to the next line (at most n lines) */
 function pdfLines(str, size, bold, maxW, n){
   var out = [], cur = "", ws = String(str).split(" ");
   ws.forEach(function(w, i){ var t = cur ? cur + " " + w : w; if (!cur || textW(t, size, bold) <= maxW || out.length === n - 1) cur = t; else { out.push(cur); cur = w; } });
   if (cur) out.push(cur); return out.map(function(l){ return fitText(l, size, bold, maxW); });
 }
+/* number cards, four in a row; a shorter last row fills the whole width */
 function pdfTiles(doc, pairs){
-  var cols = 4, gap = 7, colW = (PDF_W - PDF_M * 2 - gap * (cols - 1)) / cols, h = 36;
+  var cols = 4, gap = 8, h = 44, W = PDF_W - PDF_M * 2;
   for (var i = 0; i < pairs.length; i += cols){
-    doc.need(h + 8);
-    pairs.slice(i, i + cols).forEach(function(p, c){ var x = PDF_M + c * (colW + gap), y = doc.y - h + 12, col = p[2] === "bad" ? "0.75 0.15 0.12" : p[2] === "good" ? "0.09 0.5 0.25" : "0.1 0.1 0.12";
-      doc.rect(x, y, colW, h, "0.965 0.97 0.98"); doc.rect(x, y, 3.5, h, p[2] === "bad" ? "0.85 0.25 0.2" : p[2] === "good" ? "0.15 0.65 0.35" : hexRGB(pdfAcc()));
-      doc.text(x + 9, y + h - 12, fitText(p[0], 7.5, false, colW - (p[3] ? 44 : 14)), 7.5, false, "0.4 0.4 0.45");
-      doc.text(x + 9, y + 9, fitText(p[1], 10.5, true, colW - 14), 10.5, true, col);
-      if (p[3]) doc.text(x + colW - 6, y + h - 12, p[3], 7.5, true, p[3].charAt(0) === "+" ? "0.09 0.5 0.25" : "0.75 0.15 0.12", "r"); });
+    doc.need(h + 8); var row = pairs.slice(i, i + cols), colW = (W - gap * (row.length - 1)) / row.length;
+    row.forEach(function(p, c){ var x = PDF_M + c * (colW + gap), y = doc.y - h + 12, col = p[2] === "bad" ? "0.75 0.15 0.12" : p[2] === "good" ? "0.09 0.5 0.25" : "0.1 0.11 0.14", up = p[3] && p[3].charAt(0) === "+";
+      doc.round(x, y, colW, h, 7, p[2] === "bad" ? "0.96 0.83 0.81" : p[2] === "good" ? "0.78 0.91 0.83" : pdfTint(0.22));
+      doc.round(x + 0.8, y + 0.8, colW - 1.6, h - 1.6, 6.3, p[2] === "bad" ? "0.995 0.965 0.96" : p[2] === "good" ? "0.955 0.985 0.965" : pdfTint(0.045));
+      var cw = p[3] ? textW(p[3], 7.5, true) + 10 : 0;
+      doc.text(x + 10, y + h - 16, fitText(p[0], textW(p[0], 8, false) > colW - 18 - cw ? 7 : 8, false, colW - 18 - cw), textW(p[0], 8, false) > colW - 18 - cw ? 7 : 8, false, "0.38 0.4 0.45");
+      var z = 12.5; while (z > 8 && textW(p[1], z, true) > colW - 18) z -= 0.25; doc.text(x + 10, y + 11, fitText(p[1], z, true, colW - 18), z, true, col);
+      if (p[3]){ doc.round(x + colW - cw - 7, y + h - 19, cw, 12, 6, up ? "0.84 0.95 0.88" : "0.99 0.88 0.86"); doc.text(x + colW - 12, y + h - 15.7, p[3], 7.5, true, up ? "0.09 0.5 0.25" : "0.75 0.15 0.12", "r"); } });
     doc.y -= h + gap;
   }
-  doc.y -= 4;
+  doc.y -= 2;
 }
-/* the two numbers that matter most: [{k:name, v:amount, c:change, d:[lines under it], bad, good}] */
-function pdfHero(doc, list){
-  var gap = 28, w = (PDF_W - PDF_M * 2 - gap * (list.length - 1)) / list.length, y = doc.y, low = y;
-  var size = Math.min.apply(null, list.map(function(t){ var z = 25; while (z > 12 && textW(t.v, z, true) > w) z -= 0.5; return z; }));
-  list.forEach(function(t, i){ var x = PDF_M + i * (w + gap), yy = y;
-    if (i) doc.line(x - gap / 2, y + 8, x - gap / 2, y - 50, "0.86 0.87 0.9");
-    doc.text(x, yy, t.k, 10, true, "0.42 0.44 0.48");
-    if (t.c) doc.text(x + w, yy, t.c, 8.5, true, t.up ? "0.09 0.5 0.25" : "0.75 0.15 0.12", "r");
-    yy -= 28; doc.text(x, yy, t.v, size, true, t.bad ? "0.75 0.15 0.12" : t.good ? "0.09 0.5 0.25" : "0.1 0.11 0.14"); yy -= 18;
-    pdfLines(t.d, 9, false, w, 2).forEach(function(l){ doc.text(x, yy, l, 9, false, "0.3 0.32 0.36"); yy -= 12; }); low = Math.min(low, yy); });
-  doc.y = low - 8;
-}
-/* one bar for the whole sales money, cut in its parts: [{k:name, v:amount shown, p:percent, w:size, col}]; mark: where sales end, when the costs were more */
-function pdfSplit(doc, parts, mark){
-  var W = PDF_W - PDF_M * 2, tot = sum(parts, function(p){ return p.w; }) || 1, x = PDF_M, h = 24, y = doc.y - h + (mark ? 0 : 10), cw = [0, 0.4, 0.7];
-  parts.forEach(function(p){ var w = p.w / tot * W; if (w <= 0) return; doc.rect(x, y, w, h, p.col); var t = p.p + "%"; if (w > textW(t, 10, true) + 10) doc.text(x + w / 2 - textW(t, 10, true) / 2, y + 8, t, 10, true, p.ink); x += w; });
-  if (mark){ var mx = PDF_M + mark.at * W; doc.rect(mx - 0.8, y - 5, 1.6, h + 10, "0.75 0.15 0.12"); doc.text(mx - 4, y + h + 4, mark.k, 7.5, true, "0.75 0.15 0.12", "r"); }
-  y -= 20;
-  parts.forEach(function(p, i){ var cx = PDF_M + cw[i] * W, w = (i ? 0.3 : 0.4) * W - 20; doc.rect(cx, y - 1, 9, 9, p.col); doc.text(cx + 14, y, fitText(p.k, 8.5, false, w), 8.5, false, "0.3 0.32 0.36"); doc.text(cx + 14, y - 15, fitText((p.v ? p.v + " · " : "") + p.p + "%", 10.5, true, w), 10.5, true, "0.1 0.11 0.14"); });
-  doc.y = y - 34;
-}
-/* a short list of things to do, with a box to tick with a pen */
-function pdfTodo(doc, notes){
-  notes.forEach(function(x){ var ls = pdfLines(x[1], 9.5, false, PDF_W - PDF_M * 2 - 24, 2); doc.need(16 + ls.length * 13); var y = doc.y, c = x[0] === "bad" ? "0.8 0.2 0.15" : "0.85 0.5 0.05";
-    doc.line(PDF_M + 1, y - 2, PDF_M + 11, y - 2, c); doc.line(PDF_M + 1, y + 8, PDF_M + 11, y + 8, c); doc.line(PDF_M + 1, y - 2, PDF_M + 1, y + 8, c); doc.line(PDF_M + 11, y - 2, PDF_M + 11, y + 8, c);
-    ls.forEach(function(l){ doc.text(PDF_M + 20, doc.y, l, 9.5, false, "0.1 0.11 0.14"); doc.y -= 13; }); doc.y -= 5; });
+function pdfNotes(doc, notes){
+  notes.forEach(function(x){ var col = x[0] === "good" ? "0.15 0.65 0.35" : x[0] === "bad" ? "0.85 0.25 0.2" : x[0] === "warn" ? "0.93 0.6 0.1" : hexRGB(pdfAcc()), bg = x[0] === "good" ? "0.93 0.98 0.95" : x[0] === "bad" ? "0.995 0.95 0.94" : x[0] === "warn" ? "1 0.97 0.91" : pdfTint(0.06);
+    var ls = pdfLines(x[1], 9, false, PDF_W - PDF_M * 2 - 36, 2), h = 9 + ls.length * 11; doc.need(h + 6); var y = doc.y + 9;
+    doc.round(PDF_M, y - h, PDF_W - PDF_M * 2, h, 6, bg); doc.round(PDF_M + 10, y - 13, 6, 6, 3, col);
+    ls.forEach(function(l, i){ doc.text(PDF_M + 24, y - 13 - i * 11, l, 9, false, "0.12 0.12 0.15"); }); doc.y -= h + 4; });
+  doc.y -= 1;
 }
 function pdfBars(doc, pts, label){
   if (!pts.length) return; var h = 78, w = PDF_W - PDF_M * 2, mx = Math.max.apply(null, pts.map(function(p){ return p.v; }).concat([1])), bw = (w - textW(fmtN(mx, 0), 7) - 8) / pts.length;
@@ -7368,30 +7359,34 @@ function pdfBars(doc, pts, label){
 function pdfTable(doc, cols, rows){
   /* cols: [label, width, align] */
   var x0 = PDF_M, total = PDF_W - PDF_M * 2;
-  var head = function(){ doc.rect(x0, doc.y - 6, total, 19, pdfTint(0.12)); var x = x0 + 8; cols.forEach(function(c){ doc.text(c[2] === "r" ? x + c[1] - 14 : x, doc.y, c[0], 8.5, true, "0.2 0.2 0.25", c[2]); x += c[1]; }); doc.y -= 19; };
+  var head = function(){ doc.round(x0, doc.y - 6.5, total, 20, 6, hexRGB(pdfAcc()), true); var x = x0 + 8; cols.forEach(function(c){ doc.text(c[2] === "r" ? x + c[1] - 14 : x, doc.y, fitText(c[0], 8.5, true, c[1] - 12), 8.5, true, "1 1 1", c[2]); x += c[1]; }); doc.y -= 18.5; };
   doc.need(19 + 18 * Math.min(3, Math.max(1, rows.length)));
   head();
   if (!rows.length){ doc.text(x0 + 8, doc.y, PL("Nothing in this period."), 9, false, "0.45 0.45 0.45"); doc.y -= 16; return; }
   rows.forEach(function(r, ri){
     if (doc.y < PDF_M + 44){ doc.newPage(); doc.y -= 6; head(); }
     var x = x0 + 8, bold = r.bold;
-    if (bold) doc.rect(x0, doc.y - 5, total, 15, pdfTint(0.08)); else if (ri % 2) doc.rect(x0, doc.y - 5, total, 15, "0.975 0.978 0.985");
+    if (bold){ doc.rect(x0, doc.y - 5, total, 15, pdfTint(0.14)); doc.line(x0, doc.y + 10, x0 + total, doc.y + 10, hexRGB(pdfAcc())); } else if (ri % 2) doc.rect(x0, doc.y - 5, total, 15, pdfTint(0.045));
     cols.forEach(function(c, ci){ var v = fitText(r[ci], 8.5, bold, c[1] - 16); doc.text(c[2] === "r" ? x + c[1] - 14 : x, doc.y, v, 8.5, bold, "0.1 0.1 0.12", c[2]); x += c[1]; });
     doc.y -= 15;
   });
   doc.y -= 6;
 }
-/* short lists side by side: [{t:title, rows:[[name, amount, kind]]}], kind: "good", "bad" or "" */
-function pdfLists(doc, list){
-  list = list.filter(function(t){ return t.rows.length; }); if (!list.length) return;
-  var gap = 28, n = Math.max(2, list.length), w = (PDF_W - PDF_M * 2 - gap * (n - 1)) / n, rh = 17, most = Math.max.apply(null, list.map(function(t){ return t.rows.length; }));
-  if (list.length === 1) w = PDF_W - PDF_M * 2;
-  doc.need(34 + most * rh); doc.y -= 8; var top = doc.y;
-  list.forEach(function(t, i){ var x = PDF_M + i * (w + gap), y = top;
-    doc.text(x, y, fitText(t.t, 12.5, true, w), 12.5, true, "0.1 0.11 0.14"); doc.rect(x, y - 8, 26, 2, hexRGB(pdfAcc())); doc.line(x + 26, y - 7, x + w, y - 7, "0.86 0.87 0.9"); y -= 24;
-    t.rows.forEach(function(r, ri){ var val = String(r[1]), vw = textW(val, 9, true); if (ri) doc.line(x, y + 11.5, x + w, y + 11.5, "0.92 0.93 0.95");
-      doc.text(x, y, fitText(r[0], 9, false, w - vw - 12), 9, false, "0.3 0.32 0.36"); doc.text(x + w, y, val, 9, true, r[2] === "bad" ? "0.75 0.15 0.12" : r[2] === "good" ? "0.09 0.5 0.25" : "0.1 0.11 0.14", "r"); y -= rh; }); });
-  doc.y = top - 24 - most * rh - 6;
+/* small statements side by side: [{t:title, rows:[[label, amount, kind, colour]]}], kind: "b" total, "s" detail line */
+function pdfStatements(doc, list){
+  var gap = 10, n = list.length, w = (PDF_W - PDF_M * 2 - gap * (n - 1)) / n, rh = 15.5, most = Math.max.apply(null, list.map(function(t){ return t.rows.length; }));
+  doc.need(26 + most * rh + 14); var top = doc.y;
+  list.forEach(function(t, i){ var x = PDF_M + i * (w + gap), y = top, H = most * rh + 34;
+    doc.round(x, top + 14 - H, w, H, 7, pdfTint(0.22)); doc.round(x + 0.8, top + 14 - H + 0.8, w - 1.6, H - 1.6, 6.3, "0.993 0.994 0.998");
+    doc.round(x, y - 7, w, 21, 7, hexRGB(pdfAcc()), true); doc.text(x + 10, y - 0.5, fitText(t.t, 9.5, true, w - 18), 9.5, true, "1 1 1"); y -= 23;
+    t.rows.forEach(function(r, ri){ var b = r[2] === "b", sm = r[2] === "s", end = b && ri === t.rows.length - 1, fs = sm ? 7.5 : 8, val = String(r[1]), vw = textW(val, fs, b);
+      if (end) doc.round(x + 4, y - 4.5, w - 8, 15, 4, r[3] === "bad" ? "0.995 0.93 0.92" : r[3] === "good" ? "0.91 0.97 0.93" : pdfTint(0.1)); else if (b) doc.line(x + 8, y + 10.5, x + w - 8, y + 10.5, "0.78 0.8 0.85");
+      /* a long name goes on two small lines, so it is never cut */
+      var lx = x + (sm ? 18 : 10), lw = w - vw - (sm ? 34 : 26), lc = sm ? "0.42 0.42 0.46" : "0.12 0.12 0.15";
+      if (textW(r[0], fs, b) <= lw) doc.text(lx, y, r[0], fs, b, lc); else { var two = pdfLines(r[0], 6.6, b, lw, 2); two.forEach(function(l, k){ doc.text(lx, two.length > 1 ? y + 3.4 - k * 7 : y, l, 6.6, b, lc); }); }
+      doc.text(x + w - 10, y, val, fs, b, r[3] === "bad" ? "0.75 0.15 0.12" : r[3] === "good" ? "0.09 0.5 0.25" : sm ? "0.42 0.42 0.46" : "0.1 0.1 0.12", "r"); y -= rh; });
+  });
+  doc.y = top - most * rh - 32;
 }
 /* sales chart points that always fit the page: every day for up to a month, weeks up to 4 months, then months */
 function pdfSalesPts(r){
@@ -7425,42 +7420,49 @@ function reportData(r){
   return {s:s, daily:daily, top:topProducts(r), byM:byM, byCat:byCat, byW:byW, stockVal:stockVal, low:lowList(), tax:tax, disc:disc};
 }
 function periodText(r){ return fmtDateY(r.from) + " – " + fmtDateY(addDays(r.to, -1)); }
-/* The printed report. Page 1 answers: how much was sold, how much stayed as profit, where the money went, what to do now.
-   The next pages are the lists behind it. Every number is written once; the full tables are in the Excel report. */
+/* the printed report: summary, highlights, chart, the three statements, then the lists */
 function ownerReportPDF(r, label){
-  var D = reportData(r), N = repNums(r), SM = repSmart(r), SH = SM.share, doc = new PdfDoc(), today = new Date();
-  var whole = [N.sales, N.cogs, N.opex, N.stock].every(function(v){ return Math.abs(v - Math.round(v)) < 0.005; }), f = function(v){ return whole ? fmtN(Math.round(v), 0) : fmtN(v); }, cur = function(v){ return (v < 0 ? "-" : "") + state.settings.currency + " " + f(Math.abs(v)); }, fq = function(v){ return fmtN(v, v % 1 ? 2 : 0); };
-  var plain = function(t){ return String(t).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/(\d)[.,]00(?!\d)/g, whole && +state.settings.decimals === 2 ? "$1" : "$&"); };
+  var D = reportData(r), s = D.s, doc = new PdfDoc();
+  var N = repNums(r), SM = repSmart(r), SH = SM.share, today = new Date();
+  /* no ".00" on paper when every amount is a whole number */
+  var whole = [N.sales, N.cogs, N.opex, N.stock, N.stockSell, N.inNew, N.inOld].every(function(v){ return Math.abs(v - Math.round(v)) < 0.005; }), fa = function(v){ return whole ? fmtN(Math.round(v), 0) : fmtN(v); }, cur = function(v){ return (v < 0 ? "-" : "") + state.settings.currency + " " + fa(Math.abs(v)); };
   var last = r.to > today && r.from <= today ? addDays(sod(today), 1) : r.to, one = dayKey(r.from) === dayKey(addDays(last, -1));
-  pdfHeader(doc, PL("Business report"), (label && label !== "Custom" ? PL(label) + " · " : "") + (one ? fmtDateY(r.from) : periodText({from:r.from, to:last})));
-  var chg = function(k){ var c = SM.ch[k]; return !c || !SM.prev[k] ? "" : (c >= 0 ? "+" : "-") + Math.abs(c) + "% " + repPrevName(); };
-  pdfHero(doc, [
-    {k:PL("Sales"), v:cur(N.sales), c:chg("sales"), up:SM.ch.sales >= 0, d:tf("{0} sales · avg {1}", fmtN(N.count, 0), cur(N.count ? N.sales / N.count : 0))},
-    {k:PL(N.profit < 0 ? "Loss" : "Profit"), v:cur(Math.abs(N.profit)), c:chg("profit"), up:SM.ch.profit >= 0, good:N.profit > 0, bad:N.profit < 0, d:N.profit < 0 ? PL("Buying and expenses took more than the sales brought in.") : SH ? tf("From every 100 you sell, {0} stays as profit.", SH.profit) : ""}]);
-  if (SH){ pdfSection(doc, PL("Where the sales money went"), 100); var soft = pdfTint(0.28), mid = "0.96 0.67 0.2", won = N.profit > 0;
-    pdfSplit(doc, [{k:PL("Buy price of goods sold"), v:cur(N.cogs), p:SH.cogs, w:N.cogs, col:soft, ink:"0.1 0.11 0.14"}, {k:PL("Expenses"), v:cur(N.opex), p:SH.exp, w:N.opex, col:mid, ink:"0.1 0.11 0.14"}].concat(won ? [{k:PL("Profit"), p:SH.profit, w:N.profit, col:"0.09 0.5 0.25", ink:"1 1 1"}] : []),
-      N.profit < 0 ? {at:N.sales / (N.cogs + N.opex), k:PL("Sales")} : null); }
+  pdfHeader(doc, PL("Business report") + (label && label !== "Custom" ? " · " + PL(label) : ""), one ? fmtDateY(r.from) : periodText({from:r.from, to:last}));
+  pdfSection(doc, PL("Summary"));
+  var chP = function(k){ var c = SM.ch[k]; return !c || !SM.prev[k] ? "" : (c >= 0 ? "+" : "-") + Math.abs(c) + "%"; };
+  /* Money received is shown only when it is not the same number as Sales */
+  pdfTiles(doc, [[PL("Sales"), cur(N.sales), "", chP("sales")], [PL("Profit") + (SH ? " · " + SH.profit + "%" : ""), cur(N.profit), N.profit >= 0 ? "good" : "bad", chP("profit")], [PL("Expenses"), cur(N.opex)], [PL("Cash flow"), cur(N.cash), N.cash >= 0 ? "good" : "bad"],
+    Math.abs(N.cashIn - N.sales) > 0.5 ? [PL("Money received"), cur(N.cashIn)] : [PL("Buys"), cur(N.buys)], [PL("Stock now (buy price)"), cur(N.stock)], [PL("Stock now (sell price)"), cur(N.stockSell)], [PL("Profit waiting in stock"), cur(N.stockProfit), N.stockProfit >= 0 ? "good" : "bad"]]
+    .concat(N.above ? [["+ " + PL("Sold above price"), cur(N.above), "good"]] : [], N.below ? [["- " + PL("Sold below price"), cur(N.below), "bad"]] : [], N.kept ? [["+ " + PL("Change left by customers"), cur(N.kept), "good"]] : []));
+  var plain = function(t){ return String(t).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/(\d)[.,]00(?!\d)/g, whole && +state.settings.decimals === 2 ? "$1" : "$&"); };
+  if (SM.notes.length){ pdfSection(doc, PL("Highlights")); pdfNotes(doc, SM.notes.map(function(x){ return [x[0], plain(x[2])]; })); }
   var SP = pdfSalesPts(r);
   if (SP.pts.length > 1 && N.count){ var unit = SP.mode === "day" ? "day" : SP.mode === "week" ? "week" : "month", fd = function(d){ return fmtDateY(d).replace(/\s*\d{4}$/, ""); };
     pdfSection(doc, PL(SP.mode === "day" ? "Sales by day" : SP.mode === "week" ? "Sales by week" : "Sales by month"), 150);
-    pdfBars(doc, SP.pts, SP.best ? [PL("Best " + unit) + ": " + (SP.mode === "month" ? SP.best.d.toLocaleString(LOC(), {month:"long"}) : SP.mode === "week" ? fd(SP.best.d) + " - " + fd(SP.best.e) : fd(SP.best.d)) + " (" + f(SP.best.v) + ")", PL("Average per " + unit) + ": " + fmtN(Math.round(SP.total / SP.pts.length), 0)].join("   ·   ") : ""); }
-  var todo = SM.notes.filter(function(x){ return x[0] === "warn" || x[0] === "bad"; }).map(function(x){ return [x[0], plain(x[2])]; });
-  if (todo.length){ pdfSection(doc, PL("What to do now"), 40 + todo.length * 20); pdfTodo(doc, todo); }
-  pdfLists(doc, [
-    {t:PL("Expenses"), rows:N.cats.length > 1 || (N.cats[0] && N.cats[0][0] !== "Other") ? N.cats.slice(0, 6).map(function(c){ return [PL(c[0] === "Wages" ? "Salaries" : c[0]), f(c[1])]; }).concat(N.cats.length > 6 ? [[PL("Others"), f(sum(N.cats.slice(6), function(c){ return c[1]; }))]] : []) : []},
-    {t:PL("Money and stock"), rows:(Math.abs(N.cashIn - N.sales) > 0.5 ? [[PL("Money received"), f(N.cashIn)]] : []).concat([[PL("Stock now (buy price)"), f(N.stock)], [PL("Profit waiting in stock"), f(N.stockProfit), N.stockProfit < 0 ? "bad" : ""]], N.below ? [[PL("Sold below price"), f(N.below), "bad"]] : [], N.above ? [[PL("Sold above price"), f(N.above), "good"]] : [])}]);
-  /* page 2: the lists behind the numbers */
-  if (D.top.length){ var tp = D.top.slice(0, 20), rest = D.top.slice(20), nowOf = function(x){ var p = x.pid && prod(x.pid); return p && !noStock(p) ? fq(num(p.qty)) + (p.unit ? " " + PL(p.unit) : "") : "-"; };
-    pdfSection(doc, PL("Top products"), 70 + 15 * (tp.length + 2)); /* the whole table on one page */
-    pdfTable(doc, [[PL("Product"), 185, "l"], [PL("Sold"), 60, "r"], [PL("Sales"), 95, "r"], [PL("Gross profit"), 90, "r"], [PL("Have now"), 85, "r"]],
-      tp.map(function(x){ return [x.name, fq(x.qty), f(x.rev), f(x.profit), nowOf(x)]; }).concat(rest.length ? [[PL("Other products") + " (" + rest.length + ")", "", f(sum(rest, function(x){ return x.rev; })), f(sum(rest, function(x){ return x.profit; })), ""]] : [], [Object.assign([PL("Total"), "", f(N.sales), f(N.gross), ""], {bold:true})])); }
-  var BL = brain().list; if (BL.length){ pdfSection(doc, PL("Restock soon")); pdfTable(doc, [[PL("Product"), 215, "l"], [PL("Have now"), 100, "r"], [PL("Days left"), 80, "r"], [PL("How many to buy"), 120, "r"]], BL.slice(0, 20).map(function(x){ var u = x.p.unit ? " " + PL(x.p.unit) : ""; return [x.p.name, fq(Math.max(0, x.qty)) + u, x.left != null && x.sure ? fmtN(Math.floor(x.left), 0) : "-", fq(x.want) + u]; })); }
-  if (SM.slow.length){ pdfSection(doc, PL("Not selling")); pdfTable(doc, [[PL("Product"), 255, "l"], [PL("Have now"), 130, "r"], [PL("Buy price value"), 130, "r"]], SM.slow.slice(0, 12).map(function(x){ return [x.name, fq(x.qty) + (x.unit ? " " + PL(x.unit) : ""), f(x.val)]; })); }
-  /* one way of paying or one seller only would repeat the sales number, so those lists show from two up */
-  var pays = Object.keys(D.byM).sort(function(a, b){ return D.byM[b] - D.byM[a]; }), who = Object.keys(D.byW).sort(function(a, b){ return D.byW[b].rev - D.byW[a].rev; });
-  pdfLists(doc, [{t:PL("How customers paid"), rows:pays.length > 1 ? pays.map(function(k){ return [k === "credit" ? PL("Still owed") : PL(methodName(k)), f(D.byM[k]), k === "credit" ? "bad" : ""]; }) : []},
-    {t:PL("Sales by worker"), rows:who.length > 1 ? who.slice(0, 15).map(function(k){ return [k + " (" + fmtN(D.byW[k].n, 0) + ")", f(D.byW[k].rev)]; }) : []}]);
-  return doc.build(PL("Made with ShopPro") + " · " + today.toLocaleString(LOC()) + " · " + PL("Amounts in") + " " + state.settings.currency);
+    pdfBars(doc, SP.pts, SP.best ? [PL("Best " + unit) + ": " + (SP.mode === "month" ? SP.best.d.toLocaleString(LOC(), {month:"long"}) : SP.mode === "week" ? fd(SP.best.d) + " - " + fd(SP.best.e) : fd(SP.best.d)) + " (" + fa(SP.best.v) + ")", PL("Average per " + unit) + ": " + fmtN(Math.round(SP.total / SP.pts.length), 0), (SP.mode === "day" ? PL("Days with sales") : SP.mode === "week" ? PL("Weeks with sales") : PL("Months with sales")) + ": " + SP.active + "/" + SP.pts.length].join("   ·   ") : ""); }
+  doc.need(60 + 14.5 * Math.max(6, 5 + Math.min(6, N.cats.length))); pdfSection(doc, PL("Profit, cash and stock"));
+  var gm = SH ? " (" + (100 - SH.cogs) + "%)" : "";
+  pdfStatements(doc, [
+    {t:PL("Profit"), rows:[[PL("Sales"), fa(N.sales)], ["- " + PL("Buy price of goods sold"), fa(N.cogs)], [PL("Gross profit") + gm, fa(N.gross), "b"], ["- " + PL("Expenses"), fa(N.opex)]].concat(N.cats.slice(0, 5).map(function(c){ return [PL(c[0] === "Wages" ? "Salaries" : c[0]), fa(c[1]), "s"]; })).concat(N.cats.length > 5 ? [[PL("Other"), fa(sum(N.cats.slice(5), function(c){ return c[1]; })), "s"]] : []).concat([[PL("Profit") + (SH ? " (" + SH.profit + "%)" : ""), fa(N.profit), "b", N.profit < 0 ? "bad" : "good"]])},
+    {t:PL("Cash flow"), rows:(N.inOld ? [[PL("Paid for sales in this period"), fa(N.inNew)], ["+ " + PL("Old debts paid"), fa(N.inOld)]] : []).concat([[PL("Money received"), fa(N.cashIn), N.inOld ? "b" : ""], ["- " + PL("Buys"), fa(N.buys)], ["- " + PL("Expenses"), fa(N.opex)], [PL("Cash flow"), fa(N.cash), "b", N.cash < 0 ? "bad" : "good"]])},
+    {t:PL("Stock"), rows:[[PL("Buy price of goods sold"), fa(N.cogs)], ["+ " + PL("Stock now (buy price)"), fa(N.stock)], [PL("Buys"), fa(N.buys), "b"], [PL("Stock now (sell price)"), fa(N.stockSell)], [PL("Profit waiting in stock"), fa(N.stockProfit), "b", N.stockProfit < 0 ? "bad" : "good"]]}]);
+  var SR = stockRows(r), fq = function(v){ return fmtN(v, v % 1 ? 2 : 0); }; if (SR.length){ pdfSection(doc, PL("Each product"));
+    pdfTable(doc, [[PL("Product"), 175, "l"], [PL("Sold"), 70, "r"], [PL("Have now"), 90, "r"], [PL("Buy price value"), 90, "r"], [PL("Sell price value"), 90, "r"]], SR.slice(0, 80).map(function(o){ return [o.name, fq(o.sold), fq(o.now) + (o.unit ? " " + PL(o.unit) : ""), fa(Math.max(0, o.now) * o.cost), fa(Math.max(0, o.now) * o.price)]; })); }
+  var BL = brain().list, inBL = {}; BL.forEach(function(x){ inBL[x.p.id] = 1; });
+  if (BL.length){ pdfSection(doc, PL("Restock soon")); pdfTable(doc, [[PL("Product"), 215, "l"], [PL("In stock"), 100, "r"], [PL("Days left"), 80, "r"], [PL("How many to buy"), 120, "r"]], BL.slice(0, 30).map(function(x){ var u = x.p.unit ? " " + PL(x.p.unit) : ""; return [x.p.name, fq(Math.max(0, x.qty)) + u, x.left != null && x.sure ? fmtN(Math.floor(x.left), 0) : "-", fq(x.want) + u]; })); }
+  if (SM.slow.length){ pdfSection(doc, PL("Not selling")); pdfTable(doc, [[PL("Product"), 255, "l"], [PL("In stock"), 130, "r"], [PL("Buy price value"), 130, "r"]], SM.slow.slice(0, 30).map(function(x){ return [x.name, fmtN(x.qty, x.qty % 1 ? 2 : 0) + (x.unit ? " " + PL(x.unit) : ""), fa(x.val)]; })); }
+  var DG = D.daily; if (SP.mode !== "day"){ var gm2 = {}; DG = []; D.daily.forEach(function(x){ var k = SP.mode === "week" ? "w" + Math.floor((x.d - r.from) / 6048e5) : dayKey(x.d).slice(0, 7); if (!gm2[k]){ gm2[k] = {d:x.d, e:x.d, n:0, rev:0, profit:0}; DG.push(gm2[k]); } var g = gm2[k]; g.e = x.d; g.n += x.n; g.rev += x.rev; g.profit += x.profit; }); }
+  pdfSection(doc, PL(SP.mode === "day" ? "Each day" : SP.mode === "week" ? "Each week" : "Each month"));
+  pdfTable(doc, [[PL("Date"), 200, "l"], [PL("Sales"), 70, "r"], [PL("Amount"), 125, "r"], [PL("Gross profit"), 120, "r"]],
+    DG.map(function(x){ return [SP.mode === "day" ? fmtDateY(x.d) : SP.mode === "week" ? fmtDateY(x.d) + " - " + fmtDateY(x.e) : x.d.toLocaleString(LOC(), {month:"long", year:"numeric"}), fmtN(x.n, 0), fa(x.rev), fa(x.profit)]; }).concat(DG.length ? [Object.assign([PL("Total"), fmtN(s.count, 0), fa(s.rev), fa(s.gross)], {bold:true})] : []));
+  pdfSection(doc, PL("Top products"));
+  pdfTable(doc, [[PL("Product"), 245, "l"], [PL("Qty"), 70, "r"], [PL("Sales"), 100, "r"], [PL("Gross profit"), 100, "r"]],
+    D.top.slice(0, 25).map(function(x){ return [x.name, fmtN(x.qty, x.qty % 1 ? 2 : 0), fa(x.rev), fa(x.profit)]; }));
+  /* one way of paying or one seller only would repeat the sales number, so these lists show from two up */
+  if (Object.keys(D.byM).length > 1){ pdfSection(doc, PL("How customers paid")); pdfTable(doc, [[PL("Method"), 300, "l"], [PL("Amount"), 215, "r"]], Object.keys(D.byM).sort(function(a, b){ return D.byM[b] - D.byM[a]; }).map(function(k){ return [k === "credit" ? PL("Still owed") : PL(methodName(k)), fa(D.byM[k])]; })); }
+  if (Object.keys(D.byW).length > 1){ pdfSection(doc, PL("Sales by worker")); pdfTable(doc, [[PL("Name"), 300, "l"], [PL("Sales"), 80, "r"], [PL("Amount"), 135, "r"]], Object.keys(D.byW).map(function(k){ return [k, fmtN(D.byW[k].n, 0), fa(D.byW[k].rev)]; })); }
+  var low = D.low.filter(function(p){ return !inBL[p.id]; }); if (low.length){ pdfSection(doc, PL("Low or out of stock")); pdfTable(doc, [[PL("Product"), 345, "l"], [PL("In stock"), 170, "r"]], low.map(function(p){ return [p.name, fmtN(p.qty, 0) + " " + T(p.unit || "")]; })); }
+  return doc.build(PL("Made with ShopPro") + " · " + new Date().toLocaleString(LOC()) + " · " + PL("Amounts in") + " " + state.settings.currency);
 }
 function ownerReportCSV(r, label){
   var D = reportData(r), s = D.s, rows = [], cur = state.settings.currency;
@@ -11015,14 +11017,7 @@ Object.assign(SW, {
 });
 /* the report: boxes that do not repeat, and the printed page */
 Object.assign(SW, {
-"What to do now":"Cha kufanya sasa",
-"Where the sales money went":"Pesa ya mauzo ilikwenda wapi",
-"From every 100 you sell, {0} stays as profit.":"Katika kila 100 unayouza, {0} inabaki kama faida.",
-"Buying and expenses took more than the sales brought in.":"Manunuzi na matumizi yamezidi pesa ya mauzo.",
-"Money and stock":"Pesa na bidhaa",
-"Other products":"Bidhaa nyingine",
-"How many to buy":"Nunua ngapi",
-"Loss":"Hasara"
+"How many to buy":"Nunua ngapi"
 });
 /* shop managers and general managers */
 Object.assign(SW, {
