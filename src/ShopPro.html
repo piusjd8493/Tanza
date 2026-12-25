@@ -1586,6 +1586,19 @@ details.tm-log>summary h2::after{content:" ▾";color:var(--muted)}details.tm-lo
 .tm-logbar{border-top:1px solid var(--line)}
 @media (max-width:1100px){.tm-row{grid-template-columns:1fr auto;}.tm-days{grid-column:1/-1;order:3}.tm-st{order:2}.tm-act{grid-column:1/-1;order:4;justify-content:flex-start}}
 @media (max-width:560px){.tm-days{justify-content:space-between}.tm-d{min-width:0;flex:1;padding:0 2px}.tm-sum b{font-size:18px}.tm-sum>*{padding:8px 10px}.tm-act .btn{flex:1}}
+/* ---- friendly touches on every page ---- */
+/* an empty list shows a smiling shopping bag above its words */
+.nl .main :is(.card,.card-b,.nl-box,.cart,.cart-lines,.nl-lines)>.empty:not(.big-empty)::before{content:"";display:block;width:76px;height:76px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Cellipse cx=%2248%22 cy=%2289%22 rx=%2226%22 ry=%224%22 fill=%22%231A3FD6%22 fill-opacity=%22.12%22/%3E%3Cpath d=%22M34 34v-9a14 14 0 0 1 28 0v9%22 fill=%22none%22 stroke=%22%23F97A16%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M22 32h52a5 5 0 0 1 5 4.6l3.4 42A8 8 0 0 1 74.400 87H21.600a8 8 0 0 1-8-8.400l3.400-42A5 5 0 0 1 22 32z%22 fill=%22%233B74FF%22/%3E%3Cpath d=%22M22 32h52a5 5 0 0 1 5 4.600l.6 7.400H16.400l.6-7.400A5 5 0 0 1 22 32z%22 fill=%22%23fff%22 fill-opacity=%22.22%22/%3E%3Ccircle cx=%2237%22 cy=%2259%22 r=%224%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2259%22 cy=%2259%22 r=%224%22 fill=%22%23fff%22/%3E%3Cpath d=%22M41 66q7 8 14 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.600%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2229%22 cy=%2267%22 r=%224.500%22 fill=%22%23FF9DB8%22/%3E%3Ccircle cx=%2267%22 cy=%2267%22 r=%224.500%22 fill=%22%23FF9DB8%22/%3E%3Cpath d=%22M85 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM12 20l1.500 3.500L17 25l-3.500 1.500L12 30l-1.500-3.500L7 25l3.500-1.500z%22 fill=%22%23FFC04D%22/%3E%3C/svg%3E") center/contain no-repeat}
+/* choices in a row: round and soft, not square blocks */
+.seg{border-radius:14px;padding:4px;gap:3px;overflow:visible}.seg button{border-radius:10px;transition:background .15s,color .15s}.seg button:not(.on):hover{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--ink)}
+/* products to sell stand on a soft colour */
+.nl .prod-w{--pt:#3B82F6}.nl .prod-w:nth-child(6n+2){--pt:#F59E0B}.nl .prod-w:nth-child(6n+3){--pt:#10B981}.nl .prod-w:nth-child(6n+4){--pt:#A855F7}.nl .prod-w:nth-child(6n+5){--pt:#F43F5E}.nl .prod-w:nth-child(6n){--pt:#06B6D4}
+.nl .prod-w>.prod{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--pt) 17%,var(--surface)),var(--surface) 68%)}
+/* the blue panels on Money and More carry the same rings as Home */
+.nl .nl-hero{position:relative;overflow:hidden}.nl .nl-hero>*{position:relative;z-index:1}.nl .nl-hero::after{content:"";position:absolute;inset-inline-end:-46px;bottom:-62px;width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.13) 0 9px,transparent 9px 19px)}
+/* card titles: the small picture sits in a soft square */
+.nl .main .card-h h2:has(>svg){display:flex;align-items:center;gap:10px}.nl .main .card-h h2>svg:first-child{flex:none;width:32px;height:32px;padding:7px;margin:0;border-radius:10px;background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.nl .btn{border-radius:13px}.nl .btn.sm{border-radius:11px}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 </head>
@@ -4735,7 +4748,7 @@ function vzSave(p, isNew, v, mode){
     var q = x.id ? prod(x.id) : null, oc = 0, op = 0, fresh = !q;
     if (fresh){ q = Object.assign({id:uid(), qty:x.q}, clone(base)); if (W) q.needCost = 1; }
     else { oc = num(q.cost); op = num(q.price); Object.keys(ch).forEach(function(k){ if (k === "photo" && q.photo && !same(q.photo, was.photo)) return; q[k] = clone(ch[k]); }); }
-    keep[q.id] = 1; q.name = vzName(q, vn, x.s, q === p && !nmSame(vn, p.name)); q.vg = vg; q.vn = vn; q.vs = x.s; q.vi = i; q.price = x.p; q.barcode = x.b; if (!W){ q.cost = num(x.c); if (q.cost > 0) delete q.needCost; } else if (fresh) q.cost = 0;
+    keep[q.id] = 1; q.name = vzName(q, vn, x.s, q === p && !nmSame(vn, (p.vg && p.vn) || p.name)); q.vg = vg; q.vn = vn; q.vs = x.s; q.vi = i; q.price = x.p; q.barcode = x.b; if (!W){ q.cost = num(x.c); if (q.cost > 0) delete q.needCost; } else if (fresh) q.cost = 0;
     var o0 = pkAll(q)[0], rest = q.pks || [];
     if (both && x.k > 0){ q.pk = {u:u, n:un, price:x.k, cost:o0 && o0.u === u && num(o0.n) === un ? (o0.cost || 0) : 0}; if (o0 && o0.bc) q.pk.bc = o0.bc; rest = rest.filter(function(o){ return o !== o0 && o.u !== u; }); if (rest.length) q.pks = rest; else delete q.pks; }
     else { delete q.pk; delete q.pks; }
@@ -5844,7 +5857,18 @@ var BX_COL = [["blue","Blue","#2563FF","#0B36BD"],["navy","Navy","#1E3A8A","#0B1
 /* the parts people can colour: [id, name, first and second colour when nothing is chosen] */
 var BX_PART = [["c1","Total sales","#2563FF","#0B36BD"],["c2","Total products","#12803F","#07552A"],["c3","Customers served","#7F3FEE","#4A1A9E"],["c4","Gross profit","#BC5A08","#853A05"],["cd","White boxes on Home","var(--surface)","var(--surface)"],["mn","Menu bar","#0A1F56","#07153C"],["sl","Sell button","#F97A16","#F97A16"],["py","Get paid button","#2059FB","#0C3CCB"]];
 function bxCol(k){ var v = (prefs.box || {})[k]; return BX_COL.filter(function(x){ return x[0] === v; })[0] || null; }
+/* the ready-made theme of the Home boxes (src/tz-boxes.js); its colours are the default until the person picks others */
+function bxTheme(){ return window.TZBoxes ? TZBoxes.get(prefs.boxT || "") : ["", "Circles", null]; }
+function bxDef(x){ var i = ["c1","c2","c3","c4"].indexOf(x[0]), c = bxTheme()[2]; return i >= 0 && c ? [c[i * 2], c[i * 2 + 1]] : [x[2], x[3]]; }
+function bxThemes(){
+  if (!window.TZBoxes) return "";
+  var cur = bxTheme()[0];
+  return '<h3 class="bx-t">' + T("Box themes") + '</h3><div class="bxt-l" role="radiogroup" aria-label="' + esc(T("Box themes")) + '">' + TZBoxes.list.map(function(x){
+    var on = x[0] === cur;
+    return '<button type="button" role="radio" aria-checked="' + on + '" class="bxt-pv bxt-' + x[0] + (on ? " on" : "") + '" style="--g1:' + x[2][0] + ';--g2:' + x[2][1] + '" data-act="bxt-pick" data-v="' + x[0] + '"><span class="bxt-b">' + ic("sell") + '<b data-nt>' + fmtN(45000, 0) + '</b></span><span class="bxt-n"><span>' + T(x[1]) + '</span>' + (on ? ic("check") : "") + '</span></button>'; }).join("") + '</div><h3 class="bx-t">' + T("Colours") + '</h3>';
+}
 function applyBoxes(){
+  if (window.TZBoxes) TZBoxes.apply(prefs.boxT || "");
   var st = document.documentElement.style, set = function(n, v){ if (v) st.setProperty("--bx-" + n, v); else st.removeProperty("--bx-" + n); };
   BX_PART.forEach(function(x){ var c = bxCol(x[0]); set(x[0] + "a", c && c[2]); set(x[0] + "b", c && c[3]); });
   var mn = bxCol("mn"); if (mn) set("mna", "color-mix(in srgb," + mn[2] + " 40%," + mn[3] + ")"); /* a little darker, so the menu words stay clear */
@@ -5852,10 +5876,10 @@ function applyBoxes(){
 }
 function boxPicker(){
   var sw = function(a, b){ return "background:linear-gradient(135deg," + a + "," + b + ")"; };
-  return '<div class="bxs"><p class="small" style="margin:0">' + T("Tap a part, then choose its colour. Only you see these colours, on this device.") + '</p>' + BX_PART.map(function(x){
-    var c = bxCol(x[0]), on = ui.bxOpen === x[0], nm = T(x[1]);
-    return '<div class="bx-r' + (on ? " on" : "") + '"><button type="button" class="bx-h" data-act="bx-open" data-v="' + x[0] + '" aria-expanded="' + on + '"><i style="' + (c ? sw(c[2], c[3]) : sw(x[2], x[3])) + '"></i><b>' + nm + '</b><small>' + T(c ? c[1] : "Default") + '</small>' + ic(on ? "cup" : "cdown") + '</button>' +
-      (on ? '<div class="bx-p" role="radiogroup" aria-label="' + esc(nm) + '">' + [["", "Default", x[2], x[3]]].concat(BX_COL).map(function(y){ var sel = (c ? c[0] : "") === y[0]; return '<button type="button" role="radio" aria-checked="' + sel + '" class="bx-c' + (sel ? " on" : "") + '" data-act="bx-pick" data-id="' + x[0] + '" data-v="' + y[0] + '"><i style="' + sw(y[2], y[3]) + '"></i>' + T(y[1]) + '</button>'; }).join("") + '</div>' : "") + '</div>'; }).join("") +
+  return '<div class="bxs">' + bxThemes() + '<p class="small" style="margin:0">' + T("Tap a part, then choose its colour. Only you see these colours, on this device.") + '</p>' + BX_PART.map(function(x){
+    var c = bxCol(x[0]), on = ui.bxOpen === x[0], nm = T(x[1]), df = bxDef(x);
+    return '<div class="bx-r' + (on ? " on" : "") + '"><button type="button" class="bx-h" data-act="bx-open" data-v="' + x[0] + '" aria-expanded="' + on + '"><i style="' + (c ? sw(c[2], c[3]) : sw(df[0], df[1])) + '"></i><b>' + nm + '</b><small>' + T(c ? c[1] : "Default") + '</small>' + ic(on ? "cup" : "cdown") + '</button>' +
+      (on ? '<div class="bx-p" role="radiogroup" aria-label="' + esc(nm) + '">' + [["", "Default", df[0], df[1]]].concat(BX_COL).map(function(y){ var sel = (c ? c[0] : "") === y[0]; return '<button type="button" role="radio" aria-checked="' + sel + '" class="bx-c' + (sel ? " on" : "") + '" data-act="bx-pick" data-id="' + x[0] + '" data-v="' + y[0] + '"><i style="' + sw(y[2], y[3]) + '"></i>' + T(y[1]) + '</button>'; }).join("") + '</div>' : "") + '</div>'; }).join("") +
     (Object.keys(prefs.box || {}).length ? '<div><button type="button" class="btn sm" data-act="bx-reset">↺ ' + T("Default colours") + '</button></div>' : "") + '</div>';
 }
 function lookTab(){ return ui.lookTab || "theme"; }
@@ -5867,7 +5891,7 @@ function vMySettings(){
   return '<div class="grid settings my-set">' +
     grp("prof", "👤", T("My profile"), '<span data-nt>' + esc(meName()) + '</span>', '<div class="prof-row">' + avHTML(meName(), myPhoto(), "lg") + '<div class="grow"><b data-nt>' + esc(meName()) + '</b><div class="small" data-nt>' + esc([me.phone, me.email].filter(Boolean).join(" · ")) + '</div><div class="small">' + T("Your duty days") + ': <b>' + esc(wDaysTxt(me)) + '</b></div></div><button type="button" class="btn" data-act="my-profile">' + ic("camera") + T("Edit profile") + '</button><button class="btn sm" data-act="my-sign">' + ic("key") + T("Change username or password") + '</button></div>') +
     grp("theme", "🎨", T("Theme and colour"), skinName, skinPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this colour. The shop's colour stays the same for everyone else.") + '</p>' + swatchesHTML(myAccent(), "pick-my-accent")) +
-    grp("box", "🟦", T("Boxes and buttons"), T(Object.keys(prefs.box || {}).length ? "My own" : "Default"), boxPicker()) +
+    grp("box", "🟦", T("Boxes and buttons"), T(Object.keys(prefs.box || {}).length ? "My own" : bxTheme()[1]), boxPicker()) +
     grp("bg", "🖼️", T("Background"), T(prefs.wbg && prefs.wbg[meWho()] ? "My own" : "Same as the shop"), bgPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this background, on this device.") + '</p>' + (prefs.wbg && prefs.wbg[meWho()] ? '<button type="button" class="btn sm" data-act="bg-shop">' + T("Use the shop's background") + '</button>' : "")) +
     grp("text", "🔠", T("Text, eyes and display"), (d.eye ? T("Eye protection") + " · " : "") + (d.tz || 100) + "%", '<p class="small" style="margin:0">' + T("Make words and buttons bigger or smaller on this device.") + '</p>' + displayCard()) +
     '<section class="card"><div class="card-b toolbar"><button type="button" class="btn" data-act="look-reset">↺ ' + T("Back to default look") + '</button><span class="small">' + T("Theme, colour, background, text, eyes and see-through go back to how they were at the start.") + '</span></div></section>' +
@@ -7982,7 +8006,7 @@ function d2Tip(pts, ser){
 }
 function nlWell(cls){
   var al = bzOwner() ? bzAlerts() : [], bad = al.some(function(x){ return x[0] === "bad"; });
-  return '<a class="nl-well' + (al.length ? (bad ? " bad" : " warn") : "") + (cls ? " " + cls : "") + '" href="#control">' + ic(al.length ? "warnt" : "okc") + '<span>' + (al.length ? tf("{0} things need your attention", al.length) : T("All good today")) + '</span></a>';
+  return '<a class="nl-well' + (al.length ? (bad ? " bad" : " warn") : "") + (cls ? " " + cls : "") + '" href="#control">' + ic(al.length ? "warnt" : "okc") + '<span>' + (al.length ? al.length === 1 ? T("1 thing needs your attention") : tf("{0} things need your attention", al.length) : T("All good today")) + '</span></a>';
 }
 /* Home: who is on duty today. The owner and managers see the whole plan, workers see who is at work now */
 function dutyToday(){
@@ -9034,6 +9058,7 @@ document.addEventListener("click", function(ev){
     case "chat-mute": prefs.mute = prefs.mute || {}; var mk = (state.id || "") + "|" + v; if (prefs.mute[mk]) delete prefs.mute[mk]; else prefs.mute[mk] = 1; savePrefs(); render(); toast(T(prefs.mute[mk] ? "Notifications muted for this chat" : "Notifications are on for this chat")); return;
     case "bx-open": ui.bxOpen = ui.bxOpen === v ? "" : v; render(); return;
     case "bx-pick": prefs.box = prefs.box || {}; if (v) prefs.box[id] = v; else delete prefs.box[id]; savePrefs(); applyBoxes(); render(); return;
+    case "bxt-pick": prefs.boxT = v; if (prefs.box) ["c1","c2","c3","c4"].forEach(function(k){ delete prefs.box[k]; }); savePrefs(); applyBoxes(); render(); toast(T("Your Home boxes have a new look")); return;
     case "bx-reset": delete prefs.box; savePrefs(); applyBoxes(); render(); return;
     case "look-tab": ui.lookTab = v; render(); return;
     case "ord-msgs": ev.preventDefault(); ui.ordTab = "msgs"; if (location.hash.slice(1) !== "orders") location.hash = "orders"; else render(); return;
@@ -9061,7 +9086,7 @@ document.addEventListener("click", function(ev){
     case "bg-upload": pickImage(1920, false).then(function(bid){ if (!bid) return; var b3 = bgW(); b3.bgKind = "image"; b3.bgVal = bid; bgSave(); render(); }); return;
     case "bg-shop": if (prefs.wbg) delete prefs.wbg[meWho()]; savePrefs(); applyBg(); render(); return;
     case "look-reset": modal(T("Back to default look?"), '<p>' + T("Theme, colour, background, text, eyes and see-through go back to how they were at the start.") + '</p>' + (isStaff() ? "" : '<p class="small">' + T("This also resets the shop's colour and background for everyone.") + '</p>'), T("Back to default"), function(){
-        delete prefs.theme; delete prefs.textSize; delete prefs.box; if (prefs.disp) delete prefs.disp[dispKey()];
+        delete prefs.theme; delete prefs.textSize; delete prefs.box; delete prefs.boxT; if (prefs.disp) delete prefs.disp[dispKey()];
         if (isStaff()){ if (prefs.accentBy) delete prefs.accentBy[meWho()]; if (prefs.wbg) delete prefs.wbg[meWho()]; }
         else { var st0 = state.settings; st0.accent = "shoppro"; st0.theme = "system"; st0.bgKind = "none"; st0.bgVal = ""; delete st0.bgDim; delete st0.bgBlur; logIt("Put the app look back to default"); commit(); }
         savePrefs(); applyTheme(); applyDisplay(); applyBg(); setTimeout(render, 0); toast(T("Back to the default look")); return true; }); return;
@@ -10718,6 +10743,23 @@ Object.assign(SW, {
 "Seller":"Muuzaji"
 });
 SW_RX.push([/^Tanza added the monthly expense (.+?): (.+)$/, "Tanza imeongeza matumizi ya mwezi $1: $2"], [/^Returned (.+) and paid back (.+)$/, "Amerudisha $1 na kulipa $2"], [/^Stock count: (\d+) products counted, (\d+) changed$/, "Kuhesabu stoo: bidhaa $1 zimehesabiwa, $2 zimebadilika"], [/^Saved customer details for (.+)$/, "Amehifadhi taarifa za mteja $1"]);
+/* themes for the boxes */
+Object.assign(SW, {
+"Box themes":"Mandhari ya visanduku",
+"Colours":"Rangi",
+"Your Home boxes have a new look":"Visanduku vya Mwanzo vina mwonekano mpya",
+"1 thing needs your attention":"Jambo 1 linahitaji uangalizi wako",
+"Circles":"Miduara",
+"Kilimanjaro":"Kilimanjaro",
+"Zanzibar":"Zanzibar",
+"Palm leaves":"Majani ya mnazi",
+"Flowers":"Maua",
+"Starry night":"Usiku wa nyota",
+"Soft glow":"Mwanga laini",
+"Happy clouds":"Mawingu yenye furaha",
+"Clean white":"Nyeupe safi",
+"Black and gold":"Nyeusi na dhahabu"
+});
 /* the product form in simple words */
 Object.assign(SW, {
 "What do you sell?":"Unauza nini?",
