@@ -2432,6 +2432,26 @@ function uiBusy(){
 function scheduleRender(){ if (uiBusy()){ pendingRender = true; return; } pendingRender = false; render(); }
 setInterval(function(){ if (pendingRender && !uiBusy()){ pendingRender = false; render(); } }, 1500);
 
+/* Two phones often sell the same product at the same moment, or one of them sells without internet. So the stock count is
+   sent as what was taken or added (−2), never as the number this phone saw, and only the details changed here are sent. */
+var PROD_NUM = {qty:1, empty:1};
+function prodPatch(was, rec){
+  var body = clone(rec), f = {}, inc = {}, del = [];
+  Object.keys(body).forEach(function(k){ if (stableStr(body[k]) === stableStr(was[k])) return; if (PROD_NUM[k] && typeof was[k] === "number" && typeof body[k] === "number") inc[k] = roundQ(body[k] - was[k]); else f[k] = body[k]; });
+  Object.keys(was).forEach(function(k){ if (!(k in body)) del.push(k); });
+  return {type:"patch", body:body, f:f, inc:inc, del:del};
+}
+/* a product changed here and somewhere else before this phone could send: keep both changes */
+function prodMerge(cur, was, now){
+  var mine = clone(cur);
+  Object.keys(now).concat(Object.keys(was)).forEach(function(k){
+    if (stableStr(mine[k]) === stableStr(was[k])){ if (k in now) cur[k] = now[k]; else delete cur[k]; }
+    else if (PROD_NUM[k] && typeof mine[k] === "number" && typeof was[k] === "number" && typeof now[k] === "number") cur[k] = roundQ(now[k] + mine[k] - was[k]);
+  });
+}
+/* a sale sent late, for a product that was deleted meanwhile, leaves only a number online: take it away, once the server says so */
+function prodGhost(sid, id){ if (prodGhost[id] || !db || readOnly) return; prodGhost[id] = 1;
+  setTimeout(function(){ var ref = db.doc("shops/" + sid + "/products/" + id); ref.get().then(function(d){ prodGhost[id] = 0; if (d.exists && !("name" in (d.data() || {})) && d.metadata && !d.metadata.fromCache && !d.metadata.hasPendingWrites) return ref.delete(); }).catch(function(){ prodGhost[id] = 0; }); }, 3000); }
 /* Save: work out what changed and write only that */
 function commit(){
   try { nfScan(); } catch(e){}
@@ -2457,8 +2477,8 @@ function commit(){
         seen[k] = 1;
         if (rm && rm.json === j && rm.doc === doc) return;
         if (BUCKET[kind]){ if (rm && rm.doc !== doc){ merge(base + rm.doc, rec.id, null, rm.doc); track(base + rm.doc, {k:k, set:1}); } merge(base + doc, rec.id, clone(rec), doc); }
-        else op(base + doc, {type:"set", body:clone(rec)});
-        remote[k] = {json:j, doc:doc}; track(base + doc, {k:k, set:1});
+        else op(base + doc, kind === "products" && rm && rm.json && rm.doc === doc ? prodPatch(JSON.parse(rm.json), rec) : {type:"set", body:clone(rec)});
+        track(base + doc, {k:k, set:1, j:j, was:kind === "products" && rm ? rm.json : ""}); remote[k] = {json:j, doc:doc};
       });
       Object.keys(remote).forEach(function(k){
         if (k.indexOf(sh.id + "|" + kind + "|") !== 0 || seen[k]) return;
@@ -2488,6 +2508,7 @@ function markUnsent(path, aff){
     if (it.shop) delete shopRemote[it.shop];
     else if (it.log) pendingLogs.push(it.log);
     else if (it.del) remote[it.k] = {json:"", doc:it.del};
+    else if (it.was){ if (remote[it.k] && remote[it.k].json === it.j) remote[it.k].json = it.was; }
     else if (it.set && remote[it.k]) remote[it.k].json = "";
   });
 }
@@ -2502,6 +2523,7 @@ async function runOps(order, ops, aff){
     var path = order[i], o = ops[path], ref = db.doc(path);
     try {
       if (o.type === "set") await ref.set(o.body);
+      else if (o.type === "patch") await (ref.patch ? ref.patch(o.f, o.inc, o.del) : ref.set(o.body));
       else if (o.type === "delete") await ref.delete();
       else {
         var body = {d:o.d, r:o.r};
@@ -2513,7 +2535,7 @@ async function runOps(order, ops, aff){
         }
       }
     } catch(e){
-      if (e && e.code === "unavailable"){ try { await new Promise(function(r){ setTimeout(r, 600 + Math.random() * 900); }); if (o.type === "set") await ref.set(o.body); else if (o.type === "delete") await ref.delete(); else await ref.update({d:o.d, r:o.r}); continue; } catch(e2){ e = e2; } }
+      if (e && e.code === "unavailable"){ try { await new Promise(function(r){ setTimeout(r, 600 + Math.random() * 900); }); if (o.type === "set") await ref.set(o.body); else if (o.type === "patch") await (ref.patch ? ref.patch(o.f, o.inc, o.del) : ref.set(o.body)); else if (o.type === "delete") await ref.delete(); else await ref.update({d:o.d, r:o.r}); continue; } catch(e2){ e = e2; } }
       failed = e; markUnsent(path, aff);
     }
   }
@@ -2529,12 +2551,12 @@ var lastSnap = {};
 function applyKind(sid, kind, docs){
   var sh = shopById(sid); if (!sh) return;
   lastSnap[sid + "|" + kind] = docs;
-  var prefix = sid + "|" + kind + "|", dirty = {}, deletedLocally = {};
+  var prefix = sid + "|" + kind + "|", dirty = {}, deletedLocally = {}, was = {};
   var firstLoad = !loadedKinds[sid + "|" + kind];
   var local = {}; sh[kind].forEach(function(r){ local[r.id] = r; var rm = remote[rkey(sid, kind, r.id)]; if (!rm || rm.json !== stableStr(r)) dirty[r.id] = 1; });
   if (firstLoad && !store.unsent) dirty = {};
   if (firstLoad && store.unsent && Object.keys(dirty).length && !readOnly){ clearTimeout(applyKind.t); applyKind.t = setTimeout(function(){ if (live && !readOnly) commit(); }, 1500); }
-  Object.keys(remote).forEach(function(k){ if (k.indexOf(prefix) === 0){ var id = k.slice(prefix.length); if (!local[id]) deletedLocally[id] = 1; delete remote[k]; } });
+  Object.keys(remote).forEach(function(k){ if (k.indexOf(prefix) === 0){ var id = k.slice(prefix.length); if (!local[id]) deletedLocally[id] = 1; else if (dirty[id]) was[id] = remote[k].json; delete remote[k]; } });
   var incoming = [];
   docs.forEach(function(d){
     var data = d.data; if (!data) return;
@@ -2544,11 +2566,13 @@ function applyKind(sid, kind, docs){
   var out = [], used = {};
   incoming.forEach(function(x){
     var id = x[0], body = clone(x[1]); body.id = id;
+    if (kind === "products" && !("name" in body)){ prodGhost(sid, x[2]); return; }
+    if (kind === "products") Object.keys(PROD_NUM).forEach(function(k){ if (typeof body[k] === "number") body[k] = roundQ(body[k]); });
     remote[rkey(sid, kind, id)] = {json:stableStr(body), doc:x[2]};
     if (deletedLocally[id]) return;
     used[id] = 1;
     var cur = local[id];
-    if (cur && dirty[id]){ out.push(cur); return; }
+    if (cur && dirty[id]){ if (kind === "products" && was[id]) prodMerge(cur, JSON.parse(was[id]), clone(body)); out.push(cur); return; }
     if (cur){ Object.keys(cur).forEach(function(k){ delete cur[k]; }); Object.assign(cur, body); out.push(cur); }
     else out.push(body);
   });
@@ -5400,7 +5424,7 @@ function vSell(){
   '<section class="card nl-rec' + (recOpen ? " open" : "") + '"><button type="button" class="nl-fh" data-act="nl-fold" data-v="rec" data-on="' + (recOpen ? 1 : 0) + '" aria-expanded="' + recOpen + '">' + ic("file") + '<b>' + T("Sales record") + '</b><small>' + (listAll.length ? tf("{0} sales · {1}", fmtN(listAll.length, 0), money(sum(listAll, function(x){ return x.total; }))) : T("No sales in this period.")) + '</small>' + ic(recOpen ? "cup" : "cdown") + '</button>' + (recOpen ? '<div class="card-h"><div class="seg sale-seg">' + SD.map(function(k){ return '<button class="' + (ui.saleDay === k ? "on" : "") + '" data-act="sale-day" data-v="' + k + '">' + T(SDN[k]) + '</button>'; }).join("") + '</div>' + (isBoss() ? (canDo("remove") ? selBtn("sales") : "") + '<a class="link-btn" href="#reports">' + T("Reports") + ' →</a>' : "") + '</div>' + (isBoss() ? selBar("sales", list.map(function(x){ return x.id; })) : "") +
     '<div class="card-b flush tbl-wrap">' + (list.length ? '<table class="tbl-card"><thead><tr><th>Time</th><th>Items</th><th>Paid by</th><th class="n">Total</th>' + (PF ? '<th class="n">Profit</th>' : "") + '<th>Sold by</th>' + '</tr></thead><tbody>' +
       list.map(function(s){ var o = owedOf(s);
-        return '<tr><td class="num">' + selBox("sales", s.id) + fmtTime(s.at) + '</td><td>' + s.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, 0); }).join(", ") + (s.customer ? '<div class="small">' + esc(s.customer) + '</div>' : "") + (s.ret ? ' <span class="pill bad">↩ ' + T("Return") + '</span>' : s.retQ ? ' <span class="pill warn">' + T("Some items returned") + '</span>' : "") + '</td><td>' + (o > 0 ? '<span class="pill warn">Owes ' + money(o) + '</span>' : '<span class="pill">' + methodName(s.method) + '</span>') + '</td><td class="n">' + money(s.total) + '</td>' + (isWorker() ? '<td>' + esc(sellerName(s)) + '<div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button></div></td>' : !PF ? "" : '<td class="n" data-l="' + esc(T("Profit")) + '">' + money(netOf(s) - costOf(s)) + '</td>') + (isWorker() ? "" : '<td><div class="small">' + esc(sellerName(s)) + '</div><div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button>' + (s.ret ? "" : '<button class="btn sm" data-act="sale-ret" data-id="' + s.id + '">↩ ' + T("Return") + '</button>') + '<button class="btn sm danger" data-act="sale-void" data-id="' + s.id + '">' + ic("trash") + T("Delete") + '</button></div></td>') + '</tr>';
+        return '<tr><td class="num">' + selBox("sales", s.id) + fmtTime(s.at) + '</td><td>' + s.items.map(function(i){ return esc(i.name) + ' × ' + fmtN(i.qty, 0); }).join(", ") + (s.customer ? '<div class="small">' + esc(s.customer) + '</div>' : "") + (s.ret ? ' <span class="pill bad">↩ ' + T("Return") + '</span>' : s.retQ && Object.keys(s.retQ).some(function(k){ return s.retQ[k] > 0; }) ? ' <span class="pill warn">' + T("Some items returned") + '</span>' : "") + '</td><td>' + (o > 0 ? '<span class="pill warn">Owes ' + money(o) + '</span>' : '<span class="pill">' + methodName(s.method) + '</span>') + '</td><td class="n">' + money(s.total) + '</td>' + (isWorker() ? '<td>' + esc(sellerName(s)) + '<div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button></div></td>' : !PF ? "" : '<td class="n" data-l="' + esc(T("Profit")) + '">' + money(netOf(s) - costOf(s)) + '</td>') + (isWorker() ? "" : '<td><div class="small">' + esc(sellerName(s)) + '</div><div class="row-actions"><button class="btn sm" data-act="rc-open" data-id="' + s.id + '">Receipt</button>' + (s.ret ? "" : '<button class="btn sm" data-act="sale-ret" data-id="' + s.id + '">↩ ' + T("Return") + '</button>') + '<button class="btn sm danger" data-act="sale-void" data-id="' + s.id + '">' + ic("trash") + T("Delete") + '</button></div></td>') + '</tr>';
       }).join("") + '</tbody></table>' + (listAll.length > list.length ? '<div class="more-row"><button class="more-btn" data-act="sale-more">' + T("Show more") + ' <span data-nt>(' + (listAll.length - list.length) + ')</span></button></div>' : "") : '<div class="empty">' + T("No sales in this period.") + '</div>') + '</div>' : "") + '</section></div>' +
     (isWorker() && meStaff() ? teamToday(range("today"), meStaff(), true) : "");
 }
@@ -8899,7 +8923,7 @@ function saleFromOrder(o, method){
   if (o.bphone) sale.phone = o.bphone;
   if (meWho()){ sale.st = meWho(); sale.stn = meName(); }
   var before = {}; state.products.forEach(function(p){ before[p.id] = p.qty; });
-  items.forEach(function(i){ var p = prod(i.pid); if (!p) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty - u.qty); }); else if (!i.svc && !noStock(p)) p.qty -= i.qty; });
+  items.forEach(function(i){ var p = prod(i.pid); if (!p) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty - u.qty); }); else if (!i.svc && !noStock(p)) p.qty = roundQ(num(p.qty) - i.qty); });
   state.sales.push(sale);
   asAfterSale(items, before);
   logIt("Recorded an online order from " + (o.bname || "a customer") + " as a sale of " + plainMoney(total) + ": " + items.map(function(i){ return i.name + " × " + fmtN(i.qty, 0); }).join(", "), "sales");
@@ -9058,7 +9082,7 @@ function completeSale(){
   if (inst){ var ip = instPlan(total); if (ip.rest > 0) sale.plan = {n:ip.n, amt:ip.amt, ev:ip.ev, first:ip.first.toISOString(), dep:ip.dep}; }
   if (kept > 0){ sale.kept = kept; sale.total = roundM(total + kept); sale.payments[0].amount = sale.total; delete sale.recv; }
   var asBefore = {}; state.products.forEach(function(p){ asBefore[p.id] = p.qty; });
-  items.forEach(function(i){ var p = prod(i.pid); if (!p) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty - u.qty); }); else if (!i.svc && !noStock(p)) p.qty -= i.qty;  if (i.gx === "ref") p.empty = roundQ((p.empty || 0) + i.qty); });
+  items.forEach(function(i){ var p = prod(i.pid); if (!p) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty - u.qty); }); else if (!i.svc && !noStock(p)) p.qty = roundQ(num(p.qty) - i.qty); if (i.gx === "ref") p.empty = roundQ((p.empty || 0) + i.qty); });
   state.sales.push(sale);
   asAfterSale(items, asBefore);
   logIt("Recorded a sale of " + plainMoney(total) + (credit ? " on credit to " + sale.customer : "") + (cc.disc ? " (discount " + plainMoney(cc.disc) + ")" : "") + ": " + items.map(function(i){ return i.name + " × " + fmtN(i.qty, 0); }).join(", "), "sales");
@@ -9082,12 +9106,29 @@ function selBar(k, ids, extra){
     '<button type="button" class="btn sm danger" data-act="sel-del"' + (n ? "" : " disabled") + '>' + ic("trash") + T("Delete") + '</button><button type="button" class="btn sm" data-act="sel-stop">' + T("Cancel") + '</button></div>';
 }
 function selIds(){ return Object.keys((ui.sel || {}).ids || {}).filter(function(i){ return ui.sel.ids[i]; }); }
-function saleRestore(s){ s.items.forEach(function(i){ var p = prod(i.pid); if (!p) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty + u.qty); }); else if (!i.svc && !noStock(p)) p.qty += i.qty; if (i.gx === "ref") p.empty = Math.max(0, roundQ((p.empty || 0) - i.qty)); }); }
+/* the goods of a deleted sale go back into stock, except what was already returned before.
+   A deleted return is undone: what came back leaves the stock again (damaged goods never came back). */
+function retLine(s, i){ if (i.ix != null && s.items[i.ix]) return i.ix; for (var k = 0; k < s.items.length; k++){ var x = s.items[k]; if (x.pid === i.pid && (x.pu || "") === (i.pu || "") && (x.gx || "") === (i.gx || "") && x.price === i.price) return k; } return -1; }
+function saleRestore(s){
+  var put = function(i, q){ var p = prod(i.pid); if (!p || !q) return; if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(num(x.qty) + u.qty * q / i.qty); }); else if (!i.svc && !noStock(p)) p.qty = roundQ(num(p.qty) + q * (i.pk || 1)); };
+  if (s.ret){
+    var o = state.sales.filter(function(x){ return x.id === s.ret; })[0], rq = Object.assign({}, (o && o.retQ) || {});
+    s.items.forEach(function(i){ var n = o ? retLine(o, i) : -1, q = -num(i.qty); if (!i.nb) put(n >= 0 ? o.items[n] : i, -q); if (n >= 0){ rq[n] = roundQ(num(rq[n]) - q); } });
+    if (o) o.retQ = rq; return; /* kept at 0, not taken out: online, a taken-out part of a sale would come back */
+  }
+  s.items.forEach(function(i, n){ put(i, roundQ(i.qty - num((s.retQ || {})[n]))); var p = prod(i.pid); if (p && i.gx === "ref") p.empty = Math.max(0, roundQ((p.empty || 0) - i.qty)); });
+}
+/* deletes sales, and with a sale also the returns made on it */
+function salesDrop(ids){
+  var gone = {}; ids.forEach(function(id){ gone[id] = 1; });
+  state.sales.forEach(function(x){ if (gone[x.id] && !(x.ret && gone[x.ret])) saleRestore(x); });
+  state.sales = state.sales.filter(function(x){ return !gone[x.id] && !(x.ret && gone[x.ret]); });
+}
 function selDelete(forAll){
   var k = ui.sel && ui.sel.k, ids = selIds(); if (!k || !ids.length) return;
   var done = function(msg){ ui.sel = null; toast(msg); setTimeout(render, 0); };
   if (k === "sales"){ var ss = state.sales.filter(function(x){ return ids.indexOf(x.id) >= 0; }), tot = sum(ss, function(x){ return x.total; });
-    confirmDelete(tf("Delete {0} sales?", ss.length), T("The items go back into stock and the sales are removed from your records."), T("Delete"), function(){ ss.forEach(saleRestore); state.sales = state.sales.filter(function(x){ return ids.indexOf(x.id) < 0; }); logIt("Deleted " + ss.length + " sales (" + plainMoney(tot) + ")", "sales"); done(T("Deleted")); }); return; }
+    confirmDelete(tf("Delete {0} sales?", ss.length), T("The items go back into stock and the sales are removed from your records."), T("Delete"), function(){ salesDrop(ids); logIt("Deleted " + ss.length + " sales (" + plainMoney(tot) + ")", "sales"); done(T("Deleted")); }); return; }
   if (k === "exp"){ var ee = state.expenses.filter(function(x){ return ids.indexOf(x.id) >= 0; });
     confirmDelete(tf("Delete {0} expenses?", ee.length), "", T("Delete"), function(){ state.expenses = state.expenses.filter(function(x){ return ids.indexOf(x.id) < 0; }); logIt("Deleted " + ee.length + " expenses"); done(T("Deleted")); }); return; }
   if (k === "act"){ confirmDelete(tf("Delete {0} activities?", ids.length), T("It is removed from the activity list for everyone."), T("Delete"), function(){ var byDoc = {}; ids.forEach(function(id){ var e = logs[id]; if (!e) return; var path = "shops/" + e.sid + "/log/" + dayKey(e.at); (byDoc[path] = byDoc[path] || {})[id] = 1; logGone[id] = 1; delete logs[id]; }); if (db && live) Object.keys(byDoc).forEach(function(pth){ db.doc(pth).update({x:byDoc[pth]}).catch(function(){}); }); done(T("Deleted")); }); return; }
@@ -9099,8 +9140,7 @@ function selDelete(forAll){
 function voidSale(id){
   var s = state.sales.filter(function(x){ return x.id === id; })[0]; if (!s) return;
   confirmDelete("Delete this sale?", "The " + s.items.length + " item(s) go back into stock and the sale is removed from your records.", "Delete sale", function(){
-    saleRestore(s);
-    state.sales = state.sales.filter(function(x){ return x.id !== id; });
+    salesDrop([id]);
     toast("Sale cancelled"); logIt("Cancelled a sale of " + plainMoney(s.total));
   });
 }
@@ -10290,7 +10330,7 @@ function lossForm(p){
 function returnForm(s){
   if (!s || s.ret) return;
   if (owedOf(s) > 0.5) return modal(T("Return items"), '<p style="margin:0">' + T("This sale is not fully paid yet. Record its payment first in Debts, or delete the sale if it was a mistake.") + '</p>', "OK", function(){ return true; });
-  var rq = s.retQ || {}, itemsSum = sum(s.items, function(i){ return i.qty * i.price; }) || 1, ratio = netOf(s) / itemsSum;
+  var rq = s.retQ || {}, itemsSum = sum(s.items, function(i){ return i.qty * i.price; }) || 1, ratio = (s.total - (s.kept || 0)) / itemsSum;
   var rows = s.items.map(function(i, n){ var left = roundQ(i.qty - (rq[n] || 0)); return left > 0 ? '<div class="li"><div class="grow"><b data-nt>' + esc(i.name) + '</b><div class="small">' + tf("Sold {0} at {1}", fmtN(i.qty, 0), money(i.price)) + (rq[n] ? ' · ' + tf("{0} returned before", fmtN(rq[n], 0)) : "") + '</div></div><input class="input bz-rin" inputmode="decimal" name="r' + n + '" data-max="' + left + '" data-pr="' + (i.price * ratio) + '" placeholder="0" style="width:90px"></div>' : ""; }).join("");
   if (!rows) return toast(T("Everything in this sale was already returned"));
   modal(T("Return items"), '<p class="small" style="margin:0 0 8px">' + T("Write how many come back. The money is paid back to the customer.") + '</p><div class="list">' + rows + '</div><div class="form-grid" style="margin-top:10px">' +
@@ -10299,11 +10339,12 @@ function returnForm(s){
     T("Return and refund"), function(v){
       var items = [], amt = 0, back = v.back === "1", now = new Date().toISOString();
       s.items.forEach(function(i, n){ var q = num(v["r" + n]), left = roundQ(i.qty - (rq[n] || 0)); if (!(q > 0)) return; q = Math.min(q, left);
-        var it = Object.assign({}, i, {qty:-q}); delete it.use; if (!back){ it.nb = 1; it.cost = 0; } items.push(it); amt += q * i.price * ratio; rq[n] = roundQ((rq[n] || 0) + q);
+        var it = Object.assign({}, i, {qty:-q, ix:n}); delete it.use; if (!back){ it.nb = 1; it.cost = 0; } items.push(it); amt += q * i.price * ratio; rq[n] = roundQ((rq[n] || 0) + q);
         var p = prod(i.pid); if (back && p){ if (i.use) i.use.forEach(function(u){ var x = prod(u.pid); if (x) x.qty = roundQ(x.qty + u.qty * q / i.qty); }); else if (!i.svc && !noStock(p)) p.qty = roundQ(p.qty + q); } });
       if (!items.length) return modalErr(T("Write how many come back.")), false;
       amt = Math.round(amt * 100) / 100;
       var r = {id:uid(), at:now, items:items, total:-amt, method:v.rm, customer:s.customer || "", payments:[{at:now, amount:-amt, method:v.rm}], ret:s.id};
+      if (s.tax){ r.tax = -roundM(s.tax * amt / ((s.total - (s.kept || 0)) || 1)); r.taxName = s.taxName; if (s.taxAdd) r.taxAdd = s.taxAdd; }
       if (String(v.note || "").trim()) r.note = String(v.note).trim().slice(0, 120); if (meWho()){ r.st = meWho(); r.stn = meName(); }
       s.retQ = rq; state.sales.push(r);
       logIt(function(){ return tf("Returned {0} and paid back {1}", items.map(function(i){ return i.name + " × " + fmtN(-i.qty, 0); }).join(", "), plainMoney(amt)); }, "sales"); toast("↩ " + tf("Paid back {0}", plainMoney(amt))); return true;
