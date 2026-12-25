@@ -47,6 +47,10 @@ const tests = {
   "every change gives a new answer, no change gives the same one"() {
     const e = env([P()], daily(10, [{ pid: "a", qty: 2 }])), a = B.run("x", e); assert.equal(B.run("x", e), a); e.products[0].price = 500; const b = B.run("x", e); assert.notEqual(a, b); assert.equal(b.loss.length, 1);
     e.sales.push(sale(0, [{ pid: "a", qty: 3 }])); assert.notEqual(B.run("x", e), b); },
+  "something made with no ingredients moves no stock, and a new cost to make is seen at once"() {
+    const m = { id: "m", name: "Cake", kind: "made", price: 1000, ing: [], xc: 600 }, e = env([m], [], { ucost: (p) => p.xc || p.cost || 0 });
+    assert.deepEqual(B.moves({ pid: "m", qty: 2, use: [] }, m), []); assert.deepEqual(B.moves({ pid: "m", qty: -2 }, m), []);
+    assert.equal(B.run("m", e).loss.length, 0); m.xc = 1200; assert.equal(B.run("m", e).loss.length, 1); },
   "it never changes the shop's data"() { const e = env([P({ qty: -2, price: 500 })], daily(9, [{ pid: "a", qty: 2 }])), s = JSON.stringify([e.products, e.sales]); const r = B.think(e); assert.equal(JSON.stringify([e.products, e.sales]), s); assert.equal(r.neg.length, 1); assert.equal(r.out.length, 0); },
   "small money keeps its cents"() { assert.equal(B.nice(1.21, true), 1.25); assert.equal(B.nice(1.21, false), 2); assert.equal(B.nice(3120), 3150); },
   "every sentence is in all the languages"() { for (const [k, v] of Object.entries(B.TR)) { assert.equal(v.length, B.LG.length, k); const h = (s) => (s.match(/\{\d\}/g) || []).sort().join(); v.forEach((s) => assert.equal(h(s), h(k), k + " / " + s)); } },

@@ -117,7 +117,7 @@
   function mark(e) {
     var h = 7, s = Math.floor(+e.now / 36e5) + "|" + e.days + "|" + e.lowDef + "|" + e.sales.length + "|" + (e.restocks || []).length;
     var add = function (v) { v = String(v); for (var i = 0; i < v.length; i++) h = (h * 31 + v.charCodeAt(i)) | 0; };
-    e.products.forEach(function (p) { add([p.id, p.name, p.kind, p.category, p.qty, p.cost, p.price, p.reorder, p.exp, p.unit, p.supplier, (p.ph || []).length, p.ing ? JSON.stringify(p.ing) : "", p.pk ? JSON.stringify(p.pk) : "", p.pks ? JSON.stringify(p.pks) : ""].join("~")); });
+    e.products.forEach(function (p) { add([p.id, p.name, p.kind, p.category, p.qty, p.cost, e.ucost(p), p.price, p.reorder, p.exp, p.unit, p.supplier, (p.ph || []).length, p.ing ? JSON.stringify(p.ing) : "", p.pk ? JSON.stringify(p.pk) : "", p.pks ? JSON.stringify(p.pks) : ""].join("~")); });
     e.sales.forEach(function (x) { add(x.id + x.total + x.at); }); (e.restocks || []).forEach(function (x) { add(x.id + x.qty); });
     return s + "|" + h;
   }
