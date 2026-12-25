@@ -42,7 +42,10 @@
     var room = el.clientWidth, full = el.scrollWidth; if (!room || full <= room) return;
     var size = parseFloat(getComputedStyle(el).fontSize) || 16, low = Math.min(size, Math.max(MIN, size * 0.72));
     st.fontSize = Math.max(low, Math.floor(size * room / full * 2) / 2 - 0.5) + "px";
-    if (el.scrollWidth > el.clientWidth) { st.fontSize = Math.max(MIN, low - 1.5) + "px"; st.whiteSpace = "normal"; st.display = "-webkit-box"; st.webkitLineClamp = 2; st.webkitBoxOrient = "vertical"; st.lineHeight = 1.15; st.overflowWrap = "anywhere"; st.hyphens = "auto"; }
+    if (el.scrollWidth > el.clientWidth) { st.fontSize = Math.max(MIN, low - 1.5) + "px"; st.whiteSpace = "normal"; st.display = "-webkit-box"; st.webkitLineClamp = 2; st.webkitBoxOrient = "vertical"; st.lineHeight = 1.15; st.overflowWrap = "normal"; st.hyphens = "none";
+      /* the longest word fits on one line: letters get a little smaller before a word is ever cut */
+      for (var px = parseFloat(st.fontSize); el.scrollWidth > el.clientWidth && px > 10; ) { px -= 0.5; st.fontSize = px + "px"; }
+      if (el.scrollWidth > el.clientWidth) { st.overflowWrap = "anywhere"; st.hyphens = "auto"; } }
   }
   var ro = window.ResizeObserver ? new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.isConnected) fit(x.target); else ro.unobserve(x.target); }); }) : null;
   function run() { busy = false; document.querySelectorAll(SEL).forEach(function (el) { fit(el); if (ro) ro.observe(el); }); document.querySelectorAll(TEXT).forEach(fitText); }

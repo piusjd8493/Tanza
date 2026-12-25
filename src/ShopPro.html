@@ -1642,6 +1642,35 @@ details.tm-log>summary h2::after{content:" ▾";color:var(--muted)}details.tm-lo
 /* card titles: the small picture sits in a soft square */
 .nl .main .card-h h2:has(>svg){display:flex;align-items:center;gap:10px}.nl .main .card-h h2>svg:first-child{flex:none;width:32px;height:32px;padding:7px;margin:0;border-radius:10px;background:color-mix(in srgb,var(--accent) 13%,transparent)}
 .nl .btn{border-radius:13px}.nl .btn.sm{border-radius:11px}
+/* long names, words and amounts stay inside their own box: they go to the next line, or end with … */
+body{overflow-wrap:break-word}
+.ord-h>.grow,.nl-asp b,.li>.grow,.ppl-i>span,.ppl-i>div,.grp-p>span,.fl-r>span,.fl-r>div,.ord-items span,.d2d-r span,.receipt td,.receipt .rc-r span,.pf-ex-r,.sch-h,.chat-c b,.nl-dr .grow{min-width:0;overflow-wrap:anywhere}
+.ord-m,.chat-b,.tzr-q,.ord-note,.modal b,.modal p,.fl .small,.sales-tbl .small{overflow-wrap:anywhere}
+/* times, dates and labels are never broken in the middle */
+.chat-side{flex:none}.chat-side .small{white-space:nowrap}.ord-m small,.chat-b small{overflow-wrap:break-word}.ord-m>small{flex:0 1 auto;min-width:min-content}
+.ord-m>*,.modal-b>*,.modal .field,.modal .li>*{min-width:0;max-width:100%}
+.ord-h>.pill{flex:none}.ord-items b,.d2d-r b{flex:none;max-width:60%;overflow-wrap:anywhere}
+.nl-asp>span:last-child{flex:none;max-width:42%;overflow-wrap:anywhere;text-align:end}
+.nl-br>span:last-child{min-width:0;max-width:46%;white-space:normal;overflow-wrap:anywhere;text-align:end}
+.chat-list{overflow-x:hidden}.chat-find input{min-width:0;width:100%}.chat-q{min-width:0}
+.cal-g{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-btn,.skin span{white-space:normal;overflow-wrap:anywhere;max-width:100%}.link-btn{text-align:start}
+.receipt{overflow-wrap:anywhere}.rc-l{gap:0 10px}.rc-l>*{min-width:0}.rc-l>.num,.rc-tot .rc-l>b{flex:none;max-width:70%}.rc-pay .rc-l>span{flex:0 1 auto;min-width:min-content;overflow-wrap:break-word}.rc-pay .rc-l>b{text-align:end}
+.tbl-card td,.card-b.flush td>b{overflow-wrap:anywhere}.card-b.flush{overflow-x:auto}
+.nl .nl-br,.nl .nl-dr{max-height:none}.card .btn{max-width:100%}.tm-who .pill,.card>.btn,.card-b .btn.sm{white-space:normal}.tm-row>*{min-width:0}
+@media (max-width:700px){.nl-dr,.upd-low .li{flex-wrap:wrap}.upd-low .li{justify-content:flex-start}.nl-dr>.grow{flex:1 1 60%}.upd-low .li>.grow{flex:1 1 100%}.nl #stock-table td:nth-child(3){max-width:30vw}.nl #stock-table tr{grid-template-columns:46px minmax(0,1fr) fit-content(30vw)}.nl #stock-table td:nth-child(n+4){overflow-wrap:normal}.tm-st .pill{max-width:33vw;text-align:start}.mkt-code{letter-spacing:1px;white-space:nowrap}.nl-dr{max-height:none}.fl-r b{white-space:normal;text-align:end}}
+/* a label and its amount: when both do not fit on one line the amount goes under the label, whole */
+.d2d-r,.rc-pay .rc-l,.rc-l.big{flex-wrap:wrap}.nl-row>b,.d2d-r>span,.rc-l.big>span,.nl-fh b{min-width:min-content;overflow-wrap:break-word}
+.nl-row>.nl-rv,.d2d-r>b,.fl-r>b,.rc-pay .rc-l>b,.rc-l.big>b{min-width:min-content;max-width:100%;margin-inline-start:auto;overflow-wrap:break-word}
+.hbar{grid-template-columns:minmax(min(112px,34%),1fr) 2fr auto}.sch-g .pill{white-space:normal}.nl-tt .status{white-space:nowrap}
+.sales-tbl td.n{overflow-wrap:break-word;white-space:nowrap}@media (min-width:701px){.card-b.flush table:not(.as-list) td.n{overflow-wrap:normal}}.skin span{font-size:12.5px}
+@media (min-width:701px){.nl-dr{flex-wrap:wrap;max-height:none}.nl .nl-dr>b.grow{flex:1 1 130px}}
+@media (min-width:821px){.nl #stock-table :is(td,td .small,td .pill){white-space:normal}.nl #stock-table .pcell>div{min-width:150px}.nl #stock-table .row-actions{flex-wrap:nowrap}.nl #stock-table .pcell :is(b,.small){overflow-wrap:anywhere}}
+@media (min-width:821px) and (max-width:1200px){.nl .prod b{font-size:13.5px}.brand .brand-t b{font-size:14.5px}.nl .rail .nav .nl-n{gap:9px;padding-inline:11px}.nl .nl-tl{flex:1 0 auto}.nl .nl-ta{flex:0 1 auto;min-width:0}.nl .nl-ta>.btn{flex:0 1 auto;min-width:0;white-space:normal}}
+@media (max-width:430px){.nl .nl-row{gap:10px}.nl .nl-row b{font-size:15.5px}.nl .nl-rv{font-size:14px}}
+@media (max-width:400px){.tm-sum span{font-size:10.5px}.tm-sum>*{padding:8px 6px}.cal-s{font-size:7.5px!important;letter-spacing:-.04em;line-height:1.05}}
+@media (max-width:360px){.nl-br,.nl-asp,.cal-tr,.du-i,.card .li{flex-wrap:wrap}.nl-br>.grow,.cal-tr>.grow,.du-i>.grow,.card .li>.grow{flex:1 1 56%}.nl-asp b{flex:1 1 56%}.nl-br>span:last-child,.nl-asp>span:last-child{max-width:100%;margin-inline-start:auto}
+.nl .prod-grid.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nl #stock-table .pcell b{font-size:13px}.nl-fh{flex-wrap:wrap}.nl #stock-table td .pill{padding-inline:6px;font-size:11px}.vz-rr label,.pf-ex-r{font-size:11.5px}.kind-o span{font-size:11.5px}.pk-opt{padding:10px}.pk-opt b{font-size:14.5px}.nl-row{flex-wrap:wrap}.nl-row>svg:last-child{display:none}.nl .nl-ta{gap:4px}.nl .nl-ib,.nl .nl-ib.nl-chat{min-width:34px;width:34px;height:36px}.nl .me-btn .avatar{width:34px;height:34px}.nl .nl-tl{gap:6px}.cal-s{font-size:6.8px!important}.w-s .nl .tm-sum>*{padding:8px 4px}.nav .nl-n span:not(.badge){font-size:9px}.tm-sum span{font-size:9px}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 </head>
