@@ -75,6 +75,7 @@ patch(
     '<script src="tz-ai.js"></script>\n' +
     '<script src="tz-biz.js"></script>\n' +
     '<script src="tz-find.js"></script>\n' +
+    '<script src="tz-boxes.js"></script>\n' +
     '<script src="shoppro-online.js"></script>\n' +
     '<script src="tanza-market.js"></script>\n' +
     '<script>if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) navigator.serviceWorker.register("sw.js").catch(function(){});</script>\n' +
@@ -95,7 +96,7 @@ html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
 }
 writeFileSync(join(out, "index.html"), html);
 
-for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-map.js", "tz-pop.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-find.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
+for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-map.js", "tz-pop.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-find.js", "tz-boxes.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
   copyFileSync(join(src, f), join(out, f));
 }
 for (const f of ["icon-192.png", "icon-512.png"]) {
