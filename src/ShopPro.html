@@ -5968,7 +5968,9 @@ var BX_PART = [["c1","Total sales","#2563FF","#0B36BD"],["c2","Total products","
 function bxCol(k){ var v = (prefs.box || {})[k]; return BX_COL.filter(function(x){ return x[0] === v; })[0] || null; }
 /* the ready-made theme of the Home boxes (src/tz-boxes.js); its colours are the default until the person picks others */
 function bxTheme(){ return window.TZBoxes ? TZBoxes.get(prefs.boxT || "") : ["", "Circles", null]; }
-function bxDef(x){ var i = ["c1","c2","c3","c4"].indexOf(x[0]), c = bxTheme()[2], at = appTheme(), t = at.id && {mn:at.m, sl:[at.s[0], at.s[0]], py:at.p}[x[0]]; if (t) return [t[0], t[1]]; return i >= 0 && c ? [c[i * 2], c[i * 2 + 1]] : [x[2], x[3]]; }
+/* its four pairs of colours: the simple box themes take them from the app theme */
+function bxCols(){ var x = bxTheme(), at = appTheme(); return /^(plain|soft|line)$/.test(x[0]) && at.b || x[2]; }
+function bxDef(x){ var i = ["c1","c2","c3","c4"].indexOf(x[0]), c = bxCols(), at = appTheme(), t = at.id && {mn:at.m, sl:[at.s[0], at.s[0]], py:at.p}[x[0]]; if (t) return [t[0], t[1]]; return i >= 0 && c ? [c[i * 2], c[i * 2 + 1]] : [x[2], x[3]]; }
 function bxThemes(){
   if (!window.TZBoxes) return "";
   var cur = bxTheme()[0];
@@ -7682,9 +7684,11 @@ document.addEventListener("toggle", function(e){ if (e.target.closest && e.targe
 function appPicker(){
   if (!window.TZThemes) return "";
   var cur = appTheme(), one = function(x){ var on = x.id === cur.id;
-    return '<button type="button" role="radio" aria-checked="' + on + '" class="apt-pv' + (on ? " on" : "") + '" data-act="apt-pick" data-v="' + x.id + '">' + TZThemes.mini(x, TZBoxes.get(x.box)[2]) + '<span class="apt-n"><span>' + T(x.name) + '</span>' + (on ? ic("check") : "") + '</span></button>'; };
-  var grp = function(t, mv){ return '<h3 class="apt-t">' + T(t) + '</h3><div class="apt-l" role="radiogroup" aria-label="' + esc(T(t)) + '">' + TZThemes.list.filter(function(x){ return !!x.mv === mv; }).map(one).join("") + '</div>'; };
-  return '<div class="apt-w">' + grp("App themes", false) + grp("Moving themes", true) +
+    return '<button type="button" role="radio" aria-checked="' + on + '" class="apt-pv' + (on ? " on" : "") + '" data-act="apt-pick" data-v="' + x.id + '">' + TZThemes.mini(x, x.b || TZBoxes.get(x.box)[2]) + '<span class="apt-n"><span>' + T(x.name) + '</span>' + (on ? ic("check") : "") + '</span></button>'; };
+  /* three short lists instead of one long one; it opens on the list of the theme in use */
+  var kind = function(x){ return x.mv ? "mv" : x.d ? "dark" : "light"; }, tab = ui.aptTab || kind(cur), tabs = [["light", "Light"], ["dark", "Dark"], ["mv", "Moving"]];
+  return '<div class="apt-w"><h3 class="apt-t" style="margin-bottom:8px">' + T("App themes") + '</h3><div class="apt-tabs" role="tablist" aria-label="' + esc(T("App themes")) + '">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? "on" : "") + '" data-act="apt-tab" data-v="' + t[0] + '">' + T(t[1]) + ' <small data-nt>' + TZThemes.list.filter(function(x){ return kind(x) === t[0]; }).length + '</small></button>'; }).join("") + '</div>' +
+    '<div class="apt-l" style="margin-top:12px" role="radiogroup" aria-label="' + esc(T("App themes")) + '">' + TZThemes.list.filter(function(x){ return kind(x) === tab; }).map(one).join("") + '</div>' +
     (cur.mv ? dispRow(T("Moving background"), '<label class="sw"><input type="checkbox" data-input="apt-move" aria-label="' + esc(T("Moving background")) + '"' + (prefs.appStill ? "" : " checked") + '><i></i></label>') +
       (calmMotion() ? '<p class="small" style="margin:6px 0 0">' + T("This device is set to less motion, so the background stands still.") + '</p>' : "") : "") +
     '<h3 class="apt-t">' + T("Light and dark") + '</h3></div>';
@@ -9342,6 +9346,7 @@ document.addEventListener("click", function(ev){
         else { var st0 = state.settings; st0.accent = "shoppro"; st0.theme = "system"; st0.bgKind = "none"; st0.bgVal = ""; delete st0.bgDim; delete st0.bgBlur; delete st0.bgTone; delete st0.bgMove; logIt("Put the app look back to default"); commit(); }
         savePrefs(); applyTheme(); applyDisplay(); applyBg(); setTimeout(render, 0); toast(T("Back to the default look")); return true; }); return;
     case "hrs-view": modal(T("Opening hours"), hoursView(), T("Close"), function(){ return true; }); return;
+    case "apt-tab": { var sp1 = window.scrollY; ui.aptTab = v; render(); window.scrollTo(0, sp1); return; }
     case "apt-pick": { var ax = TZThemes.get(v), sp0 = window.scrollY; if (v) prefs.appT = v; else delete prefs.appT; delete prefs.appO; delete prefs.box; if (ax.box) prefs.boxT = ax.box; else delete prefs.boxT; savePrefs(); applyTheme(); render(); window.scrollTo(0, sp0); toast(tf("Theme: {0}", T(ax.name))); return; }
     case "pick-skin": if (prefs.appT){ delete prefs.appT; delete prefs.appO; delete prefs.boxT; } prefs.theme = v; savePrefs(); render(); return;
     case "pick-my-accent": prefs.accentBy = prefs.accentBy || {}; prefs.accentBy[meWho()] = v; savePrefs(); appKeep("ac"); applyTheme(); render(); return;
@@ -11091,7 +11096,7 @@ Object.assign(SW, {
 "Add a person":"Ongeza mtu",
 "On":"Imewashwa",
 "Public holidays":"Sikukuu za umma",
-"Professional backgrounds":"Mandhari ya kitaalamu","Colours and patterns":"Rangi na mapambo","Soft light":"Mwanga laini","Light beams":"Miale ya mwanga","Contour lines":"Mistari ya ramani","Paper layers":"Tabaka za karatasi","Facets":"Pembe za kito","Rings":"Pete","Dot wave":"Wimbi la nukta","Hexagons":"Pembe sita","Fine grid":"Gridi nyembamba","Linen":"Kitani","Strength":"Nguvu ya mandhari","Gentle movement":"Mwendo wa taratibu","Same as the app":"Sawa na app","Remove from the basket":"Toa kwenye kikapu","Out of the basket: {0}":"Imetolewa kwenye kikapu: {0}","Buy again":"Nunua tena","Buy the same again":"Nunua vilevile tena","Add more products":"Ongeza bidhaa nyingine","Choose how to buy it":"Chagua jinsi ya kununua","Your last order is in the basket. Check it and send it.":"Oda yako iliyopita ipo kwenye kikapu. Ikague kisha uitume.","Boxes and buttons":"Visanduku na vitufe",
+"Professional backgrounds":"Mandhari ya kitaalamu","Colours and patterns":"Rangi na mapambo","Soft light":"Mwanga laini","Light beams":"Miale ya mwanga","Contour lines":"Mistari ya ramani","Paper layers":"Tabaka za karatasi","Facets":"Pembe za kito","Rings":"Pete","Dot wave":"Wimbi la nukta","Hexagons":"Pembe sita","Fine grid":"Gridi nyembamba","Linen":"Kitani","Strength":"Nguvu ya mandhari","Gentle movement":"Mwendo wa taratibu","Same as the app":"Sawa na app","Remove from the basket":"Toa kwenye kikapu","Out of the basket: {0}":"Imetolewa kwenye kikapu: {0}","Buy again":"Nunua tena","Buy the same again":"Nunua vilevile tena","Add more products":"Ongeza bidhaa nyingine","Choose how to buy it":"Chagua jinsi ya kununua","Your last order is in the basket. Check it and send it.":"Oda yako iliyopita ipo kwenye kikapu. Ikague kisha uitume.","Ink and red":"Nyeusi na nyekundu","Lemon":"Limau","Ice":"Barafu","Olive":"Zeituni","Lagoon":"Rasi ya bahari","Pure black":"Nyeusi kabisa","Lime night":"Usiku wa kijani","Coffee":"Kahawa","Plum":"Zambarau iliyoiva","Colour mist":"Ukungu wa rangi","Ripples":"Mawimbi madogo","Blueprint":"Ramani ya ujenzi","City lights":"Taa za jiji","Soft colours":"Rangi laini","Thin lines":"Mistari myembamba","Moving":"Zenye mwendo","Boxes and buttons":"Visanduku na vitufe",
 "White boxes on Home":"Visanduku vyeupe vya Mwanzo",
 "Menu bar":"Upau wa menyu",
 "Sell button":"Kitufe cha Uza",
