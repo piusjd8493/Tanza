@@ -1021,8 +1021,8 @@ label.perm{background:none;color:inherit;font-weight:400}
 .ing-box{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
 .ing-row{display:grid;grid-template-columns:1fr 92px auto;gap:6px;align-items:center}
 .ing-cost b.neg{color:var(--bad,#c0392b)}
-/* the question keeps a good width; when there is no room beside it, the list goes on its own line below */
-.biz-nudge{flex-wrap:wrap}.biz-nudge .gs-b{flex:1 1 200px;min-width:min(200px,100%)}.biz-pick{display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0;max-width:100%}.biz-pick .input{width:100%;min-width:0}
+/* the question always has its own full line and the list stands below it, so it cannot be squeezed at any width */
+.biz-nudge{display:block}.biz-nudge .gs-b b{display:block;hyphens:manual;overflow-wrap:break-word}.biz-pick{margin-top:10px;max-width:420px}.biz-pick .input{display:block;width:100%;min-width:0;padding-left:12px;padding-right:4px;text-overflow:ellipsis}
 .chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:500;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--accent)}
 .more-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
 .mkt-hero .card-b{text-align:center;padding:26px 18px}.mkt-hero-i{font-size:46px}.mkt-hero h2{margin:6px 0 10px}.mkt-ben{text-align:left;max-width:460px;margin:0 auto 18px;padding-left:20px;line-height:1.55}
