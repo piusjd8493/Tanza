@@ -3,6 +3,7 @@
 (function(){
   var SW = {
     "Tanza Admin": "Tanza Admin",
+    "Normal size": "Ukubwa wa kawaida",
     "Online": "Mtandaoni",
     "Offline": "Nje ya mtandao",
     "Admin": "Msimamizi",
