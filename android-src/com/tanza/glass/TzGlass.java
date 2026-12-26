@@ -34,7 +34,7 @@ public class TzGlass extends Plugin {
             try {
                 if (want != on && (getActivity().setTranslucent(want) || !want)) { on = want; paint(); }
             } catch (Throwable e) { call.reject(String.valueOf(e.getMessage())); return; }
-            call.resolve(new JSObject().put("on", on));
+            call.resolve(new JSObject().put("on", on).put("wall", on ? wall() : ""));
         });
     }
 
@@ -57,6 +57,14 @@ public class TzGlass extends Plugin {
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
         c.setAppearanceLightStatusBars(dark);
         c.setAppearanceLightNavigationBars(dark);
+    }
+
+    /* is the wallpaper dark or light? "" when the phone does not say; the page makes its panels as clear as that allows */
+    private String wall() {
+        try {
+            WallpaperColors k = WallpaperManager.getInstance(getContext()).getWallpaperColors(WallpaperManager.FLAG_SYSTEM);
+            return k == null ? "" : k.getPrimaryColor().luminance() < 0.2f ? "dark" : "light";
+        } catch (Throwable e) { return ""; }
     }
 
     private boolean wantsDarkWords() {
