@@ -12,7 +12,7 @@
 :root{
   --bg:#F2F4F1; --surface:#FFFFFF; --ink:#17201C; --muted:#5D6964; --line:#DCE2DE; --sunk:#F7F8F6;
   --accent:#0B6B53; --accent-ink:#FFFFFF; --accent-soft:#E0EFE8;
-  --good:#1D7A3D; --good-soft:#E3F3E7; --warn:#A86300; --warn-soft:#FFF1D6; --bad:#B42318; --bad-soft:#FDE8E6;
+  --good:#1D7A3D; --good-soft:#E3F3E7; --warn:#8F5400; --warn-soft:#FFF1D6; --bad:#B42318; --bad-soft:#FDE8E6;
   --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --radius:10px; --shadow:0 1px 2px rgba(20,30,25,.06), 0 4px 16px rgba(20,30,25,.05);
@@ -38,7 +38,7 @@
 :root.forced.app-light{
   --bg:#F2F4F1; --surface:#FFFFFF; --ink:#17201C; --muted:#5D6964; --line:#DCE2DE; --sunk:#F7F8F6;
   --accent:#0B6B53; --accent-ink:#FFFFFF; --accent-soft:#E0EFE8;
-  --good:#1D7A3D; --good-soft:#E3F3E7; --warn:#A86300; --warn-soft:#FFF1D6; --bad:#B42318; --bad-soft:#FDE8E6;
+  --good:#1D7A3D; --good-soft:#E3F3E7; --warn:#8F5400; --warn-soft:#FFF1D6; --bad:#B42318; --bad-soft:#FDE8E6;
   --shadow:0 1px 2px rgba(20,30,25,.06), 0 4px 16px rgba(20,30,25,.05);
   color-scheme:light;
 }
@@ -50,6 +50,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+::placeholder{color:var(--muted);opacity:1}
 [hidden]{display:none!important}
 .ac-field{position:relative}
 .ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:30;max-height:210px;overflow-y:auto;padding:4px}
@@ -185,7 +186,7 @@ td .small,.small{font-size:12.5px;color:var(--muted)}
 .prod .q{font-size:12px;color:var(--muted)}
 .pw-fg{justify-self:center}.pw-fgp{gap:12px}.pw-box{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--sunk)}.pw-box>b{display:flex;align-items:center;gap:6px}.pw-box>b svg{width:18px;height:18px;flex:none}.pw-temp{background:var(--surface);border:1px dashed var(--accent);border-radius:10px;padding:10px;font-weight:600;overflow-wrap:anywhere;user-select:text}
 .prod .pps{display:flex;flex-direction:column;gap:1px;margin-top:auto;min-width:0}.prod .pps .p{margin-top:0;overflow-wrap:anywhere}.prod b{overflow-wrap:anywhere}
-.prod.low .q{color:var(--warn)} .prod.out{opacity:.55} .prod.out .q{color:var(--bad)}
+.prod.low .q{color:var(--warn)} .prod.out>:is(.thumb,.pic,img){opacity:.5} .prod.out .q{color:var(--bad)}
 .cart{position:sticky;top:16px}
 .cart-line{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cart-line:last-child{border-bottom:0}
@@ -503,7 +504,9 @@ body.bg-mv::before{inset:-7%;filter:none;will-change:transform;animation:bgDrift
 .nav-h.on .nav-chev{transform:rotate(-135deg);margin-bottom:-2px}
 @media (min-width:821px){.nav a.nav-c{display:none}.nav a.nav-c:has(.badge:not([hidden])){display:flex}}
 @media (max-width:820px){.nav-h{display:none!important}}
-.look-tabs{display:flex;flex-wrap:wrap}.look-tabs button{flex:1 1 auto}
+.look-tabs{display:flex;flex-wrap:wrap}.look-tabs button{flex:1 1 auto}@media (max-width:640px){.settings details.sec .seg.look-tabs{display:grid;grid-template-columns:1fr 1fr}.look-tabs.look-tabs button{white-space:normal;line-height:1.2}}
+.lk-sys{width:100%;margin-bottom:10px;border-radius:14px}.lk-sys span{flex:1}.lk-sys svg{width:18px;height:18px;color:var(--accent)}.lk-gap{margin-top:18px}
+.lk-more{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:0 14px}.lk-more>summary{display:flex;align-items:center;gap:10px;min-height:50px;cursor:pointer;list-style:none}.lk-more>summary::-webkit-details-marker{display:none}.lk-more>summary b{flex:1}.lk-more>summary small{color:var(--muted)}.lk-more>summary svg{width:18px;height:18px;transition:transform .2s}.lk-more[open]>summary svg{transform:rotate(180deg)}.lk-more>.bxs{padding-bottom:14px}
 html{scrollbar-gutter:stable;overflow-x:hidden}
 .settings{margin-left:auto;margin-right:auto;width:100%;max-width:none!important}
 .my-set .seg,details[data-sec=look] .seg{display:flex;width:100%}.my-set .seg button,details[data-sec=look] .seg button{flex:1 1 0}
@@ -517,7 +520,7 @@ html{scrollbar-gutter:stable;overflow-x:hidden}
 
 /* navy sidebar */
 .rail{background:linear-gradient(180deg,#0B1D4A 0%,#0A1636 100%);border-right:0;color:#E6ECFA}
-.rail .brand b{color:#fff}.rail .brand span{color:#AFC0E6}.rail .brand .wm{color:#fff}
+.rail .brand b{color:#fff}.rail .brand span{color:#D3DCF2}.rail .brand .wm{color:#fff}
 .rail .nav a{color:#D3DCF2}.rail .nav a svg{opacity:.9}.rail .nav a:hover{background:rgba(255,255,255,.08)}
 .rail .nav a.on{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#4f8cff));color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .rail .nav-h{color:rgba(220,230,255,.5)}
@@ -785,7 +788,7 @@ html{scrollbar-gutter:stable;overflow-x:hidden}
 .sale-sum{padding:0 16px 8px}.d2-xr[hidden]{display:none!important}.upd-low{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--warn-soft,rgba(217,119,6,.1))}.upd-low .li{gap:6px}.d2-box:has(>.d2-fold:not([open])){align-self:start}.d2-fold>summary{padding:2px 0}.d2-fold:not([open])>summary .d2-chev{background:var(--accent-soft);border-radius:999px;padding:2px}.need-cost{border-left:4px solid var(--warn,#d97706)}.w-cost-note{align-self:end;padding:10px 0}.w-pinfo b{font-size:16px}.ord-wait{color:var(--muted);display:block;margin:6px 0}.hrs-gate{margin-top:10px;text-align:left}.hrs-gate summary{cursor:pointer;font-weight:600}@media (max-width:700px){table.tbl-card,table.tbl-card tbody{display:block;width:100%}table.tbl-card thead{display:none}table.tbl-card tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}table.tbl-card td{display:block;padding:0;border:0!important;box-shadow:none!important;background:none;text-align:left;min-width:0}table.tbl-card td:nth-child(1){grid-row:1;grid-column:1;color:var(--muted);font-size:13px}table.tbl-card td:nth-child(4){grid-row:1;grid-column:2;font-weight:800;font-size:16px;text-align:right}table.tbl-card td:nth-child(2){grid-row:2;grid-column:1/-1;font-size:14.5px;line-height:1.4}table.tbl-card td:nth-child(3){grid-row:3;grid-column:1}table.tbl-card td:nth-child(5){grid-row:3;grid-column:2;text-align:right;font-size:13px;color:var(--muted)}table.tbl-card td:nth-child(5):not(:last-child)::before{content:attr(data-l);margin-right:4px}table.tbl-card td:last-child{grid-column:1/-1;grid-row:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}table.tbl-card td:last-child .row-actions{margin-left:auto;display:flex;gap:6px}}.chat-typing[hidden]{display:none}
 .send-p{cursor:pointer;align-items:center}.send-p input{width:20px;height:20px;flex:0 0 auto}.send-wa{background:var(--sunk);border-radius:10px;padding:10px}.btn.done{opacity:.6}
 .stk-p{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));max-height:280px}.stk-p .stk{width:68px;height:68px;display:block}
-.chat-stk .stk{width:120px;height:120px;display:block}.chat-b.stk-b,.chat-m.me .chat-b.stk-b{background:none;border:0;padding:0}.chat-m.me .chat-b.stk-b .chat-time{color:var(--muted)}
+.chat-stk .stk{width:120px;height:120px;display:block}.chat-b.stk-b,.chat-m.me .chat-b.stk-b{background:none;border:0;padding:0}.chat-m.me .chat-b.stk-b .chat-time{color:var(--muted)}.chat-m.me .chat-time,.chat-m.me .chat-time .tick{opacity:1}.chat-m.me .tick.read{color:color-mix(in srgb,#7FD3FF 55%,var(--accent-ink,#fff))}.app-dark .chat-m.me .tick.read{color:color-mix(in srgb,#0050C8 55%,var(--accent-ink,#000))}
 
 /* ready-made styles for dashboard, reports and forms */
 .ds-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
@@ -1200,7 +1203,7 @@ html.chat-full{overflow:hidden}
 @media (max-width:620px){.debt-tbl thead{display:none}.debt-tbl,.debt-tbl tbody,.debt-tbl tr,.debt-tbl td{display:block;width:auto}.debt-tbl tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}.debt-tbl td{padding:0!important;border:0!important}.debt-tbl td:nth-child(1){grid-column:1/-1}.debt-tbl td:nth-child(2){display:none}.debt-tbl td:nth-child(3){font-size:13px;color:var(--muted)}.debt-tbl td:nth-child(4){text-align:right;font-size:16px}.debt-tbl td:nth-child(5){grid-column:1/-1}.debt-tbl .row-actions{display:flex;gap:8px;flex-wrap:wrap}.debt-tbl .row-actions .btn{flex:1}}
 .rep-eq .rb-op{position:absolute;inset-inline-end:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted);font-size:19px;font-weight:700;line-height:1}.rep-eq .rbox:last-child{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}.rep-eq .rbox.bad:last-child{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}.rb-sh{font-size:12.5px;font-weight:600;color:var(--muted)}.rep-hist{margin-top:10px;align-self:flex-start}.rep-hist svg{width:16px;height:16px}a.rs-n{color:inherit;text-decoration:none}a.rs-n>svg{width:16px;height:16px;margin-inline-start:auto;flex:none;align-self:center;opacity:.6}[dir=rtl] a.rs-n>svg{transform:scaleX(-1)}
 .rep-smart .card-b{padding-top:6px}.rs-list{display:grid;gap:8px}.rs-n{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:var(--sunk);font-size:14px;line-height:1.4}.rs-n.good{background:color-mix(in srgb,var(--good,#16a34a) 10%,var(--surface))}.rs-n.bad{background:color-mix(in srgb,var(--bad,#c0262d) 10%,var(--surface))}.rs-n.warn{background:color-mix(in srgb,#f59e0b 12%,var(--surface))}.rs-i{font-size:17px;line-height:1.2}.rb-ch{font-size:12px;font-weight:800;margin-top:2px}.rb-ch small{font-weight:500;color:var(--muted)}.rb-ch.up{color:var(--good,#16a34a)}.rb-ch.down{color:var(--bad,#c0262d)}.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 14px}@media (max-width:900px){.rs-grid{grid-template-columns:1fr}}.rs-card{margin:0}.rs-bars{display:flex;gap:6px;align-items:flex-end;height:110px}.rs-b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}.rs-b i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--accent) 35%,transparent)}.rs-b.on i{background:var(--accent)}.rs-b small{font-size:10.5px;color:var(--muted)}.rs-hrs{display:flex;gap:2px;margin-top:12px}.rs-hrs i{flex:1;height:14px;border-radius:3px;background:var(--accent)}.rs-hl{display:flex;justify-content:space-between;margin-top:3px}.rs-rows>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.rs-rows>div:last-child{border:0}.rs-rows b{white-space:nowrap}
-.cal-nm{display:flex;flex-direction:column;gap:2px;margin:2px 0;min-width:0}.cal-w1{display:block;font-size:10.5px;font-weight:700;line-height:1.25;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,#0d9488 13%,var(--surface));color:#0f766e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-w1.ok{background:#16a34a;color:#fff}.cal-w1.miss{background:var(--line);color:var(--muted);text-decoration:line-through}.cal-nm .cal-more{margin:0;font-size:10px}@media (max-width:820px){.cal-w1{font-size:8.5px;padding:0 2px;border-radius:3px}.cal-nm{gap:1px}}
+.cal-nm{display:flex;flex-direction:column;gap:2px;margin:2px 0;min-width:0}.cal-w1{display:block;font-size:10.5px;font-weight:700;line-height:1.25;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,#0d9488 13%,var(--surface));color:color-mix(in srgb,#0d9488 50%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-w1.ok{background:#15803D;color:#fff}.cal-w1.miss{background:var(--sunk);color:var(--muted);text-decoration:line-through}.cal-nm .cal-more{margin:0;font-size:10px}@media (max-width:820px){.cal-w1{font-size:8.5px;padding:0 2px;border-radius:3px}.cal-nm{gap:1px}}
 .cal-tm{display:flex;align-items:center;margin:3px 0 2px;padding-left:1px}.cal-av{position:relative;margin-right:-4px}.cal-av .avatar{width:20px;height:20px;font-size:10px;font-weight:700;letter-spacing:0;background:color-mix(in srgb,#0d9488 16%,var(--surface));color:#0f766e;box-shadow:0 0 0 2px var(--surface)!important}.cal-av.ok .avatar{background:#16a34a;color:#fff}.cal-av.miss .avatar{background:var(--line);color:var(--muted)}.cal-av i{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:7px;background:#fff;color:#16a34a;border:1px solid #16a34a;border-radius:50%;width:10px;height:10px;display:flex;align-items:center;justify-content:center}.cal-more{margin-left:7px;font-size:10px;font-weight:700;color:var(--muted)}.cal-tc{display:none;font-size:10px;font-weight:700;color:#0f766e;white-space:nowrap}.cal-tc.ok{color:#16a34a}.cal-tc.miss{color:var(--muted)}.k-t,.k-m{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle;background:color-mix(in srgb,#0d9488 45%,var(--surface))}.k-m{background:var(--line)}.k-ok{color:#16a34a;font-weight:700}.cal-tb{display:grid;gap:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#0d9488 8%,var(--surface));border:1px solid color-mix(in srgb,#0d9488 22%,transparent)}.cal-tr{display:flex;gap:10px;align-items:center}.cal-tr .avatar{width:34px;height:34px;font-size:12px}.cal-tr.ok .small{color:#16a34a;font-weight:600}.cal-tr.miss .small{color:var(--bad,#c0262d)}@media (max-width:820px){.cal-tm{display:none}.cal-tc{display:block}}
 .cal-simple .cal-d{min-height:58px;align-items:center;justify-content:center;text-align:center;gap:0}.cal-simple .cal-n{font-size:15px}.cal-ic{font-size:16px;line-height:1.2;min-height:19px}
 .cal-fold>summary{cursor:pointer;padding:14px;font-weight:700;list-style:none}.cal-fold>summary::after{content:"▾";float:right;color:var(--muted)}.cal-fold[open]>summary::after{content:"▴"}
@@ -1209,12 +1212,12 @@ html.chat-full{overflow:hidden}
 .cal-w{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:capitalize}
 .cal-d{position:relative;min-height:86px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
 .cal-d.out{border:0;background:none;cursor:default}.cal-d:hover:not(.out){border-color:var(--accent)}
-.cal-n{font-weight:700;font-size:13px}.cal-d.sun .cal-n{color:#DC2626}.cal-d.today{border:2px solid var(--accent)}.cal-d.today .cal-n{color:var(--accent)}
+.cal-n{font-weight:700;font-size:13px}.cal-d.sun .cal-n{color:var(--bad)}.cal-d.today{border:2px solid var(--accent)}.cal-d.today .cal-n{color:var(--accent)}
 .cal-d.hol{background:color-mix(in srgb,#DC2626 8%,var(--surface))}
 .cal-h,.cal-e{font-size:10.5px;line-height:1.25;border-radius:5px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-h{background:#DC2626;color:#fff}.cal-e{background:var(--accent-soft);color:var(--accent)}
-.cal-s{margin-top:auto;font-size:10.5px;font-weight:700;color:#16A34A}
+.cal-s{margin-top:auto;font-size:10.5px;font-weight:700;color:var(--good)}
 .cal-key{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px}.cal-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.k-h{background:#DC2626}.k-e{background:var(--accent)}.cal-key b{color:#16A34A}
-.cal-dt{flex:none;width:46px;text-align:center;border-radius:10px;background:color-mix(in srgb,#DC2626 10%,var(--surface));padding:4px 0}.cal-dt b{display:block;font-size:18px;color:#DC2626;line-height:1.1}.cal-dt small{color:var(--muted);text-transform:capitalize}
+.cal-dt{flex:none;width:46px;text-align:center;border-radius:10px;background:color-mix(in srgb,#DC2626 10%,var(--surface));padding:4px 0}.cal-dt b{display:block;font-size:18px;color:var(--bad);line-height:1.1}.cal-dt small{color:var(--muted);text-transform:capitalize}
 .cal-hb{background:color-mix(in srgb,#DC2626 10%,var(--surface));border-radius:10px;padding:10px 12px}.cal-eb{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent-soft);border-radius:10px;padding:8px 12px}
 .d2-hol{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;text-decoration:none;color:#B91C1C;background:color-mix(in srgb,#DC2626 10%,var(--surface));padding:3px 10px;border-radius:999px}
 @media (max-width:820px){.cal-g{gap:2px;padding:6px}.cal-d{min-height:58px;padding:3px;border-radius:7px}.cal-h,.cal-e{font-size:0;padding:0;height:4px;border-radius:2px}.cal-s{font-size:9.5px}.cal-n{font-size:12px}}
@@ -1253,26 +1256,33 @@ button.d2-card{font:inherit;color:inherit;text-align:left;width:100%;cursor:poin
 html.eye-on::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483646;background:#FF9628;opacity:var(--eye);mix-blend-mode:multiply}
 html.fw-on body,html.fw-on body :is(p,span,div,td,th,label,input,textarea,select,button,a,small,li,dd,dt,summary){font-weight:var(--fw)}html.fw-on body :is(b,strong,h1,h2,h3,h4,th){font-weight:max(700,var(--fw))}
 html.ff-on body,html.ff-on body :is(input,textarea,select,button,h1,h2,h3,h4,.btn,.tzm,.sp-card){font-family:var(--ff)!important}
-html.glass body.has-bg :is(.card,.tile,.rail,.main>.top,.chat-b,.duty-bar,.banner,details.sec,.scard,.prod,.chat-list,.chat-thread,.chat-h,.chat-f,.d2-card,.cart,.tzm-card,.tzm-top,.tzm-nav){background:color-mix(in srgb,var(--surface) var(--glass),transparent)!important;backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2)}
-html.glass body.has-bg .rail{background:color-mix(in srgb,var(--bx-mnb,#0B1D4A) var(--glass),transparent)!important}html.glass body.has-bg::after{opacity:0}
+/* See-through panels. glassFit() works out how clear a panel may be (--glass, --glassr for the menu) and which text colours are readable on it.
+   What is behind a panel is calmed too (lighter in light themes, darker in dark ones and behind the menu), so a busy or dark picture never hides the words. */
+html:is(.glass:has(body.has-bg),.pc-glass) body :is(.card,.tile,.main>.top,.chat-m:not(.me) .chat-b:not(.stk-b),.duty-bar,.banner,details.sec,.scard,.prod,.chat-list,.chat-thread,.chat-h,.chat-f,.d2-card,.cart){background:color-mix(in srgb,var(--surface) var(--glass),transparent)!important}
+html:is(.glass:has(body.has-bg),.pc-glass) body .shell .rail.rail{background:color-mix(in srgb,var(--bx-mnb,#0B1D4A) var(--glassr),transparent)!important}
+html.glass body.has-bg :is(.card,.tile,.main>.top,.duty-bar,.banner,details.sec,.scard,.prod,.d2-card,.cart){--gf:blur(8px) contrast(.55) brightness(1.5);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf)}
+html.glass.app-dark body.has-bg :is(.card,.tile,.main>.top,.duty-bar,.banner,details.sec,.scard,.prod,.d2-card,.cart),html.glass body.has-bg .rail{--gf:blur(8px) contrast(.55) brightness(.55);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf)}
+html.glass body.has-bg::after{opacity:0}
+/* words that lie on the background itself get a panel of their own */
+:is(body.has-bg,html.pc-glass body,html.apt-mv body) .nl .main>.toolbar>.small{background:var(--surface);border-radius:999px;padding:5px 12px}
+@media (max-width:820px){html.apt-mv .nl .nl-tt .status{color:var(--ink)}:is(body.has-bg,html.pc-glass body) .nl .main>.nl-top{border-radius:16px;padding:4px 8px}body.has-bg .nl .main>.nl-top,:is(body.has-bg,html.pc-glass body) .nl-hi{background:color-mix(in srgb,var(--surface) 88%,transparent)}:is(body.has-bg,html.pc-glass body) .nl-hi{border-radius:16px;padding:10px 12px}}
+@media (min-width:821px){body.has-bg .nl .main>.nl-top:not(.nl-sky){background:color-mix(in srgb,var(--surface) 88%,transparent);padding:8px 14px!important;border-radius:20px}}
 /* popups, menus and small windows stay almost solid so their text is easy to read */
 html.glass body :is(.modal,.ord-chat,.as,.sheet,.ac-list,.as-note,.overlay .card),html.pc-glass body :is(.modal,.ord-chat,.as,.sheet,.ac-list,.as-note,.overlay .card){background:color-mix(in srgb,var(--surface) 97%,transparent)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .dsp{display:flex;flex-direction:column;gap:10px}.dsp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dsp-row.col{flex-direction:column;align-items:stretch}.dsp-l{min-width:150px;font-weight:600}.dsp-row input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}.dsp-v{min-width:44px;text-align:right}
 .dsp-fonts{display:flex;flex-wrap:wrap;gap:6px}.dsp-f{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:14px}.dsp-f.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent)}
-.dsp{gap:14px}.dsp-grp{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 2px 12px rgba(20,48,127,.06)}.dsp-grp h4{margin:0;display:flex;align-items:center;gap:10px;font-size:16px}.dsp-ic{width:34px;height:34px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:18px}.dsp-row{background:var(--bg,transparent);border-radius:14px;padding:10px 12px}.dsp-note{margin:0;opacity:.8}.dsp-pt{line-height:1.35}.dsp .dsp-row{flex-wrap:nowrap}.dsp .dsp-row.col{flex-wrap:nowrap;display:flex}.dsp .dsp-l{min-width:0;flex:0 0 auto;max-width:42%}.dsp .dsp-row input[type=range]{min-width:60px}.dsp .dsp-v{flex:none;min-width:52px}.dsp .dsp-row .sw{margin-left:auto}.dsp .dsp-fonts{grid-auto-rows:auto;align-items:start;align-content:start;height:auto!important;flex:none!important}.dsp .dsp-f{height:auto!important;min-height:0!important;align-self:start;width:100%}.dsp-row.col{flex-direction:column;align-items:stretch}
+.dsp{gap:14px}.dsp-grp{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 2px 12px rgba(20,48,127,.06)}.dsp-grp h4{margin:0;display:flex;align-items:center;gap:10px;font-size:16px}.dsp-ic{width:34px;height:34px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:18px}.dsp-row{background:var(--bg,transparent);border-radius:14px;padding:10px 12px}.dsp-note{margin:0}.dsp-pt{line-height:1.35}.dsp .dsp-row{flex-wrap:nowrap}.dsp .dsp-row.col{flex-wrap:nowrap;display:flex}.dsp .dsp-l{min-width:0;flex:0 0 auto;max-width:42%}.dsp .dsp-row input[type=range]{min-width:60px}.dsp .dsp-v{flex:none;min-width:52px}.dsp .dsp-row .sw{margin-left:auto}.dsp .dsp-fonts{grid-auto-rows:auto;align-items:start;align-content:start;height:auto!important;flex:none!important}.dsp .dsp-f{height:auto!important;min-height:0!important;align-self:start;width:100%}.dsp-row.col{flex-direction:column;align-items:stretch}
 .dsp-row input[type=range]{flex:1;min-width:120px;accent-color:var(--accent);height:26px}.dsp-v{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:13px;text-align:center}
 .dsp-prev{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--accent-soft),transparent 90%);border:1px dashed var(--accent)}.dsp-prev .dsp-aa{font-size:34px;width:58px;height:58px;border-radius:18px;background:var(--accent);color:var(--accent-ink,#fff);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(20,48,127,.2)}
-.dsp-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.dsp-f{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;transition:transform .15s}.dsp-f:active{transform:scale(.95)}.dsp-f .dsp-aa{font-size:22px;line-height:1.1}.dsp-f small{font-size:12px;opacity:.8}.dsp-f.on{background:var(--accent-soft)}
+.dsp-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.dsp-f{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;transition:transform .15s}.dsp-f:active{transform:scale(.95)}.dsp-f .dsp-aa{font-size:22px;line-height:1.1}.dsp-f small{font-size:12px}.dsp-f.on{background:var(--accent-soft)}
 .sw{position:relative;display:inline-block;width:46px;height:26px;flex:none}.sw input{opacity:0;width:0;height:0;position:absolute}.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s;cursor:pointer}.sw i:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.sw input:checked+i{background:var(--accent)}.sw input:checked+i:before{transform:translateX(20px)}
 html.pc-glass,html.pc-glass body,html.pc-glass .app,html.pc-glass .main{background:transparent!important}
-html.pc-glass body :is(.card,.tile,.rail,.main>.top,.chat-b,.duty-bar,.banner,details.sec,.scard,.prod,.chat-list,.chat-thread,.chat-h,.chat-f,.d2-card,.cart){background:color-mix(in srgb,var(--surface) var(--glass),transparent)!important}
-html.pc-glass body .rail{background:color-mix(in srgb,var(--bx-mnb,#0B1D4A) var(--glass),transparent)!important}
 /* ---- Business control (Dec 2026) ---- */
 .bz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px}.bz-head h2{margin:0;font-family:var(--font-display);font-size:24px}.bz-head p{margin:4px 0 0}
 .bz-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scrollbar-width:none}.bz-tabs::-webkit-scrollbar{display:none}
 .bz-tab{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer;transition:all .15s}
 .bz-tab:hover{border-color:var(--accent)}.bz-tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
-.bz-tab i{font-style:normal;background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}.bz-tab.on i{background:#fff;color:var(--accent)}
+.bz-tab i{font-style:normal;background:var(--bad);color:var(--surface);border-radius:999px;font-size:11px;padding:1px 7px}.bz-tab.on i{background:var(--accent-ink,#fff);color:var(--accent)}
 .bz-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
 .bz-kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .bz-kpi:after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:var(--accent-soft);opacity:.7}
@@ -1528,7 +1538,7 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 @media (min-width:821px){
   .nl .main>.nl-top.nl-sky{min-height:104px;padding:16px 22px!important;border-radius:22px;color:#fff;isolation:isolate}
   .nl .nl-skb{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;background:var(--sk)}
-  .nl-skb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,44,.5),rgba(6,12,44,.24) 32%,transparent 50%)}
+  .nl-skb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,44,.66),rgba(6,12,44,.6) 34%,transparent 66%)}
   .nl-skb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .nl-sky.dawn{--sk:linear-gradient(100deg,#2C2A78,#9A4A8E 38%,#EE8A6B 66%,#F2B36B);--m1:#6B4A8C;--m2:#4A3474;--m3:#2B1F52;--orb:#FFE9B0}
   .nl-sky.day{--sk:linear-gradient(100deg,#0B4FB3,#1D84D6 45%,#4FB3E8 75%,#6CC5EC);--m1:#3E6FA8;--m2:#1F7A5C;--m3:#0F5240;--orb:#FFE27A}
@@ -5267,7 +5277,7 @@ function applyTheme(){
   if (at.id && !appOwn("ac")) v = at.a;
   root.classList.add("forced"); root.classList.toggle("app-dark", dark); root.classList.toggle("app-light", !dark);
   if (window.TZThemes) TZThemes.apply(at.id, prefs.appStill); root.setAttribute("data-skin", at.id ? (dark ? "dark" : "light") : prefs.theme || state.settings.theme || "system"); root.setAttribute("data-ds", prefs.ds || "classic"); root.setAttribute("data-hero", prefs.hero || "navy"); root.setAttribute("data-herop", prefs.heroPat || "kitenge"); root.setAttribute("data-heroglow", prefs.heroGlow === false ? "off" : "on"); applySize(); applyBg(); applyBoxes();
-  root.style.setProperty("--accent", v[0]); root.style.setProperty("--accent-soft", v[1]); root.style.setProperty("--accent-ink", v[2]);
+  applyTheme.accent = v[0]; root.style.setProperty("--accent", v[0]); root.style.setProperty("--accent-soft", v[1]); root.style.setProperty("--accent-ink", v[2]);
   try { applyDisplay(); applyBg(); } catch(e){}
 }
 if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
@@ -6013,7 +6023,7 @@ function bxThemes(){
   var cur = bxTheme()[0];
   return '<h3 class="bx-t">' + T("Box themes") + '</h3><div class="bxt-l" role="radiogroup" aria-label="' + esc(T("Box themes")) + '">' + TZBoxes.list.map(function(x){
     var on = x[0] === cur;
-    return '<button type="button" role="radio" aria-checked="' + on + '" class="bxt-pv bxt-' + x[0] + (on ? " on" : "") + '" style="--g1:' + x[2][0] + ';--g2:' + x[2][1] + '" data-act="bxt-pick" data-v="' + x[0] + '"><span class="bxt-b">' + ic("sell") + '<b data-nt>' + fmtN(45000, 0) + '</b></span><span class="bxt-n"><span>' + T(x[1]) + '</span>' + (on ? ic("check") : "") + '</span></button>'; }).join("") + '</div><h3 class="bx-t">' + T("Colours") + '</h3>';
+    return '<button type="button" role="radio" aria-checked="' + on + '" class="bxt-pv bxt-' + x[0] + (on ? " on" : "") + '" style="--g1:' + x[2][0] + ';--g2:' + x[2][1] + '" data-act="bxt-pick" data-v="' + x[0] + '"><span class="bxt-b">' + ic("sell") + '<b data-nt>' + fmtN(45000, 0) + '</b></span><span class="bxt-n"><span>' + T(x[1]) + '</span>' + (on ? ic("check") : "") + '</span></button>'; }).join("") + '</div>';
 }
 function applyBoxes(){
   if (window.TZBoxes) TZBoxes.apply(prefs.boxT || "");
@@ -6024,14 +6034,16 @@ function applyBoxes(){
 }
 function boxPicker(){
   var sw = function(a, b){ return "background:linear-gradient(135deg," + a + "," + b + ")"; };
-  return '<div class="bxs">' + bxThemes() + '<p class="small" style="margin:0">' + T("Tap a part, then choose its colour. Only you see these colours, on this device.") + '</p>' + BX_PART.map(function(x){
+  return '<div class="bxs">' + bxThemes() + '<details class="lk-more" data-fold="bxparts"' + ((ui.fold || {}).bxparts || ui.bxOpen ? " open" : "") + '><summary><b>' + T("Boxes and buttons") + '</b><small>' + T(Object.keys(prefs.box || {}).length ? "My own" : "Default") + '</small>' + ic("cdown") + '</summary><div class="bxs"><p class="small" style="margin:0">' + T("Tap a part, then choose its colour. Only you see these colours, on this device.") + '</p>' + BX_PART.map(function(x){
     var c = bxCol(x[0]), on = ui.bxOpen === x[0], nm = T(x[1]), df = bxDef(x);
     return '<div class="bx-r' + (on ? " on" : "") + '"><button type="button" class="bx-h" data-act="bx-open" data-v="' + x[0] + '" aria-expanded="' + on + '"><i style="' + (c ? sw(c[2], c[3]) : sw(df[0], df[1])) + '"></i><b>' + nm + '</b><small>' + T(c ? c[1] : "Default") + '</small>' + ic(on ? "cup" : "cdown") + '</button>' +
       (on ? '<div class="bx-p" role="radiogroup" aria-label="' + esc(nm) + '">' + [["", "Default", df[0], df[1]]].concat(BX_COL).map(function(y){ var sel = (c ? c[0] : "") === y[0]; return '<button type="button" role="radio" aria-checked="' + sel + '" class="bx-c' + (sel ? " on" : "") + '" data-act="bx-pick" data-id="' + x[0] + '" data-v="' + y[0] + '"><i style="' + sw(y[2], y[3]) + '"></i>' + T(y[1]) + '</button>'; }).join("") + '</div>' : "") + '</div>'; }).join("") +
-    (Object.keys(prefs.box || {}).length ? '<div><button type="button" class="btn sm" data-act="bx-reset">↺ ' + T("Default colours") + '</button></div>' : "") + '</div>';
+    (Object.keys(prefs.box || {}).length ? '<div><button type="button" class="btn sm" data-act="bx-reset">↺ ' + T("Default colours") + '</button></div>' : "") + '</div></details></div>';
 }
 function lookTab(){ return ui.lookTab || "theme"; }
-function lookTabs(){ return '<div class="seg look-tabs full" role="tablist">' + [["theme","Theme"],["colour","Colour"],["boxes","Boxes and buttons"],["bg","Background"],["text","Text, eyes and display"]].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (x[0] === lookTab()) + '" class="' + (x[0] === lookTab() ? "on" : "") + '" data-act="look-tab" data-v="' + x[0] + '">' + T(x[1]) + '</button>'; }).join("") + '</div>'; }
+function lookTabs(){ return '<div class="seg look-tabs full" role="tablist">' + [["theme","Theme"],["colour","Colours"],["bg","Background"],["text","Text, eyes and display"]].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (x[0] === lookTab()) + '" class="' + (x[0] === lookTab() ? "on" : "") + '" data-act="look-tab" data-v="' + x[0] + '">' + T(x[1]) + '</button>'; }).join("") + '</div>'; }
+/* the colours in one place: the app's colour, how the Home boxes look, and (closed until needed) the colour of each part */
+function colourPicker(cur, act, note){ return '<h3 class="apt-t">' + T("Colour") + '</h3>' + (note ? '<p class="small" style="margin:0 0 8px">' + note + '</p>' : "") + swatchesHTML(cur, act) + '<div class="lk-gap"></div>' + boxPicker(); }
 function vMySettings(){
   var me = meStaff() || {}, d = disp(), skinName = T("Same as my device");
   SKINS.forEach(function(x){ if (x[0] === (prefs.theme || state.settings.theme)) skinName = T(x[1]); });
@@ -6039,9 +6051,9 @@ function vMySettings(){
   function grp(id, icon, title, sum, body){ return sec("my-" + id) + secHead("my-" + id, icon + " " + title, sum) + '<div class="card-b grid">' + body + '</div></details>'; }
   return '<div class="grid settings my-set">' +
     grp("prof", "👤", T("My profile"), '<span data-nt>' + esc(meName()) + '</span>', '<div class="prof-row">' + avHTML(meName(), myPhoto(), "lg") + '<div class="grow"><b data-nt>' + esc(meName()) + '</b><div class="small" data-nt>' + esc([me.phone, me.email].filter(Boolean).join(" · ")) + '</div><div class="small">' + T("Your duty days") + ': <b>' + esc(wDaysTxt(me)) + '</b></div></div><button type="button" class="btn" data-act="my-profile">' + ic("camera") + T("Edit profile") + '</button><button class="btn sm" data-act="my-sign">' + ic("key") + T("Change username or password") + '</button></div>') +
-    grp("theme", "🎨", T("Theme and colour"), skinName, appPicker() + skinPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this colour. The shop's colour stays the same for everyone else.") + '</p>' + swatchesHTML(appTheme().id && !appOwn("ac") ? "" : myAccent(), "pick-my-accent")) +
-    grp("box", "🟦", T("Boxes and buttons"), T(Object.keys(prefs.box || {}).length ? "My own" : bxTheme()[1]), boxPicker()) +
-    grp("bg", "🖼️", T("Background"), T(prefs.wbg && prefs.wbg[meWho()] ? "My own" : "Same as the shop"), bgPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this background, on this device.") + '</p>' + (prefs.wbg && prefs.wbg[meWho()] ? '<button type="button" class="btn sm" data-act="bg-shop">' + T("Use the shop's background") + '</button>' : "")) +
+    grp("theme", "🎨", T("Theme"), skinName, themePicker()) +
+    grp("colour", "🟦", T("Colours"), T(Object.keys(prefs.box || {}).length ? "My own" : bxTheme()[1]), colourPicker(appTheme().id && !appOwn("ac") ? "" : myAccent(), "pick-my-accent", T("Only you see this colour. The shop's colour stays the same for everyone else."))) +
+    grp("bg", "🖼️", T("Background"), T(prefs.wbg && prefs.wbg[meWho()] ? "My own" : "Same as the shop"), bgPicker() + '<p class="small" style="margin:6px 0 0">' + T("Only you see this background, on this device.") + '</p>' + (prefs.wbg && prefs.wbg[meWho()] ? '<button type="button" class="btn sm" data-act="bg-shop">' + T("Use the shop's background") + '</button>' : "") + glassCard()) +
     grp("text", "🔠", T("Text, eyes and display"), (d.eye ? T("Eye protection") + " · " : "") + (d.tz || 100) + "%", '<p class="small" style="margin:0">' + T("Make words and buttons bigger or smaller on this device.") + '</p>' + displayCard()) +
     '<section class="card"><div class="card-b toolbar"><button type="button" class="btn" data-act="look-reset">↺ ' + T("Back to default look") + '</button><span class="small">' + T("Theme, colour, background, text, eyes and see-through go back to how they were at the start.") + '</span></div></section>' +
     grp("duty", "⏰", T("Duty reminder"), T(DUTY_REM.filter(function(x){ return x[0] === dutyRemPick(); })[0][1]), dutyRemCard()) +
@@ -6053,7 +6065,7 @@ function sec(id){ return '<details class="sec" data-sec="' + id + '"' + (ui.open
 function vSettings(){
   var st = state.settings, known = CURRENCIES.some(function(c){ return c[0] === st.currency && c[0] !== "other"; });
   var themeName = "Same as my device"; SKINS.forEach(function(x){ if (x[0] === (prefs.theme || st.theme)) themeName = x[1]; }); if (appTheme().id) themeName = appTheme().name;
-  var dot = '<span class="dot" style="background:' + (ACCENTS[st.accent] || ACCENTS.shoppro).l[0] + '"></span>';
+  var dot = '<span class="dot" style="background:' + (appTheme().id && !appOwn("ac") ? appTheme().a : (ACCENTS[st.accent] || ACCENTS.shoppro).l)[0] + '"></span>';
   return '<div class="grid settings">' +
     sec("logo") + secHead("logo", "Shop logo", st.logo ? "Your own logo" : "Using the ShopPro logo") +
     '<div class="card-b"><div class="logo-row">' + logoHTML() + '<div class="grid" style="gap:8px"><p class="small" style="margin:0">Your logo shows on the sign-in page and at the top of every page. A square picture works best.</p><div class="toolbar">' +
@@ -6090,10 +6102,9 @@ function vSettings(){
     sec("look") + secHead("look", "Appearance", dot + '<span>' + themeName + '</span>' + (appTheme().id && !appOwn("ac") ? "" : ' · <span>' + (ACCENTS[st.accent] || ACCENTS.shoppro).name + '</span>') + ' · <span data-nt>' + langInfo(wantLang())[1] + '</span>') +
     '<div class="card-b form-grid">' +
     lookTabs() +
-    (lookTab() === "theme" ? '<div class="field full">' + appPicker() + skinPicker() + '</div>' : "") +
-    (lookTab() === "colour" ? '<div class="field full">' + swatchesHTML(appTheme().id && !appOwn("ac") ? "" : st.accent, "pick-accent") + '</div>' : "") +
-    (lookTab() === "boxes" ? '<div class="field full">' + boxPicker() + '</div>' : "") +
-    (lookTab() === "bg" ? '<div class="field full">' + bgPicker() + '</div>' : "") +
+    (lookTab() === "theme" ? '<div class="field full">' + themePicker() + '</div>' : "") +
+    (lookTab() === "colour" ? '<div class="field full">' + colourPicker(appTheme().id && !appOwn("ac") ? "" : st.accent, "pick-accent") + '</div>' : "") +
+    (lookTab() === "bg" ? '<div class="field full">' + bgPicker() + glassCard() + '</div>' : "") +
     (lookTab() === "text" ? '<div class="field full">' + displayCard() + '</div>' +
     '<div class="field"><label for="a-lang">Language</label>' + langSelect("a-lang", "lang") + '</div>' : "") +
     '<div class="full look-reset"><button type="button" class="btn" data-act="look-reset">↺ ' + T("Back to default look") + '</button></div>' +
@@ -7634,14 +7645,46 @@ function applyDisplay(){
   r.classList.toggle("fw-on", !!d.fw && +d.fw !== 400); r.style.setProperty("--fw", String(d.fw || 400));
   var f = null; FONTS.forEach(function(x){ if (x[0] === d.ff) f = x; });
   r.classList.toggle("ff-on", !!(f && f[2])); if (f && f[2]) r.style.setProperty("--ff", f[2]);
-  r.classList.toggle("glass", !!d.glass); r.style.setProperty("--glass", (100 - (d.glassL == null ? 50 : d.glassL)) + "%");
+  r.classList.toggle("glass", !!d.glass);
   var pcg = !!(d.glass && window.tanzaPC && window.tanzaPC.glass && !(document.body && document.body.classList.contains("has-bg")));
   r.classList.toggle("pc-glass", pcg); if (window.tanzaPC && window.tanzaPC.glass && applyDisplay.pc !== pcg){ applyDisplay.pc = pcg; try { window.tanzaPC.glass(pcg); } catch(e){} }
+  glassFit(pcg ? "pc" : d.glass && document.body && document.body.classList.contains("has-bg") ? "bg" : "", d.glassL == null ? 50 : d.glassL);
   if (typeof applySize === "function") applySize();
+}
+/* Words stay readable on see-through panels in every theme. It takes the worst thing that can be behind a panel (white behind a dark one,
+   black behind a light one; the blur filter of .glass softens that, the see-through window of the PC app cannot), lets the slider go only
+   as far as the main words stay clear, and moves the other text colours towards the main one until they are clear too. */
+function rgbOf(h){ h = String(h || "").trim(); var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(h); if (!m) return null; h = m[1]; if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
+function mixRgb(a, b, k){ return a.map(function(x, i){ return x * k + b[i] * (1 - k); }); }
+function lumOf(c){ var l = c.map(function(x){ x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; }
+function contrastOf(a, b){ var x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function glassFit(kind, level){
+  var st = document.documentElement.style, names = ["muted", "good", "warn", "bad"], own = applyTheme.accent;
+  names.concat("glass", "glassr").forEach(function(n){ st.removeProperty("--" + n); }); if (own) st.setProperty("--accent", own);
+  if (!kind) return;
+  var cs = getComputedStyle(document.documentElement), get = function(n, d){ return rgbOf(cs.getPropertyValue("--" + n)) || rgbOf(d); };
+  var dark = effectiveDark(), ink = get("ink", dark ? "#FFFFFF" : "#000000"), surf = get("surface", dark ? "#161F1C" : "#FFFFFF");
+  var grey = function(v){ return [v, v, v]; }, onDark = kind === "pc" ? grey(255) : grey(112), behind = dark ? onDark : kind === "pc" ? grey(0) : grey(82);
+  /* the clearest panel on which this text still has the contrast c */
+  var least = function(panel, back, text, c){ var k = .2; while (k < 1 && contrastOf(text, mixRgb(panel, back, k)) < c) k += .02; return Math.min(1, k); };
+  var solid = function(min){ return 1 - (1 - min) * Math.min(90, level) / 90; };
+  var a = solid(least(surf, behind, ink, 7)), menu = get("bx-mnb", "#0B1D4A"), panel = mixRgb(surf, behind, a);
+  st.setProperty("--glass", (a * 100).toFixed(1) + "%");
+  st.setProperty("--glassr", (solid(least(menu, onDark, [211, 220, 242], 5.6)) * 100).toFixed(1) + "%");
+  names.concat("accent").forEach(function(n){ var c = get(n), k = 1; if (!c) return; while (k > 0 && contrastOf(mixRgb(c, ink, k), panel) < 5.3) k -= .05;
+    if (k < 1) st.setProperty("--" + n, "#" + mixRgb(c, ink, Math.max(0, k)).map(function(x){ return ("0" + Math.round(x).toString(16)).slice(-2); }).join("")); });
 }
 function dispRow(label, inner){ return '<div class="dsp-row"><span class="dsp-l">' + label + '</span>' + inner + '</div>'; }
 function dispPrevStyle(tz, fw, ff){ var f = null; FONTS.forEach(function(x){ if (x[0] === ff) f = x; }); return "font-size:" + (15 * (tz || 100) / 100).toFixed(1) + "px;font-weight:" + (fw || 400) + (f && f[2] ? ";font-family:" + f[2] : ""); }
 function dispGrp(icon, title, body){ return '<section class="dsp-grp"><h4><span class="dsp-ic">' + icon + '</span>' + title + '</h4>' + body + '</section>'; }
+/* see-through panels show the background, so they are chosen beside it */
+function glassCard(){
+  var d = disp();
+  return '<div class="dsp lk-gap">' + dispGrp("🪟", T("See-through"),
+      dispRow(T("See-through panels"), '<label class="sw"><input type="checkbox" data-disp="glass"' + (d.glass ? " checked" : "") + '><i></i></label>') +
+      (d.glass ? dispRow(T("How see-through"), '<input type="range" min="0" max="90" step="5" data-disp="glassL" value="' + (d.glassL == null ? 50 : d.glassL) + '"><b class="dsp-v" data-nt>' + (d.glassL == null ? 50 : d.glassL) + '%</b>') : "") +
+      '<p class="small dsp-note">' + T("You see the background picture through the app. It needs a background picture or pattern.") + (d.glass && !(document.body.classList.contains("has-bg") || window.tanzaPC) ? ' <b>' + T(isStaff() ? "Ask the owner to set a background." : "Set one in Background.") + '</b>' : "") + '</p>') + '</div>';
+}
 function displayCard(){
   var d = disp(), tz = d.tz || Math.round(((SIZES.filter(function(x){ return x[0] === curSize(); })[0] || [0,0,1])[2]) * 100);
   return '<div class="dsp">' +
@@ -7654,10 +7697,6 @@ function displayCard(){
       dispRow(T("Eye protection"), '<label class="sw"><input type="checkbox" data-disp="eye"' + (d.eye ? " checked" : "") + '><i></i></label>') +
       (d.eye ? dispRow(T("Warmth"), '<input type="range" min="10" max="70" step="5" data-disp="eyeL" value="' + (d.eyeL == null ? 35 : d.eyeL) + '"><b class="dsp-v" data-nt>' + (d.eyeL == null ? 35 : d.eyeL) + '%</b>') : "") +
       '<p class="small dsp-note">' + T("A warm screen that is easier on your eyes, especially at night.") + '</p>') +
-    dispGrp("🪟", T("See-through"),
-      dispRow(T("See-through panels"), '<label class="sw"><input type="checkbox" data-disp="glass"' + (d.glass ? " checked" : "") + '><i></i></label>') +
-      (d.glass ? dispRow(T("How see-through"), '<input type="range" min="0" max="90" step="5" data-disp="glassL" value="' + (d.glassL == null ? 50 : d.glassL) + '"><b class="dsp-v" data-nt>' + (d.glassL == null ? 50 : d.glassL) + '%</b>') : "") +
-      '<p class="small dsp-note">' + T("You see the background picture through the app. It needs a background picture or pattern.") + (d.glass && !(document.body.classList.contains("has-bg") || window.tanzaPC) ? ' <b>' + T(isStaff() ? "Ask the owner to set a background." : "Set one in Background.") + '</b>' : "") + '</p>') +
     (state.staff.some(function(w){ return w.active !== false; }) ? dispGrp("👥", T("On duty today"),
       dispRow(T("Show on Home"), '<label class="sw"><input type="checkbox" data-disp="duty"' + (d.duty === false ? "" : " checked") + '><i></i></label>') +
       '<p class="small dsp-note">' + T("Only you see this change. Duty reminders keep working.") + '</p>') : "") +
@@ -7717,18 +7756,25 @@ function elastic(){
   });
 }
 document.addEventListener("toggle", function(e){ if (e.target.closest && e.target.closest("main")) elastic(); }, true);
-/* themes for the whole app: tiny pictures of the app, still ones first, then the ones that move */
-function appPicker(){
-  if (!window.TZThemes) return "";
-  var cur = appTheme(), one = function(x){ var on = x.id === cur.id;
-    return '<button type="button" role="radio" aria-checked="' + on + '" class="apt-pv' + (on ? " on" : "") + '" data-act="apt-pick" data-v="' + x.id + '">' + TZThemes.mini(x, x.b || TZBoxes.get(x.box)[2]) + '<span class="apt-n"><span>' + T(x.name) + '</span>' + (on ? ic("check") : "") + '</span></button>'; };
-  /* three short lists instead of one long one; it opens on the list of the theme in use */
-  var kind = function(x){ return x.mv ? "mv" : x.d ? "dark" : "light"; }, tab = ui.aptTab || kind(cur), tabs = [["light", "Light"], ["dark", "Dark"], ["mv", "Moving"]];
-  return '<div class="apt-w"><h3 class="apt-t" style="margin-bottom:8px">' + T("App themes") + '</h3><div class="apt-tabs" role="tablist" aria-label="' + esc(T("App themes")) + '">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? "on" : "") + '" data-act="apt-tab" data-v="' + t[0] + '">' + T(t[1]) + ' <small data-nt>' + TZThemes.list.filter(function(x){ return kind(x) === t[0]; }).length + '</small></button>'; }).join("") + '</div>' +
-    '<div class="apt-l" style="margin-top:12px" role="radiogroup" aria-label="' + esc(T("App themes")) + '">' + TZThemes.list.filter(function(x){ return kind(x) === tab; }).map(one).join("") + '</div>' +
+/* the plain light and dark looks, drawn like the themes so they stand in the same lists: page, card, inner, line, words, soft words */
+var SKIN_V = {cream:["#F6EFE3","#FFFCF6","#FAF5EC","#E6DCCB","#2A2118","#6E6253"], mint:["#E7F4EE","#FFFFFF","#F3FAF6","#CFE5DA","#14241C","#58705F"], sky:["#E8F1FA","#FFFFFF","#F3F8FD","#D2E1F0","#13202E","#566779"], blush:["#F8ECEE","#FFFFFF","#FCF4F5","#EDD5DA","#2A1A1E","#735E63"], contrast:["#FFFFFF","#FFFFFF","#F2F2F2","#000000","#000000","#1F1F1F"],
+  dark:["#0E1412","#161F1C","#121A17","#28332F","#E6EDE9","#93A19B"], midnight:["#0B1530","#13204A","#0E1A3B","#24336A","#E7ECFA","#9AA8CF"], forest:["#0C1A12","#13261B","#0F1F16","#22402E","#E4F1E8","#93AE9C"]};
+/* every theme in one place, in three short lists: light, dark and moving. "Same as my device" stands above them.
+   The first one, Tanza, is the app's own light look */
+function themePicker(){
+  if (!window.TZThemes) return skinPicker();
+  var cur = appTheme(), skin = cur.id ? "" : prefs.theme || state.settings.theme || "system", tz = TZThemes.get(""), acc = ACCENTS[myAccent()] || ACCENTS.shoppro;
+  var card = function(on, act, v, x, name){ return '<button type="button" role="radio" aria-checked="' + on + '" class="apt-pv' + (on ? " on" : "") + '" data-act="' + act + '" data-v="' + v + '">' + TZThemes.mini(x, x.b || TZBoxes.get(x.box)[2]) + '<span class="apt-n"><span>' + T(name) + '</span>' + (on ? ic("check") : "") + '</span></button>'; };
+  var skins = function(dark){ return SKINS.filter(function(x){ return SKIN_V[x[0]] && !!x[2] === dark; }).map(function(x){ return card(x[0] === skin, "pick-skin", x[0], Object.assign({}, tz, {v:SKIN_V[x[0]], a:dark ? acc.d : acc.l}), x[1]); }); };
+  var kind = function(x){ return x.mv ? "mv" : x.d ? "dark" : "light"; }, apps = function(k){ return TZThemes.list.filter(function(x){ return x.id && kind(x) === k; }).map(function(x){ return card(x.id === cur.id, "apt-pick", x.id, x, x.name); }); };
+  var lists = {light:[card(skin === "light", "pick-skin", "light", tz, tz.name)].concat(apps("light"), skins(false)), dark:skins(true).concat(apps("dark")), mv:apps("mv")};
+  /* it opens on the list of the theme in use */
+  var tab = ui.aptTab || (cur.id ? kind(cur) : effectiveDark() ? "dark" : "light"), tabs = [["light", "Light"], ["dark", "Dark"], ["mv", "Moving"]], lab = esc(T("App themes"));
+  return '<div class="apt-w"><button type="button" class="skin skin-system lk-sys' + (skin === "system" ? " on" : "") + '" aria-pressed="' + (skin === "system") + '" data-act="pick-skin" data-v="system"><i></i><span>' + T("Same as my device") + '</span>' + (skin === "system" ? ic("check") : "") + '</button>' +
+    '<div class="apt-tabs" role="tablist" aria-label="' + lab + '">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? "on" : "") + '" data-act="apt-tab" data-v="' + t[0] + '">' + T(t[1]) + ' <small data-nt>' + lists[t[0]].length + '</small></button>'; }).join("") + '</div>' +
+    '<div class="apt-l" style="margin-top:12px" role="radiogroup" aria-label="' + lab + '">' + lists[tab].join("") + '</div>' +
     (cur.mv ? dispRow(T("Moving background"), '<label class="sw"><input type="checkbox" data-input="apt-move" aria-label="' + esc(T("Moving background")) + '"' + (prefs.appStill ? "" : " checked") + '><i></i></label>') +
-      (calmMotion() ? '<p class="small" style="margin:6px 0 0">' + T("This device is set to less motion, so the background stands still.") + '</p>' : "") : "") +
-    '<h3 class="apt-t">' + T("Light and dark") + '</h3></div>';
+      (calmMotion() ? '<p class="small" style="margin:6px 0 0">' + T("This device is set to less motion, so the background stands still.") + '</p>' : "") : "") + '</div>';
 }
 function skinPicker(){
   var t = appTheme().id ? "" : prefs.theme || state.settings.theme || "system";
@@ -9385,7 +9431,7 @@ document.addEventListener("click", function(ev){
     case "hrs-view": modal(T("Opening hours"), hoursView(), T("Close"), function(){ return true; }); return;
     case "apt-tab": { var sp1 = window.scrollY; ui.aptTab = v; render(); window.scrollTo(0, sp1); return; }
     case "apt-pick": { var ax = TZThemes.get(v), sp0 = window.scrollY; if (v) prefs.appT = v; else delete prefs.appT; delete prefs.appO; delete prefs.box; if (ax.box) prefs.boxT = ax.box; else delete prefs.boxT; savePrefs(); applyTheme(); render(); window.scrollTo(0, sp0); toast(tf("Theme: {0}", T(ax.name))); return; }
-    case "pick-skin": if (prefs.appT){ delete prefs.appT; delete prefs.appO; delete prefs.boxT; } prefs.theme = v; savePrefs(); render(); return;
+    case "pick-skin": if (prefs.appT){ delete prefs.appT; delete prefs.appO; delete prefs.boxT; delete prefs.box; } prefs.theme = v; savePrefs(); render(); return;
     case "pick-my-accent": prefs.accentBy = prefs.accentBy || {}; prefs.accentBy[meWho()] = v; savePrefs(); appKeep("ac"); applyTheme(); render(); return;
     case "pick-accent": appKeep("ac"); state.settings.accent = v; logIt("Changed the app colour"); commit(); render(); return;
     case "pick-size": prefs.textSize = v; if (prefs.disp && prefs.disp[dispKey()]) delete prefs.disp[dispKey()].tz; savePrefs(); applySize(); render(); document.querySelectorAll(".more-ov .seg button[data-act=pick-size]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-v") === v); }); return;
