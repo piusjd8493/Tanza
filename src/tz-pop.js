@@ -12,12 +12,21 @@
   css.textContent =
     ".tzp-r{position:fixed;z-index:2147483600;pointer-events:none;width:0;height:0}.tzp-r i{position:absolute;border-radius:50%}.tzp-r .o{left:-26px;top:-26px;width:46px;height:46px;border:3px solid #F97A16}.tzp-r .d{left:-4px;top:-4px;width:8px;height:8px}" +
     ".overlay>.modal,.overlay>.sheet{animation:none}" +
+    /* cards that rise under the mouse stay down while the page scrolls below it, and under a finger */
+    "html.tz-scr body :is(.rbox,.bead-card,.tile,.d2-q,.d2-card,.nl-card,.tzm-p,.kpi):hover{transform:none!important}@media (hover:none){html body :is(.rbox,.bead-card,.tile,.d2-q,.d2-card,.nl-card,.tzm-p,.kpi):hover{transform:none!important}}" +
     ".tzp-ov{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));background:rgba(8,16,44,.55)}" +
     ".tzp{position:relative;width:100%;max-width:600px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;background:var(--sf,#fff);color:var(--ink,#14203a);box-shadow:0 30px 80px -10px rgba(4,12,50,.6)}" +
     ".tzp-h{flex:none;position:relative;display:flex;align-items:center;gap:14px;padding:20px 62px 34px 20px;color:#fff;background:linear-gradient(120deg,#0C3CCB,#2059FB 60%,#4F86FF)}.tzp-h:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:22px;background:var(--sf,#fff);clip-path:ellipse(76% 100% at 32% 100%)}.tzp-h:before{content:'';position:absolute;left:0;right:0;bottom:2px;height:24px;background:#F97A16;clip-path:ellipse(76% 100% at 38% 100%)}" +
     ".tzp-x{position:absolute!important;top:14px;right:14px;z-index:2;width:42px;height:42px;min-height:0!important;padding:0!important;border:0;border-radius:50%!important;background:rgba(255,255,255,.2)!important;color:#fff!important;font-size:18px;line-height:1;cursor:pointer}" +
     ".tzp-b{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 20px 22px;display:grid;gap:14px;align-content:start}.tzp-b>*{min-width:0}@media (max-width:560px){.tzp-b{padding:6px 15px 18px}.tzp-h{padding-left:15px}}";
   (document.head || document.documentElement).appendChild(css);
+
+  /* ---------- scrolling ---------- */
+  var scrT = 0;
+  addEventListener("scroll", function () {
+    if (scrT) clearTimeout(scrT); else document.documentElement.classList.add("tz-scr");
+    scrT = setTimeout(function () { scrT = 0; document.documentElement.classList.remove("tz-scr"); }, 160);
+  }, { capture: true, passive: true });
 
   /* ---------- touch ---------- */
   function touchable(t) {

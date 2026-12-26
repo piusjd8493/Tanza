@@ -55,10 +55,14 @@ if [ -n "$MA" ] && ! grep -q setTextZoom "$MA"; then
 import re,sys
 p=sys.argv[1];s=open(p).read()
 add='''
+    private boolean lookSet = false; /* only at the start: coming back from the home screen must not cover the see-through window */
+
     @Override
     public void onStart() {
         super.onStart();
         try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
+        if (lookSet) return;
+        lookSet = true;
         try {
             String c = getSharedPreferences("tanza-look", MODE_PRIVATE).getString("page", "");
             if (c.length() == 7) getBridge().getWebView().setBackgroundColor(android.graphics.Color.parseColor(c));
