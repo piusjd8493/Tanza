@@ -893,7 +893,7 @@
     L.upd = tr("A new version is ready. Open your profile to update.");
     var c = { k: CFG.apiKey, p: CFG.projectId, rt: u.refreshToken, L: L, X: (!buyer && window.__spLogWords && window.__spLogWords()) || [], ver: TZ_VER, ut: lsGet("tz-upd-told") || "", ur: lsGet("tz-upd-rem") || "" };
     if (buyer) { c.buyer = u.uid; c.bo = (window.__tzmBg && window.__tzmBg()) || { o: [], s: [] }; }
-    else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; c.ns = info.ns || []; c.nsT = info.nsT || ""; c.nsB = info.nsB || ""; }
+    else if (T && info.sid && lsGet("sp-alerts-off") !== "1") { c.T = T; c.sid = info.sid; c.pub = info.pub || ""; c.who = info.who || "owner"; c.rem = info.rem || []; c.ns = info.ns || []; c.nsT = info.nsT || ""; c.nsB = info.nsB || ""; c.ao = info.ao || []; c.aoT = info.aoT || ""; c.aoB = info.aoB || ""; }
     else return;
     BR.dispatchEvent({ label: "com.tanza.check", event: "sync", details: { c: JSON.stringify(c), t: Date.now() } }).catch(function () {});
   }
@@ -953,7 +953,7 @@
       var exact = false; try { exact = (await LN.checkExactNotificationSetting()).exact_alarm === "granted"; } catch (e) {}
       var sig = JSON.stringify([exact, list]); if (old.sig === sig) return;
       if (list.length && !(await alertsSetup(false))) return;
-      var now = Date.now(), ids = list.map(function (x) { return { id: 20000000 + Math.floor(x.at / 60000) % 10000000, at: x.at }; }), keep = {};
+      var now = Date.now(), ids = list.map(function (x) { return { id: (x.k === "out" ? 30000000 : 20000000) + Math.floor(x.at / 60000) % 10000000, at: x.at }; }), keep = {};
       ids.forEach(function (x) { keep[x.id] = 1; });
       var gone = (old.l || []).filter(function (x) { return x.at > now && !keep[x.id]; });
       if (gone.length) await LN.cancel({ notifications: gone.map(function (x) { return { id: x.id }; }) });
