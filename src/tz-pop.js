@@ -1,11 +1,12 @@
 /* Tanza: the touch feel, shared by the shop, buyer and admin apps.
-   1. Everything you can tap sinks under the finger and springs back, with a small ring where you touched.
-   2. Popups grow out of the place you touched. TzPop.open() makes Tanza's own details popup.
+   1. Everything you can tap sinks a little when it is tapped, with a small ring where you touched. A finger that only starts a scroll
+      moves nothing: buttons that shrank and sprang back under every scroll made the whole screen shake.
+   2. Popups open towards the place you touched, in one short and steady step. TzPop.open() makes Tanza's own details popup.
    People who asked their phone for less motion get none of it. */
 (function () {
   if (window.TzPop) return;
   var TAP = "button,a[href],summary,[role=button],[data-act],[data-go],label.chk,.tz-pin", MAIN = ".primary,.pri,.good,.tz-pin,.mt button,.nav button";
-  var SPRING = "cubic-bezier(.2,1.5,.4,1)", last = { x: 0, y: 0, t: 0 }, down = null;
+  var EASE = "cubic-bezier(.2,.8,.3,1)", last = { x: 0, y: 0, t: 0 }, down = null;
   function calm() { try { return !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } }
   var css = document.createElement("style");
   css.textContent =
@@ -24,20 +25,22 @@
     if (el.classList.contains("tz-pin")) return el.querySelector("i"); /* the pin itself is moved by the map */
     var r = el.getBoundingClientRect(); return r.height > innerHeight * 0.5 ? null : el;
   }
-  function up(pop) {
+  function depth(el) { var w = el.offsetWidth || 40; return w > 420 ? 0.992 : w > 180 ? 0.98 : 0.94; }
+  function up(back) {
     if (!down) return; var d = down; down = null; d.a.cancel();
-    if (pop) d.el.animate({ scale: [d.k, 1 + (1 - d.k) * 0.6, 1 - (1 - d.k) * 0.15, 1] }, { duration: 360, easing: "ease-out" });
+    if (back) d.el.animate({ scale: [d.k, 1] }, { duration: 130, easing: "ease-out" });
   }
   document.addEventListener("pointerdown", function (e) {
     last = { x: e.clientX, y: e.clientY, t: Date.now() }; up(false);
-    if (e.button || calm()) return; var el = touchable(e.target); if (!el) return;
-    var w = el.offsetWidth || 40, k = w > 420 ? 0.985 : w > 180 ? 0.96 : 0.88;
+    if (e.pointerType !== "mouse" || e.button || calm()) return; var el = touchable(e.target); if (!el) return; /* a finger may be scrolling: it waits for the tap */
+    var k = depth(el);
     down = { el: el, k: k, a: el.animate({ scale: [1, k] }, { duration: 90, easing: "ease-out", fill: "forwards" }) };
   }, true);
   document.addEventListener("pointerup", function () { up(true); }, true);
   document.addEventListener("pointercancel", function () { up(false); }, true);
   document.addEventListener("click", function (e) {
     if (!e.clientX && !e.clientY || calm()) return; var el = touchable(e.target); if (!el) return;
+    if (e.pointerType && e.pointerType !== "mouse") el.animate({ scale: [depth(el), 1] }, { duration: 150, easing: "ease-out" });
     var r = document.createElement("div"); r.className = "tzp-r"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; r.innerHTML = '<i class="o"></i>';
     document.body.appendChild(r);
     r.firstChild.animate({ transform: ["scale(.2)", "scale(1.25)"], opacity: [0.9, 0] }, { duration: 420, easing: "ease-out", fill: "forwards" });
@@ -55,8 +58,9 @@
   }
   function grow(ov, card) {
     if (calm() || !card) return; from(card);
-    ov.animate({ opacity: [0, 1] }, { duration: 160 });
-    card.animate([{ transform: "scale(.25)", opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], { duration: 380, easing: SPRING });
+    if (/(^| )swap( |$)/.test(ov.className)) return; /* one box after another: it is simply there */
+    ov.animate({ opacity: [0, 1] }, { duration: 120 });
+    card.animate({ transform: ["scale(.97)", "none"], opacity: [0, 1] }, { duration: 150, easing: EASE });
   }
   function watch() {
     new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && /(^| )(overlay|pw-ov)( |$)/.test(n.className)) grow(n, n.firstElementChild); }); }); }).observe(document.body, { childList: true });
@@ -69,7 +73,7 @@
     if (!cur) return false; var c = cur; cur = null; document.documentElement.style.overflow = c.of;
     c.ov.style.pointerEvents = "none"; if (c.back && c.back.isConnected) try { c.back.focus({ preventScroll: true }); } catch (e) {}
     if (now === true || calm()) c.ov.remove();
-    else { c.ov.animate({ opacity: [1, 0] }, { duration: 190, fill: "forwards" }); c.card.animate({ transform: ["none", "scale(.3)"] }, { duration: 190, easing: "ease-in", fill: "forwards" }).onfinish = function () { c.ov.remove(); }; }
+    else { c.ov.animate({ opacity: [1, 0] }, { duration: 120, fill: "forwards" }); c.card.animate({ transform: ["none", "scale(.98)"] }, { duration: 120, easing: "ease-in", fill: "forwards" }).onfinish = function () { c.ov.remove(); }; }
     if (c.done) c.done(); return true;
   }
   window.TzPop = {
@@ -80,7 +84,6 @@
       var card = ov.firstChild; if (o.label) card.setAttribute("aria-label", o.label);
       cur = { ov: ov, card: card, done: o.done, back: document.activeElement, of: document.documentElement.style.overflow }; document.documentElement.style.overflow = "hidden";
       document.body.appendChild(ov); grow(ov, card); card.focus({ preventScroll: true });
-      if (!calm()) Array.prototype.slice.call(ov.querySelectorAll(".tzp-b>*"), 0, 8).forEach(function (x, i) { x.animate({ transform: ["translateY(22px)", "none"], opacity: [0, 1] }, { duration: 320, delay: 90 + i * 45, easing: "cubic-bezier(.2,.8,.25,1)", fill: "backwards" }); });
       ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".tzp-x")) close(); });
       return card;
     },

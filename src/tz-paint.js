@@ -1,0 +1,59 @@
+/* Tanza: drawing without a flash. Shared by the shop, worker, buyer and admin apps.
+   TzPaint.into(box, html, o) puts html in the box and keeps a clean copy of it. The next drawing is compared with that copy and only the
+   parts that are different are changed: pictures do not blink, an open part stays open, the page does not jump and a moving finger keeps
+   scrolling. If the screen does not look as expected, that part is simply drawn again.
+   o.keep   compare with the last drawing (without it everything is drawn again)
+   o.fresh  the name of an element that is always drawn again, for example "MAIN"
+   o.reset  a box somebody typed in goes back to what the html says */
+(function () {
+  if (window.TzPaint) return;
+  var fresh = "", WHOLE = /^(INPUT|TEXTAREA|SELECT|SVG|IMG|VIDEO|AUDIO|CANVAS|IFRAME)$/i, FIELD = "input,textarea,select";
+  function pair(raw, live) { raw.__l = live; for (var a = raw.firstChild, b = live.firstChild; a && b; a = a.nextSibling, b = b.nextSibling) pair(a, b); }
+  function make(raw) { var c = document.importNode(raw, true); pair(raw, c); return c; }
+  function dirty(e) {
+    if (e.type === "checkbox" || e.type === "radio") return e.checked !== e.defaultChecked;
+    if (e.nodeName === "SELECT") return Array.prototype.some.call(e.options, function (x) { return x.selected !== x.defaultSelected; }) && !(e.selectedIndex === 0 && !e.querySelector("option[selected]"));
+    return e.value !== e.defaultValue;
+  }
+  function same(a, b) { return !a.__d && !(fresh && a.nodeType === 1 && (a.nodeName === fresh || a.querySelector(fresh))) && a.isEqualNode(b); }
+  function swap(o, n) { o.__l.replaceWith(make(n)); }
+  function patch(o, n) {
+    var live = o.__l, names = {}, i, v;
+    if (o.nodeType !== 1 || o.nodeName !== n.nodeName || WHOLE.test(o.nodeName) || o.nodeName === fresh) return swap(o, n);
+    for (i = 0; i < o.attributes.length; i++) names[o.attributes[i].name] = 1;
+    for (i = 0; i < n.attributes.length; i++) names[n.attributes[i].name] = 1;
+    var ch = Object.keys(names).filter(function (x) { return o.getAttribute(x) !== n.getAttribute(x); });
+    for (i = 0; i < ch.length; i++) if (live.getAttribute(ch[i]) !== o.getAttribute(ch[i])) return swap(o, n);
+    if (!kids(o, n, live)) return swap(o, n);
+    for (i = 0; i < ch.length; i++) { v = n.getAttribute(ch[i]); if (v == null) live.removeAttribute(ch[i]); else live.setAttribute(ch[i], v); }
+    /* a card that was short enough before is measured again */
+    if (live.classList.contains("see-ok") && !(live.nextElementSibling && live.nextElementSibling.classList.contains("see-more"))) live.classList.remove("see-ok");
+    n.__l = live;
+  }
+  /* false: the screen was changed by something else, so this part cannot be compared */
+  function kids(o, n, live) {
+    var a = Array.prototype.slice.call(o.childNodes), b = Array.prototype.slice.call(n.childNodes), i, s = 0, ea = a.length, eb = b.length;
+    for (i = 0; i < ea; i++) if (!a[i].__l || a[i].__l.parentNode !== live) return false;
+    while (s < ea && s < eb && same(a[s], b[s])) { n.replaceChild(a[s], b[s]); s++; }
+    while (ea > s && eb > s && same(a[ea - 1], b[eb - 1])) { ea--; eb--; n.replaceChild(a[ea], b[eb]); }
+    if (ea === eb) { for (i = s; i < ea; i++) if (same(a[i], b[i])) n.replaceChild(a[i], b[i]); else patch(a[i], b[i]); return true; }
+    var at = s ? a[s - 1].__l.nextSibling : ea < a.length ? a[ea].__l : live.firstChild, mark = document.createComment(""), f = document.createDocumentFragment();
+    live.insertBefore(mark, at);
+    for (i = s; i < ea; i++) a[i].__l.remove();
+    for (i = s; i < eb; i++) f.appendChild(make(b[i]));
+    live.insertBefore(f, mark); mark.remove();
+    return true;
+  }
+  window.TzPaint = {
+    into: function (el, html, o) {
+      o = o || {}; var t = document.createElement("template"), was = el.__raw, ok = false; t.innerHTML = html; var raw = t.content;
+      if (o.keep && was && was.firstChild) try {
+        if (o.reset) Array.prototype.forEach.call(was.querySelectorAll(FIELD), function (x) { if (x.__l && dirty(x.__l)) for (var p = x; p; p = p.parentNode) p.__d = 1; });
+        fresh = o.fresh || ""; ok = kids(was, raw, el);
+      } catch (e) { ok = false; }
+      fresh = "";
+      if (!ok) { var c = make(raw); el.textContent = ""; el.appendChild(c); }
+      el.__raw = raw; return ok;
+    }
+  };
+})();

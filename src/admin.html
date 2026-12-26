@@ -250,7 +250,7 @@
   @media (min-width:900px){body.signed{padding-left:236px}.pho{display:none!important}}
   /* home */
   .att{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:none!important;color:var(--bad);padding:0;font-size:16px;font-weight:600;text-align:start}.att.ok{color:var(--good);cursor:default}
-  .kpis{gap:16px}.kpi,html.adm-dark .kpi{--c:#2563EB;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:16px 18px 18px;border:0;border-radius:20px;box-shadow:none;background:color-mix(in srgb,var(--c) 14%,var(--sf))!important;color:var(--ink);text-align:start;min-height:0;transition:transform .15s}.kpi:hover{transform:translateY(-2px)}
+  .kpis{gap:16px}.kpi,html.adm-dark .kpi{--c:#2563EB;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:16px 18px 18px;border:0;border-radius:20px;box-shadow:none;background:color-mix(in srgb,var(--c) 14%,var(--sf))!important;color:var(--ink);text-align:start;min-height:0;transition:transform .15s}
   .kpi.k1,html.adm-dark .kpi.k1{background:linear-gradient(135deg,#2059FB,#0C3CCB)!important;color:#fff;box-shadow:0 12px 24px -14px rgba(32,89,251,.8)}.k2{--c:#16A34A!important}.k3{--c:#7C3AED!important}.k4{--c:#F59E0B!important}
   .ci{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ci .ic:first-child{width:40px;height:40px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 26%,transparent);color:color-mix(in srgb,var(--c) 82%,var(--ink))}.ci .ic:last-child{width:20px;height:20px}.k1 .ci .ic:first-child{background:rgba(255,255,255,.2);color:#fff}
   .kpi .ci svg{position:static;opacity:1;align-self:auto}.msg:empty{min-height:0;margin:0}td a{color:var(--blue);text-decoration:none;font-weight:600}
@@ -296,7 +296,7 @@
   .ow-a{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.ow-a>:only-child{grid-column:-2}.ow-a :is(a,button){display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;padding:7px 2px;margin:0;border-radius:11px;background:none;color:var(--blue);font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap}.ow-a :is(a,button):hover{background:var(--soft)}html.adm-dark .ow-a :is(a,button){color:#9DB8FF}
   .ow-b{display:inline-flex;justify-content:flex-end;align-items:center;gap:4px;background:none!important;color:var(--blue);padding:8px 0;font-size:14px;white-space:nowrap;min-height:40px}html.adm-dark .ow-b{color:#9DB8FF}.ow-b .ic{width:18px;height:18px;transform:rotate(-90deg)}
   .pop-l{display:grid;gap:14px}.pop-l .ow-a{background:var(--soft);border-radius:16px;padding:4px}.pop-3{grid-template-columns:repeat(3,minmax(0,1fr))!important;text-align:center}.pop-3 b{font-size:20px}.pop-t{flex:1;min-width:0;position:relative;z-index:1}.pop-t b{display:block;font:700 19px/1.25 var(--fd);overflow-wrap:anywhere}.pop-t small{font-size:14px;opacity:.9}.tzp-h .bav{width:58px;height:58px;margin:0;font-size:19px;border:3px solid rgba(255,255,255,.85);z-index:1}.tzp-h .ow-t{z-index:1;cursor:default}.tzp-h .ow-t i{width:46px;height:46px;background:radial-gradient(closest-side,#fff 76%,transparent 78%),conic-gradient(var(--c) var(--p),rgba(255,255,255,.35) 0);color:#14203a}.tzp-h .ow-t small{color:#fff}.tzp .mp>.own-c:first-child{display:none}.tzp .mp{font-size:15px;line-height:1.7}.tzp .msg:empty{display:none}.tzp .ow-a>:only-child{grid-column:1/-1}.tzp .sh-i{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}@media (max-width:560px){.tzp-h{flex-wrap:wrap;gap:8px 14px}.pop-t{flex:1 1 calc(100% - 80px)}.pop-t b{font-size:18px}.tzp-h .ow-t{margin-inline-start:72px;display:flex;align-items:center;gap:8px}.tzp-h .ow-t i{width:38px;height:38px}}
-  .leaflet-popup-content-wrapper{border-radius:20px;animation:mpop .36s cubic-bezier(.2,1.5,.4,1);transform-origin:50% 100%}@keyframes mpop{from{transform:scale(.3);opacity:0}}.tz-pin i{animation:pinin .4s cubic-bezier(.2,1.6,.4,1) backwards}#smap.still .tz-pin i{animation:none}@keyframes pinin{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.tz-pin i{animation:none}}
+  .leaflet-popup-content-wrapper{border-radius:20px;animation:mpop .15s ease-out;transform-origin:50% 100%}@keyframes mpop{from{opacity:0}}.tz-pin i{animation:pinin .15s ease-out backwards}#smap.still .tz-pin i{animation:none}@keyframes pinin{from{opacity:0}}@media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.tz-pin i{animation:none}}
   .ow-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
   .ow-i{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}.ow-i>div{flex:1;min-width:0}.ow-i .bav{width:38px;height:38px;margin:0}.ow-i b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.ow-i small{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}.ow-i .cnts{margin:4px 0 0}.ow-i>:is(button,a){flex:none}
   .ow-all{width:100%;margin-top:12px;min-height:46px}.ow-e{border-top:1px solid var(--line)}.ow-e>summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.ow-e>summary::-webkit-details-marker{display:none}.ow-e>summary b{font-weight:600}.ow-e>summary .ic{color:var(--blue)}.ow-e[open]>summary .ic{transform:rotate(180deg)}.ow-e>p{margin:0 0 4px}
@@ -582,6 +582,7 @@
 <script src="tz-emoji.js"></script>
 <script src="tz-refresh.js"></script>
 <script src="tz-zoom.js"></script>
+<script src="tz-paint.js"></script>
 <script src="tz-map.js"></script>
 <script src="tz-pop.js"></script>
 <script src="tz-fit.js"></script>
@@ -800,11 +801,11 @@
     pts.forEach(function(p, i){ if (i % Math.max(1, Math.ceil(nb / 8)) === 0 || i === nb - 1) g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#2D6BE4" stroke="#fff" stroke-width="1.5"><title>' + esc(labs[i]) + ': ' + bars[i] + ' businesses</title></circle>'; });
     $("h-chart").innerHTML = g;
     /* recent payments */
-    $("h-pays").innerHTML = PAYS.length ? PAYS.slice(0, 5).map(function(p){ var r = rowOf(p.T) || {}, st = p.status === "pending" ? ["warnt", "w", "Waiting"] : p.status === "ok" ? ["okc", "y", "Approved"] : ["x", "n", "Not received"];
-      return '<div data-go="pays"><span class="hi ' + st[1] + '">' + ic(st[0]) + '</span><span class="hx"><b>' + nameHTML(p.T, r) + '</b><small>' + esc(p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months")) + ' · ' + st[2] + '</small></span><span class="hr"><b>' + (p.amount ? money(p.amount, cur) : "–") + '</b>' + ago(ms(p.at)) + '</span></div>'; }).join("") : '<div class="empty">No payments yet.</div>';
+    put("h-pays", PAYS.length ? PAYS.slice(0, 5).map(function(p){ var r = rowOf(p.T) || {}, st = p.status === "pending" ? ["warnt", "w", "Waiting"] : p.status === "ok" ? ["okc", "y", "Approved"] : ["x", "n", "Not received"];
+      return '<div data-go="pays"><span class="hi ' + st[1] + '">' + ic(st[0]) + '</span><span class="hx"><b>' + nameHTML(p.T, r) + '</b><small>' + esc(p.months === 12 ? "1 year" : (p.months || 1) + ((p.months || 1) === 1 ? " month" : " months")) + ' · ' + st[2] + '</small></span><span class="hr"><b>' + (p.amount ? money(p.amount, cur) : "–") + '</b>' + ago(ms(p.at)) + '</span></div>'; }).join("") : '<div class="empty">No payments yet.</div>');
     /* messages */
     var cv = SHOPS.filter(function(r){ return r.sup; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); }).slice(0, 4);
-    $("h-msgs").innerHTML = cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + nameHTML(r.id, r, true) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>';
+    put("h-msgs", cv.length ? cv.map(function(r){ return '<button type="button" data-hconv="' + esc(r.id) + '">' + avOf(r) + '<span class="hx"><b>' + nameHTML(r.id, r, true) + '</b><small>' + esc(r.sup.last || (r.sup.pay ? "Sent a payment" : "New message")) + '</small></span><span class="hr">' + (r.sup.at ? ago(ms(r.sup.at)) : "") + (r.sup.unread ? '<br><span class="nb">new</span>' : "") + '</span></button>'; }).join("") : '<div class="empty">No messages yet.</div>');
     /* mini map */
     if (TAB === "home" && window.L && $("f-map").open){ try {
       if (!HMAP){ HMAP = L.map("hmap", {zoomControl:true, maxZoom:20, scrollWheelZoom:false, attributionControl:false}).setView([-6.37, 34.89], 5); TzMap.add(L, HMAP, {menu:false}); HMAPL = L.layerGroup().addTo(HMAP); }
@@ -1007,6 +1008,8 @@
   function cntOf(r, sid){ return (r.cnt && r.cnt[sid]) || null; }
   function cntSum(r){ var w = 0, p = 0, v = 0, k = false; (r.list || []).forEach(function(x){ var c = cntOf(r, x.sid); if (c){ k = true; w += +c.w || 0; p += +c.p || 0; v += +c.v || +c.p || 0; } }); return k ? {w:w, p:p, v:v} : null; }
   function cntTxt(c){ return c ? '<span class="cnt">' + c.w + (c.w === 1 ? " worker" : " workers") + '</span><span class="cnt">' + c.p + (c.p === 1 ? " product" : " products") + (+c.v > +c.p ? ' · ' + c.v + ' counting every size' : "") + '</span>' : ""; }
+  /* a list keeps the rows that did not change, so it does not blink or jump while someone scrolls or reads it */
+  function put(id, h){ TzPaint.into($(id), h, {keep:true, reset:true}); }
   function drawAll(){
     var t = Date.now(); try { bcCount(); } catch(e){}
     $("s-acc").textContent = SHOPS.length;
@@ -1020,9 +1023,9 @@
     $("s-wk").textContent = TW; $("s-pr").textContent = TP; $("s-vr").textContent = TV; $("s-big").textContent = big && big.p ? big.n.split(" · ")[0] + " (" + big.p + ")" : "–";
     var pl = {}; SHOPS.forEach(function(r){ (r.list || []).forEach(function(s){ var k = (s.place || "").split(",").pop().trim() || "Place not set"; pl[k] = (pl[k] || 0) + 1; }); });
     var keys = Object.keys(pl).sort(function(a, b){ return pl[b] - pl[a]; });
-    $("places").innerHTML = keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>';
+    put("places", keys.length ? keys.map(function(k){ return '<span>' + esc(k) + ' · <b>' + pl[k] + '</b></span>'; }).join("") : '<span class="muted">No businesses yet.</span>');
     var gl = []; SHOPS.forEach(function(r){ Object.keys(r.gone || {}).forEach(function(sid){ var g = r.gone[sid] || {}; if (+g.at > Date.now() - 30 * DAY) gl.push({n:g.n || "Shop", at:+g.at, o:r.owner || pretty(r.id)}); }); });
-    gl.sort(function(a, b){ return b.at - a.at; }); $("gone-card").hidden = !gl.length; $("gone-list").innerHTML = gl.slice(0, 20).map(function(g){ return '<div>🏪 <b>' + esc(g.n) + '</b> · ' + esc(g.o) + ' · ' + day(g.at) + '</div>'; }).join("");
+    gl.sort(function(a, b){ return b.at - a.at; }); $("gone-card").hidden = !gl.length; put("gone-list", gl.slice(0, 20).map(function(g){ return '<div>🏪 <b>' + esc(g.n) + '</b> · ' + esc(g.o) + ' · ' + day(g.at) + '</div>'; }).join(""));
     drawShops(); drawPays(); drawConvs(); drawOwners(); drawMap(); badges(); drawHome(); popFresh();
     try { subSoonDraw(); subSoonAlerts(); bgSyncA(); } catch(e){}
   }
@@ -1048,7 +1051,7 @@
       var s = r.st; return f === "all" || (f === "soon" && s.on && s.left <= 7) || (f === "ended" && !s.on) || (f === "trial" && s.kind === "trial") || (f === "paid" && s.kind === "paid") || (f === "free" && (s.kind === "free" || s.kind === "legacy")) || (f === "pay" && pendingPay(r)) || (f === "multi" && (r.n || 0) > 1) || (f === "used" && !isDorm(r)) || (f === "dorm" && isDorm(r));
     }).sort(function(a, b){ if (f === "dorm") return idleDays(b) - idleDays(a); if (f === "used") return lastUse(b) - lastUse(a); return (pendingPay(b) ? 1 : 0) - (pendingPay(a) ? 1 : 0) || a.st.end - b.st.end; });
     SHOWN = list.map(function(r){ return r.id; });
-    $("shops").innerHTML = list.length ? list.map(function(r){ return shopHTML(r); }).join("") : '<p class="muted">No businesses match.</p>';
+    put("shops", list.length ? list.map(function(r){ return shopHTML(r); }).join("") : '<p class="muted">No businesses match.</p>');
     paintBulk();
   }
   /* one row in the list; part "live" or "form" gives the two halves of its popup */
@@ -1188,9 +1191,9 @@
       .sort(function(a, b){ return (a.owner || "~").localeCompare(b.owner || "~"); });
     /* people who opened Tanza but have not written a name, phone or business yet go in their own closed group at the end */
     var full = list.filter(function(r){ return !bare(r); }), empty = list.filter(bare), lim = q ? full.length : OWLIM;
-    $("owners").innerHTML = (full.length ? full.slice(0, lim).map(ownHTML).join("") : empty.length ? "" : '<p class="muted">' + (q ? "No businesses match." : "No owners yet.") + '</p>') +
+    put("owners", (full.length ? full.slice(0, lim).map(ownHTML).join("") : empty.length ? "" : '<p class="muted">' + (q ? "No businesses match." : "No owners yet.") + '</p>') +
       (full.length > lim ? '<button type="button" class="sec ow-all" data-owall>See more owners (' + (full.length - lim) + ')</button>' : "") +
-      (empty.length ? '<details class="ow-e"' + (OWEMPTY || q ? " open" : "") + '><summary><b>Not set up yet (' + empty.length + ')</b>' + ic("cdown") + '</summary><p class="muted">These people opened Tanza but have not added their name, phone or business yet.</p>' + empty.map(ownHTML).join("") + '</details>' : "");
+      (empty.length ? '<details class="ow-e"' + (OWEMPTY || q ? " open" : "") + '><summary><b>Not set up yet (' + empty.length + ')</b>' + ic("cdown") + '</summary><p class="muted">These people opened Tanza but have not added their name, phone or business yet.</p>' + empty.map(ownHTML).join("") + '</details>' : ""));
   }
   var OWLIM = 20, OWEMPTY = false;
   function bare(r){ return !r.owner && !r.phone && !r.name; }
@@ -1275,10 +1278,10 @@
   function drawMapLists(){
     var pins = mapPins().sort(function(a, c){ return (a.sh.name || "").localeCompare(c.sh.name || ""); }), none = [];
     SHOPS.forEach(function(r){ (r.list || []).forEach(function(sh){ if (!sh.geo) none.push({r:r, sh:sh}); }); });
-    $("maplist").innerHTML = pins.length ? '<h3>Businesses and owners on the map (' + pins.length + ')</h3><div class="mlist">' + pins.slice(0, MLIM).map(function(x){ var r = x.r, k = pinKey(x), who = x.sh.owner || r.owner;
-      return '<div class="mrow"><button type="button" class="mgo" data-mgo="' + esc(k) + '" title="Show on the map"><i style="background:' + pinCol(r) + '"></i><span><b data-nt>' + esc(x.sh.name) + '</b><small' + (who ? ' data-nt' : "") + '>' + esc(who || "Owner not set") + '</small></span></button><button type="button" class="ow-b" data-mx="' + esc(k) + '" aria-haspopup="dialog"><span>See more</span>' + ic("cdown") + '</button></div>'; }).join("") + '</div>' + (pins.length > MLIM ? '<button type="button" class="sec ow-all" data-mall>See more businesses (' + (pins.length - MLIM) + ')</button>' : "") : "";
-    $("nomap").innerHTML = none.length ? '<h3 style="margin:14px 0 4px">Not on the map yet (' + none.length + ')</h3><p class="muted" style="margin:0 0 6px">These owners have not opened Tanza with location on yet. You can still look up the place they wrote.</p><ul class="nomap">' + none.slice(0, NLIM).map(function(x){ var q = [x.sh.name, x.sh.place].filter(Boolean).join(", ");
-      return '<li><b data-nt>' + esc(x.sh.name) + '</b>' + (x.sh.place ? ' · <span data-nt>' + esc(x.sh.place) + '</span> · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search map</a>' : ' · <span class="muted">no place written</span>') + (x.r.phone ? ' · <a href="tel:' + esc(x.r.phone) + '">Call ' + esc(x.r.owner || "owner") + '</a>' : "") + '</li>'; }).join("") + '</ul>' + (none.length > NLIM ? '<button type="button" class="sec ow-all" data-nall>See more (' + (none.length - NLIM) + ')</button>' : "") : "";
+    put("maplist", pins.length ? '<h3>Businesses and owners on the map (' + pins.length + ')</h3><div class="mlist">' + pins.slice(0, MLIM).map(function(x){ var r = x.r, k = pinKey(x), who = x.sh.owner || r.owner;
+      return '<div class="mrow"><button type="button" class="mgo" data-mgo="' + esc(k) + '" title="Show on the map"><i style="background:' + pinCol(r) + '"></i><span><b data-nt>' + esc(x.sh.name) + '</b><small' + (who ? ' data-nt' : "") + '>' + esc(who || "Owner not set") + '</small></span></button><button type="button" class="ow-b" data-mx="' + esc(k) + '" aria-haspopup="dialog"><span>See more</span>' + ic("cdown") + '</button></div>'; }).join("") + '</div>' + (pins.length > MLIM ? '<button type="button" class="sec ow-all" data-mall>See more businesses (' + (pins.length - MLIM) + ')</button>' : "") : "");
+    put("nomap", none.length ? '<h3 style="margin:14px 0 4px">Not on the map yet (' + none.length + ')</h3><p class="muted" style="margin:0 0 6px">These owners have not opened Tanza with location on yet. You can still look up the place they wrote.</p><ul class="nomap">' + none.slice(0, NLIM).map(function(x){ var q = [x.sh.name, x.sh.place].filter(Boolean).join(", ");
+      return '<li><b data-nt>' + esc(x.sh.name) + '</b>' + (x.sh.place ? ' · <span data-nt>' + esc(x.sh.place) + '</span> · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search map</a>' : ' · <span class="muted">no place written</span>') + (x.r.phone ? ' · <a href="tel:' + esc(x.r.phone) + '">Call ' + esc(x.r.owner || "owner") + '</a>' : "") + '</li>'; }).join("") + '</ul>' + (none.length > NLIM ? '<button type="button" class="sec ow-all" data-nall>See more (' + (none.length - NLIM) + ')</button>' : "") : "");
   }
   function mvPaint(n){ document.querySelectorAll("#map-views [data-mv]").forEach(function(b){ var on = b.dataset.mv === n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); }
   $("hrf").addEventListener("click", function(){ if (window.__tzRefresh) window.__tzRefresh(); else location.reload(); });
@@ -1727,7 +1730,7 @@
   function drawConvs(){
     var q = String(CVQ || "").trim().toLowerCase();
     var list = SHOPS.filter(function(r){ return r.sup; }).filter(function(r){ if (CVF === "unread" && !r.sup.unread) return false; if (CVF === "pay" && !r.sup.pay) return false; if (q && String((r.name || "") + " " + (r.phone || "") + " " + r.id).toLowerCase().indexOf(q) < 0) return false; return true; }).sort(function(a, b){ return ms(b.sup.at) - ms(a.sup.at); });
-    $("conv-l").innerHTML = list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + avOf(r) + '<span><b><span class="cv-t">' + nameHTML(r.id, r) + '</span>' + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small data-nt>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></span></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>';
+    put("conv-l", list.length ? list.map(function(r){ return '<button class="conv-i' + (OPEN === r.id ? " on" : "") + '" data-conv="' + r.id + '">' + avOf(r) + '<span><b><span class="cv-t">' + nameHTML(r.id, r) + '</span>' + (MUTE[r.id] ? " 🔕" : "") + (r.sup.unread ? '<span class="dot">new</span>' : "") + (r.sup.pay ? ' <span class="pill warn">pay</span>' : "") + '</b><small data-nt>' + esc(r.sup.last || "") + '</small><small>' + (r.sup.at ? when(ms(r.sup.at)) : "") + '</small></span></button>'; }).join("") : '<p class="muted" style="padding:10px">No messages yet. When a business writes from "Help and payments", it shows here.</p>');
   }
   function openConv(id){
     OPEN = id; go("msgs"); $("conv").classList.add("open"); document.body.classList.add("conv-on"); drawConvs();
