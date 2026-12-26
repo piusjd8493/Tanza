@@ -36,10 +36,15 @@
     s.out = out; s.w = w;
   }
   var TEXT = ".nl-tt h1,.nl-shop b,.nav a>span:not(.badge)";
-  function fitText(el) {
-    var box = el.parentElement && el.parentElement.clientWidth, key = box + "|" + el.textContent; if (!box || seen.get(el) === key) return;
-    seen.set(el, key); var st = el.style; ["fontSize", "whiteSpace", "display", "webkitLineClamp", "webkitBoxOrient", "lineHeight", "overflowWrap", "hyphens"].forEach(function (k) { st[k] = ""; });
-    var room = el.clientWidth, full = el.scrollWidth; if (!room || full <= room) return;
+  var STY = ["fontSize", "whiteSpace", "display", "webkitLineClamp", "webkitBoxOrient", "lineHeight", "overflowWrap", "hyphens"];
+  /* first every change, then every measure, so the page is laid out once and not once for each word */
+  function fitAll() {
+    var L = Array.prototype.map.call(document.querySelectorAll(TEXT), function (el) { return [el, el.parentElement ? el.parentElement.clientWidth : 0]; }).filter(function (x) { x[2] = x[1] + "|" + x[0].textContent; return x[1] && seen.get(x[0]) !== x[2]; });
+    L.forEach(function (x) { seen.set(x[0], x[2]); var st = x[0].style; if (st.length) STY.forEach(function (k) { st[k] = ""; }); });
+    L.map(function (x) { return [x[0], x[0].clientWidth, x[0].scrollWidth]; }).forEach(function (x) { if (x[1] && x[2] > x[1]) fitText(x[0], x[1], x[2]); });
+  }
+  function fitText(el, room, full) {
+    var st = el.style;
     var size = parseFloat(getComputedStyle(el).fontSize) || 16, low = Math.min(size, Math.max(MIN, size * 0.72));
     st.fontSize = Math.max(low, Math.floor(size * room / full * 2) / 2 - 0.5) + "px";
     if (el.scrollWidth > el.clientWidth) { st.fontSize = Math.max(MIN, low - 1.5) + "px"; st.whiteSpace = "normal"; st.display = "-webkit-box"; st.webkitLineClamp = 2; st.webkitBoxOrient = "vertical"; st.lineHeight = 1.15; st.overflowWrap = "normal"; st.hyphens = "none";
@@ -48,7 +53,7 @@
       if (el.scrollWidth > el.clientWidth) { st.overflowWrap = "anywhere"; st.hyphens = "auto"; } }
   }
   var ro = window.ResizeObserver ? new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.isConnected) fit(x.target); else ro.unobserve(x.target); }); }) : null;
-  function run() { busy = false; document.querySelectorAll(SEL).forEach(function (el) { fit(el); if (ro) ro.observe(el); }); document.querySelectorAll(TEXT).forEach(fitText); }
+  function run() { busy = false; document.querySelectorAll(SEL).forEach(function (el) { fit(el); if (ro) ro.observe(el); }); fitAll(); }
   function soon() { if (busy) return; busy = true; requestAnimationFrame(run); }
   if (!seen) return;
   window.TzFit = { short: short, run: run };

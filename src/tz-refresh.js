@@ -9,7 +9,8 @@
     ".tzr.on{opacity:1!important}.tzr.go{transition:transform .25s,opacity .15s}" +
     ".tzr i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F26A0F,#1F3FA8);color:#fff;font-style:normal;font-size:15px}" +
     ".tzr.ready i{box-shadow:0 0 0 3px rgba(242,106,15,.3)}.tzr.spin i{animation:tzrs .8s linear infinite}@keyframes tzrs{to{transform:rotate(360deg)}}" +
-    "@media (prefers-color-scheme:dark){.tzr{background:#1f2633;color:#eef2f8}}";
+    "@media (prefers-color-scheme:dark){.tzr{background:#1f2633;color:#eef2f8}}" +
+    "html.forced .tzr{background:var(--surface,#fff)!important;color:var(--ink,#1d2433)}"; /* the shop app: in the colours of the chosen theme */
   document.head.appendChild(css);
   var el = null;
   function pill() { if (!el) { el = document.createElement("div"); el.className = "tzr"; el.innerHTML = "<i>↻</i><span></span>"; document.body.appendChild(el); } return el; }

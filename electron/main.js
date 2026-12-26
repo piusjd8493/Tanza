@@ -31,6 +31,16 @@ function makeTray() {
     tray.on("click", showWin);
   } catch (e) {}
 }
+// The page colour of the chosen theme, kept for the next start: the empty window already opens in it.
+const lookFile = () => path.join(app.getPath("userData"), "look-colour");
+let lookColour = "", glassOn = false;
+function look() { if (!lookColour) { try { const c = require("fs").readFileSync(lookFile(), "utf8").trim(); if (/^#[0-9a-f]{6}$/i.test(c)) lookColour = c; } catch (e) {} } return lookColour || "#0F2466"; }
+ipcMain.on("tanza-look", (e, c) => {
+  if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c) || c === lookColour) return;
+  lookColour = c;
+  try { if (win && !glassOn) win.setBackgroundColor(c); } catch (err) {}
+  try { require("fs").writeFileSync(lookFile(), c); } catch (err) {}
+});
 function createWindow() {
   win = new BrowserWindow({
     width: 1280,
@@ -39,7 +49,7 @@ function createWindow() {
     minHeight: 560,
     title: TITLE,
     icon: path.join(__dirname, "..", "www", "icon-512.png"),
-    backgroundColor: "#0F2466",
+    backgroundColor: look(),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false, preload: path.join(__dirname, "preload.js") }
   });
@@ -97,8 +107,9 @@ ipcMain.on("tanza-words", (e, w) => {
 });
 // see-through window over the desktop (Windows 11 acrylic), turned on from the app's Display settings
 ipcMain.on("tanza-glass", (e, on) => {
+  glassOn = !!on;
   if (!win) return;
-  try { win.setBackgroundColor(on ? "#00000000" : "#0F2466"); } catch (err) {}
+  try { win.setBackgroundColor(on ? "#00000000" : look()); } catch (err) {}
   try { if (win.setBackgroundMaterial) win.setBackgroundMaterial(on ? "acrylic" : "none"); } catch (err) {}
 });
 app.on("before-quit", () => { quitting = true; });

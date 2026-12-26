@@ -70,6 +70,7 @@ patch(
     '<script src="tz-emoji.js"></script>\n' +
     '<script src="tz-refresh.js"></script>\n' +
     '<script src="tz-zoom.js"></script>\n' +
+    '<script src="tz-paint.js"></script>\n' +
     '<script src="tz-map.js"></script>\n' +
     '<script src="tz-pop.js"></script>\n' +
     '<script src="tz-fit.js"></script>\n' +
@@ -79,8 +80,6 @@ patch(
     '<script src="tz-brain.js"></script>\n' +
     '<script src="tz-biz.js"></script>\n' +
     '<script src="tz-find.js"></script>\n' +
-    '<script src="tz-boxes.js"></script>\n' +
-    '<script src="tz-themes.js"></script>\n' +
     '<script src="tz-bgs.js"></script>\n' +
     '<script src="tz-news.js"></script>\n' +
     '<script src="shoppro-online.js"></script>\n' +
@@ -89,6 +88,13 @@ patch(
     '<script id="app-script">',
   "app-script"
 );
+
+// 6. The chosen look, inside the page itself and before anything is drawn: no other look is ever seen while the app starts.
+{
+  const js = ["tz-boxes.js", "tz-themes.js", "tz-look.js"].map((f) => { const t = readFileSync(join(src, f), "utf8"); if (/<\/script/i.test(t)) throw new Error("Cannot put inside the page: " + f); return "<script>\n" + t + "</script>\n"; }).join("");
+  const i = html.indexOf("</head>"); if (i < 0) throw new Error("Build patch not found: head");
+  html = html.slice(0, i) + js + html.slice(i);
+}
 
 // New version number on every build, so phones and browsers never keep an old copy.
 const V = Date.now().toString(36);
@@ -103,7 +109,7 @@ html = html.replace('register("sw.js")', 'register("sw.js?v=' + V + '")');
 }
 writeFileSync(join(out, "index.html"), html);
 
-for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-zoom.js", "tz-map.js", "tz-pop.js", "tz-fit.js", "tz-know.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-brain.js", "tz-find.js", "tz-boxes.js", "tz-themes.js", "tz-bgs.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
+for (const f of ["firebase-config.js", "shoppro-online.js", "tanza-market.js", "tz-voice.js", "tz-emoji.js", "tz-refresh.js", "tz-zoom.js", "tz-paint.js", "tz-map.js", "tz-pop.js", "tz-fit.js", "tz-know.js", "tz-pics.js", "tz-biz.js", "tz-ai.js", "tz-brain.js", "tz-find.js", "tz-bgs.js", "logo.svg", "manifest.webmanifest", "sw.js", "admin.html", "admin-lang.js"]) {
   copyFileSync(join(src, f), join(out, f));
 }
 for (const f of ["icon-192.png", "icon-512.png"]) {
