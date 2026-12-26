@@ -1,6 +1,5 @@
 package com.tanza.glass;
 
-import android.app.Activity;
 import android.app.WallpaperColors;
 import android.app.WallpaperManager;
 import android.content.res.Configuration;
@@ -9,9 +8,9 @@ import android.graphics.PixelFormat;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.util.TypedValue;
-import android.view.View;
 import android.view.Window;
-import android.view.WindowManager;
+import androidx.annotation.RequiresApi;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
@@ -21,8 +20,9 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /* See-through window, like the one of the PC app: the phone's own screen (home screen, wallpaper) shows behind Tanza.
-   Android 11 and newer let a running app become see-through, so the real screen behind it shows.
-   Older phones cannot do that while the app runs; there the phone's wallpaper shows instead. */
+   Only Android 11 and newer let a running app become see-through, so MainActivity registers this there only
+   (scripts/android-extras.sh); on older phones the page finds no TzGlass and works as before. */
+@RequiresApi(30)
 @CapacitorPlugin(name = "TzGlass")
 public class TzGlass extends Plugin {
     private boolean on = false;
@@ -31,41 +31,30 @@ public class TzGlass extends Plugin {
     public void set(PluginCall call) {
         boolean want = Boolean.TRUE.equals(call.getBoolean("on", false));
         getActivity().runOnUiThread(() -> {
-            String shows = "none";
             try {
-                if (want != on) { on = want; shows = apply(); }
-                else if (on) shows = behind();
+                if (want != on && (getActivity().setTranslucent(want) || !want)) { on = want; paint(); }
             } catch (Throwable e) { call.reject(String.valueOf(e.getMessage())); return; }
-            call.resolve(new JSObject().put("shows", shows));
+            call.resolve(new JSObject().put("on", on));
         });
-    }
-
-    private String behind() {
-        return (getActivity().getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER) != 0 ? "wallpaper" : "screen";
-    }
-
-    private String apply() {
-        Activity a = getActivity();
-        Window w = a.getWindow();
-        boolean clear = Build.VERSION.SDK_INT >= 30 && a.setTranslucent(on);
-        if (on && !clear) w.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        else w.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        w.setFormat(on ? PixelFormat.TRANSLUCENT : PixelFormat.OPAQUE);
-        paint();
-        return on ? behind() : "none";
     }
 
     /* the window and the page view get no colour of their own while see-through is on */
     private void paint() {
         Window w = getActivity().getWindow();
-        int back = on ? Color.TRANSPARENT : themeBack();
-        w.setBackgroundDrawable(new ColorDrawable(back));
+        w.setFormat(on ? PixelFormat.TRANSLUCENT : PixelFormat.OPAQUE);
+        w.setBackgroundDrawable(new ColorDrawable(on ? Color.TRANSPARENT : themeBack()));
         getBridge().getWebView().setBackgroundColor(on ? Color.TRANSPARENT : Color.WHITE);
-        View d = w.getDecorView();
-        /* the clock and battery lie on the phone's screen, so they are dark or light to suit its wallpaper */
+        /* a new window background drops the room Capacitor keeps for the status and navigation bars: ask for it again */
+        ViewCompat.requestApplyInsets(w.getDecorView());
+        bars();
+    }
+
+    /* the clock and battery lie on the phone's screen, so they are dark or light to suit its wallpaper */
+    private void bars() {
+        Window w = getActivity().getWindow();
         boolean night = (getContext().getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         boolean dark = on ? wantsDarkWords() : !night;
-        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, d);
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
         c.setAppearanceLightStatusBars(dark);
         c.setAppearanceLightNavigationBars(dark);
     }
@@ -95,6 +84,6 @@ public class TzGlass extends Plugin {
     @Override
     protected void handleOnResume() {
         super.handleOnResume();
-        if (on) paint();
+        if (on) bars();
     }
 }
