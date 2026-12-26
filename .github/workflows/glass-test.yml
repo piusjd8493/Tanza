@@ -22,7 +22,7 @@ jobs:
           bash scripts/android-extras.sh
           cat $(find android/app/src/main/java -name MainActivity.java)
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug -q
+          cd android && chmod +x gradlew && (./gradlew assembleDebug -q || { sleep 20; ./gradlew assembleDebug -q; })
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -37,7 +37,7 @@ jobs:
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd out; cat log.txt
+          cd out; cat log.txt; echo
           sudo apt-get install -y -q imagemagick >/dev/null 2>&1 || true
           for f in *.png; do convert "$f" -resize 540x1100 "${f%.png}.jpg" && rm "$f"; done
           tar cf ../o.tar . && cd .. && python3 -c "import base64,json;json.dump({'encoding':'base64','content':base64.b64encode(open('o.tar','rb').read()).decode()},open('b.json','w'))"
