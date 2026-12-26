@@ -66,3 +66,11 @@ open(p,'w').write(s)
 PY
   if grep -q setTextZoom "$MA"; then echo "Text zoom fixed at 100% in $MA"; else echo "Could not set text zoom"; fi
 fi
+
+# See-through window: with See-through on in Appearance, the phone's own screen shows behind Tanza (TzGlass).
+if [ -n "$MA" ] && ! grep -q TzGlass "$MA"; then
+  JG=android/app/src/main/java/com/tanza/glass
+  mkdir -p "$JG" && cp android-src/com/tanza/glass/*.java "$JG/"
+  sed -i '0,/super\.onCreate(/s##registerPlugin(com.tanza.glass.TzGlass.class);\n        super.onCreate(#' "$MA"
+  if grep -q TzGlass "$MA"; then echo "See-through window set up"; else echo "Could not set up the see-through window"; exit 1; fi
+fi
