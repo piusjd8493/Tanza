@@ -91,11 +91,3 @@ if [ -n "$MA" ] && ! grep -q TzGlass "$MA"; then
   sed -i '0,/super\.onCreate(/s##if (android.os.Build.VERSION.SDK_INT >= 30) registerPlugin(com.tanza.glass.TzGlass.class);\n        super.onCreate(#' "$MA"
   if grep -q TzGlass "$MA"; then echo "See-through window set up"; else echo "Could not set up the see-through window"; exit 1; fi
 fi
-
-# See-through window: with See-through on in Appearance, the phone's own screen shows behind Tanza (TzGlass, Android 11 and newer).
-if [ -n "$MA" ] && ! grep -q TzGlass "$MA"; then
-  JG=android/app/src/main/java/com/tanza/glass
-  mkdir -p "$JG" && cp android-src/com/tanza/glass/*.java "$JG/"
-  sed -i '0,/super\.onCreate(/s##if (android.os.Build.VERSION.SDK_INT >= 30) registerPlugin(com.tanza.glass.TzGlass.class);\n        super.onCreate(#' "$MA"
-  if grep -q TzGlass "$MA"; then echo "See-through window set up"; else echo "Could not set up the see-through window"; exit 1; fi
-fi
