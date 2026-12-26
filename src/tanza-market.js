@@ -4,6 +4,7 @@
   if (window.__tzZoomOn) return; window.__tzZoomOn = 1;
   var SEL = ".avatar.pic, .tzm-av, .sp-sup-who, .tz-av, [data-zoom], .tzm-gal img, .tzm-hero img, .tzm-pbig img, .tzm-ps img, .thumb img, .pcell img, .ord-pic, .tzm-lpic, .d2-th img, .ph-img, .tzm-meav";
   function open(src) {
+    if (window.TzZoomPage) TzZoomPage.reset(); /* the picture has its own zoom */
     var ov = document.createElement("div"); ov.className = "tz-lb";
     ov.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.94);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none";
     ov.innerHTML = '<img src="' + src.replace(/"/g, "&quot;") + '" alt="" draggable="false" style="position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;transition:transform .15s;border-radius:6px;will-change:transform">' +
@@ -49,7 +50,7 @@
   function short(t) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > 90 ? t.slice(0, 90) + "…" : t; }
   var CSS = ".tzr-q{display:block;border-left:3px solid #F26A0F;background:rgba(20,48,127,.07);border-radius:8px;padding:4px 8px;margin:0 0 5px;font-size:12.5px;line-height:1.3;cursor:pointer;text-align:start;overflow:hidden;white-space:normal}.me .tzr-q,.me>.chat-b .tzr-q{background:rgba(255,255,255,.2)}.tzr-q b{display:block;font-size:12px;color:#F26A0F}.me .tzr-q b{color:#FFD2B0}.tzr-q span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}" +
     ".tzr-bar{display:flex;align-items:center;gap:8px;border-left:4px solid #F26A0F;background:#F2F5FB;color:#14203a;border-radius:10px;padding:6px 4px 6px 10px;margin:6px 10px 0;font-size:13px;box-sizing:border-box;min-width:0}.tzm-send{flex-wrap:wrap}.tzm-send .tzr-bar{flex:1 0 100%;margin:0 0 4px}.tzm-send .tzv-bar{flex:1 0 100%;margin:0 0 4px}.tzm-send .tzv-mic{padding:8px 11px;flex:none}.tzm-typing.rec{color:#B42318}.tzm-m .tzv{min-width:190px}.tzr-bar div{flex:1;min-width:0}.tzr-bar b{display:block;color:#F26A0F;font-size:12.5px}.tzr-bar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tzr-bar button{border:0;background:none;font-size:18px;cursor:pointer;color:#4a5670;padding:4px 10px;flex:none}" +
-    "[data-rid]{touch-action:pan-y;position:relative;transition:transform .18s}[data-rid].tzr-drag{transition:none}[data-rid].tzr-drag:before{content:'↩';position:absolute;left:-30px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:#EEF2FB;color:#14307F;display:flex;align-items:center;justify-content:center;font-size:14px}" +
+    "[data-rid]{touch-action:pan-y pinch-zoom;position:relative;transition:transform .18s}[data-rid].tzr-drag{transition:none}[data-rid].tzr-drag:before{content:'↩';position:absolute;left:-30px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:#EEF2FB;color:#14307F;display:flex;align-items:center;justify-content:center;font-size:14px}" +
     ".tzr-btn{display:none;position:absolute;top:-8px;right:-8px;border:0;border-radius:50%;width:26px;height:26px;background:#fff;color:#14307F;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;font-size:14px;line-height:26px;padding:0;z-index:2}@media (hover:hover){[data-rid]:hover>.tzr-btn{display:block}}" +
     ".tzr-flash{animation:tzrf 1.4s}@keyframes tzrf{0%,60%{box-shadow:0 0 0 4px rgba(242,106,15,.55)}100%{box-shadow:0 0 0 0 transparent}}";
   function css() { if (document.getElementById("tzr-css")) return; var s = document.createElement("style"); s.id = "tzr-css"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
@@ -69,7 +70,7 @@
   }
   function listen() {
     document.addEventListener("pointerdown", function (ev) {
-      if (ev.button > 0) return; var el = ev.target.closest && ev.target.closest("[data-rid]");
+      if (ev.button > 0) return; if (!ev.isPrimary || document.documentElement.classList.contains("tz-zoomed")) { S = null; return; } var el = ev.target.closest && ev.target.closest("[data-rid]");
       if (!el || !rootOf(el) || ev.target.closest("audio,video,input,textarea,select,.tzr-btn")) { S = null; return; }
       S = { el: el, x: ev.clientX, y: ev.clientY, dx: 0, on: false, id: ev.pointerId };
     }, true);

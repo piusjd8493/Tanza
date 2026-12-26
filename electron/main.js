@@ -64,6 +64,31 @@ function createWindow() {
   });
 }
 
+// Zoom on every window. Two fingers on a touch screen or touchpad make the picture bigger where the fingers are;
+// Ctrl + mouse wheel and Ctrl with + − 0 make the whole page bigger or smaller, like a browser.
+const ZOOMS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+const fingers = (wc, max) => { try { wc.setVisualZoomLevelLimits(1, max); } catch (e) {} };
+const tellZoom = (wc) => { if (!wc.isDestroyed()) wc.send("tanza-zoom", wc.getZoomFactor()); };
+function pageZoom(wc, dir) {
+  const now = wc.getZoomFactor();
+  const next = dir > 0 ? ZOOMS.find((z) => z > now + 0.01) : dir < 0 ? ZOOMS.filter((z) => z < now - 0.01).pop() : 1;
+  if (next) wc.setZoomFactor(next);
+  if (!dir) { fingers(wc, 1); setTimeout(() => { if (!wc.isDestroyed()) fingers(wc, 4); }, 150); }
+  tellZoom(wc);
+}
+app.on("web-contents-created", (e, wc) => {
+  wc.on("did-finish-load", () => { fingers(wc, 4); tellZoom(wc); });
+  let last = 0; // one turn of the wheel can be reported more than once; it is one step
+  wc.on("zoom-changed", (ev, dir) => { const t = Date.now(); if (t - last < 60) return; last = t; pageZoom(wc, dir === "in" ? 1 : -1); });
+  wc.on("before-input-event", (ev, k) => {
+    if (k.type !== "keyDown" || !(k.control || k.meta) || k.alt) return;
+    const dir = k.key === "+" || k.key === "=" ? 1 : k.key === "-" || k.key === "_" ? -1 : k.key === "0" ? 0 : null;
+    if (dir === null) return;
+    ev.preventDefault(); pageZoom(wc, dir);
+  });
+});
+ipcMain.on("tanza-zoom-reset", (e) => pageZoom(e.sender, 0));
+
 app.on("second-instance", showWin);
 ipcMain.on("tanza-show", showWin);
 ipcMain.on("tanza-words", (e, w) => {

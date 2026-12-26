@@ -42,6 +42,7 @@
      its touch events then no longer reach the window, so listen on the element itself too */
   function onMove(e) {
     if (e.__tzr) return; e.__tzr = 1; if (y0 === null) return;
+    if (e.touches.length > 1) { stop(); hide(); return; } /* two fingers zoom */
     var d = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
     if (d <= 0 || dx > d) { if (dy) hide(); if (d < -6 || dx > 20) stop(); dy = 0; return; }
     if (tgt && tgt.isConnected && scrolledUp(tgt)) { stop(); hide(); return; }
@@ -59,7 +60,7 @@
     if (tgt) { tgt.removeEventListener("touchmove", onMove, true); tgt.removeEventListener("touchend", onEnd, true); tgt.removeEventListener("touchcancel", onCancel, true); tgt = null; }
   }
   window.addEventListener("touchstart", function (e) {
-    stop(); if (busy || e.touches.length !== 1) return;
+    stop(); if (busy || e.touches.length !== 1 || window.TzZoomPage && window.TzZoomPage.on()) return; /* a zoomed screen is moved with one finger */
     var t = e.target; if (t.closest && t.closest(SKIP)) return;
     if (scrolledUp(t) || overlayOpen()) return;
     y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; tgt = t;
