@@ -5517,7 +5517,7 @@ function renderMain(){
   if (r === "sell"){ drawProducts(); drawCart(); }
   mgrTidy(app); try { elastic(); } catch(e){} /* before the numbers start counting up, so it measures the real ones */
   /* long cards are cut before the screen shows the page, so nothing moves afterwards. Other languages are filled in just after this, so they are measured then */
-  if (lang() === "en") clampCards(); else Promise.resolve().then(clampCards);
+  if (lang() === "en") clampCards(); else Promise.resolve().then(function(){ try { elastic(true); } catch(e){} clampCards(); });
   if (keepY != null){ var mm = $(".main"); if (mm && keepM) mm.scrollTop = keepM; if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY); requestAnimationFrame(function(){ if (Math.abs(window.scrollY - keepY) > 2 && document.scrollingElement.scrollHeight > keepY) window.scrollTo(0, keepY); }); }
   paintI18n();
   paintStatus($("#save-status")); paintBell(); paintChatBadge();
@@ -7925,7 +7925,8 @@ function bigScreen(){ var w = innerWidth * (window.TzZoomPage ? TzZoomPage.page(
   var s = 0; window.addEventListener("scroll", function(){ clearTimeout(s); s = setTimeout(look, 100); }, {passive:true});
 })();
 /* a table that is wider than its place becomes a list of small cards, whatever made it too wide: a small phone, big numbers, long words or large text */
-function elastic(){
+/* tables: only the tables that are too wide, once their words are in the chosen language */
+function elastic(tables){
   var TB = Array.prototype.filter.call(document.querySelectorAll("main .tbl-wrap>table"), function(t){ return !(/tbl-card|debt-tbl|sales-tbl|shift-tbl|scan|rc-items/.test(t.className) || t.closest("#stock-table")); });
   TB.forEach(function(t){ if (t.classList.contains("as-list")) t.classList.remove("as-list"); });
   TB.filter(function(t){ var w = t.parentNode; return w.clientWidth && t.offsetWidth > w.clientWidth + 1; }).forEach(function(t){
@@ -7933,6 +7934,7 @@ function elastic(){
       t.querySelectorAll("tbody tr").forEach(function(r){ Array.prototype.forEach.call(r.cells, function(c, i){ if (i && h[i] && c.colSpan < 2) c.setAttribute("data-th", h[i]); }); }); }
     t.classList.add("as-list");
   });
+  if (tables) return;
   /* money never breaks in the middle of a number: it gets a little smaller until it fits on its line */
   var L = Array.prototype.slice.call(document.querySelectorAll("main :is(.nl-card>b,.nl-rv,.bz-kpi b,.rb-v,.tile .v,.nl-hero b,.as-list td.n)"));
   L.forEach(function(e){ if (e.hasAttribute("data-fs")){ e.style.fontSize = e.style.overflowWrap = ""; e.removeAttribute("data-fs"); } });
@@ -10281,7 +10283,7 @@ function nlTop(list, n){ var s = nlSold(); return list.slice().sort(function(a, 
 function nlTiles(){
   var g = $("#prod-grid"); if (!g) return; var mb = g.querySelector(":scope>.nl-moret"); if (mb) mb.remove();
   var w = Array.prototype.slice.call(g.querySelectorAll(".prod-w")), F = nlFew(); g.style.setProperty("--r", F.r);
-  w.forEach(function(x){ var b = x.querySelector(".prod"), n = b && b.querySelector("b"); if (b && !b.querySelector(".pimg,.nl-pp")){ var t = (n ? n.textContent : "?").trim(), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 6; b.insertAdjacentHTML("afterbegin", '<span class="nl-ph h' + h + '" aria-hidden="true" data-nt>' + esc(t.charAt(0).toUpperCase()) + '</span>'); } });
+  w.forEach(function(x){ var b = x.querySelector(".prod"), n = b && b.querySelector("b"); if (b && !b.querySelector(".pimg,.nl-pp,.nl-ph")){ var t = (n ? n.textContent : "?").trim(), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 6; b.insertAdjacentHTML("afterbegin", '<span class="nl-ph h' + h + '" aria-hidden="true" data-nt>' + esc(t.charAt(0).toUpperCase()) + '</span>'); } });
   var few = w.length > F.n + 1 && !ui.sellQ.trim() && ui.sellCat === "All", all = !few || nlOpen("prods");
   g.classList.toggle("few", !all); if (!few) return;
   if (!all){ var s = nlSold(), id = function(x){ var b = x.querySelector("[data-id]"); return b ? s[b.getAttribute("data-id")] || 0 : 0; };

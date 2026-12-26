@@ -2,6 +2,8 @@
    TzPaint.into(box, html, o) puts html in the box and keeps a clean copy of it. The next drawing is compared with that copy and only the
    parts that are different are changed: pictures do not blink, an open part stays open, the page does not jump and a moving finger keeps
    scrolling. If the screen does not look as expected, that part is simply drawn again.
+   Parts that other code added after the last drawing (a letter for a missing photo, a "See more" button) never pile up: a changed part that
+   holds one is drawn again, and in the page itself they are taken out. The code that adds them adds them again, once.
    o.keep   compare with the last drawing (without it everything is drawn again)
    o.fresh  the name of an element that is always drawn again, for example "MAIN"
    o.reset  a box somebody typed in goes back to what the html says */
@@ -16,10 +18,16 @@
     return e.value !== e.defaultValue;
   }
   function same(a, b) { return !a.__d && !(fresh && a.nodeType === 1 && (a.nodeName === fresh || a.querySelector(fresh))) && a.isEqualNode(b); }
+  /* takes out what the last drawing did not put there */
+  function clean(o, live) {
+    var mine = new Set(Array.prototype.map.call(o.childNodes, function (x) { return x.__l; }));
+    Array.prototype.slice.call(live.childNodes).forEach(function (x) { if (!mine.has(x)) x.remove(); });
+  }
   function swap(o, n) { o.__l.replaceWith(make(n)); }
   function patch(o, n) {
     var live = o.__l, names = {}, i, v;
     if (o.nodeType !== 1 || o.nodeName !== n.nodeName || WHOLE.test(o.nodeName) || o.nodeName === fresh) return swap(o, n);
+    if (live.childNodes.length !== o.childNodes.length) { if (o.querySelector("main") || o.nodeName === "MAIN") clean(o, live); else return swap(o, n); }
     for (i = 0; i < o.attributes.length; i++) names[o.attributes[i].name] = 1;
     for (i = 0; i < n.attributes.length; i++) names[n.attributes[i].name] = 1;
     var ch = Object.keys(names).filter(function (x) { return o.getAttribute(x) !== n.getAttribute(x); });
@@ -58,7 +66,7 @@
       o = o || {}; var t = document.createElement("template"), was = el.__raw, ok = false; t.innerHTML = html; var raw = t.content;
       if (o.keep && was && was.firstChild) try {
         if (o.reset) Array.prototype.forEach.call(was.querySelectorAll(FIELD), function (x) { if (x.__l && dirty(x.__l)) for (var p = x; p; p = p.parentNode) p.__d = 1; });
-        fresh = o.fresh || ""; ok = kids(was, raw, el);
+        fresh = o.fresh || ""; clean(was, el); ok = kids(was, raw, el);
       } catch (e) { ok = false; }
       fresh = "";
       if (!ok) { var c = make(raw); el.textContent = ""; el.appendChild(c); }
