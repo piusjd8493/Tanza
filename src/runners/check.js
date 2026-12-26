@@ -111,6 +111,37 @@ addEventListener("check", async function (resolve, reject) {
         }
         kvSet("nsTold", JSON.stringify(nsTold));
       } catch (e) {}
+      /* a worker who did not clock out: 1 hour after closing the duty is ended here, even when Tanza is closed. The app sends each day's closing time */
+      try {
+        var DOC = "projects/" + C.p + "/databases/(default)/documents/";
+        for (var g = 0; g < (C.ao || []).length; g++) {
+          var ao = C.ao[g], days = ao.days || [], day0 = days.filter(function (d) { return now >= d.d0 && now < d.d1; })[0]; if (!day0) continue;
+          var months = {}; days.forEach(function (d) { if (d.d0 <= now) months[d.k.slice(0, 7)] = 1; });
+          for (var mk in months) {
+            var sp = "tenants/" + C.T + "/shops/" + ao.sid + "/shifts/" + mk, ar = await fetch(BASE + sp, { headers: H }); if (!ar.ok) continue;
+            var ad = await ar.json(), ro = obj(ad).r || {}, put = {}, lg0 = {}, mask = [], lmask = ["d"];
+            Object.keys(ro).forEach(function (k) {
+              var s = ro[k]; if (!s || !s.in || s.out || s.keep || !(ao.n || {})[s.sid]) return;
+              var at = Date.parse(s.in), w = days.filter(function (d) { return d.t && at >= d.f && at < d.t; })[0] || days.filter(function (d) { return d.t && at >= d.d0 && at < d.d1 && at < d.t; })[0];
+              if (!w || !w.a || now < w.a) return;
+              var nm = ao.n[s.sid], id = "auto-" + k, e = { id: id, at: new Date(now).toISOString(), by: "bg", sid: ao.sid, text: nm + " did not clock out. Tanza ended the duty at " + w.as + ".", who: s.sid, wn: nm, t: "duty" }, f = {};
+              Object.keys(e).forEach(function (x) { f[x] = { stringValue: String(e[x]) }; });
+              put[k] = { mapValue: { fields: { out: { stringValue: new Date(w.a).toISOString() }, auto: { integerValue: "1" } } } }; lg0[id] = { mapValue: { fields: f } };
+              mask.push("r.`" + k + "`.out", "r.`" + k + "`.auto"); lmask.push("r.`" + id + "`");
+            });
+            if (!mask.length) continue;
+            /* only if nobody changed the duty times since they were read: a real clock-out always wins */
+            await fetch(BASE.slice(0, -1) + ":commit", { method: "POST", headers: H, body: JSON.stringify({ writes: [
+              { update: { name: DOC + sp, fields: { r: { mapValue: { fields: put } } } }, updateMask: { fieldPaths: mask }, currentDocument: { updateTime: ad.updateTime } },
+              { update: { name: DOC + "tenants/" + C.T + "/shops/" + ao.sid + "/log/" + day0.k, fields: { d: { stringValue: day0.k }, r: { mapValue: { fields: lg0 } } } }, updateMask: { fieldPaths: lmask } }] }) });
+          }
+          /* tell the owner and managers, also when the worker's phone ended it in the background (the worker has the phone's own alarm) */
+          if (!ao.own) {
+            var al = (await get("tenants/" + C.T + "/shops/" + ao.sid + "/log/" + day0.k) || {}).r || {};
+            Object.keys(al).forEach(function (k) { var e = al[k], m = e && e.by === "bg" && e.at > iso && e.who !== C.who && /at (\d\d:\d\d)\.$/.exec(e.text || ""); if (m && !(sBell && Date.parse(e.at) <= sBell)) add(C.aoT || "Duty ended by itself", String(C.aoB || "{0} did not clock out. Duty ended at {1}.").split("{0}").join(e.wn).split("{1}").join(m[1])); });
+          }
+        }
+      } catch (e) {}
       if (C.pub) {
         var ords = await query("market/" + C.pub, "orders", "upd", "GREATER_THAN", since, 20);
         ords.forEach(function (o) {

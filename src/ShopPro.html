@@ -2190,7 +2190,7 @@ window.__spLogWords = function(){
   R.forEach(function(r){ if (r[1] && LOG_WORD.test(rxTemplate(r[0]))) out.push([r[0].source, r[1]]); });
   return out;
 };
-var LOG_WORD = /^(?:(?:\{0\}|\$1) )?(?:Added|Business shown|Cancelled|Changed|changed|Cleared|clocked|Completed|Corrected|Customer left|Deleted|Edited|Entered|Got back|is off on|Made the|now works on|Online shop turned|Opened the|Paid wages|Put the|Received|Recorded|Removed|Rented|Reopened|Restored|Returned|Sale through|Saved customer|Scanned|Sent an|Set the|signed (?:in|out)|Stock count:|Tanza added|Turned o|Undid|updated their)|^(?:\{0\}, your duty days changed|Working hours changed$|New product|New price for|Product removed|Stock received|Stock changed|…and \{0\} more|late by \{0\}$|now \{0\}$|at the shop$|not on today's plan$|place not found$|location blocked$|place saved$|\{0\} from the shop$|(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat|Closed)$)/;
+var LOG_WORD = /^(?:(?:\{0\}|\$1) )?(?:Added|Business shown|Cancelled|Changed|changed|Cleared|clocked|Completed|Corrected|Customer left|did not clock out|Deleted|Edited|Entered|Got back|is off on|Made the|now works on|Online shop turned|Opened the|Paid wages|Put the|Received|Recorded|Removed|Rented|Reopened|Restored|Returned|Sale through|Saved customer|Scanned|Sent an|Set the|signed (?:in|out)|Stock count:|Tanza added|Turned o|Undid|updated their)|^(?:\{0\}, your duty days changed|Working hours changed$|New product|New price for|Product removed|Stock received|Stock changed|…and \{0\} more|late by \{0\}$|now \{0\}$|at the shop$|not on today's plan$|place not found$|location blocked$|place saved$|\{0\} from the shop$|(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat|Closed)$)/;
 function tplPair(k, v){
   var ids = [], src = k.split(/(\{\d\})/).map(function(p){ var m = /^\{(\d)\}$/.exec(p); if (m){ ids.push(m[1]); return "([\\s\\S]+?)"; } return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("");
   return ["^" + src + "$", v.replace(/\$/g, "$$$$").replace(/\{(\d)\}/g, function(x, i){ var n = ids.indexOf(i); return n < 0 ? "" : "$" + (n + 1); })];
@@ -3060,7 +3060,7 @@ setInterval(sendMyPic, 20000); setTimeout(sendMyPic, 6000);
 function tzPush(e, rel, extra){ try { if (window.__tzPushT) window.__tzPushT(e, rel, extra); } catch(er){} }
 function pushWho(){ try { if (window.__spPushWho && state && state.id) { var w = isStaff() ? meWho() : "owner"; if (w) window.__spPushWho(w); } } catch(e){} }
 setInterval(pushWho, 15000); setTimeout(pushWho, 5000);
-window.__spBgInfo = function(){ try { if (!state || !state.id || !live) return null; var w = isStaff() ? meWho() : "owner"; if (!w) return null; return {sid:state.id, pub:mktOn() ? state.settings.pub : "", who:w, rem:bgReminders(), ns:noShowList(), nsT:"⚠️ " + T("Not come to duty"), nsB:T("{0}. Work started at {1}.")}; } catch(e){ return null; } };
+window.__spBgInfo = function(){ try { if (!state || !state.id || !live) return null; var w = isStaff() ? meWho() : "owner"; if (!w) return null; return {sid:state.id, pub:mktOn() ? state.settings.pub : "", who:w, rem:bgReminders(), ns:noShowList(), nsT:"⚠️ " + T("Not come to duty"), nsB:T("{0}. Work started at {1}."), ao:autoOutPlan(), aoT:"⏰ " + T("Duty ended by itself"), aoB:T("{0} did not clock out. Duty ended at {1}.")}; } catch(e){ return null; } };
 function myPhoto(){ if (isStaff()){ var m = meStaff(); return m && m.photo || ""; } return state.settings.ownerPhoto || ""; }
 function initials(n){ return String(n || "?").trim().split(/\s+/).slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("") || "?"; }
 function verOf(d){ return d && d.hash ? String(d.hash).slice(0, 12) : ""; }
@@ -3324,7 +3324,7 @@ function hasBg(){ try { return !!(window.Capacitor && window.Capacitor.Plugins &
 function remShow(title, body){ toast(title + " · " + body); clearTimeout(toastT); toastT = setTimeout(function(){ var t = $(".toast"); if (t) t.remove(); }, 10000); if (!hasBg() || document.visibilityState !== "visible") phoneAlert(title, body); try { beep(); } catch(e){} }
 function dutyTick(){
   if (!state || !state.id || ui.lock) return;
-  var now = new Date(), today = dayKey(now), changed = false, me = isStaff() ? meWho() : "owner";
+  var now = new Date(), today = dayKey(now), me = isStaff() ? meWho() : "owner";
   /* pay day: 3, 2 and 1 days before, once a day */
   state.staff.filter(function(w){ return w.active !== false && +w.payDay >= 1; }).forEach(function(w){
     if (me !== "owner" && me !== w.id) return;
@@ -3334,16 +3334,83 @@ function dutyTick(){
     if (me === "owner") remShow("💰 " + T("Pay day is close"), tf("Pay {0} in {1} days ({2}).", w.name, left, when) + (w.rate ? " " + payLabel(w) : ""));
     else remShow("💰 " + T("Pay day is close"), tf("Your pay day is in {0} days ({1}).", left, when));
   });
-  /* duty: remind to clock out at closing time; workers clock out themselves, at any hour */
-  state.shifts.filter(function(x){ return !x.out; }).forEach(function(x){
-    var w = staffBy(x.sid); if (!w) return; var win = dayWin(x.in); if (!win || new Date(x.in) >= win.t) return;
-    var over = (now - win.t) / 60000;
-    if (over >= 0 && over < 60 && me === w.id && remOnce("out60|" + x.id)) remShow("⏰ " + T("Time to clock out"), tf("Work hours ended at {0}. Remember to clock out in Tanza when you leave.", win.ts));
-    /* workers may clock out at any hour: duty is no longer ended by itself after closing */
-  });
-  if (changed){ commit(); render(); }
-  dutyRemTick(now);
+  /* closing time can be 12 hours before the next work start: one message at a time, the other comes a minute later */
+  var outTold = outRemTick(now);
+  autoOutTick(now);
+  if (!outTold) dutyRemTick(now);
   noShowTick(now);
+}
+/* a worker who forgets to clock out: reminded every 10 minutes for 30 minutes after closing, then clocked out 1 hour after closing.
+   The time saved is always closing time + 1 hour, even when the phone that saves it does so later */
+var OUT_REM = [0, 10, 20, 30], AUTO_OUT = 60;
+/* the opening hours a duty time belongs to. Null when it started after closing, the shop has no hours that day or never closes, or the owner said the worker is still working */
+function shiftWin(x){
+  if (x.keep) return null;
+  var i = new Date(x.in), p = dayWin(addDays(sod(i), -1)), w = p && i >= p.f && i < p.t ? p : dayWin(i);
+  return w && i < w.t && w.t - w.f < 86400000 ? w : null;
+}
+function autoOutAt(w){ return new Date(w.t.getTime() + AUTO_OUT * 60000); }
+/* this worker's own open duty, in the shop that holds the worker's record */
+function myOpenWin(){
+  var me = meStaff(), sh = me && shopById(sess.shop); if (!sh) return null;
+  return withShop(sh, function(){ var x = openShift(me.id), w = x && shiftWin(x); return w ? {x:x, w:w} : null; });
+}
+function outRemText(w){ return tf("Work hours ended at {0}. Clock out now, or Tanza ends your duty by itself at {1}.", w.ts, fmtTime(autoOutAt(w))); }
+function autoOutText(at){ return tf("You did not clock out. Duty ended at {0}. Your boss was told.", fmtTime(at)); }
+/* the same reminders as phone alarms (k: their own numbers, because closing time can be 12 hours before the next work start) */
+function outRemList(){
+  var o = myOpenWin(), now = Date.now(); if (!o) return [];
+  return OUT_REM.map(function(m){ return {at:o.w.t.getTime() + m * 60000, k:"out", t:"⏰ " + T("Time to clock out"), b:outRemText(o.w)}; })
+    .concat([{at:autoOutAt(o.w).getTime(), k:"out", t:"⏰ " + T("Duty ended by itself"), b:autoOutText(autoOutAt(o.w))}]).filter(function(x){ return x.at > now; });
+}
+/* while Tanza is open. In the Android app the phone's own alarm rings when Tanza is not on screen */
+function outRemTick(now){
+  if (!isStaff() || (window.__spAlertsNative && window.__spAlertsNative() && document.hidden)) return;
+  var sh = shopById(sess.shop), told = false; if (!sh) return;
+  var o = myOpenWin(), over = o ? (now - o.w.t) / 60000 : -1;
+  if (over >= 0 && over < AUTO_OUT){
+    var fresh = withShop(sh, function(){ return OUT_REM.filter(function(m){ return over >= m; }).map(function(m){ return remOnce("out|" + o.x.id + "|" + m); }).pop(); });
+    if (fresh){ told = true; remShow("⏰ " + T("Time to clock out"), outRemText(o.w)); }
+  }
+  /* tell the worker, whichever phone ended the duty */
+  withShop(sh, function(){
+    var x = state.shifts.filter(function(s){ return s.sid === sess.staff && s.auto && s.out && now - new Date(s.out) < 86400000; }).pop();
+    if (x && remOnce("auto|" + x.id)){ told = true; remShow("⏰ " + T("Duty ended by itself"), autoOutText(x.out)); }
+  });
+  return told;
+}
+/* ends forgotten duty: the worker's own phone, the owner's or a manager's who looks after staff. A short wait after opening lets a clock-out made on another phone arrive first */
+function autoOutTick(now){
+  if (readOnly || !sessValid() || (live && (now < noShowFrom || navigator.onLine === false))) return;
+  var told = [];
+  readyShops().forEach(function(sh){
+    if (live && (!loadedKinds[sh.id + "|shifts"] || !loadedKinds[sh.id + "|staff"])) return;
+    withShop(sh, function(){
+      state.shifts.forEach(function(x){
+        if (x.out) return; var w = staffBy(x.sid); if (!w || !(canDo("staff") || sess.staff === w.id)) return;
+        var win = shiftWin(x), at = win && autoOutAt(win); if (!at || now < at) return;
+        x.out = at.toISOString(); x.auto = 1;
+        /* same id and name from every phone, so two phones never write it twice */
+        pendingLogs.push({id:"auto-" + x.id, at:new Date().toISOString(), by:myId || "", sid:sh.id, text:inEn(function(){ return tf("{0} did not clock out. Tanza ended the duty at {1}.", w.name, fmtTime(at)); }), who:w.id, wn:w.name, t:"duty"});
+        told.push({id:w.id, b:tf("{0} did not clock out. Duty ended at {1}.", w.name, fmtTime(at))});
+      });
+    });
+  });
+  if (!told.length) return;
+  commit(); render();
+  var others = told.filter(function(x){ return !isStaff() || x.id !== sess.staff; });
+  if (others.length) remShow("⏰ " + T("Duty ended by itself"), others.slice(0, 3).map(function(x){ return x.b; }).join(" ") + (others.length > 3 ? " " + tf("…and {0} more", others.length - 3) : ""));
+  outRemTick(now); dutyAlarmSync();
+}
+/* what the phone's background check needs to do the same when Tanza is closed: the days with their closing times, as real times */
+function autoOutPlan(){
+  var all = !isStaff() || canDo("staff"), sh1 = isStaff() && shopById(sess.shop);
+  return (all ? readyShops() : sh1 ? [sh1] : []).map(function(sh){ return withShop(sh, function(){
+    var days = [], names = {}, t0 = sod(new Date());
+    for (var i = -3; i <= 14; i++){ var d = addDays(t0, i), w = dayWin(d), o = {k:dayKey(d), d0:d.getTime(), d1:addDays(d, 1).getTime()}; if (w){ o.f = w.f.getTime(); o.t = w.t.getTime(); if (w.t - w.f < 86400000){ o.a = autoOutAt(w).getTime(); o.as = fmtTime(o.a); } } days.push(o); }
+    state.staff.forEach(function(p){ if (all || p.id === sess.staff) names[p.id] = p.name; });
+    return {sid:sh.id, days:days, n:names, own:all ? 0 : 1};
+  }); }).filter(function(x){ return x.days.some(function(d){ return d.a; }); });
 }
 /* the owner (and managers who look after staff) are told when a planned worker has not started duty 30 minutes after work starts */
 var NOSHOW_MIN = 30, noShowFrom = Date.now() + 45000;
@@ -3408,7 +3475,7 @@ function dutyRemTick(now){
   });
 }
 /* the Android app sets these as phone alarms, so they ring even when Tanza is closed and there is no internet */
-function dutyAlarmSync(){ try { if (window.__spDutyAlarms && live && state && state.id) window.__spDutyAlarms(isStaff() ? dutyRemList() : []); } catch(e){} }
+function dutyAlarmSync(){ try { if (window.__spDutyAlarms && live && state && state.id) window.__spDutyAlarms(isStaff() ? dutyRemList().concat(outRemList()) : []); } catch(e){} }
 setInterval(dutyAlarmSync, 60000); setTimeout(dutyAlarmSync, 12000);
 document.addEventListener("visibilitychange", function(){ if (document.hidden) dutyAlarmSync(); });
 function dutyRemCard(){
@@ -3426,7 +3493,6 @@ function bgReminders(){
     var pd = payDayNext(w, new Date(now + 86400000)); if (!pd) return;
     [3, 2, 1].forEach(function(k){ var at = new Date(pd.getFullYear(), pd.getMonth(), pd.getDate() - k, 9, 0).getTime(); if (at > now) out.push({at:at, t:"💰 " + T("Pay day is close"), b:me === "owner" ? tf("Pay {0} in {1} days ({2}).", w.name, k, fmtDate(pd)) : tf("Your pay day is in {0} days ({1}).", k, fmtDate(pd))}); });
   });
-  if (me !== "owner"){ var o = openShift(me); if (o){ var win = dayWin(o.in); if (win && win.t > new Date(o.in)) out.push({at:win.t.getTime(), t:"⏰ " + T("Time to clock out"), b:tf("Work hours ended at {0}. Remember to clock out in Tanza when you leave.", win.ts)}); } }
   return out.filter(function(x){ return x.at > now && x.at < now + 40 * 86400000; }).sort(function(a, b){ return a.at - b.at; }).slice(0, 20);
 }
 function clockIn(id, loc){
@@ -3570,6 +3636,7 @@ function mySchedule(me){
 function myRules(me){
   var g = state.settings.geo, wn = wkOk(mktCfg().wk), r = [];
   r.push(["📅", T("You can start and end duty at any hour, on any day.")]);
+  if (wn) r.push(["🔔", T("If you forget to clock out, Tanza reminds you for 30 minutes after closing time and ends your duty by itself 1 hour after closing.")]);
   r.push(!g ? ["📍", T("You can start duty from anywhere.")] : me.anyPlace ? ["📍", T("You can start duty from anywhere.")] : ["📍", tf("Be at the shop to start duty (within {0}), to end duty (within {1}) and to sell (within {2}).", distTxt(geoR("in")), distTxt(geoR("out")), distTxt(geoR("sell")))]);
   r.push(["⏰", T("You can sell only while you are on duty.")]);
   if (me.canStock) r.push(["📦", T(wn ? "You can update stock during the shop's opening hours, even off duty." : "You can update stock any time, even off duty or away from the shop.")]);
@@ -3580,7 +3647,7 @@ function myClock(me){
   var since = Date.now() - 14 * 864e5, l = state.shifts.filter(function(x){ return x.sid === me.id && new Date(x.in).getTime() >= since; }).sort(function(a, b){ return a.in < b.in ? 1 : -1; });
   var body = l.length ? '<table class="clk"><thead><tr><th>' + T("Day") + '</th><th>' + T("Start duty") + '</th><th>' + T("End duty") + '</th><th class="n">' + T("Hours") + '</th></tr></thead><tbody>' + l.map(function(x){
       var h = x.out ? (new Date(x.out) - new Date(x.in)) / 3600000 : (Date.now() - new Date(x.in)) / 3600000;
-      return '<tr><td>' + esc(new Date(x.in).toLocaleDateString(LOC(), {weekday:"short", day:"numeric", month:"short"})) + '</td><td class="num">' + fmtTime(x.in) + '</td><td class="num">' + (x.out ? fmtTime(x.out) : '<span class="pill good">' + T("On duty") + '</span>') + '</td><td class="n num">' + hrs(h) + '</td></tr>'; }).join("") + '</tbody></table>'
+      return '<tr><td>' + esc(new Date(x.in).toLocaleDateString(LOC(), {weekday:"short", day:"numeric", month:"short"})) + '</td><td class="num">' + fmtTime(x.in) + '</td><td class="num">' + (x.out ? fmtTime(x.out) + (x.auto ? ' <span class="pill bad">' + T("Did not clock out") + '</span>' : "") : '<span class="pill good">' + T("On duty") + '</span>') + '</td><td class="n num">' + hrs(h) + '</td></tr>'; }).join("") + '</tbody></table>'
     : '<div class="empty">' + T("No duty times yet.") + '</div>';
   return '<section class="card"><div class="card-h"><h2>🕒 ' + T("My duty times") + '</h2><span class="small">' + T("Last 14 days") + '</span></div><div class="card-b flush tbl-wrap">' + body + '</div></section>';
 }
@@ -3716,7 +3783,7 @@ async function dutyWithLoc(kind, id){
     return;
   }
   if (kind === "in") clockIn(id, loc); else clockOut(id, loc);
-  commit(); render();
+  commit(); render(); dutyAlarmSync();
 }
 function geoSetHTML(st){
   return '<div class="field full geo-box"><label>' + T("Duty location check") + '</label>' +
@@ -7023,7 +7090,12 @@ function shiftForm(x){
       if (isNaN(a)) return modalErr("Enter the clock-in time."), false;
       if (b && b <= a) return modalErr("Clock out must be after clock in."), false;
       var data = {sid:v.sid, in:a.toISOString(), out:b ? b.toISOString() : null};
-      if (isNew){ data.id = uid(); state.shifts.push(data); } else Object.assign(x, data);
+      if (isNew){ data.id = uid(); state.shifts.push(data); } else {
+        /* a corrected time is no longer an automatic one; emptied means the worker is still working, so it is not ended by itself again */
+        /* 0, not removed: a removed detail would stay in the shared copy */
+        if (x.auto && (!b || Math.floor(new Date(x.out) / 60000) !== Math.floor(b / 60000))){ data.auto = 0; if (!b) data.keep = 1; }
+        Object.assign(x, data);
+      }
       logIt((isNew ? "Added a shift for " : "Edited a shift for ") + ((staffBy(v.sid) || {}).name || ""));
       toast("Shift saved"); return true;
     }, isNew ? "" : '<button type="button" class="btn danger" data-act="shift-del" data-id="' + x.id + '">Delete</button>');
@@ -10683,7 +10755,7 @@ Object.assign(SW, {
 "The shop is closed now. Stock opens again during working hours.":"Duka limefungwa sasa. Stoo inafunguka tena wakati wa saa za kazi.","Stock opens again during working hours. You can still start or end your duty.":"Stoo inafunguka tena wakati wa saa za kazi. Bado unaweza kuanza au kumaliza zamu yako.",
 "Workers can sell and use the stock only during the shop's opening hours. You can still start or end your duty.":"Wafanyakazi wanaweza kuuza na kutumia stoo wakati wa saa za kufungua duka tu. Bado unaweza kuanza au kumaliza zamu yako.",
 "You can start and end duty at any hour, on any day.":"Unaweza kuanza na kumaliza zamu saa yoyote, siku yoyote.","You can update stock during the shop's opening hours, even off duty.":"Unaweza kusasisha stoo wakati wa saa za kufungua duka, hata nje ya zamu.","Outside the shop's opening hours you cannot sell or open the stock.":"Nje ya saa za kufungua duka huwezi kuuza wala kufungua stoo.",
-"Work hours ended at {0}. Remember to clock out in Tanza when you leave.":"Saa za kazi ziliisha {0}. Kumbuka kumaliza zamu kwenye Tanza unapoondoka.",
+"Work hours ended at {0}. Clock out now, or Tanza ends your duty by itself at {1}.":"Saa za kazi ziliisha {0}. Maliza zamu sasa, la sivyo Tanza itamaliza zamu yako yenyewe saa {1}.","If you forget to clock out, Tanza reminds you for 30 minutes after closing time and ends your duty by itself 1 hour after closing.":"Ukisahau kumaliza zamu, Tanza inakukumbusha kwa dakika 30 baada ya saa ya kufunga, kisha inamaliza zamu yako yenyewe saa 1 baada ya kufunga.",
 "Groceries":"Vyakula","1 kg, 2 kg and 5 kg bags · a carton of 12":"Mifuko ya kilo 1, 2 na 5 · katoni ya 12","Single bottle · crate of 24 · pack of 6":"Chupa moja · kreti ya 24 · pakiti ya 6","Single piece · pack of 6 · carton":"Kipande kimoja · pakiti ya 6 · katoni","Single · pack · carton":"Moja · pakiti · katoni","0.5 L, 1 L, 3 L and 5 L bottles · carton · 20 L bucket":"Chupa za lita 0.5, 1, 3 na 5 · katoni · ndoo ya lita 20","See details":"Angalia maelezo","Product":"Bidhaa","This product is no longer available.":"Bidhaa hii haipatikani tena.","Add to basket":"Weka kwenye kikapu","Tap a picture to zoom":"Gusa picha kuikuza","Ask the business in the chat for other sizes.":"Uliza biashara kwenye chat kwa saizi nyingine.","Ask about it":"Uliza kuhusu bidhaa","Hello {0}, I saw {1} on Tanza. Is it available?":"Habari {0}, nimeona {1} kwenye Tanza. Inapatikana?","All products":"Bidhaa zote","More like this":"Zinazofanana na hii","Full screen":"Skrini nzima","Zoom in to the closest level":"Kuza hadi karibu kabisa","One page with alerts, stock count, reorder list, customers, budgets and losses. Open it from Money.":"Ukurasa mmoja wenye tahadhari, kuhesabu stoo, orodha ya kuagiza, wateja, bajeti na hasara. Fungua kutoka Pesa.","More pictures for each product":"Picha zaidi kwa kila bidhaa","Add up to 8 extra pictures and a description. Buyers swipe through them, zoom in and see all the details.":"Ongeza hadi picha 8 zaidi na maelezo. Wanunuzi wanazipitia, wanazikuza na kuona maelezo yote.","Add an expiry date and batch number to a product. Tanza warns you before it expires.":"Weka tarehe ya kuisha muda na namba ya batch kwenye bidhaa. Tanza inakukumbusha kabla haijaisha.","Returns and refunds":"Marejesho na kurudisha pesa","In Sales record tap Return. The goods go back into stock and the money paid back is recorded.":"Kwenye Rekodi ya mauzo gusa Rudisha. Bidhaa zinarudi stoo na pesa iliyorudishwa inarekodiwa.","Damaged goods":"Bidhaa zilizoharibika","Tap Damaged in Stock to take broken, expired or lost goods out of stock and see what they cost you.":"Gusa Imeharibika kwenye Stoo kuondoa bidhaa zilizovunjika, kuisha muda au kupotea, na uone hasara yake.","Customers and credit limits":"Wateja na vikomo vya mkopo","See your best customers, who has not come back, birthdays and loyalty points. Set how much a customer may owe.":"Ona wateja wako bora, wasiorudi, siku za kuzaliwa na pointi za uaminifu. Weka kiasi ambacho mteja anaweza kudaiwa.","Budgets and monthly expenses":"Bajeti na matumizi ya kila mwezi","Set a budget for each kind of expense. Rent and other monthly costs can be added by themselves.":"Weka bajeti kwa kila aina ya matumizi. Kodi na gharama nyingine za kila mwezi zinaweza kuongezwa zenyewe.","Examples while you add a product":"Mifano unapoongeza bidhaa","Tanza suggests the category, a description, sizes and a sell price for the product you type.":"Tanza inapendekeza aina, maelezo, saizi na bei ya kuuza kwa bidhaa unayoandika.","Duty at any hour":"Zamu saa yoyote","Workers can start and end duty at any hour. Outside working hours they cannot sell or open the stock.":"Wafanyakazi wanaweza kuanza na kumaliza zamu saa yoyote. Nje ya saa za kazi hawawezi kuuza wala kufungua stoo.","Closer maps":"Ramani za karibu zaidi","Zoom in right to the street, open the map full screen and jump to the closest view with one tap.":"Kuza hadi mtaani, fungua ramani skrini nzima na uende karibu kabisa kwa kugusa mara moja."
 });
 /* words that used to stay in English: activity lines, units, currencies, stickers, notices */
