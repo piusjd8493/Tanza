@@ -1195,7 +1195,7 @@ html.chat-full{overflow:hidden}
 .nl-duty .card-h h2{display:flex;align-items:center;gap:8px}.nl-duty .card-h h2 svg{width:20px;height:20px;color:var(--accent)}
 .du-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 22px;padding:4px 18px 10px}
 .du-i{display:flex;align-items:center;gap:12px;padding:9px 0;min-width:0}.du-i .grow{flex:1;min-width:0}.du-i b{display:block;font-weight:600;overflow-wrap:anywhere}.du-i .pill{flex:none;max-width:52%;white-space:normal;text-align:center}
-.nl-duty .card-h .du-hide{margin-inline-start:8px;flex:none}
+.nl-duty .card-h{flex-wrap:nowrap;gap:8px}.nl-duty .card-h h2{flex:1 1 auto;min-width:0}.nl-duty .card-h>.pill{flex:0 1 auto;min-width:0;white-space:normal;text-align:center}.nl-duty .card-h .du-hide{margin:0;flex:none;min-width:60px;padding-inline:10px;justify-content:center}.nl-duty.shut .card-h{border-bottom:0}
 .du-off{padding:0 18px 14px;margin:0}.du-off a{color:var(--accent);font-weight:600}
 /* ---- v1.0.47 calendar ---- */
 .cal-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.cal-top h2{margin:0;font-size:17px;flex:1;text-transform:capitalize}.cal-cc{width:auto;flex:0 0 auto}
@@ -7697,9 +7697,6 @@ function displayCard(){
       dispRow(T("Eye protection"), '<label class="sw"><input type="checkbox" data-disp="eye"' + (d.eye ? " checked" : "") + '><i></i></label>') +
       (d.eye ? dispRow(T("Warmth"), '<input type="range" min="10" max="70" step="5" data-disp="eyeL" value="' + (d.eyeL == null ? 35 : d.eyeL) + '"><b class="dsp-v" data-nt>' + (d.eyeL == null ? 35 : d.eyeL) + '%</b>') : "") +
       '<p class="small dsp-note">' + T("A warm screen that is easier on your eyes, especially at night.") + '</p>') +
-    (state.staff.some(function(w){ return w.active !== false; }) ? dispGrp("👥", T("On duty today"),
-      dispRow(T("Show on Home"), '<label class="sw"><input type="checkbox" data-disp="duty"' + (d.duty === false ? "" : " checked") + '><i></i></label>') +
-      '<p class="small dsp-note">' + T("Only you see this change. Duty reminders keep working.") + '</p>') : "") +
     '</div>';
 }
 /* sliders: warmth and see-through change live; text size and boldness show in the preview while you slide and apply when you let go, so the screen does not jump */
@@ -8347,13 +8344,13 @@ function dutyToday(){
   return {list:in_, off:off, shut:shut, hours:wkOk(wkc)};
 }
 function dutyHome(){
-  if (disp().duty === false || !state.staff.some(function(w){ return w.active !== false; })) return "";
-  var d = dutyToday(), boss = !isWorker(), list = boss ? d.list : d.list.filter(function(x){ return x.k === 0; }), on = d.list.filter(function(x){ return x.k === 0; }).length;
-  return '<section class="card nl-duty"><div class="card-h"><h2>' + ic("staff") + T("On duty today") + '</h2><span class="pill' + (on ? " good" : "") + '">' + tf("{0} at work now", fmtN(on, 0)) + '</span><button type="button" class="btn sm du-hide" data-act="duty-hide">' + T("Hide") + '</button></div>' +
+  if (!state.staff.some(function(w){ return w.active !== false; })) return "";
+  var open = disp().duty !== false, d = dutyToday(), boss = !isWorker(), list = boss ? d.list : d.list.filter(function(x){ return x.k === 0; }), on = d.list.filter(function(x){ return x.k === 0; }).length;
+  return '<section class="card nl-duty' + (open ? "" : " shut") + '"><div class="card-h"><h2>' + ic("staff") + T("On duty today") + '</h2><span class="pill' + (on ? " good" : "") + '">' + tf("{0} at work now", fmtN(on, 0)) + '</span><button type="button" class="btn sm du-hide" data-act="duty-fold" aria-expanded="' + open + '">' + T(open ? "Hide" : "Show") + '</button></div>' + (!open ? "" :
     (list.length ? '<div class="du-g">' + list.map(function(x){ return '<div class="du-i">' + avHTML(x.w.name, x.w.photo, x.k === 0 ? "on" : "") + '<div class="grow"><b data-nt>' + esc(x.w.name) + '</b><div class="small">' + esc(x.s) + '</div></div><span class="pill ' + x.cls + '">' + x.t + '</span></div>'; }).join("") + '</div>' :
       '<div class="empty">' + T(!boss ? "Nobody" : d.shut ? "Shop closed" : "No workers planned for this day.") + '</div>') +
     (boss && d.off.length && !d.shut ? '<p class="small du-off">😴 ' + T("Off today") + ': <span data-nt>' + esc(d.off.map(function(w){ return w.name; }).join(", ")) + '</span></p>' : "") +
-    (boss && !d.hours ? '<p class="small du-off">⏰ ' + (canDo("setup") ? '<a href="#shop-setup" data-hrs-go>' + T("Set the opening hours") + '</a>' : T("Set the opening hours")) + tip("Opening hours", "Set the opening hours so workers are reminded before duty.") + '</p>' : "") + '</section>';
+    (boss && !d.hours ? '<p class="small du-off">⏰ ' + (canDo("setup") ? '<a href="#shop-setup" data-hrs-go>' + T("Set the opening hours") + '</a>' : T("Set the opening hours")) + tip("Opening hours", "Set the opening hours so workers are reminded before duty.") + '</p>' : "")) + '</section>';
 }
 function vDash2(){
   var per = ui.dPer || "month", r = range(per), q = range(ui.d2Q || "today"), pl = "";
@@ -10130,8 +10127,8 @@ document.addEventListener("keydown", function(ev){
 });
 /* phone: tap a product row in Stock to see its buttons */
 document.addEventListener("click", function(ev){ var tr = ev.target.closest && ev.target.closest("#stock-table tbody tr"); if (!tr || ev.target.closest("button,a,input,select,img")) return; var vt = tr.querySelector(".vz-tg"); if (vt) vt.click(); else tr.classList.toggle("open"); });
-/* each person hides or shows the on-duty card for themselves; the switch to bring it back is in Text, eyes and display */
-BIZ_ACT["duty-hide"] = function(){ setDisp("duty", false); render(); toast(tf("Hidden. To see it again, open Settings, then {0}.", T("Text, eyes and display"))); };
+/* one button on the on-duty card: hides the list and shows it again, for this person only */
+BIZ_ACT["duty-fold"] = function(){ setDisp("duty", disp().duty === false); render(); };
 BIZ_ACT["duty-rem"] = function(t, id, v){ prefs.dutyRem = v; savePrefs(); dutyAlarmSync(); render(); };
 BIZ_ACT["br-go"] = function(t, id, v){ brOpen(v); };
 BIZ_ACT["nl-find"] = openFind;
