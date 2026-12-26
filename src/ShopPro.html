@@ -7809,6 +7809,15 @@ function glassWin(){
   var no = function(){ glassWin.no = true; applyDisplay(); };
   return P && !glassWin.no ? function(on){ P.set({on:on}).then(function(x){ if (on && !(x && x.on)) no(); }, no); } : null;
 }
+/* a see-through window: the computer's desktop (PC app) or the phone's own screen (Android app, TzGlass, Android 11 and newer) shows behind Tanza. A website cannot do this. */
+function glassWin(){
+  if (window.tanzaPC && window.tanzaPC.glass) return window.tanzaPC.glass;
+  var C = window.Capacitor, P = C && C.isNativePlatform && C.isNativePlatform() && C.isPluginAvailable && C.isPluginAvailable("TzGlass") && C.Plugins && C.Plugins.TzGlass;
+  var no = function(){ glassWin.no = true; applyDisplay(); };
+  /* a very old Android System WebView cannot draw see-through panels, so words would lie on the phone's screen */
+  var can = window.CSS && CSS.supports && CSS.supports("color", "color-mix(in srgb,red 50%,blue)");
+  return P && can && !glassWin.no ? function(on){ P.set({on:on}).then(function(x){ if (on && !(x && x.on)) no(); }, no); } : null;
+}
 /* Words stay readable on see-through panels in every theme. It takes the worst thing that can be behind a panel (white behind a dark one,
    black behind a light one; the blur filter of .glass softens that, the see-through window of the PC and phone apps cannot), lets the slider go only
    as far as the main words stay clear, and moves the other text colours towards the main one until they are clear too. */
