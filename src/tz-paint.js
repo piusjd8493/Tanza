@@ -30,6 +30,9 @@
     if (live.classList.contains("see-ok") && !(live.nextElementSibling && live.nextElementSibling.classList.contains("see-more"))) live.classList.remove("see-ok");
     n.__l = live;
   }
+  function kind(x) { return x.nodeType !== 1 ? "#" + x.nodeType : x.nodeName + "|" + x.id + "|" + (x.getAttribute("data-id") || x.getAttribute("data-rid") || "") + "|" + (x.getAttribute("class") || "").split(" ")[0]; }
+  /* is this very part still coming further on? Then the new ones before it are put in, instead of changing it */
+  function later(b, i, e, x) { for (; i < e; i++) if (same(x, b[i])) return true; return false; }
   /* false: the screen was changed by something else, so this part cannot be compared */
   function kids(o, n, live) {
     var a = Array.prototype.slice.call(o.childNodes), b = Array.prototype.slice.call(n.childNodes), i, s = 0, ea = a.length, eb = b.length;
@@ -37,11 +40,17 @@
     while (s < ea && s < eb && same(a[s], b[s])) { n.replaceChild(a[s], b[s]); s++; }
     while (ea > s && eb > s && same(a[ea - 1], b[eb - 1])) { ea--; eb--; n.replaceChild(a[ea], b[eb]); }
     if (ea === eb) { for (i = s; i < ea; i++) if (same(a[i], b[i])) n.replaceChild(a[i], b[i]); else patch(a[i], b[i]); return true; }
-    var at = s ? a[s - 1].__l.nextSibling : ea < a.length ? a[ea].__l : live.firstChild, mark = document.createComment(""), f = document.createDocumentFragment();
-    live.insertBefore(mark, at);
-    for (i = s; i < ea; i++) a[i].__l.remove();
-    for (i = s; i < eb; i++) f.appendChild(make(b[i]));
-    live.insertBefore(f, mark); mark.remove();
+    /* some parts came or went: the ones of the same kind that are still there are compared, the others are put in or taken out */
+    var last = s ? a[s - 1].__l : null, j = s, k, el;
+    for (i = s; i < eb; i++) {
+      for (k = j; k < ea && kind(a[k]) !== kind(b[i]); k++);
+      if (k < ea && !(!same(a[k], b[i]) && later(b, i + 1, eb, a[k]))) {
+        while (j < k) a[j++].__l.remove();
+        var o1 = a[j++], n1 = b[i]; if (same(o1, n1)) { n.replaceChild(o1, n1); el = o1.__l; } else { patch(o1, n1); el = n1.__l; }
+      } else { el = make(b[i]); if (last) last.after(el); else live.insertBefore(el, live.firstChild); }
+      last = el;
+    }
+    while (j < ea) a[j++].__l.remove();
     return true;
   }
   window.TzPaint = {

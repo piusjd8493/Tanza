@@ -1,5 +1,5 @@
 /* Tanza: the touch feel, shared by the shop, buyer and admin apps.
-   1. Everything you can tap sinks a little when it is tapped, with a small ring where you touched. A finger that only starts a scroll
+   1. Everything you can tap sinks and springs back when it is tapped, with a small ring where you touched. A finger that only starts a scroll
       moves nothing: buttons that shrank and sprang back under every scroll made the whole screen shake.
    2. Popups open towards the place you touched, in one short and steady step. TzPop.open() makes Tanza's own details popup.
    People who asked their phone for less motion get none of it. */
@@ -25,10 +25,11 @@
     if (el.classList.contains("tz-pin")) return el.querySelector("i"); /* the pin itself is moved by the map */
     var r = el.getBoundingClientRect(); return r.height > innerHeight * 0.5 ? null : el;
   }
-  function depth(el) { var w = el.offsetWidth || 40; return w > 420 ? 0.992 : w > 180 ? 0.98 : 0.94; }
+  function depth(el) { var w = el.offsetWidth || 40; return w > 420 ? 0.985 : w > 180 ? 0.96 : 0.88; }
+  function spring(el, k) { el.animate({ scale: [k, 1 + (1 - k) * 0.6, 1 - (1 - k) * 0.15, 1] }, { duration: 360, easing: "ease-out" }); }
   function up(back) {
     if (!down) return; var d = down; down = null; d.a.cancel();
-    if (back) d.el.animate({ scale: [d.k, 1] }, { duration: 130, easing: "ease-out" });
+    if (back) spring(d.el, d.k);
   }
   document.addEventListener("pointerdown", function (e) {
     last = { x: e.clientX, y: e.clientY, t: Date.now() }; up(false);
@@ -40,7 +41,7 @@
   document.addEventListener("pointercancel", function () { up(false); }, true);
   document.addEventListener("click", function (e) {
     if (!e.clientX && !e.clientY || calm()) return; var el = touchable(e.target); if (!el) return;
-    if (e.pointerType && e.pointerType !== "mouse") el.animate({ scale: [depth(el), 1] }, { duration: 150, easing: "ease-out" });
+    if (e.pointerType && e.pointerType !== "mouse") spring(el, depth(el));
     var r = document.createElement("div"); r.className = "tzp-r"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; r.innerHTML = '<i class="o"></i>';
     document.body.appendChild(r);
     r.firstChild.animate({ transform: ["scale(.2)", "scale(1.25)"], opacity: [0.9, 0] }, { duration: 420, easing: "ease-out", fill: "forwards" });
