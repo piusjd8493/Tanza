@@ -3324,9 +3324,10 @@ function dutyTick(){
     if (me === "owner") remShow("💰 " + T("Pay day is close"), tf("Pay {0} in {1} days ({2}).", w.name, left, when) + (w.rate ? " " + payLabel(w) : ""));
     else remShow("💰 " + T("Pay day is close"), tf("Your pay day is in {0} days ({1}).", left, when));
   });
-  outRemTick(now);
+  /* closing time can be 12 hours before the next work start: one message at a time, the other comes a minute later */
+  var outTold = outRemTick(now);
   autoOutTick(now);
-  dutyRemTick(now);
+  if (!outTold) dutyRemTick(now);
   noShowTick(now);
 }
 /* a worker who forgets to clock out: reminded every 10 minutes for 30 minutes after closing, then clocked out 1 hour after closing.
@@ -3355,17 +3356,18 @@ function outRemList(){
 /* while Tanza is open. In the Android app the phone's own alarm rings when Tanza is not on screen */
 function outRemTick(now){
   if (!isStaff() || (window.__spAlertsNative && window.__spAlertsNative() && document.hidden)) return;
-  var sh = shopById(sess.shop); if (!sh) return;
+  var sh = shopById(sess.shop), told = false; if (!sh) return;
   var o = myOpenWin(), over = o ? (now - o.w.t) / 60000 : -1;
   if (over >= 0 && over < AUTO_OUT){
     var fresh = withShop(sh, function(){ return OUT_REM.filter(function(m){ return over >= m; }).map(function(m){ return remOnce("out|" + o.x.id + "|" + m); }).pop(); });
-    if (fresh) remShow("⏰ " + T("Time to clock out"), outRemText(o.w));
+    if (fresh){ told = true; remShow("⏰ " + T("Time to clock out"), outRemText(o.w)); }
   }
   /* tell the worker, whichever phone ended the duty */
   withShop(sh, function(){
     var x = state.shifts.filter(function(s){ return s.sid === sess.staff && s.auto && s.out && now - new Date(s.out) < 86400000; }).pop();
-    if (x && remOnce("auto|" + x.id)) remShow("⏰ " + T("Duty ended by itself"), autoOutText(x.out));
+    if (x && remOnce("auto|" + x.id)){ told = true; remShow("⏰ " + T("Duty ended by itself"), autoOutText(x.out)); }
   });
+  return told;
 }
 /* ends forgotten duty: the worker's own phone, the owner's or a manager's who looks after staff. A short wait after opening lets a clock-out made on another phone arrive first */
 function autoOutTick(now){
