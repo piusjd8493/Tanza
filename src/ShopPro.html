@@ -1684,8 +1684,8 @@ body{overflow-wrap:break-word}
 </head>
 <body>
 <div id="app"><div class="tz-boot"><div class="tz-boot-l"><img src="logo.svg" alt=""><span>😊</span></div><b>Tanza</b><small>Getting everything ready for you…</small><i><em></em><em></em><em></em></i></div></div>
-<script>/* open fast: show the last screen at once while the app starts */ try { var _s = localStorage.getItem("tz-snap"); if (_s && _s.length < 400000 && !/[?&]nosnap/.test(location.search)){ var _a = document.getElementById("app"); _a.innerHTML = _s; _a.className = "tz-snapped"; } } catch(e){}</script>
-<style>.tz-boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,#0F2466,#1E3FA8 60%,#5B3FD6);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}.tz-boot-l{position:relative;width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:tzPop .5s ease-out both}.tz-boot-l img{width:70px;height:70px}.tz-boot-l span{position:absolute;right:-12px;bottom:-10px;font-size:34px;animation:tzWave 1.6s ease-in-out infinite}.tz-boot b{font-size:26px;margin-top:14px}.tz-boot small{opacity:.85;font-size:14px}.tz-boot i{display:flex;gap:6px;margin-top:10px}.tz-boot em{width:8px;height:8px;border-radius:50%;background:#F26B1D;animation:tzDot 1s infinite}.tz-boot em:nth-child(2){animation-delay:.15s}.tz-boot em:nth-child(3){animation-delay:.3s}@keyframes tzPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes tzWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.08)}}@keyframes tzDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}</style>
+<script>/* open fast: show the last screen at once while the app starts, in the look this person chose (src/tz-look.js) */ if (window.__tzLook) __tzLook.body(); try { var _s = localStorage.getItem("tz-snap"); if (_s && _s.length < 400000 && !/[?&]nosnap/.test(location.search)){ var _a = document.getElementById("app"); _a.innerHTML = _s; _a.className = "tz-snapped"; } } catch(e){}</script>
+<style>.tz-boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,#0F2466,#1E3FA8 60%,#5B3FD6);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}html.forced .tz-boot{background:var(--bg);color:var(--ink)}.tz-boot-l{position:relative;width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:tzPop .5s ease-out both}.tz-boot-l img{width:70px;height:70px}.tz-boot-l span{position:absolute;right:-12px;bottom:-10px;font-size:34px;animation:tzWave 1.6s ease-in-out infinite}.tz-boot b{font-size:26px;margin-top:14px}.tz-boot small{opacity:.85;font-size:14px}.tz-boot i{display:flex;gap:6px;margin-top:10px}.tz-boot em{width:8px;height:8px;border-radius:50%;background:#F26B1D;animation:tzDot 1s infinite}.tz-boot em:nth-child(2){animation-delay:.15s}.tz-boot em:nth-child(3){animation-delay:.3s}@keyframes tzPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes tzWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.08)}}@keyframes tzDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}</style>
 <script id="shop-data" type="application/json">{"v":2,"savedAt":0,"shops":[]}</script>
 <script id="app-script">
 
@@ -2738,6 +2738,7 @@ async function openUpdates(){
 }
 
 (async function connect(){
+  await null; /* the rest of this script first: the first drawing needs the lists of themes and colours further down */
   try {
     if (window.claude && typeof window.claude.use === "function"){
       var res = await Promise.all([window.claude.use("db"), window.claude.use("user"), window.claude.use("assets"), window.claude.use("sample")]);
@@ -5388,7 +5389,27 @@ function applyTheme(){
   if (window.TZThemes) TZThemes.apply(at.id, prefs.appStill); root.setAttribute("data-skin", at.id ? (dark ? "dark" : "light") : prefs.theme || state.settings.theme || "system"); root.setAttribute("data-ds", prefs.ds || "classic"); root.setAttribute("data-hero", prefs.hero || "navy"); root.setAttribute("data-herop", prefs.heroPat || "kitenge"); root.setAttribute("data-heroglow", prefs.heroGlow === false ? "off" : "on"); applySize(); applyBg(); applyBoxes();
   applyTheme.accent = v[0]; root.style.setProperty("--accent", v[0]); root.style.setProperty("--accent-soft", v[1]); root.style.setProperty("--accent-ink", v[2]);
   try { applyDisplay(); applyBg(); } catch(e){}
+  lookSoon();
 }
+/* The look is written down each time it changes, so the next start or refresh opens in it at once (src/tz-look.js puts it back).
+   Only what belongs to the look is kept: an open window or the keyboard also marks the page, and that must not come back. */
+var lookT = 0, lookWas = "";
+function lookSoon(){ if (lookT) return; lookT = 1; Promise.resolve().then(function(){ lookT = 0; saveLook(); }); }
+function saveLook(){ try {
+  var r = document.documentElement, b = document.body, at = appTheme(), st = {}, a = {}, i, n, bg = bgS(), acc = ACCENTS[myAccent()] || ACCENTS.shoppro;
+  if (!r.classList.contains("forced")) return;
+  var pic = b.classList.contains("has-bg") && bg.bgKind === "image" ? String(imgUrl(bg.bgVal) || (window.__tzLook && __tzLook.bgv === bg.bgVal && __tzLook.bgu) || "") : "";
+  for (i = 0; i < r.style.length; i++){ n = r.style[i]; if (n === "zoom" || n.indexOf("--") === 0 && n !== "--kb" && !(pic && n === "--bgx")) st[n] = r.style.getPropertyValue(n); }
+  ["data-skin","data-ds","data-hero","data-herop","data-heroglow","lang","dir"].forEach(function(k){ var v = r.getAttribute(k); if (v) a[k] = v; });
+  var o = {v:1, t:at.id, still:!!prefs.appStill, dark:r.classList.contains("app-dark"), a:a, st:st,
+    c:[].filter.call(r.classList, function(c){ return /^(apt|bxt)(-|$)|^(bx-cd|eye-on|fw-on|ff-on|glass|pc-glass|w-(xs|s|l|n|t))$/.test(c); }),
+    b:["has-bg","bg-art","bg-mv"].filter(function(c){ return b.classList.contains(c); })};
+  if (!at.id && !r.getAttribute("data-theme") && skinDark(prefs.theme || state.settings.theme || "system") === null) o.sys = [acc.l, acc.d];
+  if (pic && pic.length < 600000 && !/^blob:|["\\\n]/.test(pic)){ o.bgv = bg.bgVal; o.bgu = pic; }
+  var s = JSON.stringify(o); if (s === lookWas) return; lookWas = s;
+  try { localStorage.setItem("tz-look", s); } catch(e){ delete o.bgv; delete o.bgu; localStorage.setItem("tz-look", JSON.stringify(o)); }
+  if (window.tanzaPC && tanzaPC.look) tanzaPC.look(getComputedStyle(r).getPropertyValue("--bg").trim()); /* the PC window opens in this colour */
+} catch(e){} }
 if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
 try { new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]}); } catch(e){}
 function whereText(st){ return [st.location, st.city].filter(Boolean).join(", "); }
@@ -6151,7 +6172,7 @@ function applyBoxes(){
   var st = document.documentElement.style, set = function(n, v){ if (v) st.setProperty("--bx-" + n, v); else st.removeProperty("--bx-" + n); };
   BX_PART.forEach(function(x){ var c = bxCol(x[0]); set(x[0] + "a", c && c[2]); set(x[0] + "b", c && c[3]); });
   var mn = bxCol("mn"); if (mn) set("mna", "color-mix(in srgb," + mn[2] + " 40%," + mn[3] + ")"); /* a little darker, so the menu words stay clear */
-  set("mno", bxCol("mn") && "rgba(255,255,255,.24)"); set("slk", bxCol("sl") && "#fff"); document.documentElement.classList.toggle("bx-cd", !!bxCol("cd"));
+  set("mno", bxCol("mn") && "rgba(255,255,255,.24)"); set("slk", bxCol("sl") && "#fff"); document.documentElement.classList.toggle("bx-cd", !!bxCol("cd")); lookSoon();
 }
 function boxPicker(){
   var sw = function(a, b){ return "background:linear-gradient(135deg," + a + "," + b + ")"; };
@@ -7776,6 +7797,7 @@ function applyDisplay(){
   r.classList.toggle("pc-glass", pcg); if (window.tanzaPC && window.tanzaPC.glass && applyDisplay.pc !== pcg){ applyDisplay.pc = pcg; try { window.tanzaPC.glass(pcg); } catch(e){} }
   glassFit(pcg ? "pc" : d.glass && document.body && document.body.classList.contains("has-bg") ? "bg" : "", d.glassL == null ? 50 : d.glassL);
   if (typeof applySize === "function") applySize();
+  lookSoon();
 }
 /* Words stay readable on see-through panels in every theme. It takes the worst thing that can be behind a panel (white behind a dark one,
    black behind a light one; the blur filter of .glass softens that, the see-through window of the PC app cannot), lets the slider go only
@@ -7934,7 +7956,7 @@ function bgCSS(st){
   if (k === "grad" && BG_GRADS[v]) return BG_GRADS[v][1];
   if (k === "pattern" && BG_PATS[v]) return BG_PATS[v][1];
   if (bgArt(st)) return TZBgs.css(v, bgTone(st));
-  if (k === "image" && v){ var u = imgUrl(v); if (u) return 'url("' + String(u).replace(/["\\\n]/g, "") + '") center/cover no-repeat'; }
+  if (k === "image" && v){ var u = imgUrl(v), lk = window.__tzLook; if (!u && lk && lk.bgv === v) u = lk.bgu; /* until the picture is read from the device */ if (u) return 'url("' + String(u).replace(/["\\\n]/g, "") + '") center/cover no-repeat'; }
   return "";
 }
 /* background: the shop's choice, or a worker's own choice on this device */
@@ -7946,7 +7968,7 @@ function bgDim0(st){ return st.bgKind === "image" ? 0.35 : bgArt(st) ? 0.15 : 0;
 function applyBg(){
   var st = bgS(), css = appTheme().id && !appOwn("bg") ? "" : bgCSS(st), b = document.body; if (!b) return;
   b.classList.toggle("has-bg", !!css); b.classList.toggle("bg-art", !!css && bgArt(st)); b.classList.toggle("bg-mv", !!css && bgArt(st) && !!st.bgMove);
-  var root = document.documentElement;
+  var root = document.documentElement; lookSoon();
   if (!css){ root.style.removeProperty("--bgx"); return; }
   root.style.setProperty("--bgx", css);
   var dim = st.bgDim == null ? bgDim0(st) : Math.max(0, Math.min(0.9, +st.bgDim || 0));

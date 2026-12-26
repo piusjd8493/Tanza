@@ -47,6 +47,8 @@ fi
 # Phone fit: a big "font size" in the phone's settings made Android enlarge every word in the app,
 # so cards and tables ran off the screen. Keep the app's text at its designed size,
 # so every screen fits the phone.
+# Look: before the first page is drawn, the empty screen has the page colour of the chosen theme.
+# The colour is read from the page when the person leaves the app, and used at the next start.
 MA=$(find android/app/src/main/java -name MainActivity.java | head -1)
 if [ -n "$MA" ] && ! grep -q setTextZoom "$MA"; then
   python3 - "$MA" <<'PY'
@@ -57,6 +59,21 @@ add='''
     public void onStart() {
         super.onStart();
         try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
+        try {
+            String c = getSharedPreferences("tanza-look", MODE_PRIVATE).getString("page", "");
+            if (c.length() == 7) getBridge().getWebView().setBackgroundColor(android.graphics.Color.parseColor(c));
+        } catch (Exception e) { }
+    }
+
+    @Override
+    public void onPause() {
+        try {
+            getBridge().getWebView().evaluateJavascript("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()", v -> {
+                String c = v == null ? "" : v.replace("\\"", "");
+                if (c.matches("#[0-9a-fA-F]{6}")) getSharedPreferences("tanza-look", MODE_PRIVATE).edit().putString("page", c).apply();
+            });
+        } catch (Exception e) { }
+        super.onPause();
     }
 }
 '''
@@ -64,5 +81,5 @@ i=s.rstrip().rfind('}')
 s=s[:i].rstrip()+'\n'+add
 open(p,'w').write(s)
 PY
-  if grep -q setTextZoom "$MA"; then echo "Text zoom fixed at 100% in $MA"; else echo "Could not set text zoom"; fi
+  if grep -q setTextZoom "$MA"; then echo "Text zoom fixed at 100% and start colour set in $MA"; else echo "Could not set text zoom"; fi
 fi
