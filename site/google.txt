@@ -1,1 +1,0 @@
-# Google Search Console code: put only the code (the part inside content="...") on the next line.
