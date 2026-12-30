@@ -30,10 +30,12 @@ export function buildSite(root, out) {
   const urls = ["", ...Object.values(words).map((w) => w.path + "/"), "download.html"];
   writeFileSync(join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>\n`).join("") + "</urlset>\n");
 
-  // The app's own page gets a description, and the code that proves to Google who owns the site (site/google.txt, once there is one).
+  // Google's own file, which proves who owns the site. It must stay, or Google Search Console stops showing the site to its owner.
+  for (const g of readdirSync(join(root, "site")).filter((x) => /^google\w+\.html$/.test(x))) copyFileSync(join(root, "site", g), join(out, g));
+
+  // The app's own page gets a description.
   const f = join(out, "index.html"), app = readFileSync(f, "utf8"), en = words.en;
-  const code = (readFileSync(join(root, "site", "google.txt"), "utf8").match(/^[\w-]{20,}$/m) || [""])[0];
-  const head = `<meta name="description" content="${esc(en.desc)}">\n<link rel="canonical" href="${BASE}">\n<meta property="og:title" content="${esc(en.title)}">\n<meta property="og:description" content="${esc(en.desc)}">\n<meta property="og:image" content="${BASE}site/en-share.jpg">\n` + (code ? `<meta name="google-site-verification" content="${code}">\n` : "");
+  const head = `<meta name="description" content="${esc(en.desc)}">\n<link rel="canonical" href="${BASE}">\n<meta property="og:title" content="${esc(en.title)}">\n<meta property="og:description" content="${esc(en.desc)}">\n<meta property="og:image" content="${BASE}site/en-share.jpg">\n`;
   if (!/<title>[^<]*<\/title>\n/.test(app)) throw new Error("Public page: the app's title was not found");
   writeFileSync(f, app.replace(/<title>[^<]*<\/title>\n/, (m) => m + head));
 }
