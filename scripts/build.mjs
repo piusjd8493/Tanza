@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
+import { buildSite } from "./site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");
@@ -184,4 +185,6 @@ for (const f of readdirSync(out)) {
   const n = t.replace(/Shop<em>Pro<\/em>/g, "Tan<em>za</em>").replace(/ShopPro/g, BRAND).split("__TZ_VER__").join(VER);
   if (n !== t) writeFileSync(fp, n);
 }
+// The public pages for Google and visitors: only on the website (the "website" job), not inside the phone and PC apps.
+if (process.env.GITHUB_JOB === "website" || process.env.TZ_SITE) buildSite(root, out);
 console.log("Built www/ ✔");

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{base}}{{path}}/">
+<link rel="alternate" hreflang="sw" href="{{base}}duka/">
+<link rel="alternate" hreflang="en" href="{{base}}shop-app/">
+<link rel="alternate" hreflang="x-default" href="{{base}}shop-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tanza">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{base}}{{path}}/">
+<meta property="og:image" content="{{base}}site/{{lang}}-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14307F">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#101A33;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;color-scheme:light}
+img{max-width:100%;height:auto;display:block}
+a{color:#1E3FA8}
+h1,h2{line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(27px,3.4vw,38px)}
+h3{font-size:19px;margin:0 0 6px;line-height:1.3}
+p{margin:0}
+:focus-visible{outline:3px solid #F97316;outline-offset:3px;border-radius:6px}
+.in{max-width:1200px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.top{background:#14307F;color:#fff;overflow:clip}
+nav{display:flex;align-items:center;gap:8px 22px;padding-block:18px}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav .logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;margin-inline-end:auto}
+nav .logo img{width:42px;height:42px;background:#fff;border-radius:11px;padding:4px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:36px 72px}
+.hero p{font-size:19px;color:#DCE5FF;margin-top:18px;max-width:34em}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:12px;font-weight:800;text-decoration:none;background:#F97316;color:#101A33}
+.b:hover{background:#FF8A34}
+.b.w{background:#fff;color:#14307F}.b.w:hover{background:#E6EDFF}
+.b.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8FA8F0}.b.o:hover{background:#1E3FA8}
+.hero .sm{font-size:15px;margin-top:16px}
+.pic{position:relative;padding-bottom:40px}
+.pic .pc{border-radius:14px;box-shadow:0 0 0 6px #fff,0 24px 50px #07133f80;width:128%;max-width:none}
+.pic .ph{position:absolute;left:-28px;bottom:-34px;width:31%;border-radius:20px;box-shadow:0 0 0 6px #0A1645,0 18px 34px #07133f99}
+section{padding-block:clamp(52px,7vw,92px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+.row p{margin-top:16px;color:#3A4663}
+.row img{border-radius:14px;box-shadow:0 0 0 1px #D5DCEE,0 18px 40px #14307f24}
+.alt{background:#E9EFFF}
+.alt .row{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.alt img{border-radius:24px;box-shadow:0 0 0 7px #0A1645;margin:auto;max-width:290px;width:100%}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:32px}
+.list p{color:#3A4663;font-size:16px}
+.tb{overflow-x:auto;margin-top:30px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;padding:15px 14px 15px 0;border-bottom:1px solid #D5DCEE;vertical-align:top}
+thead th{font-size:18px;font-weight:800;border-bottom:2px solid #14307F}
+tbody th{font-weight:600;width:27%}
+.start{background:#14307F;color:#fff}
+.start ol{list-style:none;counter-reset:n;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.start li{counter-increment:n;color:#DCE5FF}
+.start li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F97316;color:#101A33;font-weight:800;font-size:20px;margin-bottom:14px}
+.start h3{color:#fff}
+details{border-bottom:1px solid #D5DCEE}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0}
+details p{padding:0 0 20px;max-width:44em;color:#3A4663}
+.faq{max-width:860px;margin-top:22px}
+footer{background:#0A1645;color:#C9D5FB;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:30px}
+footer a{color:#fff;padding:6px 0}
+footer span{margin-inline-end:auto;padding:6px 0}
+@media(max-width:860px){
+ .hero,.row,.alt .row{grid-template-columns:minmax(0,1fr);gap:36px}
+ .hero{padding-block:18px 72px}.pic .pc{width:100%}.pic .ph{left:auto;right:4px;width:30%}
+ .start ol{grid-template-columns:minmax(0,1fr);gap:26px}
+ .alt .row>img{order:2}
+}
+@media(max-width:560px){
+ .list{grid-template-columns:minmax(0,1fr)}.b{width:100%}nav{gap:6px 16px}nav a{font-size:15px}
+ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid #D5DCEE}tbody th,td{display:block;width:auto;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<nav><a class="logo" href="./"><img src="../logo.svg" alt="" width="42" height="42">Tanza</a><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../">{{login}}</a></nav>
+<div class="hero"><div>
+<h1>{{h1}}</h1>
+<p>{{lead}}</p>
+<div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div>
+<p class="sm">{{trial}}</p>
+</div>
+<div class="pic"><img class="pc" src="../site/{{lang}}-pc-sell.webp" width="1400" height="875" alt="{{altSell}}"><img class="ph" src="../site/{{lang}}-ph-overview.webp" width="640" height="1302" alt="{{altHome}}"></div>
+</div></div></header>
+<main>
+<section><div class="in row"><div><h2>{{h2Profit}}</h2><p>{{pProfit}}</p><p>{{pProfit2}}</p></div><img loading="lazy" src="../site/{{lang}}-pc-reports.webp" width="1400" height="875" alt="{{altReports}}"></div></section>
+<section class="alt"><div class="in row"><img loading="lazy" src="../site/{{lang}}-ph-stock.webp" width="640" height="1302" alt="{{altStock}}"><div><h2>{{h2More}}</h2><div class="list">{{features}}</div></div></div></section>
+<section id="{{idUse}}"><div class="in"><h2>{{h2Use}}</h2><div class="tb"><table><thead><tr><th scope="col">{{cWhat}}</th><th scope="col">{{cWeb}}</th><th scope="col">{{cApk}}</th><th scope="col">{{cExe}}</th></tr></thead><tbody>{{rows}}</tbody></table></div></div></section>
+<section class="start"><div class="in"><h2>{{h2Start}}</h2><ol>{{steps}}</ol><div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div></div></section>
+<section><div class="in"><h2>{{h2Faq}}</h2><div class="faq">{{faq}}</div></div></section>
+</main>
+<footer><div class="in"><span>Tanza · {{tag}}</span><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../download.html">{{allDl}}</a><a href="../">{{login}}</a></div></footer>
+</body>
+</html>
