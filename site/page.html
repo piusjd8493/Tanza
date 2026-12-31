@@ -48,8 +48,9 @@ nav .logo img{width:42px;height:42px;background:#fff;border-radius:11px;padding:
 .b.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8FA8F0}.b.o:hover{background:#1E3FA8}
 .hero .sm{font-size:15px;margin-top:16px}
 .pic{position:relative;padding-bottom:40px}
-.pic .pc{border-radius:14px;box-shadow:0 0 0 6px #fff,0 24px 50px #07133f80;width:128%;max-width:none}
-.pic .ph{position:absolute;left:-28px;bottom:-34px;width:31%;border-radius:20px;box-shadow:0 0 0 6px #0A1645,0 18px 34px #07133f99}
+.pic .pc{border-radius:14px;box-shadow:0 0 0 6px #fff,0 24px 50px #07133f80;width:100%;max-width:none}
+
+.pic .ph{border-radius:20px;box-shadow:0 0 0 6px #0A1645,0 18px 34px #07133f99}
 section{padding-block:clamp(52px,7vw,92px)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
 .row p{margin-top:16px;color:#3A4663}
@@ -77,9 +78,69 @@ footer{background:#0A1645;color:#C9D5FB;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:30px}
 footer a{color:#fff;padding:6px 0}
 footer span{margin-inline-end:auto;padding:6px 0}
+
+/* ---- movement: everything is readable without it, and it stops for people who ask for less movement ---- */
+.hero h1,.hero p,.hero .go,.hero .sm{animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
+.hero p{animation-delay:.12s}.hero .go{animation-delay:.24s}.hero .sm{animation-delay:.34s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.pic .pc{animation:side 1s cubic-bezier(.2,.8,.25,1) backwards .15s}
+@keyframes side{from{opacity:0;transform:translateX(90px) rotate(2deg)}}
+.pic .phw{position:absolute;left:-28px;bottom:-34px;width:31%;animation:rise 1s cubic-bezier(.2,1.2,.35,1) backwards .55s}
+.pic .phw .ph{position:static;width:100%;animation:bob 5s ease-in-out infinite 1.6s}
+@keyframes rise{from{opacity:0;transform:translateY(140px)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.g{position:absolute;width:var(--w);left:var(--x);top:var(--y);animation:pop .7s cubic-bezier(.2,1.5,.4,1) backwards var(--d)}
+.g img{width:100%;animation:swing var(--t) ease-in-out infinite alternate}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+@keyframes swing{from{transform:translateY(5px) rotate(-9deg)}to{transform:translateY(-13px) rotate(9deg)}}
+.scr{position:relative;width:128%}.scr .pc{width:100%}
+.tap{position:absolute;left:var(--sx);top:var(--sy);width:clamp(26px,4vw,48px);aspect-ratio:1;margin:-2% 0 0 -2%;border-radius:50%;background:#F9731680;border:3px solid #F97316;opacity:0;animation:tap 5s infinite 1.8s}
+@keyframes tap{0%{opacity:0;transform:translate(70px,60px) scale(1.2)}14%{opacity:1;transform:none}18%{transform:scale(.6)}24%{transform:scale(1);opacity:1}34%,100%{opacity:0;transform:scale(2.1)}}
+.sold{position:absolute;right:26%;top:-22px;background:#fff;color:#14307F;border-radius:14px;padding:10px 16px;font-weight:800;font-size:clamp(14px,1.4vw,18px);box-shadow:0 12px 28px #07133f80;display:flex;gap:9px;align-items:center;white-space:nowrap;opacity:0;animation:sold 5s infinite 1.8s}
+.sold svg{width:22px;height:22px;flex:none}
+@keyframes sold{0%,22%{opacity:0;transform:translateY(34px) scale(.7)}30%{opacity:1;transform:translateY(-5px) scale(1.06)}34%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-22px)}}
+.b{transition:transform .2s,background .2s,box-shadow .2s;position:relative;overflow:hidden}
+.b:hover{transform:translateY(-3px);box-shadow:0 10px 20px #07133f66}.b.o:hover{box-shadow:inset 0 0 0 2px #fff}.b:active{transform:scale(.97)}
+.hero .b:first-child::after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(100deg,#fff0,#ffffffa6,#fff0);transform:skewX(-18deg);animation:shine 4.5s infinite 2s}
+@keyframes shine{0%{left:-40%}28%,100%{left:130%}}
+nav .logo img{transition:transform .4s cubic-bezier(.2,1.8,.4,1)}nav .logo:hover img{transform:rotate(-10deg) scale(1.12)}
+.land{position:relative;height:clamp(150px,19vw,270px);margin-top:-30px;overflow:hidden}
+.land>svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{animation:sun 2.4s cubic-bezier(.2,.8,.3,1) backwards .3s}@keyframes sun{from{transform:translateY(130px)}}
+.cl{animation:cloud var(--t) linear infinite}@keyframes cloud{from{transform:translateX(-1700px)}to{transform:translateX(1700px)}}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}.tree.t2{animation-duration:6.5s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.baj{position:absolute;bottom:2.5%;left:-130px;width:clamp(78px,8vw,118px);animation:drive 17s linear infinite 1s}
+@keyframes drive{to{transform:translateX(calc(100vw + 270px))}}
+.baj .body{animation:bump .45s ease-in-out infinite alternate}@keyframes bump{to{transform:translateY(-1.6px)}}
+.baj .wh{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.still{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:#0A1645cc;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.still svg{width:18px;height:18px}.still .pl{display:none}
+.kinds{background:#F97316;color:#101A33;overflow:hidden;padding:15px 0;white-space:nowrap;font-weight:800;font-size:18px}
+.kinds div{display:inline-flex;animation:run 38s linear infinite}.kinds div:hover{animation-play-state:paused}
+.kinds span{padding-inline:20px;position:relative}.kinds span::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#14307F}
+@keyframes run{to{transform:translateX(-50%)}}
+.sum{margin-top:26px;display:grid;gap:14px}.sum div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.sum b{font-variant-numeric:tabular-nums}
+.sum i{display:block;height:14px;border-radius:7px;background:#1E3FA8;margin-top:6px;width:var(--p);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.sum .c i{background:#8FA8F0}.sum .f i{background:#F97316}.sum .f b{font-size:22px}
+.row .sum small{font-size:14px;color:#3A4663}
+.list>div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px}.list .ic{grid-row:1/3;width:46px;height:46px;border-radius:13px;background:#14307F;color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,1.8,.4,1),background .2s}
+.list .ic svg{width:25px;height:25px}.list>div:hover .ic{transform:rotate(-8deg) scale(1.14);background:#F97316;color:#101A33}.list h3{margin:0}.list p{margin:4px 0 0}
+.start ol{position:relative}.start li{position:relative}.start li:not(:last-child)::after{content:"";position:absolute;left:56px;right:-24px;top:21px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#8FA8F0 0 10px,#0000 10px 20px);transform-origin:left;transition:clip-path .9s ease .3s;clip-path:inset(0)}
+.start li::before{transition:transform .6s cubic-bezier(.2,1.8,.4,1)}
+tbody tr{transition:background .2s}tbody tr:hover{background:#F1F5FF}
+summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-left:6px}details[open] p{animation:up .35s ease backwards}
+/* parts that arrive while scrolling: hidden only once the script is running */
+.js .rv{opacity:0;transform:translateY(38px);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.3,1);transition-delay:var(--dl,0s)}
+.js .rv.l{transform:translateX(-60px)}.js .rv.r{transform:translateX(60px) scale(.96)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv:not(.on) i{transform:scaleX(0)}
+.js .start .rv:not(.on)::after{clip-path:inset(0 100% 0 0)}.js .start .rv:not(.on)::before{transform:scale(0)}
+.quiet *,.quiet *::before,.quiet *::after{animation-play-state:paused!important}.quiet .ps{display:none}.quiet .pl{display:block}
 @media(max-width:860px){
  .hero,.row,.alt .row{grid-template-columns:minmax(0,1fr);gap:36px}
- .hero{padding-block:18px 72px}.pic .pc{width:100%}.pic .ph{left:auto;right:4px;width:30%}
+ .hero{padding-block:18px 72px}.scr{width:100%}.pic .phw{left:auto;right:4px;width:30%}.land{margin-top:-44px}.pic{margin-top:22px}.g:nth-of-type(-n+5){display:none}.sold{right:auto;left:0;top:-24px;padding:8px 12px}
+ .start li:not(:last-child)::after{left:20px;right:auto;top:52px;bottom:-18px;height:auto;width:3px;background:repeating-linear-gradient(#8FA8F0 0 8px,#0000 8px 16px)}.start li{padding-left:62px;min-height:74px}.start li::before{position:absolute;left:0;top:0}
  .start ol{grid-template-columns:minmax(0,1fr);gap:26px}
  .alt .row>img{order:2}
 }
@@ -87,10 +148,10 @@ footer span{margin-inline-end:auto;padding:6px 0}
  .list{grid-template-columns:minmax(0,1fr)}.b{width:100%}nav{gap:6px 16px}nav a{font-size:15px}
  thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid #D5DCEE}tbody th,td{display:block;width:auto;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tap,.still{display:none}.sold{opacity:1}.baj{left:12%}.js .rv{opacity:1;transform:none}.js .rv i{transform:none!important}}
 </style>
 </head>
-<body>
+<body><script>document.documentElement.classList.add("js")</script>
 <header class="top"><div class="in">
 <nav><a class="logo" href="./"><img src="../logo.svg" alt="" width="42" height="42">Tanza</a><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../">{{login}}</a></nav>
 <div class="hero"><div>
@@ -99,15 +160,42 @@ footer span{margin-inline-end:auto;padding:6px 0}
 <div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div>
 <p class="sm">{{trial}}</p>
 </div>
-<div class="pic"><img class="pc" src="../site/{{lang}}-pc-sell.webp" width="1400" height="875" alt="{{altSell}}"><img class="ph" src="../site/{{lang}}-ph-overview.webp" width="640" height="1302" alt="{{altHome}}"></div>
-</div></div></header>
+<div class="pic"><div class="scr"><img class="pc" src="../site/{{lang}}-pc-sell.webp" width="1400" height="875" alt="{{altSell}}"><span class="tap" aria-hidden="true" style="--sx:{{sx}};--sy:{{sy}}"></span></div><div class="phw"><img class="ph" src="../site/{{lang}}-ph-overview.webp" width="640" height="1302" alt="{{altHome}}"></div><div class="g" style="--x:-17%;--y:4%;--w:15%;--d:0.9s;--t:2.9s"><img src="../site/{{lang}}-sugar.svg" alt="" width="64" height="64"></div><div class="g" style="--x:4%;--y:-17%;--w:13%;--d:1.05s;--t:3.4s"><img src="../site/{{lang}}-oil.svg" alt="" width="64" height="64"></div><div class="g" style="--x:28%;--y:-20%;--w:12%;--d:1.2s;--t:2.6s"><img src="../site/{{lang}}-soda.svg" alt="" width="64" height="64"></div><div class="g" style="--x:35%;--y:83%;--w:13%;--d:1.35s;--t:3.1s"><img src="../site/{{lang}}-milk.svg" alt="" width="64" height="64"></div><div class="g" style="--x:56%;--y:88%;--w:12%;--d:1.5s;--t:3.6s"><img src="../site/{{lang}}-tea.svg" alt="" width="64" height="64"></div><div class="sold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1D7A3D"/><path d="M6.500 12.500l3.500 3.500 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>{{sold}}</div></div>
+</div></div><div class="land"><svg viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14307F"/><stop offset=".45" stop-color="#3C5FC4"/><stop offset=".75" stop-color="#F0956A"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs>
+<rect width="1440" height="270" fill="url(#sky)"/><g class="sun"><circle cx="1010" cy="140" r="74" fill="#FFD98A" opacity=".35"/><circle cx="1010" cy="140" r="50" fill="#FFE3A0"/></g>
+<g class="cl" style="--t:70s"><path d="M200 70q4-22 30-20q14-22 40-10q26-8 32 14q22 0 22 16z" fill="#fff" opacity=".75"/></g><g class="cl" style="--t:95s"><path d="M860 52q4-18 24-16q12-18 34-8q22-6 26 12q18 0 18 12z" fill="#fff" opacity=".5"/></g>
+<path d="M250 236L520 96q22-16 44-18h70q26 2 46 18L960 236z" fill="#3A4F9E"/><path d="M634 78q26 2 46 18L960 236H700z" fill="#2C3E86"/><path d="M462 126L520 96q22-16 44-18h70q26 2 46 18l58 30-34-6-20 20-26-24-30 26-32-26-28 20-26-18-22 12z" fill="#fff"/><path d="M634 78q26 2 46 18l58 30-34-6-20 20-26-24z" fill="#D5E0FF"/>
+<path d="M0 214Q240 168 520 206T1040 200T1440 190V270H0z" fill="#1F5B57"/><path d="M0 236Q360 206 760 230T1440 220V270H0z" fill="#17443F"/>
+<g transform="translate(180 236) scale(1.2)"><g class="tree"><path d="M-4 0Q0-30-3-52L-26-74M-1-40L22-72M-2-50L0-78" fill="none" stroke="#0A1645" stroke-width="7" stroke-linecap="round"/><path d="M-66-72Q-50-100-8-99Q46-100 62-72Q30-80 0-74Q-34-82-66-72z" fill="#0F2A5E"/><path d="M-66-72Q-50-100-8-99Q10-99 24-96Q-22-94-40-76Q-54-76-66-72z" fill="#1C4A86"/></g></g><g transform="translate(1240 232)"><g class="tree t2"><path d="M-4 0Q0-30-3-52L-26-74M-1-40L22-72M-2-50L0-78" fill="none" stroke="#0A1645" stroke-width="7" stroke-linecap="round"/><path d="M-66-72Q-50-100-8-99Q46-100 62-72Q30-80 0-74Q-34-82-66-72z" fill="#0F2A5E"/><path d="M-66-72Q-50-100-8-99Q10-99 24-96Q-22-94-40-76Q-54-76-66-72z" fill="#1C4A86"/></g></g><g transform="translate(1356 228) scale(.62)"><g class="tree"><path d="M-4 0Q0-30-3-52L-26-74M-1-40L22-72M-2-50L0-78" fill="none" stroke="#0A1645" stroke-width="7" stroke-linecap="round"/><path d="M-66-72Q-50-100-8-99Q46-100 62-72Q30-80 0-74Q-34-82-66-72z" fill="#0F2A5E"/><path d="M-66-72Q-50-100-8-99Q10-99 24-96Q-22-94-40-76Q-54-76-66-72z" fill="#1C4A86"/></g></g>
+<rect y="246" width="1440" height="24" fill="#0A1645"/><path d="M0 258H1440" stroke="#FFC46B" stroke-width="2.500" stroke-dasharray="26 22" opacity=".8"/></svg>
+<div class="baj" aria-hidden="true"><svg viewBox="0 0 120 84"><g class="body"><path d="M14 30Q16 10 34 10H78Q92 10 100 34L106 46Q112 50 112 60V66H10V50z" fill="#F97316"/><path d="M14 30Q16 10 34 10H78Q84 10 88 14H40Q26 14 24 30z" fill="#FFB067"/><path d="M80 18h4q8 4 12 20H80z" fill="#CFE0FF"/><path d="M26 22h46v26H26z" fill="#14307F"/><path d="M34 27h30l3 20H31z" fill="#fff"/><path d="M42 30q0-7 7-7t7 7" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M36 42q14 0 25-9" fill="none" stroke="#F97316" stroke-width="3.200" stroke-linecap="round"/><path d="M10 58H112V66H10z" fill="#C2550A"/><circle cx="109" cy="54" r="3.500" fill="#FFF3C4"/></g><g class="wh"><circle cx="30" cy="70" r="12" fill="#101A33"/><circle cx="30" cy="70" r="5" fill="#C9D5FB"/><path d="M30 60v20M20 70h20" stroke="#C9D5FB" stroke-width="2"/></g><g class="wh"><circle cx="94" cy="70" r="12" fill="#101A33"/><circle cx="94" cy="70" r="5" fill="#C9D5FB"/><path d="M94 60v20M84 70h20" stroke="#C9D5FB" stroke-width="2"/></g></svg></div>
+<button class="still" type="button" id="still" aria-pressed="false" aria-label="{{pause}}" title="{{pause}}"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="ps" d="M4 2h4v14H4zM10 2h4v14h-4z"/><path class="pl" d="M4 1.500L16 9 4 16.500z"/></svg></button></div></header>
+<div class="kinds"><div><p style="display:contents">{{kinds}}</p><p style="display:contents" aria-hidden="true">{{kinds}}</p></div></div>
 <main>
-<section><div class="in row"><div><h2>{{h2Profit}}</h2><p>{{pProfit}}</p><p>{{pProfit2}}</p></div><img loading="lazy" src="../site/{{lang}}-pc-reports.webp" width="1400" height="875" alt="{{altReports}}"></div></section>
-<section class="alt"><div class="in row"><img loading="lazy" src="../site/{{lang}}-ph-stock.webp" width="640" height="1302" alt="{{altStock}}"><div><h2>{{h2More}}</h2><div class="list">{{features}}</div></div></div></section>
-<section id="{{idUse}}"><div class="in"><h2>{{h2Use}}</h2><div class="tb"><table><thead><tr><th scope="col">{{cWhat}}</th><th scope="col">{{cWeb}}</th><th scope="col">{{cApk}}</th><th scope="col">{{cExe}}</th></tr></thead><tbody>{{rows}}</tbody></table></div></div></section>
-<section class="start"><div class="in"><h2>{{h2Start}}</h2><ol>{{steps}}</ol><div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div></div></section>
-<section><div class="in"><h2>{{h2Faq}}</h2><div class="faq">{{faq}}</div></div></section>
+<section><div class="in row"><div class="rv l"><h2>{{h2Profit}}</h2><p>{{pProfit}}</p><div class="sum">{{sums}}<small>{{sumNote}}</small></div><p>{{pProfit2}}</p></div><img class="rv r" loading="lazy" src="../site/{{lang}}-pc-reports.webp" width="1400" height="875" alt="{{altReports}}"></div></section>
+<section class="alt"><div class="in row"><img class="rv l" loading="lazy" src="../site/{{lang}}-ph-stock.webp" width="640" height="1302" alt="{{altStock}}"><div><h2 class="rv">{{h2More}}</h2><div class="list">{{features}}</div></div></div></section>
+<section id="{{idUse}}"><div class="in"><h2 class="rv">{{h2Use}}</h2><div class="tb rv"><table><thead><tr><th scope="col">{{cWhat}}</th><th scope="col">{{cWeb}}</th><th scope="col">{{cApk}}</th><th scope="col">{{cExe}}</th></tr></thead><tbody>{{rows}}</tbody></table></div></div></section>
+<section class="start"><div class="in"><h2 class="rv">{{h2Start}}</h2><ol>{{steps}}</ol><div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div></div></section>
+<section><div class="in"><h2 class="rv">{{h2Faq}}</h2><div class="faq rv">{{faq}}</div></div></section>
 </main>
 <footer><div class="in"><span>Tanza · {{tag}}</span><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../download.html">{{allDl}}</a><a href="../">{{login}}</a></div></footer>
+<script>
+(function(){
+  var d = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, all = [].slice.call(document.querySelectorAll(".rv"));
+  /* money counts up to the real number, which is already written in the page */
+  function count(b){
+    var end = +b.dataset.n, t0 = 0;
+    function put(v){ b.textContent = "TSh " + Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g, ","); }
+    requestAnimationFrame(function f(t){ t0 = t0 || t; var k = Math.min(1, (t - t0) / 1300); put(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); });
+  }
+  if (calm || !("IntersectionObserver" in window)) all.forEach(function(e){ e.classList.add("on"); });
+  else {
+    var io = new IntersectionObserver(function(list){ list.forEach(function(x){ if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("on"); [].forEach.call(x.target.querySelectorAll("[data-n]"), count); }); }, { threshold: .15 });
+    all.forEach(function(e){ io.observe(e); });
+  }
+  var s = document.getElementById("still");
+  s.addEventListener("click", function(){ var q = d.classList.toggle("quiet"); s.setAttribute("aria-pressed", q); });
+})();
+</script>
 </body>
 </html>
