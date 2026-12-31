@@ -70,6 +70,10 @@ tbody th{font-weight:600;width:27%}
 .start li{counter-increment:n;color:#DCE5FF}
 .start li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F97316;color:#101A33;font-weight:800;font-size:20px;margin-bottom:14px}
 .start h3{color:#fff}
+.how{background:#E9EFFF}.how .vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:34px;padding:0;list-style:none}
+.how video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#14307F;border-radius:22px;box-shadow:0 14px 34px #14307F33}
+.how h3{margin:18px 0 6px}.how ol ol{margin:0;padding-left:1.3em;color:#3A4663}.how ol ol li{padding:2px 0}
+@media(max-width:860px){.how .vs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin-inline:-20px;padding:4px 20px 26px}.how .vs>li{flex:0 0 min(76vw,300px);scroll-snap-align:center}}
 details{border-bottom:1px solid #D5DCEE}
 summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0}
 details p{padding:0 0 20px;max-width:44em;color:#3A4663}
@@ -153,7 +157,7 @@ summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-lef
 </head>
 <body><script>document.documentElement.classList.add("js")</script>
 <header class="top"><div class="in">
-<nav><a class="logo" href="./"><img src="../logo.svg" alt="" width="42" height="42">Tanza</a><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../">{{login}}</a></nav>
+<nav><a class="logo" href="./"><img src="../logo.svg" alt="" width="42" height="42">Tanza</a><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="#video">{{navHow}}</a><a href="../">{{login}}</a></nav>
 <div class="hero"><div>
 <h1>{{h1}}</h1>
 <p>{{lead}}</p>
@@ -176,6 +180,7 @@ summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-lef
 <section class="alt"><div class="in row"><img class="rv l" loading="lazy" src="../site/{{lang}}-ph-stock.webp" width="640" height="1302" alt="{{altStock}}"><div><h2 class="rv">{{h2More}}</h2><div class="list">{{features}}</div></div></div></section>
 <section id="{{idUse}}"><div class="in"><h2 class="rv">{{h2Use}}</h2><div class="tb rv"><table><thead><tr><th scope="col">{{cWhat}}</th><th scope="col">{{cWeb}}</th><th scope="col">{{cApk}}</th><th scope="col">{{cExe}}</th></tr></thead><tbody>{{rows}}</tbody></table></div></div></section>
 <section class="start"><div class="in"><h2 class="rv">{{h2Start}}</h2><ol>{{steps}}</ol><div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div></div></section>
+<section class="how" id="video"><div class="in"><h2 class="rv">{{h2How}}</h2><p class="rv">{{pHow}}</p><ol class="vs" tabindex="0" aria-label="{{h2How}}">{{how}}</ol></div></section>
 <section><div class="in"><h2 class="rv">{{h2Faq}}</h2><div class="faq rv">{{faq}}</div></div></section>
 </main>
 <footer><div class="in"><span>Tanza · {{tag}}</span><a href="../{{otherPath}}/" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="../download.html">{{allDl}}</a><a href="../">{{login}}</a></div></footer>
@@ -193,6 +198,9 @@ summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-lef
     var io = new IntersectionObserver(function(list){ list.forEach(function(x){ if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("on"); [].forEach.call(x.target.querySelectorAll("[data-n]"), count); }); }, { threshold: .15 });
     all.forEach(function(e){ io.observe(e); });
   }
+  /* one video at a time */
+  var vs = [].slice.call(document.querySelectorAll("video"));
+  vs.forEach(function(v){ v.addEventListener("play", function(){ vs.forEach(function(o){ if (o !== v) o.pause(); }); }); });
   var s = document.getElementById("still");
   s.addEventListener("click", function(){ var q = d.classList.toggle("quiet"); s.setAttribute("aria-pressed", q); });
 })();
