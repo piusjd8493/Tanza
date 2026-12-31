@@ -35,11 +35,11 @@ p{margin:0}
 .in{max-width:1200px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
 .top{background:#14307F;color:#fff;overflow:clip}
 nav{display:flex;align-items:center;gap:8px 22px;padding-block:18px}
-nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}
 nav a:hover{text-decoration:underline}
 nav .logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;margin-inline-end:auto}
-nav .logo img{width:42px;height:42px;background:#fff;border-radius:11px;padding:4px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:36px 72px}
+nav .logo img{flex:none;width:42px;height:42px;background:#fff;border-radius:11px;padding:4px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:60px 104px}
 .hero p{font-size:19px;color:#DCE5FF;margin-top:18px;max-width:34em}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:12px;font-weight:800;text-decoration:none;background:#F97316;color:#101A33}
@@ -51,7 +51,7 @@ nav .logo img{width:42px;height:42px;background:#fff;border-radius:11px;padding:
 .pic .pc{border-radius:14px;box-shadow:0 0 0 6px #fff,0 24px 50px #07133f80;width:100%;max-width:none}
 
 .pic .ph{border-radius:20px;box-shadow:0 0 0 6px #0A1645,0 18px 34px #07133f99}
-section{padding-block:clamp(52px,7vw,92px)}
+section{padding-block:clamp(52px,7vw,92px);overflow-x:clip}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
 .row p{margin-top:16px;color:#3A4663}
 .row img{border-radius:14px;box-shadow:0 0 0 1px #D5DCEE,0 18px 40px #14307f24}
@@ -89,7 +89,7 @@ footer span{margin-inline-end:auto;padding:6px 0}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 .pic .pc{animation:side 1s cubic-bezier(.2,.8,.25,1) backwards .15s}
 @keyframes side{from{opacity:0;transform:translateX(90px) rotate(2deg)}}
-.pic .phw{position:absolute;left:-28px;bottom:-34px;width:31%;animation:rise 1s cubic-bezier(.2,1.2,.35,1) backwards .55s}
+.pic .phw{position:absolute;left:-28px;bottom:-34px;width:26%;animation:rise 1s cubic-bezier(.2,1.2,.35,1) backwards .55s}
 .pic .phw .ph{position:static;width:100%;animation:bob 5s ease-in-out infinite 1.6s}
 @keyframes rise{from{opacity:0;transform:translateY(140px)}}
 @keyframes bob{50%{transform:translateY(-12px)}}
@@ -100,7 +100,7 @@ footer span{margin-inline-end:auto;padding:6px 0}
 .scr{position:relative;width:128%}.scr .pc{width:100%}
 .tap{position:absolute;left:var(--sx);top:var(--sy);width:clamp(26px,4vw,48px);aspect-ratio:1;margin:-2% 0 0 -2%;border-radius:50%;background:#F9731680;border:3px solid #F97316;opacity:0;animation:tap 5s infinite 1.8s}
 @keyframes tap{0%{opacity:0;transform:translate(70px,60px) scale(1.2)}14%{opacity:1;transform:none}18%{transform:scale(.6)}24%{transform:scale(1);opacity:1}34%,100%{opacity:0;transform:scale(2.1)}}
-.sold{position:absolute;right:26%;top:-22px;background:#fff;color:#14307F;border-radius:14px;padding:10px 16px;font-weight:800;font-size:clamp(14px,1.4vw,18px);box-shadow:0 12px 28px #07133f80;display:flex;gap:9px;align-items:center;white-space:nowrap;opacity:0;animation:sold 5s infinite 1.8s}
+.sold{position:absolute;right:26%;bottom:calc(100% + 14px);background:#fff;color:#14307F;border-radius:14px;padding:10px 16px;font-weight:800;font-size:clamp(14px,1.4vw,18px);box-shadow:0 12px 28px #07133f80;display:flex;gap:9px;align-items:center;white-space:nowrap;opacity:0;animation:sold 5s infinite 1.8s}
 .sold svg{width:22px;height:22px;flex:none}
 @keyframes sold{0%,22%{opacity:0;transform:translateY(34px) scale(.7)}30%{opacity:1;transform:translateY(-5px) scale(1.06)}34%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-22px)}}
 .b{transition:transform .2s,background .2s,box-shadow .2s;position:relative;overflow:hidden}
@@ -143,13 +143,15 @@ summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-lef
 .quiet *,.quiet *::before,.quiet *::after{animation-play-state:paused!important}.quiet .ps{display:none}.quiet .pl{display:block}
 @media(max-width:860px){
  .hero,.row,.alt .row{grid-template-columns:minmax(0,1fr);gap:36px}
- .hero{padding-block:18px 72px}.scr{width:100%}.pic .phw{left:auto;right:4px;width:30%}.land{margin-top:-44px}.pic{margin-top:22px}.g:nth-of-type(-n+5){display:none}.sold{right:auto;left:0;top:-24px;padding:8px 12px}
+ .hero{padding-block:18px 84px}.land{margin-top:-44px}
+ /* the sample phone is shown alone here, big enough to read, with nothing on top of its words */
+ .scr,.g{display:none}.pic{padding:0;margin-top:52px}.pic .phw{position:static;width:min(74%,290px);margin:auto}.sold{left:0;right:0;margin:auto;width:max-content;padding:8px 12px}
  .start li:not(:last-child)::after{left:20px;right:auto;top:52px;bottom:-18px;height:auto;width:3px;background:repeating-linear-gradient(#8FA8F0 0 8px,#0000 8px 16px)}.start li{padding-left:62px;min-height:74px}.start li::before{position:absolute;left:0;top:0}
  .start ol{grid-template-columns:minmax(0,1fr);gap:26px}
  .alt .row>img{order:2}
 }
 @media(max-width:560px){
- .list{grid-template-columns:minmax(0,1fr)}.b{width:100%}nav{gap:6px 16px}nav a{font-size:15px}
+ .list{grid-template-columns:minmax(0,1fr)}.b{width:100%}nav{flex-wrap:wrap;gap:4px 20px}nav a{font-size:15px}nav .logo{flex:0 0 100%}
  thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid #D5DCEE}tbody th,td{display:block;width:auto;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tap,.still{display:none}.sold{opacity:1}.baj{left:12%}.js .rv{opacity:1;transform:none}.js .rv i{transform:none!important}}
@@ -164,7 +166,7 @@ summary{transition:color .2s,padding .2s}summary:hover{color:#1E3FA8;padding-lef
 <div class="go"><a class="b" href="{{apk}}">{{bApk}}</a><a class="b w" href="{{exe}}">{{bExe}}</a><a class="b o" href="../">{{bWeb}}</a></div>
 <p class="sm">{{trial}}</p>
 </div>
-<div class="pic"><div class="scr"><img class="pc" src="../site/{{lang}}-pc-sell.webp" width="1400" height="875" alt="{{altSell}}"><span class="tap" aria-hidden="true" style="--sx:{{sx}};--sy:{{sy}}"></span></div><div class="phw"><img class="ph" src="../site/{{lang}}-ph-overview.webp" width="640" height="1302" alt="{{altHome}}"></div><div class="g" style="--x:-17%;--y:4%;--w:15%;--d:0.9s;--t:2.9s"><img src="../site/{{lang}}-sugar.svg" alt="" width="64" height="64"></div><div class="g" style="--x:4%;--y:-17%;--w:13%;--d:1.05s;--t:3.4s"><img src="../site/{{lang}}-oil.svg" alt="" width="64" height="64"></div><div class="g" style="--x:28%;--y:-20%;--w:12%;--d:1.2s;--t:2.6s"><img src="../site/{{lang}}-soda.svg" alt="" width="64" height="64"></div><div class="g" style="--x:35%;--y:83%;--w:13%;--d:1.35s;--t:3.1s"><img src="../site/{{lang}}-milk.svg" alt="" width="64" height="64"></div><div class="g" style="--x:56%;--y:88%;--w:12%;--d:1.5s;--t:3.6s"><img src="../site/{{lang}}-tea.svg" alt="" width="64" height="64"></div><div class="sold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1D7A3D"/><path d="M6.500 12.500l3.500 3.500 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>{{sold}}</div></div>
+<div class="pic"><div class="scr"><img class="pc" src="../site/{{lang}}-pc-sell.webp" width="1400" height="875" alt="{{altSell}}"><span class="tap" aria-hidden="true" style="--sx:{{sx}};--sy:{{sy}}"></span></div><div class="phw"><img class="ph" src="../site/{{lang}}-ph-overview.webp" width="640" height="1302" alt="{{altHome}}"></div><div class="g" style="--x:-17%;--y:4%;--w:15%;--d:0.9s;--t:2.9s"><img src="../site/{{lang}}-sugar.svg" alt="" width="64" height="64"></div><div class="g" style="--x:4%;--y:-17%;--w:13%;--d:1.05s;--t:3.4s"><img src="../site/{{lang}}-oil.svg" alt="" width="64" height="64"></div><div class="g" style="--x:80%;--y:95%;--w:12%;--d:1.2s;--t:2.6s"><img src="../site/{{lang}}-soda.svg" alt="" width="64" height="64"></div><div class="g" style="--x:34%;--y:95%;--w:13%;--d:1.35s;--t:3.1s"><img src="../site/{{lang}}-milk.svg" alt="" width="64" height="64"></div><div class="g" style="--x:57%;--y:96%;--w:12%;--d:1.5s;--t:3.6s"><img src="../site/{{lang}}-tea.svg" alt="" width="64" height="64"></div><div class="sold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1D7A3D"/><path d="M6.500 12.500l3.500 3.500 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>{{sold}}</div></div>
 </div></div><div class="land"><svg viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14307F"/><stop offset=".45" stop-color="#3C5FC4"/><stop offset=".75" stop-color="#F0956A"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs>
 <rect width="1440" height="270" fill="url(#sky)"/><g class="sun"><circle cx="1010" cy="140" r="74" fill="#FFD98A" opacity=".35"/><circle cx="1010" cy="140" r="50" fill="#FFE3A0"/></g>
 <g class="cl" style="--t:70s"><path d="M200 70q4-22 30-20q14-22 40-10q26-8 32 14q22 0 22 16z" fill="#fff" opacity=".75"/></g><g class="cl" style="--t:95s"><path d="M860 52q4-18 24-16q12-18 34-8q22-6 26 12q18 0 18 12z" fill="#fff" opacity=".5"/></g>
