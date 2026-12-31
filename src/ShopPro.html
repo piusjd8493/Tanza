@@ -1604,16 +1604,16 @@ button.nl-hero{border:0;font:inherit;text-align:start;cursor:pointer}.nl-hero.nl
 .nl-home .nl-br>span:last-child{min-width:88px;text-align:end}
 .nl-qb{display:block;height:6px;margin-top:7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.nl-qb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#7FD0FF));transform-origin:left}[dir=rtl] .nl-qb i{transform-origin:right}
 /* the opening of Home, played once: cards rise, the line draws itself, the bars grow */
-.nl-go .nl-card{animation:nlRise .25s ease-out both;animation-delay:var(--go)}.nl-go .nl-card.c2{animation-delay:calc(var(--go) + .08s)}.nl-go .nl-card.c3{animation-delay:calc(var(--go) + .16s)}.nl-go .nl-card.c4{animation-delay:calc(var(--go) + .24s)}
+.nl-go .nl-card{animation:nlRise .42s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--go)}.nl-go .nl-card.c2{animation-delay:calc(var(--go) + .08s)}.nl-go .nl-card.c3{animation-delay:calc(var(--go) + .16s)}.nl-go .nl-card.c4{animation-delay:calc(var(--go) + .24s)}
 .nl-go .nl-trend .d2-plot svg{animation:nlDraw 1.4s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(var(--go) + .25s)}
 .nl-go .nl-trend :is(.d2-dot,.nl-tip){animation:nlFade .35s both;animation-delay:calc(var(--go) + 1.45s)}
 .nl-go .nl-qb>i{animation:nlGrow .8s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--go) + .3s + var(--i) * .1s)}
 .nl-go .nl-br{animation:nlSlide .45s both;animation-delay:calc(var(--go) + .2s + min(var(--i),6) * .08s)}
-@keyframes nlRise{from{opacity:0}}
+@keyframes nlRise{from{opacity:0;translate:0 18px}}
 @keyframes nlDraw{from{clip-path:inset(-20px 100% -20px -10px)}to{clip-path:inset(-20px -10px -20px -10px)}}
 @keyframes nlFade{from{opacity:0}}
 @keyframes nlGrow{from{transform:scaleX(0)}}
-@keyframes nlSlide{from{opacity:0}}
+@keyframes nlSlide{from{opacity:0;translate:0 10px}}
 @keyframes nlPing{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
 @keyframes nlRing{50%{transform:scale(1.16) rotate(20deg)}}
 @keyframes nlShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
@@ -2701,7 +2701,7 @@ function iconSync(){ clearTimeout(iconSync.t); iconSync.t = setTimeout(function(
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) iconSync(); });
 function paintBell(){
   iconSync();
-  var n = unreadLogs().length, b = $("#bell-n");
+  var n = unreadLogs().length, b = $("#bell-n"); if (window.TzMotion) TzMotion.bell(n);
   if (b){ b.textContent = n > 99 ? "99+" : String(n); b.hidden = !n; }
   var nb = $("#nav-upd"); if (nb){ nb.textContent = n > 99 ? "99+" : String(n); nb.hidden = !n; }
   document.title = (n ? "(" + n + ") " : "") + "ShopPro";
@@ -5523,6 +5523,7 @@ function renderMain(){
   paintStatus($("#save-status")); paintBell(); paintChatBadge();
   try { mktBoot(); paintOrdBadge(); } catch(e){}
   if (animIn || nlGoing()) countUp();
+  if (animIn && window.TzMotion) TzMotion.page(r);
   whatsNew();
   setTimeout(asDaily, 3500);
   if (r === "chat"){ paintMeetBar(); chatScroll(true); var ci = $("#chat-in"); if (ci && ui.chatC && window.matchMedia && matchMedia("(pointer:fine)").matches && !$(".overlay")) ci.focus(); }
@@ -6350,7 +6351,7 @@ function confirmBox(title, text, label, fn){ modal(title, '<p style="margin:0">'
 function calmMotion(){ try { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){ return false; } }
 function countUp(){
   if (calmMotion()) return;
-  document.querySelectorAll(".main .tile .v,.nl-go .nl-card b").forEach(function(el){
+  document.querySelectorAll(".main .tile .v,.main .rb-v,.nl-go .nl-card b").forEach(function(el){
     if (el.children.length) return;
     var txt = el.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/); if (!m) return;
     var raw = m[0], to = parseFloat(raw.replace(/,/g, "")); if (!isFinite(to) || to < 10) return;
@@ -7384,7 +7385,7 @@ function addToCart(p, q, o){
   q = q || 1; if (o === true) o = pkAll(p)[0]; if (o && !hasPk(p)) o = null; var pu = o ? o.u : "";
   var ex = cart.filter(function(l){ return l.pid === p.id && !l.gx && (l.pu || "") === pu; })[0];
   if (ex) ex.qty = roundQ(num(ex.qty) + q); else { var nl = {pid:p.id, name:p.name, qty:roundQ(q), price:p.price}; if (o) pkSet(nl, p, o); cart.push(nl); }
-  saveCart(); drawCart(); drawProducts();
+  saveCart(); drawCart(); drawProducts(); if (window.TzMotion) TzMotion.add(p.id);
 }
 /* goods sold by weight or volume get a quantity pad: ½ kg, ¼ kg, or "TSh 1,000 worth" */
 var WEIGH = {kg:1, g:1, l:1, ml:1, ltr:1, litre:1, liter:1, lt:1, m:1, cm:1};
@@ -9400,7 +9401,7 @@ function completeSale(){
   if (sale.agent) logIt(function(){ return tf("Sale through agent {0}, commission {1}", sale.agent.n, plainMoney(sale.agent.c)); }, "sales");
   cart = []; saveCart(); ui.pay = false; ui.recvEdit = false; ui.payMore = false; ui.cartOpt = false; ui.lineEd = -1; ui.customer = ""; ui.received = ""; ui.method = "cash"; ui.disc = ""; ui.discPct = false; ui.servedBy = ""; ui.agent = ""; ui.agentV = ""; ui.agentOpen = false;
   commit(); render();
-  if (state.settings.autoReceipt !== false) showReceipt(sale.id, true);
+  if (state.settings.autoReceipt !== false) { showReceipt(sale.id, true); if (window.TzMotion) TzMotion.sold(); }
   celebrate();
   toast("Sale saved · " + money(total).replace(/&amp;/g, "&") + (change ? " · give change " + money(change).replace(/&amp;/g, "&") : ""));
 }
@@ -9652,7 +9653,7 @@ document.addEventListener("click", function(ev){
     case "keep-change": ui.keepChange = !!t.checked; refreshCartTotals(); return;
     case "inst-ev": ui.instEv = v === "month" ? "month" : "week"; drawCart(); return;
     case "complete-sale": completeSale(); return;
-    case "sell-cat": ui.sellCat = v; document.querySelectorAll("[data-act=sell-cat]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-v") === v); }); drawProducts(); return;
+    case "sell-cat": ui.sellCat = v; document.querySelectorAll("[data-act=sell-cat]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-v") === v); }); drawProducts(); if (window.TzMotion) TzMotion.grid(); return;
     case "chat-loc": chatShareLoc(); return;
     case "sel-start": ui.sel = {k:v, ids:{}}; render(); return;
     case "sel-stop": ui.sel = null; render(); return;
