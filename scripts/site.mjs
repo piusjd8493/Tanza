@@ -27,6 +27,7 @@ export function buildSite(root, out) {
       lang, base: BASE, apk: DL + "Tanza.apk", exe: DL + "Tanza-Setup.exe",
       features: w.features.map(([h, p], i) => `<div class="rv" style="--dl:${(i % 2) * 0.12}s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""),
       steps: w.steps.map(([h, p], i) => `<li class="rv" style="--dl:${i * 0.25}s"><h3>${esc(h)}</h3>${esc(p)}</li>`).join(""),
+      how: w.howParts.map(([h, ...s], i) => `<li><video controls playsinline preload="none" width="720" height="1280" poster="../site/${lang}-how-${i + 1}.webp" src="../site/${lang}-how-${i + 1}.mp4" aria-label="${esc(h)}"></video><h3>${i + 1}. ${esc(h)}</h3><ol>${s.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></li>`).join(""),
       faq: w.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(""),
       kinds: w.kindList.map((x) => `<span>${esc(x)}</span>`).join(""),
       sums: w.sumRows.map(([h, n], i) => `<div class="${["s", "c", "f"][i]}" style="display:block;--p:${((n / w.sumRows[0][1]) * 100).toFixed(1)}%"><div>${esc(h)}<b data-n="${n}">TSh ${n.toLocaleString("en-US")}</b></div><i></i></div>`).join(""),
